@@ -1,0 +1,87 @@
+[
+  {
+    "platform": "GitLab",
+    "query": "vending machine verilog",
+    "status": "HTTP 200",
+    "names": [
+      "k-dot-space/hdl/complex-vending-machine-verilog",
+      "SainaDaneshmandjahromi/VendingMachine"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "vending machine fpga",
+    "status": "HTTP 200",
+    "names": [
+      "alaattinyilmaz/vending-machine"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "vending machine systemverilog",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "GitLab",
+    "query": "quadrature encoder",
+    "status": "HTTP 200",
+    "names": [
+      "icam-mechatronics/pico2w/03_pio_quadrature_encoder",
+      "conalhsmith/Helicopter-Project",
+      "sendie61/dual_encoder"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "double dabble",
+    "status": "HTTP 200",
+    "names": [
+      "AlcarKerlomesy/vhdl-multiplier-and-double-dabble"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "bcd verilog",
+    "status": "HTTP 200",
+    "names": [
+      "ROHITDH/bcd_7_seg_verilog_ISE",
+      "b12mihai1/bcd_adder"
+    ]
+  },
+  {
+    "platform": "Codeberg",
+    "query": "vending machine verilog",
+    "status": "HTTP 429"
+  },
+  {
+    "platform": "Gitee",
+    "query": "自动售货机 Verilog",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "自动售货机 FPGA",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "二进制BCD",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "旋转编码器 Verilog",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "七段码 Verilog",
+    "status": "HTTP 200",
+    "names": []
+  }
+]

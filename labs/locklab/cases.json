@@ -1,0 +1,56 @@
+[
+  {
+    "id": "lck-pair",
+    "title": "同一序列先写再读，中间谁改了寄存器",
+    "lesson": "uvm-lock-pair",
+    "file": "src/lck-pair.sv",
+    "log": "logs/lck-pair.log",
+    "faultLog": "logs/lck-pair-fault.log",
+    "question": "A 先持锁写 A5。B 从 8 ns 起等着写 3C。故障组 A 在 17 ns 提前解锁，18 ns 才申请读，驱动器每隔 10 ns 按 FIFO 顺序从未阻塞的请求中取一笔。A 最终读到什么？",
+    "options": [
+      "A5，A 的两笔操作一定连在一起",
+      "3C，B 的请求等待得更早",
+      "00，解锁同时清空硬件"
+    ],
+    "answer": 1,
+    "why": "A 的第一笔在 15 ns 写入 A5。提前解锁后 B 的请求可以参与 20 ns 的仲裁，先在 25 ns 写入 3C。A 的读只能在 35 ns 采样。正常组 A 在读完成后才解锁。",
+    "result": "RESULT beats=3 reads=1 data=a5 errors=0 end_ns=37",
+    "faultResult": "RESULT beats=3 reads=1 data=3c errors=1 end_ns=37"
+  },
+  {
+    "id": "lck-child",
+    "title": "父序列还握着锁，子序列能发读请求吗",
+    "lesson": "uvm-lock-child",
+    "file": "src/lck-child.sv",
+    "log": "logs/lck-child.log",
+    "faultLog": "logs/lck-child-fault.log",
+    "question": "A 持锁写 A5，17 ns 创建新的读序列 C。故障组调用 child.start(m_sequencer)，没有传入父序列。28 ns 另一分支一定会解锁。要求 25 ns 或更早读到 A5。故障组会怎样？",
+    "options": [
+      "25 ns 读到 A5，局部变量 child 已经表明父子关系",
+      "28 ns 解锁会丢弃读请求",
+      "35 ns 读到 A5，数据正确但已经超时"
+    ],
+    "answer": 2,
+    "why": "新建的 C 没有建立指向 A 的父序列关系，17 ns 的 blocked 为 1，20 ns 驱动器未取到请求。28 ns 解锁后，30 ns 才获准，35 ns 上升沿读到 A5。正常组传入 this，C 虽然不持锁，仍能在 25 ns 读到数据。",
+    "result": "RESULT beats=2 reads=1 data=a5 errors=0 end_ns=28",
+    "faultResult": "RESULT beats=2 reads=1 data=a5 errors=1 end_ns=37"
+  },
+  {
+    "id": "lck-grab",
+    "title": "紧急读拿到了锁，能撤回已发的写吗",
+    "lesson": "uvm-lock-grab",
+    "file": "src/lck-grab.sv",
+    "log": "logs/lck-grab.log",
+    "faultLog": "logs/lck-grab-fault.log",
+    "question": "驱动器在 10 ns 已取到 A 的写 A5，B 在 11 ns 申请写 3C。正常组 C 在 12 ns 获得 grab 并申请读。故障组 C 只提交普通读。两组读回值依次是什么？",
+    "options": [
+      "A5、3C",
+      "00、3C",
+      "A5、A5"
+    ],
+    "answer": 0,
+    "why": "A 的写已交给驱动器，两组都在 15 ns 写入 A5。正常组 C 的 grab 暂时阻止 B 参与后续仲裁，25 ns 先读。故障组按普通 FIFO 顺序选 B，25 ns 写入 3C 后 C 才读。",
+    "result": "RESULT beats=3 reads=1 data=a5 errors=0 end_ns=37",
+    "faultResult": "RESULT beats=3 reads=1 data=3c errors=1 end_ns=37"
+  }
+]

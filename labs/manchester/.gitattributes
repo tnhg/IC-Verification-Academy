@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.sv text eol=lf
+vendor/** -text !eol
+vendor/manchester/.gitignore text eol=lf
+vendor/manchester/LICENSE text eol=lf
+logs/** -text
+source.json -text

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "apbtimer",
+    "title": "APB 定时器与周期重装",
+    "subtitle": "倒计时还剩 4 拍，把下次周期改为 5。当前这轮应该从哪里继续？",
+    "level": "进阶",
+    "tags": [
+      "APB4",
+      "定时器",
+      "AXI4-Lite",
+      "W1C",
+      "波形"
+    ],
+    "minutes": 95,
+    "repo": "https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem",
+    "commit": "d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Python 3 · GNU Make",
+    "command": "python labs/apbtimer/run.py apbtimer",
+    "log": "logs/apbtimer.log",
+    "passed": 5,
+    "summary": "上游整套仿真通过，337 写、332 读，合计 669 次 APB 传输，另有 1294 拍等待。独立解析 7382 个时钟上升沿，确认 16 种 RAM 字节掩码，重生成的 6 张波形图与原件一致。平台另加运行中改周期、字节与中断、36 组计时边界、读响应暂停 4 项检查。通过数按 1 套上游加 4 项探针计。另跑通两种综合，注错组在第 14 拍检出，均不重复计分。",
+    "files": [
+      {
+        "path": "vendor/apbtimer/rtl/soc_top.sv",
+        "note": "第 23–29 行选择定时器与判断写入时机。第 89–102 行区分写 RELOAD、写控制字、倒计时和清中断的优先级。"
+      },
+      {
+        "path": "vendor/apbtimer/rtl/bridge.sv",
+        "note": "第 29 行起看地址和数据槽。第 79–95 行跟踪 IDLE、SETUP、ACCESS 到写响应有效的过程。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "第 44–48 行发出 5 笔 AXI 写。第 68 行先打印沿前的总线状态，延迟 1 ns 再打印更新后的寄存器。第 82 行按预定到期拍预测 COUNT。"
+      },
+      {
+        "path": "logs/apbtimer.fault.log",
+        "note": "对照正常组的 tick=14。AXI 请求和 APB 访问都正确，计数器却从 4 变成 5。错误组只记录到第 14 拍。"
+      },
+      {
+        "path": "boundary.sv",
+        "note": "只通过 AXI 接口和 IRQ 做独立检查。第 58 行看字节使能，第 83 行扫描两种模式和 18 种周期，第 101 行阻塞计数读响应。"
+      },
+      {
+        "path": "vendor/apbtimer/tb/tb.sv",
+        "note": "第 18 行起监控 APB 阶段和载荷。第 107 行附近检查中断，第 125 行起验证 64 个 RAM 字，第 140 行附近用复位打断正在等待的写。"
+      },
+      {
+        "path": "vendor/apbtimer/scripts/trace.py",
+        "note": "从上游仿真输出的 VCD 文件提取信号变化，按指定时间窗口生成 6 张 SVG。"
+      },
+      {
+        "path": "checks.py",
+        "note": "inspect_vcd 独立统计总线握手与有效掩码。check_trace 检查所有逐拍字段、时间与终止位置。"
+      },
+      {
+        "path": "run.py",
+        "note": "查看如何只在临时副本注入故障，以及为什么要先移除副本里现有的波形图再重新生成。"
+      },
+      {
+        "path": "logs/apbtimer.all.log",
+        "note": "完整的仿真与两项综合结果。搜索 REPORT synth 或 REPORT xc7 核对结构检查和单元统计。"
+      },
+      {
+        "path": "README.md",
+        "note": "外设地址表、工作区依赖、实测证据、复跑方法和边界说明。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "用两个数理解周期",
+        "text": "COUNT 是此刻还剩几拍，RELOAD 是下次重新装载的数。控制字 7 的最低三位都为 1，依次开启运行、周期模式和中断。先把 RELOAD 写成 8，再启动，计数器就从 8 开始。"
+      },
+      {
+        "title": "找出写入真正生效的边沿",
+        "text": "第 11 拍，桥接收 AXI 写地址和写数据，目标是把 RELOAD 改成 5。第 13 拍 APB 进入准备阶段，sel=1 且 en=0。第 14 拍访问完成，sel、en、ready 都为 1，写被采纳。第 15 拍上游收到写响应。"
+      },
+      {
+        "title": "独立算出下次到期",
+        "text": "第 9 拍启动并装入 8，所以第一次到期应在第 17 拍。第 14 拍 RELOAD 从 8 改成 5，但当前倒计时仍应从 4 走到 3。第 17 拍才装入新周期 5，此后第 22、27 拍再次到期。"
+      },
+      {
+        "title": "比较两次写一清除",
+        "text": "STATUS 的最低位写 1 可清除待处理中断。第 22 拍清除与到期同时发生，硬件让新事件优先，pending 保持 1。第 27 拍清除请求还在准备阶段。第 28 拍访问完成且没有到期，pending 和 irq 一起变为 0。"
+      },
+      {
+        "title": "让检查器发现提前重装",
+        "text": "运行 python labs/apbtimer/run.py apbtimer --fault。只在临时副本中加入错误逻辑，让运行中的定时器把写入数据直接装进 COUNT。第 14 拍正确值应是 3，实际得到 5。检查器立即停止，无需等待下一次中断。"
+      },
+      {
+        "title": "从请求数追到响应数",
+        "text": "搜索正常日志中的 VCD edges。AXI 地址和数据各接受了 338 次，写响应只有 337 次。回到上游测试台，找到被复位打断的 RAM 写。它解释了为什么已接受的请求不能直接等同于已完成的操作。"
+      }
+    ],
+    "challenge": "把第 11 拍发起的 RELOAD 写改为 3，其余条件不变。先列出第 14、17、20、22 拍之后的 COUNT，再判断第 22 拍写一清除能否拉低 IRQ。区分你的纸上推演与日志里的实际周期 5。",
+    "quiz": {
+      "q": "第 14 拍沿前 COUNT=4，运行中成功写入 RELOAD=5，且没有写 CTRL。按该外设的规定，沿后 COUNT 应是多少？",
+      "options": [
+        "5，写入的新周期马上生效",
+        "3，当前轮继续倒数，下次到期才装入 5",
+        "4，所有 APB 写都会暂停计数一拍"
+      ],
+      "answer": 1,
+      "why": "写 RELOAD 只更新下次重装的数。当前周期没有到期，控制字也没改写，所以 COUNT 仍减 1。"
+    }
+  }
+]

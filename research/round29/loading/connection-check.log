@@ -1,0 +1,13 @@
+socket1 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 3 shared True requests/trial 312 ports [6] ms 1113 1111 1126
+fresh11 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 1 shared False requests/trial 104 ports [7, 6, 6] ms 898 891 1147
+pages 3 shared False requests/trial 312 ports [18, 18, 18] ms 1020 984 1045
+pages 3 shared True requests/trial 312 ports [6, 6, 6] ms 1046 1012 1093
+warm11 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 1 shared False requests/trial 104 ports [6, 6, 6] ms 281 268 283
+pages 3 shared False requests/trial 312 ports [17, 17, 17] ms 547 492 567
+pages 3 shared True requests/trial 312 ports [6, 6, 6] ms 388 262 531

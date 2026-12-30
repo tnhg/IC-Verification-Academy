@@ -1,0 +1,239 @@
+https://github.com/manasa-ashwathappa/apb4-regbank-verification @ 2bf99df68f62bf9d1a99c9ada967e57b778ba2b3
+2026-12-29T21:23:39.655126+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+
+$ verilator --version
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+EXIT 0
+
+$ z3 --version
+Z3 version 4.13.3 - 64 bit
+EXIT 0
+
+$ g++ --version
+x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+EXIT 0
+
+$ make -s build
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.193 MB sources in 27 modules, into 0.401 MB in 55 C++ files needing 0.006 MB
+- Verilator: Walltime 5.804 s (elab=0.004, cvt=0.017, bld=5.774); cpu 0.035 s on 2 threads; allocated 231.703 MB
+EXIT 0
+
+$ ./regress.sh 10
+test           seed   result detail
+reset_test     1      PASS   
+reset_test     2      PASS   
+reset_test     3      PASS   
+reset_test     4      PASS   
+reset_test     5      PASS   
+reset_test     6      PASS   
+reset_test     7      PASS   
+reset_test     8      PASS   
+reset_test     9      PASS   
+reset_test     10     PASS   
+strb_test      1      PASS   
+strb_test      2      PASS   
+strb_test      3      PASS   
+strb_test      4      PASS   
+strb_test      5      PASS   
+strb_test      6      PASS   
+strb_test      7      PASS   
+strb_test      8      PASS   
+strb_test      9      PASS   
+strb_test      10     PASS   
+irq_w1c_test   1      PASS   
+irq_w1c_test   2      PASS   
+irq_w1c_test   3      PASS   
+irq_w1c_test   4      PASS   
+irq_w1c_test   5      PASS   
+irq_w1c_test   6      PASS   
+irq_w1c_test   7      PASS   
+irq_w1c_test   8      PASS   
+irq_w1c_test   9      PASS   
+irq_w1c_test   10     PASS   
+err_test       1      PASS   
+err_test       2      PASS   
+err_test       3      PASS   
+err_test       4      PASS   
+err_test       5      PASS   
+err_test       6      PASS   
+err_test       7      PASS   
+err_test       8      PASS   
+err_test       9      PASS   
+err_test       10     PASS   
+rand_test      1      PASS   
+rand_test      2      PASS   
+rand_test      3      PASS   
+rand_test      4      PASS   
+rand_test      5      PASS   
+rand_test      6      PASS   
+rand_test      7      PASS   
+rand_test      8      PASS   
+rand_test      9      PASS   
+rand_test      10     PASS   
+
+runs passed: 50   runs failed: 0
+
+merged functional coverage (bins hit by at least one run):
+  31 / 31 bins  (100.0%)
+EXIT 0
+
+$ make -s build BUG=BUG_STRB
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.193 MB sources in 27 modules, into 0.401 MB in 55 C++ files needing 0.006 MB
+- Verilator: Walltime 5.523 s (elab=0.004, cvt=0.016, bld=5.494); cpu 0.035 s on 2 threads; allocated 231.699 MB
+EXIT 0
+
+$ ./regress.sh 1 BUG_STRB
+test           seed   result detail
+reset_test     1      PASS   
+strb_test      1      FAIL   [605000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mi
+irq_w1c_test   1      FAIL   [1195000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_m
+err_test       1      PASS   
+rand_test      1      FAIL   [275000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mi
+
+runs passed: 2   runs failed: 3
+
+merged functional coverage (bins hit by at least one run):
+  31 / 31 bins  (100.0%)
+EXIT 1
+
+$ make -s build BUG=BUG_W1C
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.193 MB sources in 27 modules, into 0.401 MB in 55 C++ files needing 0.006 MB
+- Verilator: Walltime 5.471 s (elab=0.004, cvt=0.016, bld=5.443); cpu 0.035 s on 2 threads; allocated 231.703 MB
+EXIT 0
+
+$ ./regress.sh 1 BUG_W1C
+test           seed   result detail
+reset_test     1      PASS   
+strb_test      1      PASS   
+irq_w1c_test   1      FAIL   [395000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mi
+err_test       1      PASS   
+rand_test      1      FAIL   [6105000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_m
+
+runs passed: 3   runs failed: 2
+
+merged functional coverage (bins hit by at least one run):
+  31 / 31 bins  (100.0%)
+EXIT 1
+REPLAY reset_test 1 EXIT 0 MATCH
+REPLAY reset_test 2 EXIT 0 MATCH
+REPLAY reset_test 3 EXIT 0 MATCH
+REPLAY reset_test 4 EXIT 0 MATCH
+REPLAY reset_test 5 EXIT 0 MATCH
+REPLAY reset_test 6 EXIT 0 MATCH
+REPLAY reset_test 7 EXIT 0 MATCH
+REPLAY reset_test 8 EXIT 0 MATCH
+REPLAY reset_test 9 EXIT 0 MATCH
+REPLAY reset_test 10 EXIT 0 MATCH
+REPLAY strb_test 1 EXIT 0 MATCH
+REPLAY strb_test 2 EXIT 0 MATCH
+REPLAY strb_test 3 EXIT 0 MATCH
+REPLAY strb_test 4 EXIT 0 MATCH
+REPLAY strb_test 5 EXIT 0 MATCH
+REPLAY strb_test 6 EXIT 0 MATCH
+REPLAY strb_test 7 EXIT 0 MATCH
+REPLAY strb_test 8 EXIT 0 MATCH
+REPLAY strb_test 9 EXIT 0 MATCH
+REPLAY strb_test 10 EXIT 0 MATCH
+REPLAY irq_w1c_test 1 EXIT 0 MATCH
+REPLAY irq_w1c_test 2 EXIT 0 MATCH
+REPLAY irq_w1c_test 3 EXIT 0 MATCH
+REPLAY irq_w1c_test 4 EXIT 0 MATCH
+REPLAY irq_w1c_test 5 EXIT 0 MATCH
+REPLAY irq_w1c_test 6 EXIT 0 MATCH
+REPLAY irq_w1c_test 7 EXIT 0 MATCH
+REPLAY irq_w1c_test 8 EXIT 0 MATCH
+REPLAY irq_w1c_test 9 EXIT 0 MATCH
+REPLAY irq_w1c_test 10 EXIT 0 MATCH
+REPLAY err_test 1 EXIT 0 MATCH
+REPLAY err_test 2 EXIT 0 MATCH
+REPLAY err_test 3 EXIT 0 MATCH
+REPLAY err_test 4 EXIT 0 MATCH
+REPLAY err_test 5 EXIT 0 MATCH
+REPLAY err_test 6 EXIT 0 MATCH
+REPLAY err_test 7 EXIT 0 MATCH
+REPLAY err_test 8 EXIT 0 MATCH
+REPLAY err_test 9 EXIT 0 MATCH
+REPLAY err_test 10 EXIT 0 MATCH
+REPLAY rand_test 1 EXIT 0 MATCH
+REPLAY rand_test 2 EXIT 0 MATCH
+REPLAY rand_test 3 EXIT 0 MATCH
+REPLAY rand_test 4 EXIT 0 MATCH
+REPLAY rand_test 5 EXIT 0 MATCH
+REPLAY rand_test 6 EXIT 0 MATCH
+REPLAY rand_test 7 EXIT 0 MATCH
+REPLAY rand_test 8 EXIT 0 MATCH
+REPLAY rand_test 9 EXIT 0 MATCH
+REPLAY rand_test 10 EXIT 0 MATCH
+
+$ verilator --binary --assert --timing -j 2 --top-module probe -MAKEFLAGS -s apb_regbank.sv apb_protocol_checker.sv probe.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.083 MB sources in 4 modules, into 0.075 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 2.818 s (elab=0.001, cvt=0.006, bld=2.808); cpu 0.013 s on 2 threads; allocated 229.125 MB
+EXIT 0
+VECTORS cycles=176081 transfers=46732 waits=16932 errors=8174 events=65682 sha256=870464d29b56b00b256d7aa76a6489d7724af5f7a272192a38e75303a8cde39e
+
+$ ./obj_dir/Vprobe +lines=176081
+PROBE PASS cycles=176081 transfers=46732 waits=16932 errors=8174
+- probe.sv:51: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 2ms; walltime 0.247 s; speed 6.807 ms/s
+- Verilator: cpu 0.259 s on 1 threads; allocated 5 MB
+EXIT 0
+VECTORS cycles=30 transfers=13 waits=2 errors=1 events=1 sha256=07d7ca1e86e0cb5f012fae625193de669b5eb9ef03efaa4c5584a2d36856270e
+
+$ ./obj_dir/Vprobe +trace +lines=30
+TRACE tick=0 rstn=0 sel=0 en=0 wr=0 addr=000 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=0
+TRACE tick=1 rstn=1 sel=1 en=0 wr=1 addr=010 data=11223344 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=0
+TRACE tick=2 rstn=1 sel=1 en=1 wr=1 addr=010 data=11223344 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=1
+TRACE tick=3 rstn=1 sel=1 en=0 wr=1 addr=014 data=55667788 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=1
+TRACE tick=4 rstn=1 sel=1 en=1 wr=1 addr=014 data=55667788 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=2
+TRACE tick=5 rstn=1 sel=1 en=0 wr=1 addr=010 data=aabbccdd strb=0101 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=2
+TRACE tick=6 rstn=1 sel=1 en=1 wr=1 addr=010 data=aabbccdd strb=0101 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=3
+TRACE tick=7 rstn=1 sel=1 en=0 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=3
+TRACE tick=8 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=0 err=0 rd=00000000 irq=0 expect=00000000 count=3
+AFTER tick=8 ready=1 rd=11bb33dd
+TRACE tick=9 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=11bb33dd irq=0 expect=11bb33dd count=4
+TRACE tick=10 rstn=1 sel=1 en=0 wr=0 addr=014 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=4
+TRACE tick=11 rstn=1 sel=1 en=1 wr=0 addr=014 data=00000000 strb=0000 evt=0 ready=0 err=0 rd=00000000 irq=0 expect=00000000 count=4
+AFTER tick=11 ready=1 rd=55667788
+TRACE tick=12 rstn=1 sel=1 en=1 wr=0 addr=014 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=55667788 irq=0 expect=55667788 count=5
+TRACE tick=13 rstn=1 sel=1 en=0 wr=1 addr=000 data=00000003 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=5
+TRACE tick=14 rstn=1 sel=1 en=1 wr=1 addr=000 data=00000003 strb=1111 evt=1 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=6
+TRACE tick=15 rstn=1 sel=1 en=0 wr=0 addr=004 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=6
+TRACE tick=16 rstn=1 sel=1 en=1 wr=0 addr=004 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=7
+TRACE tick=17 rstn=1 sel=1 en=0 wr=1 addr=008 data=00000001 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=7
+TRACE tick=18 rstn=1 sel=1 en=1 wr=1 addr=008 data=00000001 strb=1111 evt=1 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=8
+TRACE tick=19 rstn=1 sel=1 en=0 wr=0 addr=008 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=1 expect=00000000 count=8
+TRACE tick=20 rstn=1 sel=1 en=1 wr=0 addr=008 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000001 irq=1 expect=00000001 count=9
+TRACE tick=21 rstn=1 sel=1 en=0 wr=1 addr=008 data=00000001 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=1 expect=00000000 count=9
+TRACE tick=22 rstn=1 sel=1 en=1 wr=1 addr=008 data=00000001 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=1 expect=00000000 count=10
+TRACE tick=23 rstn=1 sel=1 en=0 wr=0 addr=008 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=10
+TRACE tick=24 rstn=1 sel=1 en=1 wr=0 addr=008 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=11
+TRACE tick=25 rstn=1 sel=1 en=0 wr=0 addr=004 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=11
+TRACE tick=26 rstn=1 sel=1 en=1 wr=0 addr=004 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000001 irq=0 expect=00000001 count=12
+TRACE tick=27 rstn=1 sel=1 en=0 wr=0 addr=011 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=12
+TRACE tick=28 rstn=1 sel=1 en=1 wr=0 addr=011 data=00000000 strb=0000 evt=0 ready=1 err=1 rd=00000000 irq=0 expect=00000000 count=13
+TRACE tick=29 rstn=1 sel=0 en=0 wr=0 addr=000 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=13
+PROBE PASS cycles=30 transfers=13 waits=2 errors=1
+- probe.sv:51: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 300ns; walltime 0.000 s; speed 1.910 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 5 MB
+EXIT 0
+PASS apbscore | 50/50 runs | transfers=27100 checks=132664 | 31/31 bins | seeded failures=3+2 | sweep=46732 | trace=13

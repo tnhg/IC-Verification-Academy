@@ -1,0 +1,17 @@
+204 lessons, 33 projects, 107 exercises, 30 debug cases, 60 work steps, 842 total steps
+✔ All library items have stable, distinct steps and declared time budgets (16.8441ms)
+✔ Civil dates, leap years, rest days and preferences (5.8495ms)
+✔ Every remaining step fits once, in order, in all 30 calendar configurations (172.3269ms)
+✔ Reading and imported marks never earn a quiz, run, diagnosis, prediction or work submission (9.5329ms)
+✔ A correction, a delayed retrieval, same-day clicks and a missed transfer are distinct (1.2868ms)
+✔ Review priorities and daily caps account for time already spent (25.5727ms)
+✔ Import accepts genuine progress once, never overwrites a newer result or local preferences (2.0849ms)
+✔ Reject invalid, future, unknown and impossible imported records (6.2024ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.8317

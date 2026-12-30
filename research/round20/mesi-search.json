@@ -1,0 +1,363 @@
+{
+  "round": "round20",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector. Up to 30 hits per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"SymbiYosys\" arbiter license:mit size:<1500",
+      "names": [
+        "luay-bh/fifo-arbiter-formal",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "JaiminKadiwal/verified-rtl-blocks",
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" \"traffic light\" license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" controller license:mit size:<1500",
+      "names": [
+        "yash-agrawal20/dram-controller-dv",
+        "Talha-Dmr/spacewire-light-verification"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" \"interrupt\" license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" \"skid buffer\" license:mit size:<1500",
+      "names": [
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" bus license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" verilog license:mit size:<1500",
+      "names": [
+        "jimmysitu/verilog-axi-formal",
+        "agoessling/rules_symbiyosys",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "rainingud/verilog-axi-formal",
+        "Clo91eaf/verilog-axi-formal",
+        "vsgautam22/crc-engine",
+        "chad416/ihp-sg13g2-pwm",
+        "3more102/axi-interconnect-verif"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" formal license:mit size:<1500",
+      "names": [
+        "jimmysitu/verilog-axi-formal",
+        "vmunoz82/sudoku-challenge",
+        "LearnFpgaEasily/formal-verification-symbiYosys-chisel-example",
+        "billdmar/fifo-verification-suite",
+        "alexk109/rv32i-proj",
+        "gowthamaruthi/async-fifo-formal-sv",
+        "rohitpatil-27-08/async-fifo-cdc",
+        "luay-bh/fifo-arbiter-formal",
+        "autodv/labs",
+        "nimishadeepak10/mesi-cache-coherence-verification",
+        "kaushikasreea/riscv-formal-sva-suite",
+        "Tomer-Harari/cdc-verification-lib",
+        "rainingud/verilog-axi-formal",
+        "Clo91eaf/verilog-axi-formal",
+        "nithin-2530/axi4lite-apb-bridge",
+        "vsgautam22/crc-engine",
+        "SarahLakzit/mini-npu-proof",
+        "5ky9uy/formal-verification-symbiYosys-chisel-example",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "SaiRishithaDharoor/RISC-V_ALU_Formal_Verification_PicoRV32",
+        "nimishadeepak10/verify-rtl",
+        "Therockstar2001/AMBA-AXI-to-APB-Bridge",
+        "chad416/ihp-sg13g2-pwm",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "Talha-Dmr/spacewire-light-verification",
+        "yash-agrawal20/dram-controller-dv",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "dddeeehhh0-jpg/e203-int8-mac-accelerator",
+        "johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "\"yosys-smtbmc\" rtl license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"sby\" formal verification license:mit size:<1500",
+      "names": [
+        "osankur/tactics4sby"
+      ]
+    },
+    {
+      "query": "\"formal verification\" \"arbiter\" license:mit size:<1500",
+      "names": [
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "\"formal verification\" \"interrupt\" license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"formal verification\" \"watchdog\" license:mit size:<1500",
+      "names": [
+        "sksat/pico-boot"
+      ]
+    },
+    {
+      "query": "\"formal verification\" \"bridge\" license:mit size:<1500",
+      "names": [
+        "fraware/lean-python-bridge",
+        "burnaevm777/openspec-lean-kit",
+        "mahofmahof/web3-security-reviews",
+        "takurot/Lean-Rust-Bridge",
+        "vikasku25/axi4-lite-apb4-bridge-formal-verification",
+        "Therockstar2001/AMBA-AXI-to-APB-Bridge",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "theslyprofessor/qlab-sync",
+        "danieleschmidt/autoformalize-math-lab",
+        "Antoine2718/LeanTorch-Cert",
+        "himanshu-Bhatt/aave-starknet-bridge",
+        "DjohnHK/hardware-formal-mcp",
+        "jmg2027/contract-verification-framework",
+        "DimitriosThomaidis/Aegis-SMT",
+        "hmshujaatzaheer/vnape",
+        "fredguinog/nogueira-papers"
+      ]
+    },
+    {
+      "query": "\"formal verification\" \"round-robin\" license:mit size:<1500",
+      "names": [
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "\"formal verification\" APB license:mit size:<1500",
+      "names": [
+        "vikasku25/axi4-lite-apb4-bridge-formal-verification",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "Therockstar2001/AMBA-AXI-to-APB-Bridge",
+        "Ranjan810/low_power_apb_peripheral"
+      ]
+    },
+    {
+      "query": "\"formal verification\" memory license:mit size:<1500",
+      "names": [
+        "agenticsorg/lean-agentic",
+        "alpalbayrak91-boop/alpalbayrak91-boop",
+        "eddndev/sigillum",
+        "SiliconVerseOffical/VeriCore",
+        "SaiRishithaDharoor/RISC-V_ALU_Formal_Verification_PicoRV32",
+        "HalfW-dev/riscv-osu",
+        "cntm-labs/cntm-graph",
+        "bytcraftdev/bytcraftvm",
+        "moto-westai/lean-agentic",
+        "FranklinHarry/lean-agentic",
+        "filintod/lean-agentic",
+        "looptech-ai/lean-agentic",
+        "th3architect/lean-agentic",
+        "tbowman01/lean-agentic",
+        "MoHoushmand/lean-agentic",
+        "Sudip-972/Aegis-FC"
+      ]
+    },
+    {
+      "query": "\"formal verification\" verilog license:mit size:<1500",
+      "names": [
+        "MJoergen/formal",
+        "jimmysitu/verilog-axi-formal",
+        "xprova/xprova",
+        "CharlesCNorton/sn7400-verilog",
+        "ryan-a-jones/icarus-fv",
+        "alpeshrocks/verilog-llm-formal-verification",
+        "TalhaIsrar/Formal-Verification-System-Verilog-Assertions",
+        "Clo91eaf/verilog-axi-formal",
+        "rainingud/verilog-axi-formal",
+        "AKHILESH-I/AHB-Design-Verification",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "bberkeban/8-bit-custom-cpu",
+        "arjun1982y/formal",
+        "sibeov/formal-examples",
+        "jonn26/rp-pulse",
+        "jeffadickson/random-verilog",
+        "AKHILESH-I/SPI-Design-Verification",
+        "aieask/rtl_notes",
+        "maribellae/xprova",
+        "yongfu-li/xprova",
+        "vsgautam22/crc-engine",
+        "bosons14/eda-ops",
+        "Ian684/AccelScope",
+        "pCwOrM/field-measurements",
+        "mizopl/pqc-formal-circuits"
+      ]
+    },
+    {
+      "query": "\"formal verification\" FIFO license:mit size:<1500",
+      "names": [
+        "billdmar/fifo-verification-suite",
+        "yeshwant1105/systemverilog-assertions-verification",
+        "supraja-venkatesan/async-fifo-formal-verification",
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB",
+        "gowthamaruthi/async-fifo-formal-sv",
+        "bhzadjnty7/NuSMV-FIFO-Property-Checking",
+        "ShahdSherif146/Low-Power-Configurable-Multi-Clock-Digital-System-RTL-to-GDS"
+      ]
+    },
+    {
+      "query": "\"formal verification\" \"state machine\" license:mit size:<1500",
+      "names": [
+        "Harshads-git/zero-trust-policy-verification",
+        "ANcpLua/ancplua-lean-proof",
+        "DefiDuck/Aurelius-Engine"
+      ]
+    },
+    {
+      "query": "\"formally verified\" Arbiter license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"formally verified\" verilog license:mit size:<1500",
+      "names": [
+        "MJoergen/formal",
+        "jimmysitu/verilog-axi-formal",
+        "xprova/xprova",
+        "CharlesCNorton/sn7400-verilog",
+        "bberkeban/8-bit-custom-cpu",
+        "ryan-a-jones/icarus-fv",
+        "jeffadickson/random-verilog",
+        "Clo91eaf/verilog-axi-formal",
+        "AKHILESH-I/AHB-Design-Verification",
+        "rainingud/verilog-axi-formal",
+        "sibeov/formal-examples",
+        "arjun1982y/formal",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "mizopl/pqc-formal-circuits",
+        "jonn26/rp-pulse",
+        "AKHILESH-I/SPI-Design-Verification",
+        "vsgautam22/crc-engine",
+        "yongfu-li/xprova",
+        "maribellae/xprova",
+        "aieask/rtl_notes",
+        "Ian684/AccelScope",
+        "bosons14/eda-ops",
+        "pCwOrM/field-measurements"
+      ]
+    },
+    {
+      "query": "\"formally verified\" AXI license:mit size:<1500",
+      "names": [
+        "jimmysitu/verilog-axi-formal",
+        "nbstrong/axi_lib",
+        "saibalne/ECE_574_Final_Project",
+        "jjosh2005/axiom",
+        "aabhimittal/AxiomProver",
+        "Clo91eaf/verilog-axi-formal",
+        "rainingud/verilog-axi-formal",
+        "Neverland-atelier/Axioma-verify",
+        "fokrulanthro16-eng/nemotron-axiom",
+        "Therockstar2001/AMBA-AXI-to-APB-Bridge",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "SaxonRah/axiomatik"
+      ]
+    },
+    {
+      "query": "\"formally verified\" UART license:mit size:<1500",
+      "names": [
+        "ShahdSherif146/Low-Power-Configurable-Multi-Clock-Digital-System-RTL-to-GDS"
+      ]
+    },
+    {
+      "query": "\"formally verified\" bus license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" \"cocotb\" license:mit size:<1500",
+      "names": [
+        "Tomer-Harari/cdc-verification-lib",
+        "yash-agrawal20/gls-scan-atpg",
+        "chad416/ihp-sg13g2-pwm",
+        "mfatgg/rf-stream-ddc",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "Talha-Dmr/spacewire-light-verification",
+        "sboorlagadda/dv-harness",
+        "JaiminKadiwal/tensor-mac",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" \"Wishbone\" license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" \"pipeline\" license:mit size:<1500",
+      "names": [
+        "alexk109/rv32i-proj",
+        "nimishadeepak10/verify-rtl",
+        "SaiRishithaDharoor/RISC-V_ALU_Formal_Verification_PicoRV32"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" \"PWM\" license:mit size:<1500",
+      "names": [
+        "chad416/ihp-sg13g2-pwm"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" \"AXI\" license:mit size:<1500",
+      "names": [
+        "jimmysitu/verilog-axi-formal",
+        "nithin-2530/axi4lite-apb-bridge",
+        "rainingud/verilog-axi-formal",
+        "Clo91eaf/verilog-axi-formal",
+        "3more102/axi-interconnect-verif",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "Therockstar2001/AMBA-AXI-to-APB-Bridge"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" FIFO license:mit size:<1500",
+      "names": [
+        "billdmar/fifo-verification-suite",
+        "rohitpatil-27-08/async-fifo-cdc",
+        "gowthamaruthi/async-fifo-formal-sv",
+        "luay-bh/fifo-arbiter-formal",
+        "Olajide-Badejo/Low-Power-Async-CDC-FIFO-IP",
+        "yash-agrawal20/gls-scan-atpg",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "JaiminKadiwal/verified-rtl-blocks",
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" logic license:apache-2.0 size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" vhdl license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"SymbiYosys\" language:Verilog license:apache-2.0 size:<1500",
+      "names": [
+        "MasWag/half_adder_verification_example"
+      ]
+    },
+    {
+      "query": "\"SymbiYosys\" language:SystemVerilog license:apache-2.0 size:<1500",
+      "names": [
+        "mo1234-bit/SPI-UVM",
+        "drewbabel/alu",
+        "drewbabel/uart",
+        "drewbabel/fifo",
+        "drewbabel/eth-mac-10-100"
+      ]
+    }
+  ]
+}

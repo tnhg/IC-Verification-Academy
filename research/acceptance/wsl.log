@@ -1,0 +1,16 @@
+Started 2026-12-29T23:23:13+08:00
+127.0.0.1 - - [29/Dec/2026 23:23:17] "POST /api/run HTTP/1.1" 200 -
+cordic PASS 4.7 s
+127.0.0.1 - - [29/Dec/2026 23:23:18] "POST /api/run HTTP/1.1" 200 -
+cordic DETECTED 1.3 s
+127.0.0.1 - - [29/Dec/2026 23:23:45] "POST /api/run HTTP/1.1" 200 -
+uart PASS 26.9 s
+127.0.0.1 - - [29/Dec/2026 23:24:10] "POST /api/run HTTP/1.1" 200 -
+uart DETECTED 24.8 s
+127.0.0.1 - - [29/Dec/2026 23:24:41] "POST /api/run HTTP/1.1" 200 -
+wishbone PASS 31.2 s
+127.0.0.1 - - [29/Dec/2026 23:25:37] "POST /api/run HTTP/1.1" 200 -
+i2c PASS 56.0 s
+127.0.0.1 - - [29/Dec/2026 23:27:42] "POST /api/run HTTP/1.1" 200 -
+lfsr PASS 124.9 s
+All selected checks passed 2026-12-29T23:27:42+08:00

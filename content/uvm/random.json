@@ -1,0 +1,115 @@
+[
+  {
+    "id": "uvm-rnd-guard",
+    "title": "求解失败，哪一步还来得及退出",
+    "subtitle": "沿默认序列的提前返回分支，区分启动前检查和授权后的责任",
+    "minutes": 21,
+    "file": "core/src/seq/uvm_sequencer_base.svh",
+    "line": 1460,
+    "end": 1489,
+    "body": [
+      {
+        "title": "先算一次没有答案的约束",
+        "text": "在 rnd-guard 共用测试台第 17–18 行，rand 表示 data 可以参与随机求解。类里的硬约束要求十六进制 20 到 7E。rnd-guard.sv 第 7 行的 with 要求这一次恰好取 34，两条要求同时成立，返回 1。第 16 行要求 F2，超出范围，交集为空，返回 0。换种子也不能让这两条硬约束同时成立。"
+      },
+      {
+        "title": "读一段真正会退出的库代码",
+        "text": "序列负责安排多笔请求，序列项表示其中一笔。这里先读库如何决定要不要启动一条默认序列。第 1414–1417 行查找某个阶段配置的 default_sequence。找到对象后，第 1469–1472 行设置序列器、随机种子和起始阶段。第 1474–1477 行检查是否启用随机化。如果启用而求解失败，它报告 STRDEFSEQ 并直接返回，执行不到第 1488 行的 seq.start(this)。判断是否会继续，要找控制流里的 return。"
+      },
+      {
+        "title": "把检查放在申请授权之前",
+        "text": "课堂实验显式启动序列，检查的是序列里的一笔请求。rnd-guard.sv 第 16–24 行在第二次 start_item 之前检查返回值。故意构造的无解探针应当被拦下，因此正常组能在这里退出。打开 uvm_sequence_base.svh 第 1074、1081 行看另一条边界。start_item 返回时已经有了授权，驱动器可能正等取件。此时随意 return 会留下未完成的握手。"
+      },
+      {
+        "title": "对齐 11 ns 前后的证据",
+        "text": "正常组第 75–80 行记录第二次求解。pre_randomize 看见 34，随后有仿真器警告、ok=0 和 RND_BLOCK。没有第二次 post_randomize，也没有第二次引脚采样。故障组第 79–83 行从 ok=0 一路走到了第二次授权、驱动和采样。这次 XSim 2023.2 的失败现场为 DC，不能把 DC 或旧值 34 当作失败时可用的结果。"
+      },
+      {
+        "title": "必须发送的事务怎样处理",
+        "text": "在异步 FIFO 的 fifo_seqs.svh 第 18–21、40–43 行，读写两边都是先申请授权再求解，失败时调用 uvm_fatal。采用默认致命报告动作会结束测试。必发项没有生成时，应让测试明确失败。仅当当前尝试本来就允许被拒绝、且尚未占用握手时，才适合采用课堂里的提前退出策略。"
+      }
+    ],
+    "pitfall": "看到 UVM_WARNING 为 0 就认定求解从未失败。rnd-guard 正常日志第 77 行来自仿真器，第 87 行是 UVM 的警告计数，两种来源分开记录。",
+    "exercise": "从正常和故障日志的第二条 RND_TRY 开始，写下两组共有的最后一个事件以及各自下一步。再把第 16 行的 F2 改为 7E 做纸面推演。它虽然能求解，原先“只允许一笔”的验收条件是否仍会通过？",
+    "quiz": {
+      "q": "精读版默认序列已找到，随机化已启用且 randomize 返回 0。哪一处源码能直接证明这次不会执行 seq.start(this)？",
+      "options": ["第 1471 行重新播种", "第 1477 行在启动代码之前执行 return", "第 1475 行报告的严重度为警告"],
+      "answer": 1,
+      "why": "真正阻止执行的是 return。警告在默认动作下可以打印完继续运行，不能只凭严重度判定后续行为。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer_base.svh#L1460-L1489"
+  },
+  {
+    "id": "uvm-rnd-macro",
+    "title": "RNDFLD 打出来之后还会发吗",
+    "subtitle": "展开宏的序列项分支，对照求解失败、驱动取件和引脚采样",
+    "minutes": 20,
+    "file": "core/src/macros/uvm_sequence_defines.svh",
+    "line": 155,
+    "end": 177,
+    "body": [
+      {
+        "title": "先识别代码版本",
+        "text": "rnd-macro.sv 使用 XSim 自带 UVM 1.2 的 uvm_do_with 宏。导读展示 Accellera 2020.3.1。后者第 110–114 行把带参数的 uvm_do 分解为创建对象、随机化并发送两个动作。对比时沿操作次序阅读，不能照搬宏的参数位置，也不能拿新版本的行号去找旧版本报错。"
+      },
+      {
+        "title": "画出 if 真正包住的语句",
+        "text": "第 158 行选中序列项分支。第 159 行先 start_item。第 160–162 行执行带内联约束的随机化，如果失败就报告 RNDFLD。第 162 行关闭失败分支，第 163 行 finish_item 仍在外面。使用默认警告动作时，失败也能走到 finish_item。第 165 行起处理的是子序列，不能把两条路径混在一起。"
+      },
+      {
+        "title": "检查警告后的动作",
+        "text": "计划是发 3C。课堂负例把内联目标改成硬范围 20–7E 之外的 F2。故障日志第 68–71 行已经获得授权，pre_randomize 执行过，接着先出现 XSim 求解警告，再出现 UVM 的 RNDFLD。宏内部没有打印 RND_RETURN。第 72–75 行表明这次仍然进入 mid_do，1 ns 驱动 2A，5 ns 采到 2A，10 ns 完成。"
+      },
+      {
+        "title": "范围正确为什么还要报错",
+        "text": "十六进制 2A 确实落在允许范围内，不能据此倒推求解成功。它不等于计划中的 3C，也不满足本次尝试的 F2。共用测试台第 26–34 行用 ready 标出是否执行了 post_randomize，第 71–79 行记录驱动拿到的对象，第 94–99 行由监视器独立看 valid 与 data。范围、求解、最终目标要分别检查。"
+      }
+    ],
+    "pitfall": "把出现两条警告理解成求解了两次。这里一次失败同时留下仿真器诊断和 UVM 报告。确认尝试次数时要结合 RND_TRY、RND_PRE 和宏的调用位置。",
+    "exercise": "把精读版第 158–164 行抄成缩进清楚的伪代码，标出授权、条件分支结尾和发送。再从负例原始日志各找一行，证明求解失败、驱动已取件和引脚已采到。最后解释只查 hits=1 为什么放过了错误。",
+    "quiz": {
+      "q": "某次测试只有 RNDFLD 和一条 RND_DRIVE，缺少监视器记录。现在能证明什么？",
+      "options": ["这次求解失败后，驱动器仍取到了请求，尚不能确认有效采样", "不会发生任何驱动动作", "目标一定收到了正确字节"],
+      "answer": 0,
+      "why": "RND_DRIVE 在给接口赋值之前打印。要确认接收侧在有效时刻看到了什么，还要找 RND_PIN 或检查对应波形。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/macros/uvm_sequence_defines.svh#L155-L177"
+  },
+  {
+    "id": "uvm-rnd-hook",
+    "title": "谁把刚求解出的 52 改成了 53",
+    "subtitle": "分清序列项的 SV 随机化回调与父序列的 UVM 发送回调",
+    "minutes": 22,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 522,
+    "end": 549,
+    "body": [
+      {
+        "title": "把回调按所属对象分开",
+        "text": "回调是某个动作走到约定位置时自动调用的方法。共用测试台第 26–34 行把 pre_randomize 和 post_randomize 写在 packet 里。一次求解前先清 ready，求解成功后再设为 1。第 44–56 行的 pre_do、mid_do、post_do 则写在发送序列中。ready 是课堂自定义的诊断字段，接口上只有时钟、valid 和 data。"
+      },
+      {
+        "title": "从空实现追到真实调用点",
+        "text": "精读版第 535–537、547–549 行的默认方法直接返回，派生序列可以改写行为。第 1074–1081 行在授权后调用 pre_do(1)。看第 1106–1108 行，finish_item 先调用 mid_do(item)，随后才交给序列器并等待取件完成。第 1114 行调用 post_do。即使没有成功的随机化，只要程序进入 finish_item，仍有机会执行 mid_do。"
+      },
+      {
+        "title": "找出哪份记录最先变了",
+        "text": "在 rnd-hook 里，正常和故障两组先获得授权，再求解。故障日志第 70–71 行仍然是 data=52、ok=1。rnd-hook.sv 第 6–9 行把同一个序列项句柄转换为 packet，先另存原字节，再对最低位异或 1。十六进制 52 的低四位为 0010，翻转最低位得到 0011，所以第 72 行变成 before=52 after=53。"
+      },
+      {
+        "title": "排除再次随机化和采样误差",
+        "text": "精读版第 1107 行调用 send_request 时没有请求再次随机化。uvm_sequencer_param_base.svh 第 297–299、311–316 行把 rerandomize 默认设为 0，仅在参数为 1 时重新求解。再看实验故障日志第 73–74 行，驱动和监视器都看到 53。第一次偏差发生在驱动取件之前，继续更换种子无法修复这次确定的位翻转。"
+      }
+    ],
+    "pitfall": "把 post_randomize 当成发送完成通知，或把 post_do 当成求解成功通知。rnd-macro 的故障组就有 RND_DONE 而没有 RND_POST。两种回调回答不同问题。",
+    "exercise": "把 rnd-hook 的 TRY、GRANT、PRE、POST、RETURN、MID、DRIVE、PIN、DONE 分配给序列、序列项、驱动器、监视器四列。再与 rnd-guard 的第一笔对比，说明为什么 PRE 相对 GRANT 的先后发生了变化。",
+    "quiz": {
+      "q": "日志顺序是 POST 52、RETURN ok=1、MID before=52 after=53、DRIVE 53、PIN 53。第一处有证据的偏差在哪里？",
+      "options": ["监视器在采样时翻转了最低位", "求解器没有满足 52", "序列的 mid_do 在发送前修改了请求"],
+      "answer": 2,
+      "why": "进入 mid_do 时仍为 52，退出前已成 53。后续驱动和采样一致，这条时间线足以先定位到序列的修改动作。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L522-L549"
+  }
+]

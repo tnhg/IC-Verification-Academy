@@ -1,0 +1,14 @@
+https://github.com/smitarekar/systolic-mm-accelerator @ 41093bbac7b02faaea26323b4d356cfc314883a3
+2026-12-29T15:49:39.694947+00:00
+Scratch copy only: systolic_array.v 'reg signed [PSUM_WIDTH-1:0] shifted;' => 'reg signed [PSUM_WIDTH:0] extended, shifted;'
+Scratch copy only: systolic_array.v 'shifted = (wide + (1 <<< 7)) >>> 8;' => "extended = {wide[PSUM_WIDTH-1], wide};\n            shifted = (extended + (wide < 0 ? 35'sd127 : 35'sd128)) >>> 8;"
+Scratch copy only: golden_model.py 'rounded = (wide + (1 << (Q_FRAC_BITS - 1))) >> Q_FRAC_BITS' => 'scale = 1 << Q_FRAC_BITS\n    magnitude = (abs(int(wide)) + scale // 2) // scale\n    rounded = -magnitude if wide < 0 else magnitude'
+Scratch copy only: systolic_array.v 's_axis_weight_tvalid : !out_blocked;' => "s_axis_weight_tvalid : 1'b1;"
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/iverilog -B /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl -g2012 -s stream_checks -o checks.vvp rtl/pe.v rtl/pe_array.v rtl/systolic_array.v stream_checks.sv
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/vvp -M /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl checks.vvp
+TRACE tick=7 out=0 ready=0 last=0 data=0301020101010001
+FATAL: stream_checks.sv:87: STALL_CHANGED tick=8 expected=0301020101010001 got=0302020201020002
+       Time: 155000  Scope: stream_checks
+DETECTED systolic | STALL_CHANGED tick=8 expected=0301020101010001 got=0302020201020002

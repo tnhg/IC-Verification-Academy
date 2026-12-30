@@ -1,0 +1,23 @@
+BASELINE all three transcripts + both PPM archives + both row tables verified
+REJECT wrong-language | Line 7
+REJECT visible-count-minus-one | Line 9
+REJECT blank-minus-one | Line 9
+REJECT wrong-sample-time | Line 30
+REJECT wrong-colour | Line 30
+REJECT false-active | Line 32
+REJECT missing-stability-check | Line 57
+REJECT wrong-error-count | Line 21
+REJECT first-failure-shift | Line 10
+REJECT false-fatal | Line 44
+REJECT swallowed-exit | Line 46
+REJECT unearned-continuation | Extra or missing transcript lines
+REJECT misstated-2012-first | Line 22
+REJECT misstated-2005-first | Line 10
+REJECT missing-frame | Image manifest
+REJECT wrong-header | P3 header or newline
+REJECT wrong-coordinate | Unexpected pixel in pattern_0.ppm row 0
+REJECT missing-last-pixel | pattern_0.ppm pixel count
+REJECT normal-read-as-fault | Unexpected pixel in pattern_0.ppm row 240
+REJECT fault-read-as-normal | Unexpected pixel in pattern_0.ppm row 240
+REJECT wrong-raster-row | Measured display rows changed
+PASS vga gate 21 deliberate defects rejected below manifest layer

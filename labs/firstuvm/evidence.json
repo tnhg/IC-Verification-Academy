@@ -1,0 +1,8 @@
+{
+  "src/classroom.sv": "4692fc3b3c02718bbeb1072601f99b40d91d62eacf3d1db9affc1e879fe2f24c",
+  "manifest.json": "5a3a20e727fb64640817f2612607794f50a78b7941d251bc5e28a980d00bc295",
+  "logs/normal.log": "cb3a8ac9985d51dcbd8008dc4a7b040c6e9593d5cd8a645ab67dc4615a0f30d4",
+  "logs/unwired.log": "dff447569780d56f2e232c62434769b15593a3d8d43e9dd8fada14d3b9488c76",
+  "logs/early.log": "f53668b8fa2afffa71ef5ba00759a5200739d925c86288d9274bb6dcc31d6e64",
+  "logs/drop.log": "575e3e835a311b7de1a6675d1ed5e3908f87f4beb08de939360330fda0629993"
+}

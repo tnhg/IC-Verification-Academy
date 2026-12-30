@@ -1,0 +1,94 @@
+SOURCE src/fixture.sv SHA256 d32288e19a2393799403698275ac125e176db5d1a4483d38afd164391d8cfcf5
+SOURCE src/evt-slice.sv SHA256 76a6acd5610095ae1812c4f8b4530513dd379e2af069b42f1e5d94b288b5a6a5
+SOURCE src/evt-data.sv SHA256 d8a98e5e68516dcc2165f979c6bc913e3e87e56b0bf4fa71841e7ffd62f5fd69
+SOURCE src/evt-reset.sv SHA256 fb48b47753207d0cc0cdf5b874711bf4be1fc06a6418c82bed20b6544cc7aaef
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s evt_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s evt_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.fixture
+Built simulation snapshot evt_lab
+EXIT 0
+test.args
+-testplusarg CASE=evt-reset
+-testplusarg FAULT
+$ xsim evt_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/evt_lab/xsim_script.tcl
+# xsim {evt_lab} -testplusarg CASE=evt-reset -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test event_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+EVT_BEGIN ns=0 case=evt-reset fault=1
+EVT_PULSE ns=5 n=1 data=a5
+EVT_STATE ns=8 on=1
+EVT_ARM ns=8 reset=0 on=1 has_data=1
+EVT_WAIT ns=10 api=wait_on
+EVT_WAKE ns=10 n=1
+EVT_READ ns=11 n=1 data=a5
+EVT_PULSE ns=15 n=2 data=3c
+RESULT pulses=2 wakes=1 reads=1 first=a5 last=a5 overdue=0 end_ns=16
+UVM_ERROR fixture.sv(88) @ 16000: uvm_test_top [EVT_CHECK] unexpected timing or payload for evt-reset
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 16000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 16000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[EVT_CHECK]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 16 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:11:30 2026...
+EXIT 0

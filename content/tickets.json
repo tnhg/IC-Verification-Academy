@@ -1,0 +1,371 @@
+{
+  "spi-master": {
+    "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34",
+    "normal": 125,
+    "fault": 41,
+    "kind": "汇总",
+    "tip": "1024 帧扫描通过。该行不包含单次采样位。",
+    "normalSHA": "1d1c382d9140b88cd7f67d91490b5753fdbafa2c5e13e0cf03a36dc8c2aecb66",
+    "faultSHA": "c3d2bfc6e130899075ffc633e0950bbc95abcd747963c9975a999b7e8f09a97c"
+  },
+  "pwm": {
+    "commit": "e10085df7149e3ac4cc342e7f480bc15eadd289c",
+    "normal": 27,
+    "fault": 27,
+    "kind": "同一参数",
+    "tip": "核对首、末高电平位置和高电平总数。",
+    "normalSHA": "229ab0068a73037e467ec2e8420c7d7b2e1e45a6673acc7821135660d4dcac5e",
+    "faultSHA": "d00a62cce5a0802d1ea99c1eb6ded88f677511c49f7beca73f95812d4b76b208"
+  },
+  "uart": {
+    "commit": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+    "normal": 215,
+    "fault": 1776,
+    "kind": "首字节",
+    "tip": "核对接收端解出的第一个字节。",
+    "normalSHA": "2347257609719f97195441824c00a1af4c4bd30d32c320463920025c168161de",
+    "faultSHA": "b6cc675f0af70445797f20827922ed6ab3885cf7d00fd6651794eaeb2d28b93e"
+  },
+  "uvm-alu": {
+    "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+    "normal": 94,
+    "fault": 95,
+    "kind": "同一输入",
+    "tip": "比较十进制 404 与十六进制 0194。",
+    "normalSHA": "38700b65277f240fdfd4f0cd2c70ec56ba28c475d5b94c473867db8cf3ac6e2f",
+    "faultSHA": "50af0bde2b4cb9270e6ba474cd949cbc0d9e87f24d8b4d718c4c83352ba44a00"
+  },
+  "uvm-bridge": {
+    "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+    "normal": 158,
+    "fault": 159,
+    "kind": "第 12 笔",
+    "tip": "正常组第 158 行给出地址、读方向和 APB 错误。注错组第 159–160 行只给出响应映射失败和 1365 ns 的时间，没有打印该地址。请分组引用。导出会包含原日志中的本机路径，分享前请检查。",
+    "normalSHA": "f06c04f5f3756c6693a283978addeada6ebb99c34dbae2c7507f32d9b0026198",
+    "faultSHA": "1f7b67d537dbcc9712695961f3d4d2dda458c317a39883eaa37b44ca6912c8d3"
+  },
+  "uvm-async": {
+    "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+    "normal": 187,
+    "fault": 152,
+    "kind": "汇总",
+    "tip": "随机测试配对总数，不能作为某一笔读值的逐项证据。",
+    "normalSHA": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c",
+    "faultSHA": "63ff62f7f8ff3ecbaca0ba626f4ddcad5ac353398fda096026252fa7861ac20c"
+  },
+  "uvm-spi": {
+    "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+    "normal": 390,
+    "fault": 236,
+    "kind": "汇总",
+    "tip": "basic_test 完成了实际访问。引脚偏差由故障组独立探针报告。",
+    "normalSHA": "8e994a3cd6f2080d8815ff7f60f8c3479b236316e678e086c285e50cd5f29850",
+    "faultSHA": "5c9a76991a31088805b80f491da4b25c4a84a782747e60bf4c61aed77c0123b2"
+  },
+  "cordic": {
+    "commit": "ec4f2e3bffd3a69d5e84494df92bf07abb839df9",
+    "normal": 133,
+    "fault": 23,
+    "kind": "同一编号",
+    "tip": "核对编号 0 的输出向量。",
+    "normalSHA": "7e7cae5fa1eb04e7bab3422455f8f8d06c92c8c000e54ddf1adb68137e69ef8f",
+    "faultSHA": "3fef47b69c8c4a30a9055c50e7cf17cc0bb98899ac0266ed2c9fcdbe2e07e9dd"
+  },
+  "systolic": {
+    "commit": "41093bbac7b02faaea26323b4d356cfc314883a3",
+    "normal": 86,
+    "fault": 12,
+    "kind": "同一拍",
+    "tip": "核对第 8 拍保持的载荷。",
+    "normalSHA": "76d79d4c728b98d506ead34bcf8e1a7dd9a990beb11f8769244f7a5dec40f01a",
+    "faultSHA": "bdd2688199cb57d9492ed686ae7aa44b62ab8cb673d8ab51b4b337fead79ac5c"
+  },
+  "ram": {
+    "commit": "d5a1ee7f30d06dfbb910a0aea5444253d8471245",
+    "normal": 21,
+    "fault": 22,
+    "kind": "同一地址",
+    "tip": "检查地址 4 写入后地址 0 的读回。",
+    "normalSHA": "f1712e2276289f7d1583dd5ecf1fb3c44389e0dab9f884f10d15df675a212651",
+    "faultSHA": "af0c7139f6f7b2511ac78ad81325273832fb986e802469f3e7091b8f93b1c76b"
+  },
+  "rv32i": {
+    "commit": "bde2b790bb6c4c7e750dbd729a6f4361f9a8a3e1",
+    "normal": 197,
+    "fault": 14,
+    "kind": "同一指令",
+    "tip": "核对 PC、指令字和 x2 写回值。",
+    "normalSHA": "6b08d6ca9894262602a02fcb4ca2c7f0481b387a8ac7834e16054d9964f9220b",
+    "faultSHA": "006d2c3674d89ab049a37f7da50170239a5a6669f93231e4f23f1919598fafdb"
+  },
+  "rr": {
+    "commit": "9d136e7edb72b26904a9c33c0ea7717c208abf70",
+    "normal": 87,
+    "fault": 87,
+    "kind": "同一步",
+    "tip": "核对请求 111 时的获胜编码。",
+    "normalSHA": "e68dc16bf2baa5cfdd4e6baeb294b64c9c4eeb41dac9ab6836d8ac26b9bdbf42",
+    "faultSHA": "b658c639c2c62aca7388f2a4e563af0b6dbd6fa0c2573201e7d5ce14b2924a0f"
+  },
+  "divider": {
+    "commit": "6f6ba7d734315738e32ba3e8538aa9f8c6c3bdea",
+    "normal": 63,
+    "fault": 13,
+    "kind": "同一拍",
+    "tip": "核对第二拍的商和余数。",
+    "normalSHA": "cd7610cc54985ecb75ff921cd70a27c602991041c4e44497390c525187f7df32",
+    "faultSHA": "024c65012ae08f60ea452509c5cfc69ae6ad877e02aea382479e90ee4baf3a8e"
+  },
+  "seqdet": {
+    "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+    "normal": 48,
+    "fault": 55,
+    "kind": "同一位序",
+    "tip": "核对第五位采样前后的检测输出。",
+    "normalSHA": "a504dd78dc1c14a4ea4dc9fe4e5660ff1361977115e0252a55a1f970d54971ba",
+    "faultSHA": "c7e52b9774234307c92447a84e99ea6348feaf44346d76264fc00aba29890b5a"
+  },
+  "axigpio": {
+    "commit": "aa13c1b716692e1709f5e1244eec5aa8639d5d86",
+    "normal": 49,
+    "fault": 40,
+    "kind": "同一拍",
+    "tip": "核对清除与到期同拍时的中断位。",
+    "normalSHA": "9f79908012c52531a50e8aee2a8531b133ba829875b73d7c94574147983dcfb9",
+    "faultSHA": "bd43107562b50252ab1dab3e1fa9ce84336bc27609f844e738825e69e7f8bf08"
+  },
+  "traffic": {
+    "commit": "277729f348e749a46e6ce79f2bcaea2b67af4a09",
+    "normal": 33,
+    "fault": 35,
+    "kind": "同一时刻",
+    "tip": "核对 77 ns 的两个灯色。",
+    "normalSHA": "c1bab9a0b0ad05a6341baf1fe7c947b6fa42246168418f47c24eb89b6711bd68",
+    "faultSHA": "a2a31a77c837eab409d013528f4a685f3ff273a7fc6d8dcc3ca029a81a633980"
+  },
+  "axiswide": {
+    "commit": "f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1",
+    "normal": 40,
+    "fault": 18,
+    "kind": "同一拍",
+    "tip": "按输出交接时的字节掩码检查。",
+    "normalSHA": "762f341793f83bda3b9cae183e4f5691b8d484b76afc14fbf389fcec069ebd8b",
+    "faultSHA": "90de6b09aba2994dc2eac17129361439287674108a42b47aaba568fcc4816c0f"
+  },
+  "ttt": {
+    "commit": "9ece07f4ea9d29547b73c478fb0d2c473f242120",
+    "normal": 295,
+    "fault": 196,
+    "kind": "同一棋局",
+    "tip": "同一盘面下核对胜者、轮次和结束位。",
+    "normalSHA": "61f6cebc3491abf0fdfe26855884caffc8d36892673f473a20f0095332083fbb",
+    "faultSHA": "729e0f23ddcbb1570044969ca8f5535bfd57202558b7c862508843e832cf40be"
+  },
+  "nmea": {
+    "commit": "efe5dc0a90f7a573bba1227a7238025228c12f85",
+    "normal": 502,
+    "fault": 43,
+    "kind": "同一拍",
+    "tip": "输出暂停时仍应保留 A1。",
+    "normalSHA": "f9ad3944399d03b30e02333e2177515546e060ca447bb7cd25b39c78a311379a",
+    "faultSHA": "8a39ccd9d820f690bfdb498d544058f9663a5405f686fdba2fdc71f3d702c4f0"
+  },
+  "apbtimer": {
+    "commit": "d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+    "normal": 60,
+    "fault": 25,
+    "kind": "同一拍",
+    "tip": "核对周期重写时 COUNT 的下一值。",
+    "normalSHA": "8290322e08de2841f223e519a2bceb8f5b73769ceb8645c4674a7b569e3753f5",
+    "faultSHA": "7b84934d31461761f925310d26877bf175413ce70bc1c20f20bd27b9ea34cd0d"
+  },
+  "router2": {
+    "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+    "normal": 154,
+    "fault": 37,
+    "kind": "同一拍",
+    "tip": "第 3 拍比对 ir 和 take，第 4 拍再比来源和数据。",
+    "normalSHA": "4d1daedd43b220da05dc60bdacb87e139d21c920b0c9f53643f17e87862296e4",
+    "faultSHA": "d9f52fc8125008141e4e5a0133ee8d7bb607e7040670c9252ae051791b14f93b"
+  },
+  "rle": {
+    "commit": "e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+    "normal": 972,
+    "fault": 268,
+    "kind": "同一拍",
+    "tip": "第 257 拍第一条输出已有效，计数为 255，检查尾位。",
+    "normalSHA": "a609061953441ac9d7291e79cc273dba0e6ca86d325d591a42a3c8f7f3113dac",
+    "faultSHA": "ae590308673fae400b27393b815900b3146c2a3850a3cc07bee7f67835671e1c"
+  },
+  "power": {
+    "commit": "06d3d91d7b47a9cf04c588584b5c143ec414e211",
+    "normal": 833,
+    "fault": 43,
+    "kind": "同一拍",
+    "tip": "先比对第 4 拍沿后状态，再比对第 5 拍沿前状态。",
+    "normalSHA": "a80a5ce60d2b951ded34d075444d0bcca9adda3a4b8ecf34be90befa159d1996",
+    "faultSHA": "0e27c42e85c15751d1bab5b1df35284e79295b8f3bc6b90e99d75f71cd98e412"
+  },
+  "syncfifo": {
+    "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+    "normal": 166,
+    "fault": 29,
+    "kind": "同一拍",
+    "tip": "第 9 拍先核对沿后 count、dout 和 rp，再比较四个物理槽中的字节。",
+    "normalSHA": "3184ddbe43a6eab7a8c9ef5b66ecda963af8f3b6fd520a61b544878cd96ee5da",
+    "faultSHA": "40837ef622fe5fb265206d0f9c3c73c59a9e71235bf3027f3dbfde13c8a394fb"
+  },
+  "uartvote": {
+    "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+    "normal": 225,
+    "fault": 35,
+    "kind": "同一拍",
+    "tip": "先对照 D3 在 cycle=296 的判决，再到 cycle=680 核对接收数据和错误标志。",
+    "normalSHA": "a357fe95d0de20f5428bda9aa812173bd0ef51913a3ee283b2ca7d1ddf4009c2",
+    "faultSHA": "95dd7e6621f73242dcad1f31fe5d5f22bd1a067bcd595a619f6505d128c126a2"
+  },
+  "manchester": {
+    "commit": "303153ed639a060edf928f36cc238112378adfd7",
+    "normalSHA": "c67b826cf6a2a216631acdbd4d97fd370ecfa9759296b5235bff9da6f9de56a3",
+    "normal": 168,
+    "faultSHA": "af1e8049f87a4fc5d3886d2ad2c42c52a51328e742401e68cfb081118213a19f",
+    "fault": 15,
+    "kind": "同一拍",
+    "tip": "对照第 2 拍上升沿的 delayed 与 dec，再看第 5 拍的新旧线值和 valid。"
+  },
+  "cachewb": {
+    "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+    "normalSHA": "9a03213cb172b9341649d0a49c313c69566d9ea3f877fb1d5f0586fd50893aa0",
+    "normal": 472,
+    "faultSHA": "d2fdbdc54b4ef313318d035a79ef5cd9d1b8880df5cd08c6c0678fc289c4707c",
+    "fault": 42,
+    "kind": "同一拍",
+    "tip": "在第 15 拍对照写回目的地，在第 17 拍 ack=1 时核对主存 A、B 的变化。"
+  },
+  "vending": {
+    "commit": "42d8df2d908f43f61eb25f438023372c5e2834cf",
+    "normalSHA": "7ec1d54d3104da0e273e201fdf29940dac14528d50a7f1806a8830c3d74aff42",
+    "normal": 175,
+    "faultSHA": "1de357c9248db33750cf5a42ed2ac47912886fe56f280c5683143edfb65c063d",
+    "fault": 54,
+    "kind": "同一拍",
+    "tip": "对照第 21 拍的余额、售价、库存与 low，再检查第 22 拍应有的出货脉冲。"
+  },
+  "apbscore": {
+    "commit": "2bf99df68f62bf9d1a99c9ada967e57b778ba2b3",
+    "kind": "同一拍",
+    "tip": "比较第 8 拍的等待采样和沿后读数，再到第 9 拍核对握手时的期望与实测。",
+    "normalSHA": "70fef09a3ea56df6c80bef1712c81b75593d3e85382de859a00dc2280b787e79",
+    "normal": 210,
+    "faultSHA": "94209d153265df39e2ee2dcb037a9611190370bb91a1c476b072e27d62db787d",
+    "fault": 47
+  },
+  "credit": {
+    "commit": "c619dc283a9b6e49dae6d36e19552d06afe3a28b",
+    "kind": "同一拍",
+    "tip": "比较第 8 拍同拍进出前后的队首。再看第 9 拍发送的 data、keep 和 last。",
+    "normal": 136,
+    "normalSHA": "9df56bdae40ce3e0d97716ae39b4b5f8806a909b05fa03cc18df697b9f006962",
+    "fault": 43,
+    "faultSHA": "1bfd70c1b7d031eb44fecb13625999593eaa04640302708402a16a17053763d8"
+  },
+  "cdcbus": {
+    "commit": "76e466de9ced798251e98cc456a55c2b1005b24a",
+    "kind": "同一拍",
+    "tip": "对齐编号 11 的两个 AFTER。req 已放低时，a2 与 busy 分别是多少？再回看目的上升沿 54 和 64 ns。",
+    "normal": 309,
+    "normalSHA": "befe72553b389d00223568e638c1d5643f594a97272a0b4efbfe654f46c4f67e",
+    "fault": 33,
+    "faultSHA": "9b7d8b839ea4ec0df42e68596677079afbe6ecc7af30ff21e423f52c522ff07d"
+  },
+  "mesi": {
+    "commit": "2a06a8d2186392b827b8d814404fe2fa47224d5d",
+    "kind": "同一拍",
+    "tip": "按 C0、C1、C2 的顺序读状态，在第 2 拍沿后对照 ISS 与 IMS。再找形式反例第 3 步的状态。",
+    "normal": 194,
+    "normalSHA": "5e1a7cb31491ef8abe42e386c853f3e1e92f63be53b6d162229ac9e3b17e9324",
+    "fault": 40,
+    "faultSHA": "ad08931c5174df0a6335d1330603c827f65300674cce1c003122310502818c92"
+  },
+  "memuvm": {
+    "commit": "1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+    "kind": "同一拍",
+    "tip": "第 7 拍的读输出都已清零。请比较 cell0 与 model0，再找第 9 拍的第一笔错误读回。",
+    "normal": 77,
+    "normalSHA": "2756403ab3c268fa14b9ee3b9e00138ae5b5d494eb6bee32161d360d8272c376",
+    "fault": 52,
+    "faultSHA": "ccf34af849d8ca07da273be23cd92022a5787bed57be312dabe3159ebe0a00cc"
+  },
+  "banks": {
+    "commit": "e5c56d438ece163236cf3108da25618bf9890b82",
+    "kind": "同一拍",
+    "tip": "对照第 5 拍的 rr、rv、grant 与 expect。掩码最低位是 C0，旧响应没有被取走时它还可以发出新请求吗？",
+    "normal": 93,
+    "normalSHA": "8677e754d44d3c6e4e9a04dcc9a8fd9290095c987e5752a4e0c5d383cca74b6f",
+    "fault": 55,
+    "faultSHA": "62a054704c25d6af5938e4c862387fdf1797f4879dffebc90edd6f6ecf2a6d79"
+  },
+  "vga": {
+    "commit": "cdb6c2caa74cc42a7987e1331f463236440bc44c",
+    "kind": "同一拍",
+    "tip": "两份日志都定位独立短测的 tick=4。比较 x=80 的 rgb 与 expected。上游整帧日志的 (3,240) 来自另一组开关激励。",
+    "normal": 30,
+    "normalSHA": "b33fa5445abff203bd44001e606eef3f54f462b3ddfcf8bdc36242159b48ca12",
+    "fault": 43,
+    "faultSHA": "8076f98a73769b968a2e7c7db0098524d4837b5b582e9a3f0452ee6d5b2e8e0d"
+  },
+  "secded": {
+    "commit": "50b25152d3637c457724ac10c448110c8304478a",
+    "kind": "同一拍",
+    "tip": "比较两份短测的 tick=13。先看 valid，再比较 corr 和 wc。上游第 5 次读回单独计时。",
+    "normal": 64,
+    "normalSHA": "564f5bfa903611a82d9fe7a5a34f00b71c008f14e2b0bc530507593b5729efe9",
+    "fault": 38,
+    "faultSHA": "bfce1bf5b1c3eb8599adfc545f9e1ef0b9e7029a5b4585591008ad112add12e4"
+  },
+  "apbi2s": {
+    "commit": "6ec96869c094f97edbe229ecf536540741a1a7c3",
+    "kind": "同一拍",
+    "tip": "对齐两份课堂探针的 APB step=20。比较 ACCESS 完成沿前后的 irq_pre 与 irq_post，不要把另一轮上游测试中的 %t 当成时钟序号。",
+    "normal": 157,
+    "normalSHA": "e9c3313775bdc1083030b8c42b56aac66d7eee7b4091ee0b4e098704c5f8f48b",
+    "fault": 159,
+    "faultSHA": "ce7cf7baa87d8ab586a4e8e125e81e10b9564702c2661477f3013f60be3ae3cd"
+  },
+  "nec": {
+    "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+    "kind": "同一拍",
+    "tip": "两份日志同看 tick=56250。先由 we 判断应有电平，再读 env。有 18,000 个采样点不一致，但第一次偏离已经足够定位。",
+    "normal": 103,
+    "normalSHA": "3cb6effdc96ea38e0807a5d23e82ba7732747211eb124d427d8b95fb2d51e4d4",
+    "fault": 51,
+    "faultSHA": "e21d0ff0eccf2d686ba36bbe8e55d7b910f205dc61cc9aa920c1f0f3323979a4"
+  },
+  "spislave": {
+    "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+    "kind": "同一拍",
+    "tip": "两份日志都看 tick=270。第 15 次上升沿之后，健康参考 ew 为 0。故障版先发出 we，下一拍才看到 q=52。",
+    "normal": 309,
+    "normalSHA": "69a3790fb5bf4f6d28443cc29bd77bc276c3ca6ae23d7816100ae3f15a153450",
+    "fault": 280,
+    "faultSHA": "452ba41cbd79ac63e49eed5996513090161ed60774960d32a1ffdfae78436ece"
+  },
+  "apbsram": {
+    "commit": "912776f10e228f856ac2572d1f51f7df73307798",
+    "kind": "同一拍",
+    "tip": "对齐两份课堂探针的 tick=36。上升沿采到 finish=1。沿后 1 ns 看 mode=0 的读操作留下的 cell 与 rdata，再记第 47 拍主机正式取到的值。上游自检的时间戳来自另外两次仿真。",
+    "normal": 60,
+    "fault": 126,
+    "normalSHA": "0785ca3f47e18c2977a5346e66df90b108fd0431101a30e36fef2316b87f5b01",
+    "faultSHA": "7bcece0e98dce4db6e062d1816b721aa2db58c5be5ae8236338afec9ce45c488"
+  },
+  "fir4": {
+    "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+    "kind": "同一拍",
+    "tip": "比较两份日志第 3 拍沿后历史。该拍没有复位也没有接收输入。再检查第 7 拍输出和第 8 拍成交。",
+    "normal": 59,
+    "normalSHA": "06dede141fca1c1a0029b23a3634f7987c504d53c4cfb26cf54e94e92dfcfc03",
+    "fault": 18,
+    "faultSHA": "65d4ab0acbe0e2e5cca318fcc9be48150c03070d38d1bb523cb6cbd0bd77562e"
+  }
+}

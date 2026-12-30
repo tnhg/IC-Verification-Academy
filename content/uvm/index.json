@@ -1,0 +1,1254 @@
+[
+  {
+    "id": "uvm-driver",
+    "title": "为什么要把激励和引脚分开",
+    "subtitle": "从一次寄存器写入认识 UVM 的分工",
+    "minutes": 12,
+    "file": "core/src/comps/uvm_driver.svh",
+    "line": 58,
+    "end": 103,
+    "body": [
+      {
+        "title": "从波形退回一笔操作",
+        "text": "芯片里有个外设，向地址 0x10 写 0x35 就能更新它的控制寄存器。把地址、方向、数据装进一个 SystemVerilog 类对象，这就是一笔事务。被测设计简称 DUT，它只能看到时钟、地址线、数据线和控制信号。"
+      },
+      {
+        "title": "先找到谁负责什么",
+        "text": "通用验证方法学 UVM（Universal Verification Methodology）提供一套用 SystemVerilog 编写的验证类库。sequence 描述要做哪些读写，sequencer 决定接下来服务哪条 sequence，driver 把事务翻译成信号时序。monitor 从引脚重新采样，scoreboard 依据规格判断结果。把监测独立出来，才能发现 driver 自己漏发或发错。"
+      },
+      {
+        "title": "看懂第 58、71、94 行",
+        "text": "REQ 是请求类型，RSP 是响应类型，默认与 REQ 一致。seq_item_port 给 driver 提供取请求的入口，构造函数只创建端口。第 99 行开始检查端口是否已连上。这个基类并不知道地址要在哪一拍送出，具体协议由你的派生类实现。"
+      },
+      {
+        "title": "先核对版本",
+        "text": "本系列精读 Accellera UVM 2020.3.1。平台的 XSim 项目使用其自带的 UVM 1.2。对照桥接项目 bridge/tb/agents/axi_lite_driver.sv 第 31–37 行，可以直接看出请求是怎样变成读写操作的。跨版本请追踪公开方法和参数，内部实现、行号与诊断可能不同。"
+      }
+    ],
+    "pitfall": "把 sequence 生成的 0x35 原样当成实测数据，哪怕总线实际发出 0x34，检查也会自洽。",
+    "exercise": "画两条箭头，第一条从 sequence 经 driver 到 DUT，第二条从 DUT 引脚经 monitor 到 scoreboard。在第一条末尾把 0x35 改成 0x34，在第二条标出第一个能看到差异的位置。",
+    "quiz": {
+      "q": "同一个外设换了总线时序，寄存器地址和功能完全不变。哪部分最需要重写？",
+      "options": [
+        "测试中“先写后读”的意图",
+        "驱动引脚和采样引脚的协议逻辑",
+        "保存期望寄存器值的模型"
+      ],
+      "answer": 1,
+      "why": "时序变化直接影响 driver 与 monitor。只要抽象事务语义保持一致，原来的读写意图和功能模型就可以复用。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/comps/uvm_driver.svh#L58-L103",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-run-test",
+    "title": "哪条测试真正跑起来了",
+    "subtitle": "追踪 run_test、命令行参数与 uvm_test_top",
+    "minutes": 14,
+    "file": "core/src/base/uvm_root.svh",
+    "line": 558,
+    "end": 575,
+    "body": [
+      {
+        "title": "从顶层模块进入类库",
+        "text": "顶层模块通常在 initial 中调用 run_test(\"smoke_test\")。先看 base/uvm_globals.svh 第 56–62 行，全局任务取得根组件，再调用它的同名任务。这里的 smoke_test 是已经注册的测试类名。"
+      },
+      {
+        "title": "区分代码默认值和这次运行的选择",
+        "text": "本文件第 522–527 行中，如果命令行传入 +UVM_TESTNAME=reset_test，就用它替换默认值。启用 DPI 的这条路径遇到多个同名参数会选第一个并发出警告。关闭 DPI 的分支从第 547 行开始，别把两个分支的提示信息混为一谈。"
+      },
+      {
+        "title": "用错误编号反查",
+        "text": "第 566 行请工厂按字符串查找测试类型，并创建实例 uvm_test_top。工厂负责从已登记的类型中选出要构造的类。第 572 行的 INVTST 表示测试查找或创建失败。TTINST 则说明同名顶层实例已经存在。"
+      },
+      {
+        "title": "异步 FIFO 中的选择",
+        "text": "阅读 async/tb/uvm/fifo_tests.svh，找到 fifo_random_test、fifo_full_test、fifo_empty_test 三种测试。它们复用同一个基类，再用不同读写延迟影响满、空状态出现的机会。对照本轮日志中的测试名与实际延迟区间。"
+      }
+    ],
+    "pitfall": "uvm_test_top 是实例名。通常不能把它直接填进 +UVM_TESTNAME，那里要填工厂认识的测试类型名。",
+    "exercise": "在一份 UVM 日志中查找 RNTST，记下实际类型。若出现 INVTST，按编译清单、测试包导入、工厂注册、命令大小写的顺序核对。",
+    "quiz": {
+      "q": "默认测试是 smoke_test，命令指定 +UVM_TESTNAME=reset_test，两个类均已注册且没有工厂替换。会创建什么？",
+      "options": [
+        "类型 smoke_test，实例 reset_test",
+        "类型 reset_test，实例 reset_test",
+        "类型 reset_test，实例 uvm_test_top"
+      ],
+      "answer": 2,
+      "why": "命令行选择测试类型，工厂调用的第三个参数指定固定实例名。二者可以不同。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_root.svh#L558-L575",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-component",
+    "title": "从组件名还原验证环境",
+    "subtitle": "读懂父子关系、实例路径和重复命名",
+    "minutes": 13,
+    "file": "core/src/base/uvm_component.svh",
+    "line": 1738,
+    "end": 1772,
+    "body": [
+      {
+        "title": "区分长期存在的组件和流动的数据",
+        "text": "环境、驱动器、监视器通常是 uvm_component 派生类，构建之后贯穿一次测试。每笔读写请求属于短期对象，可以在仿真过程中不断创建。第 1720 行附近会检查构建结束后创建组件的行为。"
+      },
+      {
+        "title": "跟踪一个实例",
+        "text": "假设在 env 的构建函数里执行 a = bus_agent::type_id::create(\"apb\", this)。变量叫 a，登记在树上的名字是 apb，父组件是 this 指向的 env。第 1749 行查询父组件已有的同名孩子，第 1765–1769 行保存父组件、命名并登记子组件。"
+      },
+      {
+        "title": "还原完整路径",
+        "text": "第 1947–1957 行把父路径、点号和子实例名拼起来。若父组件是根对象，则直接使用自身名字。例如 uvm_test_top.env.apb.mon 中没有 SystemVerilog 顶层模块名，改动变量 a 的名字也不会改动这个路径。"
+      },
+      {
+        "title": "异步 FIFO 的两棵子树",
+        "text": "从 async/tb/uvm/fifo_tests.svh 中的 env 开始，接着在 fifo_env.svh 中找到 wagt 和 ragt。它们的孩子都可以取名 mon。把两条完整的监视器路径与 print_topology 打印的树逐级比对。"
+      }
+    ],
+    "pitfall": "两个语法不同的句柄变量可以在运行时请求同一个实例名。若它们属于同一父组件，仍会触发 CLDEXT。",
+    "exercise": "分别画出 env.in_agent.mon 和 env.out_agent.mon 两条路径。再把两个 agent 的创建字符串都改成 \"in_agent\"，指出第 1749 行会在哪个父节点发现冲突。",
+    "quiz": {
+      "q": "两个不同 agent 都有一个叫 mon 的子组件，会冲突吗？",
+      "options": [
+        "不会，两个子组件的父节点不同",
+        "会，整棵树上的每个短名字必须唯一",
+        "只要类型相同就会冲突"
+      ],
+      "answer": 0,
+      "why": "同一父节点下的孩子按名字查找。不同父组件能各自拥有名为 mon 的孩子，完整路径仍然唯一。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_component.svh#L1738-L1772",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-phase",
+    "title": "构建、连接与运行的先后",
+    "subtitle": "从两个基类读出阶段的遍历方向",
+    "minutes": 15,
+    "file": "core/src/base/uvm_common_phases.svh",
+    "line": 77,
+    "end": 128,
+    "body": [
+      {
+        "title": "构建从父到子",
+        "text": "第 78 行声明 build 阶段继承 uvm_topdown_phase，第 80 行调用每个组件的 build_phase。父组件先取得配置、创建孩子，子组件随后读取自己的配置并创建下一层。构建使用 function，不在这里等待时钟。"
+      },
+      {
+        "title": "连接从子到父",
+        "text": "第 125–127 行中，connect 阶段继承 uvm_bottomup_phase。此时整棵树已经建立，agent 可以先连 driver 和 sequencer，然后 env 把 agent 的观测端口接到记分板。这里依赖父子的相对次序，避免依赖两个兄弟组件谁先执行。"
+      },
+      {
+        "title": "运行和收尾",
+        "text": "再看第 238–240 行，run 是 task 阶段。驱动、采样和比较可以并发且消耗仿真时间。第 287–289 行的 check_phase 用于检查未配对数据等收尾条件。检查只报告已有证据，不能在这个函数里补等剩余的时钟。"
+      },
+      {
+        "title": "对照异步 FIFO 的实际拓扑",
+        "text": "在 async/tb/uvm/fifo_tests.svh 中找到 end_of_elaboration_phase。这里调用 print_topology 时构建与连接已经完成，适合核对组件树。拓扑只能证明实例存在，真实传输还需要查看运行期数据。"
+      }
+    ],
+    "pitfall": "把依赖对端已存在的跨组件连接写进父组件 build_phase，此时子组件的内部端口可能还没建立。",
+    "exercise": "给 test、env、agent 三层各写一条 build 和 connect 日志。把预期的六行按先后排列，再用阶段跟踪日志验证，忽略同一时间戳内的其他组件。",
+    "quiz": {
+      "q": "在同一默认阶段域中，env 与它的子组件 agent 哪个先执行 connect_phase？",
+      "options": [
+        "env，因为它负责连接",
+        "agent，因为 connect 自底向上",
+        "取决于谁先创建"
+      ],
+      "answer": 1,
+      "why": "uvm_connect_phase 的父类决定遍历方向。组件创建的先后不是此处的判断依据。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_common_phases.svh#L77-L128",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-factory",
+    "title": "只替换一条链路的驱动器",
+    "subtitle": "跟踪类型工厂如何根据实例路径做决定",
+    "minutes": 17,
+    "file": "core/src/base/uvm_factory.svh",
+    "line": 1625,
+    "end": 1651,
+    "body": [
+      {
+        "title": "从实际需求出发",
+        "text": "工厂覆盖也叫工厂替换。类型覆盖按请求类型登记，实例覆盖还要指定实例路径。规则决定下一次通过工厂创建哪种对象。输入、输出两组 agent 复用同一个 driver 类。现在希望只让输入侧偶尔延迟响应。写一个兼容的 slow_driver 派生类，在创建前登记输入侧的实例替换规则，就能复用其余环境。"
+      },
+      {
+        "title": "第 1631–1644 行构造匹配条件",
+        "text": "传入的父路径为 uvm_test_top.env.in_agent，名字为 drv，得到完整路径 uvm_test_top.env.in_agent.drv。父路径为空时直接使用名字。这里看的是组件实例字符串，和源文件名无关。"
+      },
+      {
+        "title": "第 1647–1649 行完成两次选择",
+        "text": "先用请求的类型和完整路径查替换规则，再由返回的类型包装器创建组件。登记时要保证替换后的类型能赋给原变量。调用原类的 new 会直接构造该类，绕过这一轮工厂查找。"
+      },
+      {
+        "title": "对照 ALU 的全局替换",
+        "text": "ALU 项目的 alu/tb/alu_classes/add_test.svh 第 12 行用 set_type_override 把 random_tester 替换成 add_tester。env.svh 仍然请求 random_tester，而 add_tester.svh 中的 get_op 只返回加法。这里使用类型替换，适用范围比前面的单一路径规则更大。"
+      }
+    ],
+    "pitfall": "在 env 已创建驱动器后才设置 override，不会修改现有对象。下一次创建才有机会命中规则。",
+    "exercise": "先在纸上写出输入和输出两路 driver 的完整路径，圈出两条路径不同的那一段。再用下面的实测记录做三次修改。先让 left 通过工厂创建，再只给左路换一种运算，最后调整两条实例规则的登记顺序。每次保留 right 作对照，核对实际类型和 10 ns、15 ns 的结果。最后看看 ALU 工程，句柄叫 env_h，实例名也一定叫 env_h 吗？",
+    "quiz": {
+      "q": "规则只匹配 uvm_test_top.env.in_agent.drv。哪种操作会让本来应命中的规则失效？",
+      "options": [
+        "把创建方式换成直接 new 原始类",
+        "保留字符串 \"drv\"，保留父组件，照常使用 type_id::create",
+        "把本地句柄变量 drv 改名为 d"
+      ],
+      "answer": 0,
+      "why": "工厂只能介入经过它的创建请求。局部变量名不参与路径匹配，直接调用原始构造函数则完全绕过工厂。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_factory.svh#L1625-L1651",
+    "project": "uvm-alu"
+  },
+  {
+    "id": "uvm-config",
+    "title": "为什么拿不到虚接口",
+    "subtitle": "追踪 config_db 的上下文、路径、字段与类型",
+    "minutes": 18,
+    "file": "core/src/base/uvm_config_db_implementation.svh",
+    "line": 185,
+    "end": 227,
+    "body": [
+      {
+        "title": "先理解为什么要传接口",
+        "text": "顶层模块连接 DUT 的物理信号，driver 是一个类。虚接口 virtual interface 是类访问这组信号的句柄。顶层可以在调用 run_test 之前把句柄写入配置数据库，driver 在 build_phase 取回。"
+      },
+      {
+        "title": "把两个调用展开到同一条路径",
+        "text": "顶层 set(null, \"uvm_test_top.env.apb.drv\", \"vif\", bus_if_inst)，driver 端 get(this, \"\", \"vif\", vif)。第 194–207 行把空上下文换成根组件，空实例字符串换成当前组件完整路径。若 this 已经指向 drv，再传一次 \"drv\" 会多拼一层。"
+      },
+      {
+        "title": "匹配后仍要检查返回值",
+        "text": "第 210 行同时使用路径、字段名和参数化类型 T。两端的 virtual 接口类型和参数要匹配。第 211 行从候选项中选优先级最高的资源。第 219–225 行显示没找到会返回 0，成功才读取值。对必需接口同时检查 get 的返回值和所得句柄是否为空。"
+      },
+      {
+        "title": "在 ALU 中找一组配对调用",
+        "text": "打开 alu/tb/alu_tb_top.sv 第 26 行与 alu/tb/alu_classes/driver.svh 第 14 行。两边都传 virtual alu_if，键为 aluif。这里顶层使用通配路径，先查清一个实例如何工作，再考虑多个接口怎样分配各自路径。"
+      }
+    ],
+    "pitfall": "将所有接口统一写到通配路径 \"*\" 下，在多实例环境中可能让不同 driver 操作同一个接口。匹配成功也要检查连接对象是否正确。",
+    "exercise": "打开 +UVM_CONFIG_DB_TRACE，逐字对照字段 vif 的 SET 和 GET 路径，检查接口参数及 modport。记录第一处不一致，避免一次修改多个条件。",
+    "quiz": {
+      "q": "当前组件是 uvm_test_top.env.apb.drv，调用 get(this, \"drv\", \"vif\", vif) 查哪个路径？",
+      "options": [
+        "uvm_test_top.env.apb.drv.drv",
+        "uvm_test_top.env.apb.drv",
+        "drv"
+      ],
+      "answer": 0,
+      "why": "只要上下文全名和相对实例名都非空，库就会把二者用点号相连。要查自己可传空字符串。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_config_db_implementation.svh#L185-L227",
+    "project": "uvm-alu"
+  },
+  {
+    "id": "uvm-precedence",
+    "title": "两处配置同时命中时听谁的",
+    "subtitle": "区分构建期优先级与运行期写入顺序",
+    "minutes": 15,
+    "file": "core/src/base/uvm_config_db_implementation.svh",
+    "line": 402,
+    "end": 418,
+    "body": [
+      {
+        "title": "先列候选，再排优先级",
+        "text": "设 test 和它的子组件 env 都在 build_phase 给同一个 driver 的整数字段 timeout 设置了值。两次的路径、字段名和参数化类型均能匹配，test 先写 80，env 后写 20。driver 随后执行 get，会读到 80。"
+      },
+      {
+        "title": "第 402–416 行解释原因",
+        "text": "在 build 阶段，默认优先级减去写入上下文的深度，越接近根的写入者优先级越高。两者深度相同并且都匹配时，后一次设置胜出。这里看的是写入者上下文的深度，目标 driver 在树的第几层不会改变结论。"
+      },
+      {
+        "title": "运行期要重新考虑",
+        "text": "运行期间 set 使用默认优先级。假如 env 在运行期又写 30，下一次 get 可以得到 30。driver 原先读到本地变量的 80 不会自行改写。需要动态更新时可设计显式更新流程，用 wait_modified 等待通知，再读取并检查新值。"
+      }
+    ],
+    "pitfall": "把“更精确的路径一定优先”当成规则。精确匹配与通配匹配都能进入候选列表，仍要比较优先级。",
+    "exercise": "画表记录写入阶段、上下文、目标、数值四列。在构建期 test 写 80、env 写 20，运行期 env 写 30 后各插一次 get，分别写出返回值与已经缓存的值。",
+    "quiz": {
+      "q": "同一父组件在 build_phase 先后对同一目标和同类型字段写 10、40。没有其他写入，最后 get 读到什么？",
+      "options": [
+        "10",
+        "随机选择一个",
+        "40"
+      ],
+      "answer": 2,
+      "why": "两个写入的层次相同，最后写入的 40 生效。第 414–416 行写值并提高该资源的同级查找顺序。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_config_db_implementation.svh#L402-L418"
+  },
+  {
+    "id": "uvm-agent",
+    "title": "一套 agent 怎样切换主被动模式",
+    "subtitle": "决定什么时候只监听总线",
+    "minutes": 12,
+    "file": "core/src/comps/uvm_agent.svh",
+    "line": 74,
+    "end": 109,
+    "body": [
+      {
+        "title": "两种用法",
+        "text": "验证单个外设时，测试环境需要发起总线操作。放到整颗芯片里后，片内处理器可能已经在发起操作，此时测试环境只需要采样和检查。前者一般使用主动 agent，后者可使用被动 agent。"
+      },
+      {
+        "title": "先取得配置",
+        "text": "第 52 行把 is_active 初始化为 UVM_ACTIVE。第 80–94 行由父类构建流程查询名为 is_active 的资源，并尝试读取枚举值。派生 agent 重写 build_phase 时，应按继承关系调用 super.build_phase(phase)，再检查 get_is_active()。"
+      },
+      {
+        "title": "再决定创建哪些组件",
+        "text": "第 107–109 行只返回模式。具体的组件由派生类创建。典型写法是始终创建 monitor，仅在 UVM_ACTIVE 分支里创建 sequencer 和 driver。连接阶段也使用同一个条件，防止访问未创建的组件。"
+      },
+      {
+        "title": "桥接项目里的条件分支",
+        "text": "在 bridge/tb/agents/axi_lite_agent.sv 第 31–49 行找到始终创建的 mon、条件创建的 drv 和 sqr，以及连接阶段的第二次条件判断。切换到被动模式前还要确认上层测试不会继续向空的 sqr 发请求。"
+      }
+    ],
+    "pitfall": "只设置 UVM_PASSIVE 却无条件创建并启动 driver，仍可能造成两方同时驱动。还要审查挂在接口上的独立驱动逻辑。",
+    "exercise": "画出主动、被动两份拓扑。检查两边都有监测链路，只有主动一侧有驱动链路。再找出 connect_phase 中所有引用 driver 的语句，确认被动时不会执行。",
+    "quiz": {
+      "q": "处理器已经在驱动接口，被动 agent 通常仍需保留什么？",
+      "options": [
+        "第二个驱动器",
+        "监视器及其检查或覆盖连接",
+        "不断发送空操作的 sequence"
+      ],
+      "answer": 1,
+      "why": "被动模式继续观察接口，复用检查与覆盖逻辑。主动发起操作的部件通常不需要创建。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/comps/uvm_agent.svh#L74-L109",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-tlm",
+    "title": "端口连接写反会发生什么",
+    "subtitle": "从 connect 的检查条件辨认 port、export 和 imp",
+    "minutes": 16,
+    "file": "core/src/base/uvm_port_base.svh",
+    "line": 523,
+    "end": 571,
+    "body": [
+      {
+        "title": "先问谁要调用方法",
+        "text": "TLM 用方法在组件之间传递事务。port 是发起调用的入口，export 可以把下层提供的接口向外转接，imp 把调用交给具体组件中的实现。driver 主动调用取请求的方法，所以写 drv.seq_item_port.connect(sqr.seq_item_export)。"
+      },
+      {
+        "title": "第 528–554 行检查时机和对象",
+        "text": "在这个实现里，进入 end_of_elaboration 的执行阶段或结束后再连接会收到 Late Connection 提示，该次操作被忽略。继续往下，空句柄、连自己、接口能力不完整分别触发错误。可先定位第一条连接错误，再查后续空指针。"
+      },
+      {
+        "title": "第 557–570 行检查方向",
+        "text": "imp 已经在构造阶段绑定实现者，不能在它上面再调用 connect。export 也不能连向 port。端口名可能来自历史习惯，实际声明的类型比变量名更可靠。"
+      },
+      {
+        "title": "桥接项目的两种连接",
+        "text": "在 bridge/tb/agents/axi_lite_agent.sv 中，mon.mon_ap.connect(this.ap) 把子组件的发布端口向上转接。drv.seq_item_port.connect(sqr.seq_item_export) 则让兄弟组件建立取请求的接口。对照两处调用标出各自的组件层次。"
+      }
+    ],
+    "pitfall": "看见事务从 sequencer 流向 driver，就把 connect 写在 sequencer 一侧。方法调用和返回数据的方向可以相反。",
+    "exercise": "给 seq_item_port、seq_item_export 各标出“调用方”或“提供方”。再找到 uvm_subscriber 的 analysis_export 声明，确认它实际采用哪种端口类型。",
+    "quiz": {
+      "q": "执行 drv.seq_item_port.get_next_item(req) 时，哪一侧发起方法调用？",
+      "options": [
+        "sequencer，因为它提供请求",
+        "DUT，因为它控制握手",
+        "driver，因为它调用端口方法"
+      ],
+      "answer": 2,
+      "why": "driver 调用取请求的方法，sequencer 提供实现，数据沿输出参数返回 driver。应沿方法调用方向连接。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_port_base.svh#L523-L571",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-objection",
+    "title": "最后一笔响应还没来，仿真为何结束",
+    "subtitle": "追踪 objection 的来源计数与阶段退出",
+    "minutes": 18,
+    "file": "core/src/base/uvm_objection.svh",
+    "line": 625,
+    "end": 664,
+    "body": [
+      {
+        "title": "把阶段存活条件写清楚",
+        "text": "run_phase 中的 forever 循环并不保证阶段一直运行。测试可以先通过 phase.raise_objection(this) 表示仍有工作，启动激励，然后等待最后一笔响应完成检查，最后调用 phase.drop_objection(this)。为等待设置有诊断信息的超时，避免永久卡住。"
+      },
+      {
+        "title": "看两种计数",
+        "text": "第 380–403 行中，m_total_count 记录当前对象处累计的数量，m_source_count 跟踪由该对象自己发起的数量。第 625–653 行分别检查这两个值，防止某个来源多减。即使子组件仍有计数，也不能让父组件随意替它释放。"
+      },
+      {
+        "title": "归零后的处理",
+        "text": "第 664 行按是否归零分支。归零后进入后续调度流程，可能还涉及排空时间和回调。单一对象的数字归零无法证明全部组件都完成，更不能证明检查器收齐了数据。真正的收尾条件要结合协议与比较计数。"
+      },
+      {
+        "title": "异步 FIFO 的收尾条件",
+        "text": "查看 async/tb/uvm/fifo_tests.svh 第 37–63 行。写序列结束后，测试轮询记分板的 pending() 并设置循环上限，最后再等待 200 ns。分析波形时还要确认最后一次写接收已进入记分板，固定等待本身无法适配所有时钟组合。"
+      }
+    ],
+    "pitfall": "发完最后一个请求就 drop。若设计还有流水线延迟，记分板可能根本没有看到最后一个错误响应。",
+    "exercise": "把 +UVM_OBJECTION_TRACE 和 +UVM_PHASE_TRACE 放在同一轮日志中。按来源记录每次增减，标记最后一次完成比较的时间，再对照阶段退出时间。",
+    "quiz": {
+      "q": "测试 raise 一次，子组件也 raise 一次。测试已经 drop 过一次，能否用测试自己的身份再 drop 一次替子组件释放？",
+      "options": [
+        "不可以，测试自己的来源计数已归零",
+        "可以，只要两个调用在同一时刻",
+        "可以，总数还有一"
+      ],
+      "answer": 0,
+      "why": "默认计数流程会检查发起对象本身的余额。应由正确的来源配对释放，否则可能触发 OBJTN_ZERO。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_objection.svh#L625-L664",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-sequence",
+    "title": "启动一条 sequence 后发生了什么",
+    "subtitle": "沿 start 的回调顺序找到真正执行的 body",
+    "minutes": 15,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 371,
+    "end": 416,
+    "body": [
+      {
+        "title": "先分清对象和动作",
+        "text": "把“连续读三个寄存器”写成一条 sequence，它的 body 里可以产生三笔 item。调用 seq.start(sqr) 会运行整条 sequence。第 301–304 行列出 sequencer、父序列、优先级以及是否调用前后回调四个参数。"
+      },
+      {
+        "title": "在第 377–409 行画时间线",
+        "text": "正常走完时先执行 pre_start，随后视 call_pre_post 决定是否执行 pre_body。若有父序列，父序列也能在子序列 body 前后收到回调。第 392 行执行 body，最后视条件执行 post_body，再到 post_start。这里的 #0 是类库内部调度步骤。"
+      },
+      {
+        "title": "定位丢失的初始化",
+        "text": "子序列以 call_pre_post=0 启动时会跳过 pre_body、post_body。必要初始化若仅放在 pre_body，单独运行成功，嵌套运行却可能失败。可按需求改到 pre_start 或 body，并确认异常退出时资源如何回收。"
+      },
+      {
+        "title": "桥接项目中的两条序列",
+        "text": "在 bridge/tb/tests/axi_lite_seq_lib.sv 中查找两个 body。一个重复构造随机请求，另一个明确发出同一地址的写和读。它们都使用 start_item 与 finish_item 交付单笔事务。"
+      }
+    ],
+    "pitfall": "用同一个 sequence 对象并发调用两次 start。第 309–312 行有互斥检查，若要并发运行同类场景，应创建两个独立对象。",
+    "exercise": "写出 parent_sequence=null 时，call_pre_post 分别为 0、1 的两条回调时间线。再在有父序列的一条时间线上加入父序列的 pre_do、mid_do 和 post_do。",
+    "quiz": {
+      "q": "子序列正常完成，call_pre_post=0。以下哪组仍会执行？",
+      "options": [
+        "只执行父序列的 body",
+        "仅 pre_body、post_body",
+        "pre_start、body、post_start"
+      ],
+      "answer": 2,
+      "why": "call_pre_post 只控制 pre_body 与 post_body。其余三个回调在这段正常流程中仍然执行。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L371-L416",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-item",
+    "title": "拆开 start_item 和 finish_item",
+    "subtitle": "找出仲裁、随机化、发送与完成等待的位置",
+    "minutes": 19,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 1066,
+    "end": 1116,
+    "body": [
+      {
+        "title": "先取得发送资格",
+        "text": "一笔 item 存着地址、方向和数据。第 1066 行关联父序列与 sequencer，第 1074 行等待仲裁授权。多个序列竞争同一条驱动链路时，等待可能耗时。start_item 返回并不代表这笔事务已经到达 DUT。"
+      },
+      {
+        "title": "在授权后准备内容",
+        "text": "授权返回后，可以设置字段或调用 randomize() 并检查返回值。第 1088–1091 行特别提醒，两次调用之间不能插入时间等待，连 #0 也不应加入。要做帧间空闲，可以在 start_item 之前等待，或把空闲周期作为字段交给 driver 实现。"
+      },
+      {
+        "title": "第 1106–1114 行等待完成",
+        "text": "finish_item 先调用 mid_do，再发送请求，然后阻塞等待完成通知，最后调用 post_do。若日志停在 finish_item 内，排查驱动器是否已经取走请求、是否困在总线握手或漏发完成通知。"
+      },
+      {
+        "title": "桥接项目里的错误路径",
+        "text": "查看 bridge/tb/tests/axi_lite_seq_lib.sv 第 28–33 行。随机序列在两次调用之间检查 randomize 是否成功。再对照第 60–76 行的定向序列，找出哪些字段在授权后由程序直接指定。"
+      }
+    ],
+    "pitfall": "随机化失败后直接跳过 finish_item 并继续下一轮，会破坏握手。应报告约束上下文并使这轮测试明确失败。",
+    "exercise": "在 start_item 前后和 finish_item 前后各加一个带事务编号的时间戳。列出只看到第一条和看到前三条时，各应先检查哪一端。",
+    "quiz": {
+      "q": "想在两笔操作间插入三个空闲周期。哪种写法破坏这里的调用约定？",
+      "options": [
+        "完成上一笔后、开始下一笔前等待",
+        "在 start_item 返回后、finish_item 之前等待三个时钟",
+        "用请求字段告诉 driver 插入空闲周期"
+      ],
+      "answer": 1,
+      "why": "第 1088–1091 行约束的是这两个调用之间的区间。随机化等不消耗时间的函数可以放在其中。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L1066-L1116",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-item-done",
+    "title": "一次取件对应几次完成通知",
+    "subtitle": "比较 get_next_item、item_done 和 get",
+    "minutes": 18,
+    "file": "core/src/seq/uvm_sequencer.svh",
+    "line": 315,
+    "end": 353,
+    "body": [
+      {
+        "title": "先沿常见的阻塞流程追踪",
+        "text": "driver 调用 get_next_item(req)，等接口接收请求后再调用 item_done()。第 319–327 行清除取件标志，取出当前请求并保存标识，供等待这笔完成的 sequence 使用。没有待处理请求却调用 item_done 会触发 SQRBADITMDN。"
+      },
+      {
+        "title": "分开理解完成与返回数据",
+        "text": "第 330–332 行只有在传入非空响应时才额外送出响应。item_done() 结束本次握手，单独这一句不会产生读回数据。若 sequence 随后调用 get_response，就要核对 driver 是否真的发送了响应。"
+      },
+      {
+        "title": "另一种取件方式",
+        "text": "第 350–353 行的 get 内部已经调用 item_done。若采用 get(req)，sequence 可能在总线动作完成前就继续执行。流水化驱动器可以利用这种解耦，但要另行管理未完成的操作和请求对象的所有权。"
+      },
+      {
+        "title": "桥接项目中的配对位置",
+        "text": "在 bridge/tb/agents/axi_lite_driver.sv 第 31–37 行，两个读写分支合流后只调用一次 item_done。沿 drive_write 继续追踪，找到写地址和数据握手结束后还要等待的响应信号。"
+      }
+    ],
+    "pitfall": "把 get_next_item 换成 get，却保留原来的 item_done。额外通知可能引发错误，甚至干扰后续请求。",
+    "exercise": "给 get_next_item 和 get 分别画一条时间线。标记“取到请求”“sequence 可继续”“总线握手完成”三个事件，说明为何第二种写法需要单独判断测试是否排空。",
+    "quiz": {
+      "q": "driver 已用 get(req) 成功取到一个请求，接下来应如何处理这笔请求的完成通知？",
+      "options": [
+        "再调用两次 item_done",
+        "无需再为这次 get 调用 item_done",
+        "在下一个时钟强制 item_done"
+      ],
+      "answer": 1,
+      "why": "get 内部已经完成了请求握手。协议层的完成时刻与响应数据仍需按环境的设计处理。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer.svh#L315-L353",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-try-next",
+    "title": "空闲周期里 driver 应该做什么",
+    "subtitle": "从异步 FIFO 的写端看 try_next_item",
+    "minutes": 16,
+    "file": "core/src/seq/uvm_sequencer.svh",
+    "line": 238,
+    "end": 286,
+    "body": [
+      {
+        "title": "连续取请求时的隐患",
+        "text": "异步 FIFO 的写端每个写时钟都会采样写使能 winc。若上一笔把 winc 拉高，driver 随即阻塞等待下一笔请求，旧的高电平可能保持多个周期。此时即使测试只发送一笔，硬件也可能接收多笔。"
+      },
+      {
+        "title": "第 251–285 行尝试取件",
+        "text": "try_next_item 是 task。它会给序列机会完成调度，并尝试选择可用请求。第 264 行将输出初始化为 null，没选中请求时可以空手返回。成功时通过 try_peek 取得请求，之后需要 item_done。这里仍涉及仿真调度，不能当作普通组合函数。"
+      },
+      {
+        "title": "对照异步 FIFO",
+        "text": "在 async/tb/uvm/fifo_wr_agent.svh 中，req 为空时 driver 等待写时钟块并将 winc 拉低。取得请求后，它先执行可选延迟，再拉高写使能并提供数据。监视器单独按 winc && !wfull 统计接收，因此一次完成通知可以对应一次被拒的尝试。"
+      }
+    ],
+    "pitfall": "空分支既不等待时钟也不退出，可能在同一仿真时刻反复查询。另一个常见错误是拿到 null 后仍发送 item_done。",
+    "exercise": "阅读异步 FIFO 项目的 fifo_wr_agent.svh 第 30–42、96–104 行。设连续三个采样点的 (winc,wfull) 分别为 (1,0)、(1,1)、(0,0)，分别统计接收、拒收和空闲次数。",
+    "quiz": {
+      "q": "winc=1 且 wfull=1 时，写端已经发出 item_done。参考队列该如何更新？",
+      "options": [
+        "记录被拒写入，保留队列原内容",
+        "清空已有队列",
+        "仍然追加该数据"
+      ],
+      "answer": 0,
+      "why": "完成通知描述驱动器与序列之间的握手。这个 FIFO 的接收条件还要求非满，因此只有拒收计数增加。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer.svh#L238-L286",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-response",
+    "title": "读响应应该送给哪条序列",
+    "subtitle": "用 sequence_id 和 transaction_id 追踪返回路径",
+    "minutes": 18,
+    "file": "core/src/seq/uvm_sequencer_param_base.svh",
+    "line": 343,
+    "end": 374,
+    "body": [
+      {
+        "title": "先区分两种响应约定",
+        "text": "桥接项目的 axi_lite_driver.sv 直接把 rdata 和 resp 写入请求对象，然后调用无参数的 item_done()。另一种做法是新建响应对象 rsp 并调用 item_done(rsp)。只有明确约定独立响应的场景才适合等待 get_response。"
+      },
+      {
+        "title": "新对象要补齐身份",
+        "text": "查看 seq/uvm_sequence_item.svh 第 178–184 行，rsp.set_id_info(req) 会复制事务编号和序列编号。序列编号帮助找到原发送者，事务编号便于同一序列在多个请求中选择目标。它们与地址不同，重复访问同一地址仍要能区分。"
+      },
+      {
+        "title": "第 351–372 行沿序列编号投递",
+        "text": "先检查编号，再查找仍登记在 sequencer 中的序列。若启用了 response_handler，调用回调并返回。否则把响应交给序列的响应队列。若原序列已经退出，迟到的响应可能被丢弃。"
+      }
+    ],
+    "pitfall": "一边启用 response_handler，一边又在相同序列里用 get_response 等待同一笔。此实现进入回调后直接返回，默认队列不会再收到它。",
+    "exercise": "在桥接项目 bridge/tb/agents/axi_lite_driver.sv 中找出写回读数据、写回响应码和 item_done 的先后位置。再设计独立响应版本，标出 set_id_info 应放在哪里。",
+    "quiz": {
+      "q": "创建独立响应 rsp 后，怎样同时保留原请求的两种标识？",
+      "options": [
+        "只复制 transaction_id",
+        "复制地址和读数据",
+        "调用 rsp.set_id_info(req)"
+      ],
+      "answer": 2,
+      "why": "set_id_info 同时复制 sequence_id 和 transaction_id。前者用于投递，后者用于序列内部进一步匹配。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer_param_base.svh#L343-L374",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-response-queue",
+    "title": "发得快、收得慢，响应去了哪里",
+    "subtitle": "用有限深度的响应队列解释等待与丢包",
+    "minutes": 17,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 1289,
+    "end": 1339,
+    "body": [
+      {
+        "title": "先估算峰值",
+        "text": "本版本第 173 行将默认响应队列深度设为 8。假设同一序列采用独立响应，不开响应回调，连续获得 10 个响应后才开始取走。若中途没有消费，前 8 个可以排队，后 2 个到达时队列已满。"
+      },
+      {
+        "title": "第 1290–1297 行看满队列行为",
+        "text": "深度设为 -1 或当前数量低于限制时才入队。队列满时新响应不会入队。是否出现溢出错误日志还受报告开关影响。只看错误总数可能漏掉响应丢失的事实。"
+      },
+      {
+        "title": "指定编号会改变等待条件",
+        "text": "第 1316–1337 行显示，未指定事务编号时取队首。指定编号时逐项检查，找到后单独删除。队列已有其他响应也可能继续等待，例如请求编号 9 的响应已在满队列时丢失。"
+      }
+    ],
+    "pitfall": "无限加深队列可能掩盖消费者从未启动的错误。观察输出速率与读取速率，再决定并发消费或配置合理容量。",
+    "exercise": "手算深度为 2 的队列，按顺序放入编号 7、8、9，再按编号取 8。写下剩余的编号、被丢弃的编号以及继续等待 9 的风险。",
+    "quiz": {
+      "q": "队列中已有事务 7 和 8，调用指定事务 9 的取响应任务时会怎样？",
+      "options": [
+        "等待 9，现有两笔暂时保留",
+        "取出队首 7",
+        "自动把 8 改成 9"
+      ],
+      "answer": 0,
+      "why": "显式事务编号要求精确匹配。没有命中时，任务会等待队列大小变化，再重新查找。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L1289-L1339"
+  },
+  {
+    "id": "uvm-analysis",
+    "title": "一次采样如何同时送到两个组件",
+    "subtitle": "追踪 analysis_port 的广播循环",
+    "minutes": 15,
+    "file": "core/src/tlm1/uvm_analysis_port.svh",
+    "line": 68,
+    "end": 96,
+    "body": [
+      {
+        "title": "从 ALU 的命令流入手",
+        "text": "在 ALU 项目中，命令监视器从接口读到一条命令。记分板需要它计算期望结果，覆盖收集器也需要它统计操作数。监视器只调用一次 ap.write(cmd)，在 env 中把这个端口连给两个接收者。"
+      },
+      {
+        "title": "第 83–93 行逐个调用",
+        "text": "write 是 function，按已解析的连接逐个获取接口并调用对方的 write。接收者可以立刻采样或把事务排队，不能在此等待下一拍。两个接收者都能获得同一次发布，不能假定它们会各取一半。"
+      },
+      {
+        "title": "零连接是隐藏风险",
+        "text": "第 73 行传入最小连接数 0。一个合法但没有订阅者的端口，size() 为 0，循环一次也不执行。第 89 行的致命错误只在已经进入循环却取到空接口时触发。关键链路需要额外核查连接数量和实际收到的笔数。"
+      }
+    ],
+    "pitfall": "若 T 是类类型，广播传递的是同一对象的句柄。一个订阅者擅自改字段，后续订阅者可能读到改变后的值。ALU 的 command_t 是打包结构体，按值传递，语义不同。",
+    "exercise": "在 ALU 项目 alu/tb/alu_classes/env.svh 中圈出 command_monitor_h.ap 的两个连接。若删去通往记分板的连接，判断哪个接收者仍能收到数据，以及哪个检查可能报错。",
+    "quiz": {
+      "q": "广播端口解析后 size() 为 0，调用一次 write 会怎样？",
+      "options": [
+        "自动缓存到下次有接收者时",
+        "一定触发 NTCONN",
+        "循环没有执行，消息无人接收"
+      ],
+      "answer": 2,
+      "why": "循环条件是 i < size()。没有连接便不会执行循环体，也没有自动缓存。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_analysis_port.svh#L68-L96",
+    "project": "uvm-alu"
+  },
+  {
+    "id": "uvm-clone",
+    "title": "为什么队列里的每一笔都变成最后一笔",
+    "subtitle": "用类句柄、clone 和 copy 解释历史数据被改写",
+    "minutes": 16,
+    "file": "core/src/base/uvm_object.svh",
+    "line": 961,
+    "end": 989,
+    "body": [
+      {
+        "title": "做一次最小推演",
+        "text": "设一个类对象 tr 的 data 先写成 0x11，保存句柄到队列，再改成 0x22，又保存同一个句柄。此时队列有两个位置，却都指向同一对象。稍后读取两项都会看到 0x22。异步 FIFO 的写监视器选择每次接收时独立创建 tr。"
+      },
+      {
+        "title": "第 961–974 行拆开 clone",
+        "text": "先调用当前对象的 create 创建同类对象，再执行 tmp.copy(this)，最后返回 uvm_object 类型的句柄。create 失败时可能返回 null。保存为具体子类前需检查 $cast 是否成功，并检查句柄是否有效。"
+      },
+      {
+        "title": "拷贝到哪一层",
+        "text": "对象中有另一个类句柄时，是否把内部对象独立复制取决于所用的字段自动化和 do_copy 实现。审查子对象的赋值语句。若只执行 this.payload = rhs.payload，外层对象即使不同也可能共享内部数据。"
+      }
+    ],
+    "pitfall": "给同一个临时对象不断执行 copy，再把这个临时对象的句柄反复入队，依旧会出现数据串改。",
+    "exercise": "在异步 FIFO 项目 async/tb/uvm/fifo_wr_agent.svh 中找到每次接收后的 create。把“每次新建”和“循环前只新建一次”画成两张对象引用图，用 0x11、0x22 验证预测。",
+    "quiz": {
+      "q": "两个对象外层句柄不同，修改一个对象的 payload.data 却影响另一个。优先检查什么？",
+      "options": [
+        "仿真时钟精度",
+        "两者是否引用了同一个 payload 子对象",
+        "打印日志的级别"
+      ],
+      "answer": 1,
+      "why": "外层复制成功无法保证所有子对象彼此独立。应检查 do_copy 以及子对象的复制策略。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_object.svh#L961-L989",
+    "project": "uvm-async"
+  },
+  {
+    "id": "uvm-fifo",
+    "title": "同名的两个 cmd_f 分别存了什么",
+    "subtitle": "用 ALU 项目辨认普通 FIFO 与分析 FIFO",
+    "minutes": 17,
+    "file": "core/src/tlm1/uvm_tlm_fifos.svh",
+    "line": 280,
+    "end": 289,
+    "body": [
+      {
+        "title": "第一条通道控制激励速度",
+        "text": "ALU 项目的 env.svh 创建普通 uvm_tlm_fifo，连接 tester 的 put 与 driver 的 get。翻回本文件第 81 行，默认容量为 1。队列满时阻塞式 put 必须等待腾出位置，避免发起方无限超前。"
+      },
+      {
+        "title": "第二条通道保存真正观察到的命令",
+        "text": "scoreboard.svh 里还有一个叫 cmd_f 的 uvm_tlm_analysis_fifo，来自 command_monitor 的广播。第 281 行给父类传入容量 0，表示没有固定上限。第 285–286 行的 write 使用 try_put，让发布者的函数可以立即返回。"
+      },
+      {
+        "title": "把命令和实际结果配对",
+        "text": "结果到达时，ALU 记分板用 try_get 取出最早观察到的命令，计算期望值，再做比较。用观察到的命令能够覆盖驱动过程中的变化。若还要验证 tester 的意图是否正确落实，需要再比较产生与观察两条命令流。"
+      }
+    ],
+    "pitfall": "size() 返回容量，used() 返回当前占用。分析 FIFO 的 size() 为 0 不代表队列已经清空，无上限队列也可能耗尽主机内存。",
+    "exercise": "在 alu/tb/alu_classes/env.svh 中分别追踪 cmd_f 和 scoreboard_h.cmd_f。给两条通道各标出写入者、读取者、数据来源、积压时的表现。",
+    "quiz": {
+      "q": "分析 FIFO 的 size() 为 0，used() 为 5。最准确的解释是什么？",
+      "options": [
+        "无法放入任何元素",
+        "容量不设上限，当前积压五笔",
+        "两个接口的返回值互相矛盾"
+      ],
+      "answer": 1,
+      "why": "普通 FIFO 构造函数把 size=0 解释为无上限。used 调用底层邮箱的 num，返回尚未取出的数量。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_tlm_fifos.svh#L280-L289",
+    "project": "uvm-alu"
+  },
+  {
+    "id": "uvm-subscriber",
+    "title": "覆盖采样究竟应该放在哪里",
+    "subtitle": "把观察到的事务变成可解释的覆盖数据",
+    "minutes": 17,
+    "file": "core/src/comps/uvm_subscriber.svh",
+    "line": 47,
+    "end": 78,
+    "body": [
+      {
+        "title": "从一个业务问题开始",
+        "text": "假设要回答“两个最大操作数的加法有没有真的送到接口”。仅统计生成器随机到了多少次无法回答，因为有些请求可能被复位打断。让监视器在协议规定的有效时刻发布，再由独立的订阅者采样。"
+      },
+      {
+        "title": "第 56、66、76 行连接到 write",
+        "text": "成员名叫 analysis_export，实际声明类型为 uvm_analysis_imp。构造时传入 this，把写操作交给当前对象。基类把 write 声明为纯虚函数，具体订阅者负责实现。ALU 的 coverage.svh 先更新 cmd_in，再调用 cg_alu.sample()。"
+      },
+      {
+        "title": "审查覆盖条件本身",
+        "text": "ALU 的 cp_carry 判断“是加法且和超过 255”。非加法也会令整个表达式为假，因此可能命中 no_carry。如果目标是分别证明有进位加法和无进位加法都发生过，给进位覆盖点加上仅在加法时采样的条件，再审查输入分箱。"
+      }
+    ],
+    "pitfall": "覆盖命中只证明触发条件发生过。即使操作数分箱全部命中，计算结果仍然可能出错，实际结果需要记分板独立比较。",
+    "exercise": "在 ALU 的 alu/tb/alu_classes/coverage.svh 里找到 cp_carry。分别代入 XOR(255,255)、ADD(1,2)、ADD(255,1)，写出原条件和限定为加法后各命中哪个分箱。",
+    "quiz": {
+      "q": "如果只运行 XOR，原有的“是加法且发生进位”表达式可能命中哪个分箱？",
+      "options": [
+        "no_carry，因为表达式为假",
+        "carry，因为两个操作数都可能很大",
+        "两个分箱一定都不命中"
+      ],
+      "answer": 0,
+      "why": "逻辑与的左侧为假时，表达式为 0。若希望排除非加法操作，需要显式限制采样条件。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/comps/uvm_subscriber.svh#L47-L78",
+    "project": "uvm-alu"
+  },
+  {
+    "id": "uvm-comparator",
+    "title": "两边的日志都在增长，为什么还会漏检",
+    "subtitle": "解读顺序比较器、未配对事务与判错等级",
+    "minutes": 19,
+    "file": "core/src/comps/uvm_in_order_comparator.svh",
+    "line": 154,
+    "end": 193,
+    "body": [
+      {
+        "title": "先确认是否允许顺序配对",
+        "text": "若协议保证一一对应且同序返回，可以把期望值和实测值分别放入两个队列，依次取队首比较。允许乱序时，要根据协议规定的标识匹配。同一个标识内部依然可能需要一个队列。"
+      },
+      {
+        "title": "第 164–180 行读数据与计数",
+        "text": "比较器先取 before，再取 after。如果已经拿到第五笔 before，却一直等不到第五笔 after，此时两条 FIFO 都可能为空，但比较器局部变量里仍有一笔未配对。收尾需要核对产生数、观察数与完成比较数。"
+      },
+      {
+        "title": "检查等级也要审查",
+        "text": "这里发生不一致时调用 uvm_report_warning 并递增 m_mismatches。若回归脚本只检查 UVM_ERROR，可能漏掉这个错误。桥接项目采用自己的两个队列与检查逻辑，可以对照方向、地址、数据、错误响应这几项分别如何计数。"
+      }
+    ],
+    "pitfall": "两个队列深度都为零并不能单独证明没有漏项。还要考虑消费者已经取出但未完成比较的数据和两侧都没产生数据的情况。",
+    "exercise": "对照桥接项目 bridge/tb/env/axi_to_apb_scoreboard.sv 的 compare_trans。手算 AXI 有三笔、APB 只有两笔时的队列状态，再与本页阻塞式双 get 的状态比较。",
+    "quiz": {
+      "q": "顺序比较器取了第五笔 before，正在等待第五笔 after。两条 FIFO 当前都空，已完成四次匹配。该怎样判定？",
+      "options": [
+        "通过，两个队列都是空的",
+        "失败原因一定是第五笔数据值错误",
+        "仍有一笔尚未配对，需要等待或按超时报错"
+      ],
+      "answer": 2,
+      "why": "局部变量持有已取出的第五笔期望值。尚未收到对端数据，无法判定数值是否相等。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/comps/uvm_in_order_comparator.svh#L154-L193",
+    "project": "uvm-bridge"
+  },
+  {
+    "id": "uvm-ral-field",
+    "title": "寄存器为什么会出现三种数值",
+    "subtitle": "认识 RAL 的期望值、镜像值和硬件实际值",
+    "minutes": 18,
+    "file": "core/src/reg/uvm_reg_field.svh",
+    "line": 1297,
+    "end": 1338,
+    "body": [
+      {
+        "title": "把寄存器规格写成对象",
+        "text": "寄存器抽象层 RAL 把一组寄存器组织成 block，每个 reg 对象又包含若干 field。字段记录位宽、位置、读写权限和复位值。以控制寄存器的使能位 EN 为例，它可读可写，硬件复位后应为 0。"
+      },
+      {
+        "title": "第 1301 和 1314 行返回不同变量",
+        "text": "get() 返回 m_desired，即模型目前希望写成的值。get_mirrored_value() 返回 m_mirrored，即模型推断的硬件值。两者都没有发起总线读取。若复位后调用 EN.set(1)，没有其他访问或预测时，期望值为 1，镜像和实际值仍可为 0。"
+      },
+      {
+        "title": "第 1320–1335 行读复位语义",
+        "text": "当指定种类的复位值存在时，模型把镜像和期望值都改为该复位值。调用模型 reset() 不会自动驱动芯片复位引脚。易变字段还可能被硬件自行更新，第 1310 行提醒读者镜像可能过时。"
+      },
+      {
+        "title": "对照 SPI 与 GPIO 实例",
+        "text": "项目的 spi/TB/spi/RAL/spi_ral.sv 中，gpio_out、gpio_pd 与 gpio_pu 配置为 8 位 RW。再看 spi/TB/tests/gpio_out_RAL_test.sv，测试从三个对象中选择一个执行 write，随后读回检查。重点区分 write、mirror 和 get_mirrored_value 这三次调用中，哪些会让总线产生传输。"
+      }
+    ],
+    "pitfall": "直接拿 get() 作为 DUT 的读回证据。若模型只执行了 set，读到的新值只表示计划中的状态。",
+    "exercise": "画三列分别记录期望值、镜像值和硬件值。按顺序推演硬件与模型都复位、EN.set(1)、真实写入成功但未预测、完成预测这四个时刻。",
+    "quiz": {
+      "q": "普通 RW 字段在硬件与模型复位后都为 0，只执行 set(1)，没有总线活动。哪项正确？",
+      "options": [
+        "硬件已变成 1",
+        "镜像立即变为 1",
+        "get() 返回 1，镜像仍为 0"
+      ],
+      "answer": 2,
+      "why": "对普通 RW 字段，set 修改模型中的期望值。硬件需要实际写入，镜像需要相应的预测或更新。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_field.svh#L1297-L1338",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-map",
+    "title": "预测器怎样从地址找到寄存器",
+    "subtitle": "由 SPI 帧地址回查锁定后的寄存器映射",
+    "minutes": 17,
+    "file": "core/src/reg/uvm_reg_map.svh",
+    "line": 1515,
+    "end": 1535,
+    "body": [
+      {
+        "title": "先画一张地址表",
+        "text": "打开 SPI 与 GPIO 项目的 spi/TB/spi/RAL/spi_ral.sv。它用 spi_reg8 表示一个 8 位寄存器，每个寄存器含一个 8 位字段。找到 spi_reg_block 的 build 方法，沿 add_reg 抄下偏移 0 到 6 对应的名称和访问权限。"
+      },
+      {
+        "title": "把登记和查找分开",
+        "text": "本文件第 621–651 行的 add_reg 将偏移、权限等信息存入映射。项目在字段和映射都建好后调用 lock_model。第 1517–1520 行要求所属块已锁定，否则返回空句柄并报告错误。硬件实际地址能否按预期找到对象，还取决于基址、地址单位和所选映射。"
+      },
+      {
+        "title": "第 1522–1534 行考虑方向",
+        "text": "若读写对象共用同一地址，写访问可能需要专门的只写对象。这里先检查写方向的专用表，再查询通常的偏移表。查不到会返回 null，不能把它当成一个值为零的寄存器。这个项目使用不同地址，可以先用日志第 3、4 帧验证地址 0 对应 gpio_out。"
+      }
+    ],
+    "pitfall": "只检查适配器是否解出了数据，却没有检查方向、地址和映射是否匹配。预测器可能收到了帧，但找不到要更新的寄存器。",
+    "exercise": "读取 basic_test 的前七条 SPI_TRACE，把每条的 read 和 addr 换成读写动作与寄存器名。再在 spi_env.sv 中找到把 map 和 adapter 交给预测器的两条赋值。",
+    "quiz": {
+      "q": "get_reg_by_offset 在本实现中发现所属寄存器块尚未锁定，会怎样？",
+      "options": [
+        "自动锁定并返回首个寄存器",
+        "报告错误并返回 null",
+        "把访问改成后门访问"
+      ],
+      "answer": 1,
+      "why": "第 1517–1520 行在查表前就检查锁定状态。构建流程应先登记映射并锁定模型，再使用按地址查找。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_map.svh#L1515-L1535",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-update",
+    "title": "调用 update 为什么看不到写波形",
+    "subtitle": "检查 needs_update、字段拼接与访问状态",
+    "minutes": 17,
+    "file": "core/src/reg/uvm_reg.svh",
+    "line": 1771,
+    "end": 1810,
+    "body": [
+      {
+        "title": "一次计划写入",
+        "text": "一个 8 位寄存器有 EN 位 0 和 MODE 位 3 到 2，其余位固定为零。假设两字段均为非易变 RW 且复位值为 0。设 EN 为 1、MODE 为 2，调用寄存器的 update，目标写值为 0x09。"
+      },
+      {
+        "title": "第 1771–1797 行决定是否访问",
+        "text": "寄存器逐个询问字段是否需要更新。若无字段需要更新，status 已设为 UVM_IS_OK，任务直接返回。再查 uvm_reg_field.svh 第 1386–1393 行，RO、RC、RS 字段直接返回 0，其他字段还会考虑期望与镜像的差异以及易变属性。"
+      },
+      {
+        "title": "第 1800–1809 行产生写值",
+        "text": "模型按每个字段的访问策略计算实际应写的比特，再根据最低位位置左移并按位或合并。最终调用 write，能否看到总线波形也取决于选择的访问路径。前门通过总线访问，后门可通过 HDL 路径或用户实现直接访问。"
+      }
+    ],
+    "pitfall": "看到 UVM_IS_OK 就断言发生过一次实际写。这里的提前返回说明没有工作可做时也可能返回成功。",
+    "exercise": "按给出的字段位置手算写数据。假设第一次写入后预测已生效，第二次不修改任何字段，再执行 update。给两次调用分别画出会经过的代码分支。",
+    "quiz": {
+      "q": "非易变 RW 寄存器的期望值与镜像值相同，所有字段都不需要更新。调用 update 的预期行为是什么？",
+      "options": [
+        "强制发起一次总线读",
+        "正常返回，无需发出写操作",
+        "强制写一遍复位值"
+      ],
+      "answer": 1,
+      "why": "第 1793–1796 行先给成功状态，再判断 needs_update。无需写入就直接结束。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg.svh#L1771-L1810"
+  },
+  {
+    "id": "uvm-ral-adapter",
+    "title": "寄存器操作怎么变成总线请求",
+    "subtitle": "沿 reg2bus 和 bus2reg 检查响应约定",
+    "minutes": 20,
+    "file": "core/src/reg/uvm_reg_map.svh",
+    "line": 1957,
+    "end": 1993,
+    "body": [
+      {
+        "title": "先看转换职责",
+        "text": "地址映射 map 决定通过哪组地址访问寄存器，适配器 adapter 负责事务格式转换。reg/uvm_reg_adapter.svh 第 107、119 行给出两个必须实现的方法。reg2bus 根据通用操作创建协议请求，bus2reg 则把协议结果写回通用操作，包括返回数据和错误状态。"
+      },
+      {
+        "title": "第 1958–1982 行送出请求",
+        "text": "转换得到 bus_req 后，库记录 sequencer，经过 start_item 和 finish_item，再等待事务结束事件。若调用没有返回，要分辨等待的是激励握手、事务结束事件，还是后续的响应。可按这三个位置设置日志。"
+      },
+      {
+        "title": "第 1984–1993 行体现 driver 契约",
+        "text": "provides_responses 为 1 时，库按请求的 transaction_id 等待单独响应，再把响应交给 bus2reg。为 0 时，直接把原请求交给 bus2reg。桥接项目中的 driver 使用原请求写回。若将来为它接入 RAL，就应按这个约定选择配置。"
+      },
+      {
+        "title": "对照已经接入 RAL 的 SPI 项目",
+        "text": "在 spi/TB/spi/RAL/spi_ral.sv 第 99–124 行找到 provides_responses=0 和两个转换函数。再看 spi_driver.sv 在 item_done 前把读数据放入 req.value。这里的约定与原请求回填路径一致。"
+      }
+    ],
+    "pitfall": "把硬件总线上有响应通道理解为 driver 一定会创建独立的 UVM 响应对象。两者属于不同层次。",
+    "exercise": "先在 SPI 项目的 spi/TB/spi/spi_driver.sv 中找到读回数据写入请求的语句。再对照桥接项目 bridge/tb/agents/axi_lite_driver.sv 的 drive_read，列出若为桥接项目设计适配器，需要使用的地址、方向、返回数据和响应码。",
+    "quiz": {
+      "q": "driver 只在原请求里填好返回值，然后调用不带参数的 item_done。为它新增适配器时怎样配置？",
+      "options": [
+        "设置 provides_responses=0，从原请求恢复结果",
+        "设置 provides_responses=1 并等独立响应",
+        "无需实现 bus2reg"
+      ],
+      "answer": 0,
+      "why": "该驱动器没有单独投递响应对象。应从原来的请求中恢复结果，否则可能一直等不到响应。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_map.svh#L1957-L1993",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-predictor",
+    "title": "宽寄存器为什么要等多次传输",
+    "subtitle": "跟踪监视器、预测器与镜像更新",
+    "minutes": 22,
+    "file": "core/src/reg/uvm_reg_predictor.svh",
+    "line": 211,
+    "end": 254,
+    "body": [
+      {
+        "title": "从观测链路入手",
+        "text": "显式预测器 predictor 订阅总线监视器发布的已完成事务。第 171–172 行先通过适配器把它转成通用读写，再按地址与读写方向定位寄存器。需事先正确配置地址映射与适配器，并确保寄存器模型已锁定以便按偏移查找。"
+      },
+      {
+        "title": "手算两次总线访问",
+        "text": "假设一个 64 位寄存器通过 32 位小端总线访问，低字地址 0x10，高字地址 0x14。分别观察到 0x11223344、0xAABBCCDD。第 213–219 行按地址对应的序号移位拼接，并记录已见地址。两个地址齐全后得到 0xAABBCCDD11223344。"
+      },
+      {
+        "title": "第 241–254 行更新并清理",
+        "text": "完整后调用 do_predict，根据字段访问策略更新镜像，然后发布寄存器事务并删除待处理记录。第 277 行起的 check_phase 会检查未完成的寄存器事务。设计检查链路时要明确自动预测与显式预测的职责，避免同一写操作被重复应用。"
+      },
+      {
+        "title": "核对两条预测来源",
+        "text": "SPI 项目的 spi/TB/spi/spi_env.sv 把 SPI 监视器的广播接到标准预测器，用于观察总线。另一个 gpio2reg_predictor 根据 GPIO 输入变化更新模型，以捕获没有总线写操作也会改变的状态。查看其 write_gpio 和 run_phase，标出哪些使能位参与计算。"
+      }
+    ],
+    "pitfall": "只收到第一笔就把整个寄存器算作已更新。若拼接过程中同一地址重复到达，还应检查第 200–204 行的 REG_PREDICT_COLLISION。",
+    "exercise": "做一张两行追踪表，先只填地址 0x14，再补 0x10。记录每次已见地址集合与拼接结果。若整个测试始终缺少 0x10，找出收尾时应检查的状态。",
+    "quiz": {
+      "q": "64 位寄存器的地址表有两个不同地址，仅观察到其中一个，预测器通常会怎样？",
+      "options": [
+        "将缺失的半字填零并立即发布",
+        "保留部分结果，等其余地址到齐",
+        "直接忽略已经收到的数据"
+      ],
+      "answer": 1,
+      "why": "第 219 行比较已经收集的不同地址数量与地址表长度。未达到条件就不能作为一笔完整寄存器访问发布。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_predictor.svh#L211-L254",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-access",
+    "title": "写入 1，为什么读回 0",
+    "subtitle": "按位推导 W1C、W1S 与 W1T 的期望结果",
+    "minutes": 16,
+    "file": "core/src/reg/uvm_reg_field.svh",
+    "line": 831,
+    "end": 853,
+    "body": [
+      {
+        "title": "先读规格再写模型",
+        "text": "状态寄存器中的中断标志常采用 W1C，也就是写 1 清除相应位，写 0 保持原值。假设某个四位字段原值 1101，软件写入 0101，期间硬件不再置位且所有目标位均被使能。"
+      },
+      {
+        "title": "第 831–840 行手算三种策略",
+        "text": "W1C 用旧值与写值的按位取反相与，得到 1101 & 1010 = 1000。W1S 对应按位或，得到 1101。W1T 对应按位异或，得到 1000。这个例子里 W1C 和 W1T 巧合相同，还需要一笔能区分两者的向量。"
+      },
+      {
+        "title": "构造有区分力的向量",
+        "text": "若初值改成 0000，写 0001，W1C 保持 0000，W1T 翻转到 0001。再写一次 0001，W1T 翻回 0000，W1S 则保持 0001。把前后状态连起来，可以检测误用字段策略、重复应用预测等问题。"
+      }
+    ],
+    "pitfall": "直接比较写总线上的数据和下一次读回的数据。对于带副作用的字段，期望值取决于旧值、访问策略和硬件事件。",
+    "exercise": "构造一张单比特真值表，穷举旧值与写值的四种组合，为 W1C、W1S、W1T 各填一列。找出仅用一笔写操作就能区分 W1C 与 W1T 的行。",
+    "quiz": {
+      "q": "某 W1C 字段旧值 1011，写入 0011，无其他硬件更新。新值是多少？",
+      "options": [
+        "1000",
+        "0011",
+        "1011"
+      ],
+      "answer": 0,
+      "why": "四位范围内 0011 的按位取反为 1100，与原值 1011 相与得到 1000。只有写入 1 的位被清除。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_field.svh#L831-L853"
+  },
+  {
+    "id": "uvm-ral-mirror",
+    "title": "读回成功能否证明值正确",
+    "subtitle": "区分 mirror 的访问状态与数值检查",
+    "minutes": 16,
+    "file": "core/src/reg/uvm_reg.svh",
+    "line": 2885,
+    "end": 2905,
+    "body": [
+      {
+        "title": "从一次意外读回开始",
+        "text": "假设一个允许检查的普通 RW 寄存器，模型镜像为 0x35，真实读回却是 0x34。总线握手正常、响应无错，访问可以成功，但功能仍可能存在一位偏差。要分别检查访问状态与数值。"
+      },
+      {
+        "title": "第 2885–2897 行保留旧期望",
+        "text": "在 UVM_CHECK 模式下，库先保存访问之前的镜像值，再调用 XreadX。读取可能触发镜像更新，因此先保存旧值才能保留独立的比较依据。若状态为 UVM_NOT_OK，则走提前返回路径。"
+      },
+      {
+        "title": "第 2899–2901 行执行比较",
+        "text": "仅在这里显式选择 UVM_CHECK 时，mirror 调用 do_check 比较旧期望与读回值。第 2843 行显示这个参数默认是 UVM_NO_CHECK。还应核对字段比较策略、易变性与其他链路是否已经执行了独立检查。"
+      },
+      {
+        "title": "回到真实读回",
+        "text": "打开 SPI 项目的 spi/TB/tests/gpio_out_RAL_test.sv。写一次 gpio_out 后调用 mirror(status, UVM_CHECK)，并再次读取镜像。对照日志中的相邻写、读帧，确认这三次方法调用只需要两次总线访问。接着检查代码是否单独判断了每次 status。"
+      }
+    ],
+    "pitfall": "先完成一次会更新镜像的读，再把当前镜像当作读前的期望值。这样可能把刚读回的错误数据与它自己比较。",
+    "exercise": "分别以 UVM_CHECK 和 UVM_NO_CHECK 手工执行本段条件。记录 exp 是否被赋值、XreadX 是否执行、do_check 是否调用。再模拟读失败时的提前返回。",
+    "quiz": {
+      "q": "为什么要在调用 XreadX 前保存镜像？",
+      "options": [
+        "强制把镜像写回 DUT",
+        "让总线自动忽略错误响应",
+        "防止读取带来的镜像更新覆盖旧的比较依据"
+      ],
+      "answer": 2,
+      "why": "读取过程中可能已经完成预测。先保存旧镜像，才能在读后用访问前已知的信息检验实际读回数据。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg.svh#L2885-L2905",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-clear",
+    "title": "读到了 FB，镜像怎么又变为 00",
+    "subtitle": "用真实 SPI 中断读清过程区分读出和读后状态",
+    "minutes": 18,
+    "file": "core/src/reg/uvm_reg_field.svh",
+    "line": 976,
+    "end": 1042,
+    "body": [
+      {
+        "title": "复现一个看似矛盾的记录",
+        "text": "在 SPI 项目的 basic_test 中，第 7 帧从地址 6 读到 0xFB，稍后日志中 interrupt status 为 00。去 spi/TB/spi/RAL/spi_ral.sv 查 int_sts 的字段访问策略。RC 表示读后清零，映射中限制为 RO 则说明软件只允许通过这个映射读它。"
+      },
+      {
+        "title": "第 976–990 行判断读的副作用",
+        "text": "对这里的前门访问或观测预测，库先取得字段访问属性。遇到 RC 等读清类型，把用于后续模型更新的 field_val 设成 0。这个动作描述读取之后的模型状态，已经在线上传输的返回值不会因此变成 0。"
+      },
+      {
+        "title": "第 1037–1040 行更新模型",
+        "text": "镜像、期望值和对应字段值都采用预测后的结果。测试中的 mirror(status, UVM_CHECK) 会读取并用读前期望做比较。紧接着的 get_mirrored_value() 取的是更新后的镜像。检查真实清除效果时，还需要看硬件中断状态或后续读回，并排除新的中断事件。"
+      }
+    ],
+    "pitfall": "把读后的镜像零值直接拿来校验刚才返回的 0xFB，会误报。也不能只看软件模型已清零就断言硬件一定清零。",
+    "exercise": "在 SPI 项目的 spi/TB/tests/basic_test.sv 中找到 int_sts.mirror 及后面的镜像读取。按先后列出总线返回、模型预测与中断释放证据，再查日志 SPI_CHECK 的 clears 数量。",
+    "quiz": {
+      "q": "一个 RC 字段读前为 0x05，本次读成功且没有新事件，什么观察结果与其语义一致？",
+      "options": [
+        "本次返回 0x05，读后镜像为 0x00",
+        "本次返回 0x00，读后镜像为 0x05",
+        "本次与下次都必须返回 0x05"
+      ],
+      "answer": 0,
+      "why": "读清允许本次访问取得旧状态，同时使后续状态清零。两次观察对应不同时间点。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_field.svh#L976-L1042",
+    "project": "uvm-spi"
+  },
+  {
+    "id": "uvm-ral-reset",
+    "title": "复位值没配置，为什么还能读到数",
+    "subtitle": "沿字段的 reset、has_reset 和 get_reset 跟踪三份状态。",
+    "minutes": 20,
+    "body": [
+      {
+        "title": "先做一张状态表",
+        "text": "假设一个八位 RW 字段只有 HARD 复位值 0x00。先执行 reset()，镜像和期望都是 0。接着调用 set(0x35)，模型打算写入 0x35，但还没有总线访问，镜像仍是 0。接下来用 SOFT 这个字符串查询另一种复位。"
+      },
+      {
+        "title": "沿着不存在的键往下读",
+        "text": "第 1343 行的 has_reset(\"SOFT\") 搜索复位表，找不到就返回 0。第 1363 行 get_reset(\"SOFT\") 在相同条件下返回当前期望值 0x35。这个值恰好来自前一次 set，不能据此给规格添一条软复位规则。"
+      },
+      {
+        "title": "真正执行模型复位",
+        "text": "第 1320 行的 reset(\"SOFT\") 在找不到这个键时立即返回。因此此刻镜像仍为 0，期望仍为 0x35。若先配置 set_reset(8'hA5,\"SOFT\") 再复位，两者都会变成 0xA5。单独调用 set_reset 只更新表项。"
+      },
+      {
+        "title": "回到 SPI/GPIO",
+        "text": "在 spi_ral.sv 中找到 gpio_out.build 和 bits.configure。复位值与 has_reset 是不同参数。对照自己的寄存器规格，列出哪些字段由硬复位清零，哪些需要软件初始化。上面的 SOFT 是课堂假设，项目只给出所配置的复位行为。"
+      }
+    ],
+    "pitfall": "has_reset 的第二个参数是 delete。只想查询时保持默认值，传入 1 会删掉已有表项。",
+    "exercise": "在实验台先做复位种类预测题。按 set、查询、reset 的顺序列出镜像、期望、已配置的复位值，再对照日志中每一步的输出。",
+    "quiz": {
+      "q": "某字段仅配置 HARD，期望值为 0x35、镜像为 0。怎样确认 SOFT 有没有配置？",
+      "options": [
+        "看 get_reset(\"SOFT\") 是否为 0",
+        "查询 has_reset(\"SOFT\")",
+        "只读取当前镜像"
+      ],
+      "answer": 1,
+      "why": "先判断键是否存在。get_reset 的回退值可能是合法的非零数据。"
+    },
+    "project": "uvm-spi",
+    "file": "core/src/reg/uvm_reg_field.svh",
+    "line": 1320,
+    "end": 1381,
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_field.svh#L1320-L1381"
+  },
+  {
+    "id": "uvm-ral-hw-reset",
+    "title": "硬件复位序列会拉动复位引脚吗",
+    "subtitle": "从序列入口追到第一次总线检查，定位被跳过的寄存器。",
+    "minutes": 24,
+    "body": [
+      {
+        "title": "沿着三次调用走",
+        "text": "第 94–97 行依次调用 reset_blk、model.reset 和 do_block。第一步留给环境复位 DUT，第二步把模型带回已知状态，第三步才沿映射读回。打开完整源码跳到第 195 行，默认 reset_blk 只有空任务体。项目必须先完成真实复位或在派生序列中实现这个钩子。"
+      },
+      {
+        "title": "先查会跳过谁",
+        "text": "第 109–126 行先过滤整个块或寄存器。再看第 139–147 行，没有硬复位值、原先关闭比较或被标为跳过的字段会暂时关闭比较。若一个寄存器所有字段都被过滤，后面的读回也不会发生。第 165 行恢复保存下来的字段比较策略。"
+      },
+      {
+        "title": "读成功仍要核对数据",
+        "text": "第 155 行按地址映射调用 mirror，指定 UVM_CHECK 和前门访问。检查总线是否成功，还得查模型报告是否有数据错配。记录读取前的期望、实收值和本次启用比较的位，避免读后更新的镜像掩盖首次异常。"
+      },
+      {
+        "title": "抓一条真实时间线",
+        "text": "在 SPI/GPIO 的 gpio_out_RAL_test.sv 里找到时钟复位序列和 gpio_out.mirror。这里有自己的测试流程。把它和库的内置序列对照，分别圈出硬件复位动作、模型初始化和真正产生 SPI 帧的调用。不要把源文件中出现过的方法都算进一次实测。"
+      }
+    ],
+    "pitfall": "从零错误直接推断寄存器全检查过，会漏掉空块、未参与比较的字段和被跳过的寄存器。",
+    "exercise": "为一个复位到 0 的 RW 字段设计反例。先让它存入非零值，然后只复位模型，预测下一次带比较的前门读取会报告什么。用硬件复位后再次读回作对照。",
+    "quiz": {
+      "q": "寄存器的所有字段都配置为 UVM_NO_CHECK。按本页版本的 do_block，下面哪个行为符合源码？",
+      "options": [
+        "对该寄存器强制写零",
+        "忽略设置并比较全部字段",
+        "跳过该寄存器的镜像检查"
+      ],
+      "answer": 2,
+      "why": "第 149 行要求至少有一个字段需要检查，才会遍历映射并调用 mirror。"
+    },
+    "project": "uvm-spi",
+    "file": "core/src/reg/sequences/uvm_reg_hw_reset_seq.svh",
+    "line": 86,
+    "end": 166,
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/sequences/uvm_reg_hw_reset_seq.svh#L86-L166"
+  },
+  {
+    "id": "uvm-report",
+    "title": "怎样识别一次没有真正检查的通过",
+    "subtitle": "把 UVM 汇总、比较计数和项目日志交叉核对",
+    "minutes": 19,
+    "file": "core/src/base/uvm_report_server.svh",
+    "line": 973,
+    "end": 1006,
+    "body": [
+      {
+        "title": "把汇总当作证据之一",
+        "text": "第 983–997 行构造 UVM Report Summary，按严重级别输出消息数量。第 999 行起根据配置追加报告 ID 的统计。计数来自进入报告执行流程的消息，不能告诉你有多少条指令被正确验证。"
+      },
+      {
+        "title": "对照 ALU 的判定流程",
+        "text": "在 ALU 的 scoreboard.svh 中，预测值不一致时增加 fail 计数，report_phase 会用信息级消息打印 Test FAIL。仅按 UVM_ERROR 和 UVM_FATAL 是否为零筛选，就有可能放过这一类功能不一致。还要检查预期总笔数，防止 0/0 被当成成功。"
+      },
+      {
+        "title": "给回归设计清晰的判据",
+        "text": "先确认编译、仿真和测试结束标记都齐全，且没有超时。随后确认测试名、随机种子、关键错误和未经解释的警告。最后按项目约定检查实际有效的比较数、失败数、未完成事务和覆盖目标。若缺少某一项指标，保留这个限制并说明它影响的结论。"
+      }
+    ],
+    "pitfall": "只在整个日志中搜索字符串 PASS。命令回显、上一轮残留或局部阶段成功都可能误导。应在本轮日志中定位精确的汇总行。",
+    "exercise": "对照 ALU 项目的 alu/tb/alu_classes/base_tester.svh 和 scoreboard.svh，先从 repeat 次数推导预期命令数，再检查这一轮项目日志的 Test PASS 分子与分母。列出还需要哪些证据才能排除漏检。",
+    "quiz": {
+      "q": "某轮日志报告 UVM_ERROR 和 UVM_FATAL 均为 0，记分板却打印 Test FAIL，并给出一次不匹配。如何处理？",
+      "options": [
+        "仍然通过，汇总优先",
+        "判定本轮失败，追踪第一笔不匹配",
+        "只需把信息级别调低"
+      ],
+      "answer": 1,
+      "why": "信息级报告也可以携带功能失败结果。回归应同时检查项目自己的记分板判据及 UVM 汇总。"
+    },
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_report_server.svh#L973-L1006",
+    "project": "uvm-alu"
+  }
+]

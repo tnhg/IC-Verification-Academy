@@ -1,0 +1,206 @@
+2026-12-29T16:41:51.173528+00:00
+https://github.com/NDeekshitha25/Sequence-Detector-FSM @ 4eba87a03fdb2d10d22d42835aab565ced476127
+MODE normal
+RTL S4: next_state = i_data ? S4 : S0; [moore_overlap]
+TB teaching revision: one expected vector per compile target
+TARGET moore_overlap
+SHA256 4ac957e5b34b130c33befacffa81c9048ced04eef05527b43e4b3182241f7076 moore_overlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 fd0923ff27689bd61125511642de20332a3b47898b06711762d8b65a61b1fd3f test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv moore_overlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Moore FSM detected with overlapping sequence
+    37.50ns INFO     cocotb                             COMPARE target=moore_overlap expected=000000000000000000000000100000111110 got=000000000000000000000000100000111110
+    37.50ns INFO     cocotb                             matched moore_overlap
+    38.50ns INFO     cocotb.regression                  test_seq_detect passed
+    38.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   PASS          38.50           0.00      10578.08  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      38.50           0.19        205.24  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.003639698028564453" sim_time_ns="38.501" ratio_time="10578.075350714003" />
+  </testsuite>
+</testsuites>
+$ iverilog -g2012 -DDISABLE_WAVES -s probe -Pprobe.MOORE=1 -Pprobe.OVERLAP=1 -o probe.vvp units.sv moore_overlap.sv probe.sv
+EXIT 0
+$ vvp probe.vvp
+MODE moore=1 overlap=1
+BIT position=1 in=1 before=0 expected=0 got=0
+BIT position=2 in=1 before=0 expected=0 got=0
+BIT position=3 in=1 before=0 expected=0 got=0
+BIT position=4 in=1 before=0 expected=1 got=1
+BIT position=5 in=1 before=1 expected=1 got=1
+BIT position=6 in=1 before=1 expected=1 got=1
+BIT position=7 in=1 before=1 expected=1 got=1
+BIT position=8 in=1 before=1 expected=1 got=1
+BIT position=9 in=0 before=1 expected=0 got=0
+RESET PASS output_was_high=1 interrupted_run=3
+SWEEP PASS words=1024 bits=10240 hits=448
+EXIT 0
+TARGET moore_nonoverlap
+SHA256 37980b75f63180a869eafb23a8801ff1219faa7f727c05cabbe0557353769e93 moore_nonoverlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 cbf96b35bbecff2bbeff64c826cb20d905d87d658ef7566bd2f2405908e3d594 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv moore_nonoverlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Moore FSM detected with non-overlapping sequence
+    37.50ns INFO     cocotb                             COMPARE target=moore_nonoverlap expected=000000000000000000000000100000100010 got=000000000000000000000000100000100010
+    37.50ns INFO     cocotb                             matched moore_nonoverlap
+    38.50ns INFO     cocotb.regression                  test_seq_detect passed
+    38.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   PASS          38.50           0.00      10027.00  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      38.50           0.12        330.85  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.003839731216430664" sim_time_ns="38.501" ratio_time="10027.00393070475" />
+  </testsuite>
+</testsuites>
+$ iverilog -g2012 -DDISABLE_WAVES -s probe -Pprobe.MOORE=1 -Pprobe.OVERLAP=0 -o probe.vvp units.sv moore_nonoverlap.sv probe.sv
+EXIT 0
+$ vvp probe.vvp
+MODE moore=1 overlap=0
+BIT position=1 in=1 before=0 expected=0 got=0
+BIT position=2 in=1 before=0 expected=0 got=0
+BIT position=3 in=1 before=0 expected=0 got=0
+BIT position=4 in=1 before=0 expected=1 got=1
+BIT position=5 in=1 before=1 expected=0 got=0
+BIT position=6 in=1 before=0 expected=0 got=0
+BIT position=7 in=1 before=0 expected=0 got=0
+BIT position=8 in=1 before=0 expected=1 got=1
+BIT position=9 in=0 before=1 expected=0 got=0
+RESET PASS output_was_high=1 interrupted_run=3
+SWEEP PASS words=1024 bits=10240 hits=264
+EXIT 0
+TARGET mealy_overlap
+SHA256 5e7ef78572408d4094ab9be00428443bfa8b92d6415b482c75a485e940da7f2f mealy_overlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 95e5cbb76af904963ae8f8eace849f1bfc371ae0ec04d929bb608d609356fdc7 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv mealy_overlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Mealy FSM detected with overlapping sequence
+    37.50ns INFO     cocotb                             COMPARE target=mealy_overlap expected=000000000000000000000001000001111100 got=000000000000000000000001000001111100
+    37.50ns INFO     cocotb                             matched mealy_overlap
+    38.50ns INFO     cocotb.regression                  test_seq_detect passed
+    38.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   PASS          38.50           0.00      10871.48  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      38.50           0.10        399.80  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.0035414695739746094" sim_time_ns="38.501" ratio_time="10871.475582604011" />
+  </testsuite>
+</testsuites>
+$ iverilog -g2012 -DDISABLE_WAVES -s probe -Pprobe.MOORE=0 -Pprobe.OVERLAP=1 -o probe.vvp units.sv mealy_overlap.sv probe.sv
+EXIT 0
+$ vvp probe.vvp
+MODE moore=0 overlap=1
+BIT position=1 in=1 before=0 expected=0 got=0
+BIT position=2 in=1 before=0 expected=0 got=0
+BIT position=3 in=1 before=0 expected=0 got=0
+BIT position=4 in=1 before=1 expected=1 got=1
+BIT position=5 in=1 before=1 expected=1 got=1
+BIT position=6 in=1 before=1 expected=1 got=1
+BIT position=7 in=1 before=1 expected=1 got=1
+BIT position=8 in=1 before=1 expected=1 got=1
+BIT position=9 in=0 before=0 expected=0 got=0
+RESET PASS output_was_high=1 interrupted_run=3
+SWEEP PASS words=1024 bits=10240 hits=448
+EXIT 0
+TARGET mealy_nonoverlap
+SHA256 6fd549a9ba29f02371a7fe8bf8c19fa30d092182d3ea6a0af13ccd4e0d0876c9 mealy_nonoverlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 f8780657ba1a0e2feb77e01acaa317b433597f71b4ba05ebeed68e25f1a2b79f test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv mealy_nonoverlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Mealy FSM detected with non-overlapping sequence
+    37.50ns INFO     cocotb                             COMPARE target=mealy_nonoverlap expected=000000000000000000000001000001000100 got=000000000000000000000001000001000100
+    37.50ns INFO     cocotb                             matched mealy_nonoverlap
+    38.50ns INFO     cocotb.regression                  test_seq_detect passed
+    38.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   PASS          38.50           0.00      11148.42  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      38.50           0.09        414.45  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.003453493118286133" sim_time_ns="38.501" ratio_time="11148.42238895409" />
+  </testsuite>
+</testsuites>
+$ iverilog -g2012 -DDISABLE_WAVES -s probe -Pprobe.MOORE=0 -Pprobe.OVERLAP=0 -o probe.vvp units.sv mealy_nonoverlap.sv probe.sv
+EXIT 0
+$ vvp probe.vvp
+MODE moore=0 overlap=0
+BIT position=1 in=1 before=0 expected=0 got=0
+BIT position=2 in=1 before=0 expected=0 got=0
+BIT position=3 in=1 before=0 expected=0 got=0
+BIT position=4 in=1 before=1 expected=1 got=1
+BIT position=5 in=1 before=0 expected=0 got=0
+BIT position=6 in=1 before=0 expected=0 got=0
+BIT position=7 in=1 before=0 expected=0 got=0
+BIT position=8 in=1 before=1 expected=1 got=1
+BIT position=9 in=0 before=0 expected=0 got=0
+RESET PASS output_was_high=1 interrupted_run=3
+SWEEP PASS words=1024 bits=10240 hits=264
+EXIT 0
+PASS seqdet | 4 corrected cocotb tests + 4 port sweeps = 8 tests | 0 failed

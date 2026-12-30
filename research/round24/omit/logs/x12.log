@@ -1,0 +1,17 @@
+SOURCE field.sv 0b634529d9ceae263f8ad6b819477811e008fde56848b667fa86e633ccc3dab2
+$ xvlog -sv -L uvm field.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "field.sv" into library work
+INFO: [VRFC 10-311] analyzing module gap
+EXIT 0
+$ xvlog -sv -L uvm -d OMIT field.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "field.sv" into library work
+INFO: [VRFC 10-311] analyzing module gap
+ERROR: [VRFC 10-8522] the number of actual arguments '1' differs from the number of formal arguments '2' for macro 'uvm_field_int' [field.sv:9]
+ERROR: [VRFC 10-4982] syntax error near ')' [field.sv:9]
+ERROR: [VRFC 10-9320] previous syntax error may be caused by expansion of macro 'uvm_field_int' [<uvm>/uvm_macros.svh:619]
+ERROR: [VRFC 10-9320] previous syntax error may be caused by expansion of macro 'm_uvm_record_int' [<uvm>/uvm_macros.svh:2214]
+ERROR: [VRFC 10-9320] previous syntax error may be caused by expansion of macro 'm_uvm_print_int' [<uvm>/uvm_macros.svh:2203]
+ERROR: [VRFC 10-8549] SystemVerilog keyword 'else' used in incorrect context [field.sv:9]
+ERROR: [VRFC 10-554] default case should appear only once [field.sv:9]
+ERROR: [VRFC 10-8530] module 'gap' is ignored due to previous errors [field.sv:2]
+EXIT 1

@@ -1,0 +1,160 @@
+[
+  {
+    "id": "credit",
+    "title": "信用流控桥 · 满队列能再收一拍吗",
+    "subtitle": "跟随一笔带包尾的数据，核对接收、排队、发送、归还额度和复位清空。",
+    "level": "挑战",
+    "minutes": 90,
+    "tags": [
+      "SystemVerilog",
+      "UVM",
+      "记分板",
+      "流控",
+      "功能覆盖",
+      "SVA"
+    ],
+    "repo": "https://github.com/meetbhadra701-cloud/creditbridge-dv",
+    "commit": "c619dc283a9b6e49dae6d36e19552d06afe3a28b",
+    "license": "Apache-2.0",
+    "tool": "Verilator 5.052 · UVM 2020.3.2 · Z3 4.13.3",
+    "command": "python labs/credit/run.py credit",
+    "passed": 14,
+    "log": "logs/credit.log",
+    "summary": "常规命令按上游 12 个定向场景和深度 1、3 各一项计 14 项，另核对 4 组参数的 180,328 拍。完整命令 --full 实跑 UVM 冒烟、11 个随机种子及定向场景，合并功能覆盖 52/52，行覆盖 28.7%。定向与 UVM 分别检出 5/5 个故障。上游 UVM 每次编译有 306 条已复核位宽提示，仿真正例均无 UVM 警告或错误。压力种子 404 本机收发各 37 笔，作者记录各 36 笔。教学用信用链路没有输出 ready。",
+    "files": [
+      {
+        "path": "vendor/credit/docs/SPEC.md",
+        "note": "原版接口契约，先读同拍信用归还和复位规则。"
+      },
+      {
+        "path": "vendor/credit/rtl/credit_bridge.sv",
+        "note": "看满队列同时入队出队，以及读指针回绕。"
+      },
+      {
+        "path": "vendor/credit/assertions/creditbridge_assertions.sv",
+        "note": "定向测试的三项信用安全条件。"
+      },
+      {
+        "path": "vendor/credit/assertions/creditbridge_sva.sv",
+        "note": "UVM 顶层实例化的并发断言。"
+      },
+      {
+        "path": "vendor/credit/tb/directed/tb_credit_bridge.sv",
+        "note": "独立于 UVM 的原版定向场景与队列自检。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/scoreboard/cb_scoreboard.sv",
+        "note": "在一个上升沿进程中按序比较，并在复位时清空待比队列。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/agents/cb_axis_agent.sv",
+        "note": "输入驱动等待 tready，监视器只发布成交项。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/agents/cb_credit_agent.sv",
+        "note": "接收端根据已发出的数据归还额度。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/sequences/cb_sequences.sv",
+        "note": "随机包、短序列和固定数据序列。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/tests/cb_env_and_tests.sv",
+        "note": "环境连接、复位、归还及定向覆盖测试。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/coverage/cb_coverage.sv",
+        "note": "在引脚采样包长度、信用、占用量和交叉桶。"
+      },
+      {
+        "path": "vendor/credit/tb/uvm/creditbridge_uvm_top.sv",
+        "note": "配置虚接口与第二段同步复位。"
+      },
+      {
+        "path": "vendor/credit/Makefile",
+        "note": "上游构建、回归、覆盖和变异入口。"
+      },
+      {
+        "path": "vendor/credit/scripts/run_uvm_mutation_tests.sh",
+        "note": "分别看编译状态、运行状态、检测签名和控制样本。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "独立逐拍检查，区分沿上成交和沿后端口。"
+      },
+      {
+        "path": "oracle.py",
+        "note": "以外部队列和已消费额度产生期望值。"
+      },
+      {
+        "path": "logs/credit.fault.log",
+        "note": "平台故障，只在队列已满且同拍进出时冻结读指针。"
+      },
+      {
+        "path": "logs/credit.full.log",
+        "note": "完整上游命令、种子、覆盖进度和两组变异结果。"
+      },
+      {
+        "path": "logs/uvm-reset.log",
+        "note": "UVM 实测种子 710，11 次接收、10 次发送，复位丢弃一项。"
+      },
+      {
+        "path": "logs/uvm-stall.log",
+        "note": "UVM 定向停顿测试的逐笔调试输出。"
+      },
+      {
+        "path": "logs/uvm-order.log",
+        "note": "上游顺序故障，进程退出 0 仍报告 SB_MISMATCH。"
+      },
+      {
+        "path": "logs/uvm-infra.log",
+        "note": "故意指定不存在的 UVM 测试名，验证基础设施失败分类。"
+      },
+      {
+        "path": "logs/coverage.csv",
+        "note": "19 份纳入合并的实测数据库，逐列列出 52 个覆盖桶。"
+      },
+      {
+        "path": "review.py",
+        "note": "核对 UVM 报告、控制样本、覆盖合并和真实激励差异。"
+      },
+      {
+        "path": "README.md",
+        "note": "获取便携依赖、两条运行路径、告警审查及边界。"
+      },
+      {
+        "path": "vendor/credit/LICENSE",
+        "note": "原版 Apache-2.0 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先把输入与发送分开",
+        "text": "第 1 拍收到 A1，只占用队列位置。第 2 拍才发送 A1，同时接收 A2。分别记录未发送的队列和可用额度。"
+      },
+      {
+        "title": "等额度归还",
+        "text": "深度 3、额度 2，第 6 和 7 拍 C2 都在等待。第 7 拍沿前可用额度为 0。即使 ret=1，发送也得等到第 8 拍。"
+      },
+      {
+        "title": "检查满队列的先后顺序",
+        "text": "第 8 拍先从旧队首发出 B1，再把 C2 放入腾出的位置。沿后应当轮到 B2。对照故障记录，看为什么停住读指针会让 C2 插到前面。"
+      },
+      {
+        "title": "追踪一次复位清空",
+        "text": "切换到独立 UVM 实测记录。找出 t=45 时尚未发出的数据，在 t=55 复位后重新开始记账。用 11 次接收、10 次发出和 1 次丢弃核对最终待比数量。"
+      }
+    ],
+    "challenge": "只检查输入和输出总数，会漏掉哪种错误？打开 uvm-order.log，比较首个 SB_MISMATCH 与最后的 SB_ACTIVITY，再看完整报告中这次运行的退出码。",
+    "quiz": {
+      "q": "满队列 B1、B2、C1 在同一拍发出 B1 并接收 C2。沿后哪项应排在队首？",
+      "options": [
+        "B2，仍按旧队列顺序",
+        "C2，新写入的数据优先",
+        "B1，满队列不能更新读指针"
+      ],
+      "answer": 0,
+      "why": "该拍输出消耗原队首，腾出的空间允许输入。队列深度没有变化，但读写位置都要前进。"
+    }
+  }
+]

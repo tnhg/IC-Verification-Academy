@@ -1,0 +1,57 @@
+SHA256 a1e7e0849a7bcd3d7fded75d32917bec5f5675f97f2510afac8696a8c042a07d src/frame-tail.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/exercises/.build/frame-tail-lyfgorqh/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+SHIFT sample=1 bit=0 window=000
+SHIFT sample=2 bit=1 window=001
+SHIFT sample=3 bit=0 window=002
+SHIFT sample=4 bit=1 window=005
+SHIFT sample=5 bit=1 window=00b
+SHIFT sample=6 bit=0 window=016
+SHIFT sample=7 bit=1 window=02d
+SHIFT sample=8 bit=0 window=05a
+SHIFT sample=9 bit=0 window=0b4
+SHIFT sample=10 bit=1 window=169
+SHIFT sample=11 bit=1 window=2d3
+SHIFT sample=12 bit=0 window=5a6
+SHIFT sample=13 bit=0 window=b4c
+SHIFT sample=14 bit=0 window=698
+SHIFT sample=15 bit=0 window=d30
+SHIFT sample=16 bit=0 window=a60
+RESULT bits=12 storage=16 first=5a6 last=a60
+$finish called at time : 0 fs : File "D:/codex_project/20261229-IC/labs/exercises/.build/frame-tail-lyfgorqh/exercise.sv" Line 20
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:26:29 2026...
+

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "broadcast-alias",
+    "title": "读者先到了，队列里还能留住原字节吗",
+    "lesson": "uvm-analysis-alias",
+    "file": "fanout.sv",
+    "log": "logs/normal.log",
+    "faultLog": "logs/fault.log",
+    "question": "看注错组 read_name=1、read_wire=0 的第 1 笔。5 ns 先进入 read，它收到 A5，把原句柄、只给这个句柄套一层的信封、入口时复制好的独立快照分别入队。随后 edit 对原对象的数据按位取反。6 ns 依次取出 raw、child、snap，读到什么？",
+    "options": [
+      "A5、A5、A5",
+      "5A、5A、A5",
+      "5A、A5、A5"
+    ],
+    "answer": 1,
+    "why": "注错日志第 209–218 行中，read 在 5 ns 先读到 A5。编辑者随后把共享对象改为 5A。raw 和信封里的 child 都指向同一对象，只有 snap 早已复制出 A5。换成 edit 先执行，读者即使在入口复制也只能保存改过的 5A。每条日志包含四种连接配置，正常组均检测到 0 次改写，故障组每次运行均查出 2 次。",
+    "result": "RESULT sent=2 edit=2 read=2 changed=0 first=0 end_ns=11",
+    "faultResult": "RESULT sent=2 edit=2 read=2 changed=2 first=1 end_ns=11"
+  }
+]

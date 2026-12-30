@@ -1,0 +1,155 @@
+[
+  {
+    "query": "cocotb divider license:mit size:<3000",
+    "rows": [
+      {
+        "repo": "NDeekshitha25/Sequential-Restoring-Divider",
+        "size": 7
+      }
+    ]
+  },
+  {
+    "query": "\"multiplier\" \"cocotb\" license:mit language:Verilog size:<1500",
+    "rows": []
+  },
+  {
+    "query": "\"floating point\" \"cocotb\" license:mit language:SystemVerilog size:<2500",
+    "rows": []
+  },
+  {
+    "query": "divider language:Verilog license:mit stars:>=1 size:<1000",
+    "rows": [
+      {
+        "repo": "D3r3k23/clk_divider",
+        "size": 74
+      },
+      {
+        "repo": "nethakah/custdiv-tile-fts",
+        "size": 929
+      },
+      {
+        "repo": "skerr92/DungV",
+        "size": 496
+      },
+      {
+        "repo": "IObundle/iob-div",
+        "size": 115
+      },
+      {
+        "repo": "dianluniuniu/clock-management-unit",
+        "size": 26
+      },
+      {
+        "repo": "Quanoom/FrequencyDivider",
+        "size": 9
+      },
+      {
+        "repo": "ApratimPhadke/FREQUENCY_DIVIDER",
+        "size": 628
+      },
+      {
+        "repo": "bigsmart250/fpga-modules",
+        "size": 26
+      },
+      {
+        "repo": "gabriellopez23/ClockDivider",
+        "size": 1
+      },
+      {
+        "repo": "solufast/fixed_point_divider",
+        "size": 57
+      },
+      {
+        "repo": "eacrawford02/int-clk-div",
+        "size": 384
+      },
+      {
+        "repo": "sanjeev2426/apb-spi-master",
+        "size": 9
+      }
+    ]
+  },
+  {
+    "query": "square root language:Verilog license:mit size:<1500",
+    "rows": [
+      {
+        "repo": "Zubrum/sqrt-verilog",
+        "size": 112
+      },
+      {
+        "repo": "Boris-Anyu/fpga-asm-square-root",
+        "size": 6
+      },
+      {
+        "repo": "Xzander014/Fixed-Point-_Square-_Root_Module_Verilog",
+        "size": 5
+      },
+      {
+        "repo": "ufukkaraca/verilogCalculator",
+        "size": 31
+      },
+      {
+        "repo": "JasonHsiao8/Cordic-hardware-algorithm-implementation-and-application",
+        "size": 291
+      },
+      {
+        "repo": "likaigelikaige/sqrt-verilog",
+        "size": 112
+      },
+      {
+        "repo": "iamandi/sqrt-verilog",
+        "size": 112
+      },
+      {
+        "repo": "VaddeBhargav189/CARDIC-HYPERBOLIC",
+        "size": 312
+      },
+      {
+        "repo": "mfkiwl/Cordic-hardware-algorithm-implementation-and-application",
+        "size": 81
+      }
+    ]
+  },
+  {
+    "query": "floating-point language:Verilog license:mit size:<500 stars:>3",
+    "rows": [
+      {
+        "repo": "dawsonjon/fpu",
+        "size": 102
+      },
+      {
+        "repo": "shahsaumya00/Floating-Point-Adder",
+        "size": 31
+      },
+      {
+        "repo": "paxbun/float-matmul",
+        "size": 38
+      },
+      {
+        "repo": "debtanu09/fmultiplier",
+        "size": 6
+      },
+      {
+        "repo": "apanteleev/fp32pipe",
+        "size": 397
+      }
+    ]
+  },
+  {
+    "query": "multiplier language:SystemVerilog license:mit stars:>3 size:<500",
+    "rows": [
+      {
+        "repo": "tms4517/2D-Systolic-Array-Multiplier",
+        "size": 273
+      },
+      {
+        "repo": "AleksandarKostovic/Matrix-MAC-Unit",
+        "size": 155
+      },
+      {
+        "repo": "efedemi/riscv-npu-soc",
+        "size": 12
+      }
+    ]
+  }
+]

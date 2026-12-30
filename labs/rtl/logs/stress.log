@@ -1,0 +1,1152 @@
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 1
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 2
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 3
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 4
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 5
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 6
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 7
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 8
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 9
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 10
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 11
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 12
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 13
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 14
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 15
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 16
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 17
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 18
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 19
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 20
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 21
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 22
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 23
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 24
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:11 22 33 44
+[slave1] Write word a:0x00010004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:11 22 33 44
+[master] Read data a:0x00010004 d:11 22 33 44
+VVP clean exit 0
+test_wb_mux_2.lxt: 1576 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 25
+Scratch test: distinct RAM0=11223344 RAM1=a55ac33c; check both RAMs after each write
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 26
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 27
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 28
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 29
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 30
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 31
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 32
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 33
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 34
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 35
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 36
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 37
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 38
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 39
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 40
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 41
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 42
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 43
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 44
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 45
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 46
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 47
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 48
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 49
+
+$ python3 -B myhdl_entry.py test_wb_mux_2
+LXT2 info: dumpfile test_wb_mux_2.lxt opened for output.
+test 1: write to slave 0
+[master] Write data a:0x00000004 d:11 22 33 44
+[slave0] Write word a:0x00000004 sel:0x0f d:11 22 33 44
+00 00 00 00 11 22 33 44 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 2: read from slave 0
+[slave0] Read word a:0x00000004 d:11 22 33 44
+[master] Read data a:0x00000004 d:11 22 33 44
+test 3: write to slave 1
+[master] Write data a:0x00010004 d:a5 5a c3 3c
+[slave1] Write word a:0x00010004 sel:0x0f d:a5 5a c3 3c
+00 00 00 00 a5 5a c3 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+test 4: read from slave 1
+[slave1] Read word a:0x00010004 d:a5 5a c3 3c
+[master] Read data a:0x00010004 d:a5 5a c3 3c
+VVP clean exit 0
+test_wb_mux_2.lxt: 1600 bytes
+test_wb_mux_2.vvp: 13959 bytes
+PASS iteration 50
+PASS Wishbone MUX 50/50 | 25 original + 25 strengthened | clean VVP and non-empty traces

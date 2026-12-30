@@ -1,0 +1,162 @@
+[
+  {
+    "id": "banks",
+    "title": "多分区存储 · 四路请求谁能获准",
+    "subtitle": "跟踪同拍竞争和背压，比较 pyuvm 记分板与 SV 断言的报错时刻。",
+    "level": "挑战",
+    "tags": [
+      "pyuvm",
+      "轮询仲裁",
+      "背压",
+      "功能覆盖"
+    ],
+    "minutes": 80,
+    "repo": "https://github.com/OmPrajapati2110/sram-arbiter-uvm",
+    "commit": "e5c56d438ece163236cf3108da25618bf9890b82",
+    "license": "MIT",
+    "tool": "Verilator 5.052 · cocotb 2.1.0 · pyuvm 5.0.0",
+    "command": "python labs/banks/run.py banks",
+    "log": "logs/banks.log",
+    "passed": 15,
+    "summary": "原版冒烟测试 15/15。另跑 9 种配置、1,520 项全量矩阵，各配置自定义功能箱均命中。9 种变异均检出。代码覆盖仍有一条饱和分支未走到。形式证明限轮询仲裁器。独立探针对 4×4 线性实例检查 5,266 拍，保留 13 拍短回放。保留原版 Combine 弃用提示，未验证四态传播。",
+    "files": [
+      {
+        "path": "vendor/banks/docs/spec.md",
+        "note": "英文原规格，接口规则 1–9。地址按 32 位字计，未写地址的返回值未定义。"
+      },
+      {
+        "path": "vendor/banks/rtl/scratchpad_top.sv",
+        "note": "第 66–76 行筛选请求资格，第 87 行按分区汇总。第 174 行是代码覆盖中尚未走到的饱和分支。"
+      },
+      {
+        "path": "vendor/banks/rtl/rr_arbiter.sv",
+        "note": "第 29–49 行找出每个分区的赢家。第 62–101 行列出形式假设、断言和可达性目标。"
+      },
+      {
+        "path": "vendor/banks/rtl/resp_slot.sv",
+        "note": "第 36–61 行，旧响应被挡住时保存数据，后续访问同一分区也不能破坏它。"
+      },
+      {
+        "path": "vendor/banks/rtl/bank_mapper.sv",
+        "note": "将字地址分成分区号和行号。短回放采用 4 个分区的线性模式。"
+      },
+      {
+        "path": "vendor/banks/tb/test_scratchpad.py",
+        "note": "T2、T3、T4 分别演练并行、冲突、背压。T6 中途复位，T12 测量工作负载，T13 定向补点。"
+      },
+      {
+        "path": "vendor/banks/tb/env/env.py",
+        "note": "建立每路代理和全局监视器。在 connect_phase 中把同一个样本送到检查和覆盖两个分支。"
+      },
+      {
+        "path": "vendor/banks/tb/env/sequences.py",
+        "note": "第 52–91 行，T12 同拍发起一批请求。hot_bank 根据每个映射模式各自的分区 0 地址集合抽样。"
+      },
+      {
+        "path": "vendor/banks/tb/env/agent.py",
+        "note": "客户端请求与响应接收分开驱动，注意 ReadOnly 到下一个 RisingEdge 的等待。"
+      },
+      {
+        "path": "vendor/banks/tb/env/monitor.py",
+        "note": "一次采齐所有端口，发送 CycleSample。"
+      },
+      {
+        "path": "vendor/banks/tb/env/ref_model.py",
+        "note": "轮询参考模型按顺序寻找候选人，内存模型只记已写过的地址。"
+      },
+      {
+        "path": "vendor/banks/tb/env/scoreboard.py",
+        "note": "第 76–100 行先处理旧响应。第 103–120 行预测本拍获准者，最后检查队列是否排空。"
+      },
+      {
+        "path": "vendor/banks/sva/scratchpad_sva.sv",
+        "note": "第 74–75 行的 AST_ONE_OUTSTANDING 检查旧响应被挡时不能接收新请求。"
+      },
+      {
+        "path": "oracle.py",
+        "note": "平台独立向量生成器。使用每个分区的下次搜索起点和每个客户端的一格待交付响应。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台独立引脚检查。上升沿前比较许可和旧响应，沿后核对累计计数。"
+      },
+      {
+        "path": "logs/banks.fault.log",
+        "note": "第 5 拍首错，客户端 C0 的 A0 还未交付。探针在执行上升沿前停止。"
+      },
+      {
+        "path": "logs/T4.fault.log",
+        "note": "原工程的 T4 负控针对另一组输入。60 ns 记分板发现 C2 非法获准，70 ns 触发断言。"
+      },
+      {
+        "path": "logs/T3.log",
+        "note": "原工程 T3 本地实测，检查 4 次写和 4 次读。"
+      },
+      {
+        "path": "logs/smoke.md",
+        "note": "15 项冒烟结果，2×2 XOR 的两个功能箱尚未命中。"
+      },
+      {
+        "path": "logs/full.md",
+        "note": "完整矩阵回归。9 个配置逐一合并功能覆盖。"
+      },
+      {
+        "path": "logs/mutation.md",
+        "note": "每种变异分别执行 6 项测试，9 种故障均被检出。"
+      },
+      {
+        "path": "logs/coverage.md",
+        "note": "23 次插桩仿真。行、分支、翻转与用户定义覆盖分别统计。"
+      },
+      {
+        "path": "logs/cover.log",
+        "note": "四份 N=4 仲裁可达性见证，分别覆盖各路在全请求条件下获准。"
+      },
+      {
+        "path": "logs/study.md",
+        "note": "32 个客户端的 16 种访问模式，实测线性映射与 XOR 的冲突周期。"
+      },
+      {
+        "path": "logs/banks.full.log",
+        "note": "额外全量入口的本地实测。与平台通过数分开统计。"
+      },
+      {
+        "path": "README.md",
+        "note": "安装、原始工程与平台新增内容、运行边界及版本差异。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "从并行写到同区竞争",
+        "text": "先看第 1 拍的四次写。第 2 拍 C0、C1、C2 都请求分区 0。按该区上一个赢家的下一位开始找，再加上分区 3 的结果。"
+      },
+      {
+        "title": "先预测再对照",
+        "text": "打开预测练习，选择第 2 到 4 拍每次应获准的客户端。scoreboard.py 以同一拍的所有请求为输入预测赢家。"
+      },
+      {
+        "title": "追踪没有交付的 A0",
+        "text": "第 5–7 拍看 C0 的返回数据和请求地址。第 8 拍记录同时发生的两次握手。第 9 拍再查读数。"
+      },
+      {
+        "title": "比较两份故障记录",
+        "text": "独立探针第 5 拍在 C0 停止。T4 另一次仿真中 C2 出错。打开 T4.fault.log，比较 60 ns 的记分板与 70 ns 的断言。"
+      },
+      {
+        "title": "核对复位与覆盖边界",
+        "text": "从第 9 拍的写入到第 12 拍的读回，看复位清除了什么。再读 smoke.md 和 full.md，看看哪些箱只在完整矩阵里命中。"
+      }
+    ],
+    "challenge": "切到第 7 拍，写出 C0 和 C1 此刻各自看到的数据。再把接收意愿的最低位改成 1 作纸面推演。C0 能取走哪个值，当前请求何时才有新响应？",
+    "quiz": {
+      "q": "C0 的旧响应有效，C0 暂时不接收它。现在 C0 请求一个无人竞争的分区，仲裁器该怎样做？",
+      "options": [
+        "直接发给 C0",
+        "拒绝 C0，其他合格客户端仍可参选",
+        "冻结所有分区直到 C0 接收"
+      ],
+      "answer": 1,
+      "why": "每个客户端只有一份未交付响应的空间。旧槽满且不交付时，C0 不能进入仲裁，其他客户端继续独立判断。"
+    }
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "project": "uvm-async",
+  "nodes": [
+    {
+      "id": "test",
+      "title": "fifo_base_test",
+      "role": "测试入口",
+      "detail": "fifo_random_test 继承这段 run_phase。测试先用 objection 保持运行阶段，启动后台读序列 rs，再等待写序列 ws 结束。随后轮询记分板的 pending()，超时报错，再等 200 ns 才撤销 objection。",
+      "path": "async/tb/uvm/fifo_tests.svh",
+      "line": 32,
+      "end": 64,
+      "lesson": "uvm-objection"
+    },
+    {
+      "id": "env",
+      "title": "fifo_env",
+      "role": "环境与连线",
+      "detail": "build_phase 创建写代理 wagt、读代理 ragt 和记分板 sb。connect_phase 将两个监视器的分析端口 ap 分别接到 wr_imp、rd_imp。运行时数据由监视器直接交给记分板，环境只负责事先接好线。",
+      "path": "async/tb/uvm/fifo_env.svh",
+      "line": 4,
+      "end": 26,
+      "lesson": "uvm-phase"
+    },
+    {
+      "id": "sequence",
+      "title": "wr_seq",
+      "role": "写序列",
+      "detail": "一次 wr_item 表示一次写尝试。循环内先创建请求，用 start_item 等待授权，再随机产生 data 和允许范围内的 delay。finish_item 提交这笔请求并等待驱动器完成握手。",
+      "path": "async/tb/uvm/fifo_seqs.svh",
+      "line": 4,
+      "end": 24,
+      "lesson": "uvm-item"
+    },
+    {
+      "id": "sequencer",
+      "title": "wr_sequencer",
+      "role": "写序列器",
+      "detail": "文件第 5 行将 uvm_sequencer #(wr_item) 取名为 wr_sequencer。写代理创建实例 sqr，并把驱动器的 seq_item_port 接到 sqr.seq_item_export。图中箭头表示请求传递方向，取请求的调用由驱动器发起。",
+      "path": "async/tb/uvm/fifo_wr_agent.svh",
+      "line": 117,
+      "end": 138,
+      "lesson": "uvm-tlm"
+    },
+    {
+      "id": "driver",
+      "title": "wr_driver",
+      "role": "写驱动器",
+      "detail": "try_next_item 若返回空句柄，驱动器在写时钟块上拉低 winc。取到请求后，先等待指定的空闲拍，再安排 winc 和 wdata 的驱动并调用 item_done()。它故意不查看 wfull，让测试覆盖满时写入。",
+      "path": "async/tb/uvm/fifo_wr_agent.svh",
+      "line": 24,
+      "end": 46,
+      "lesson": "uvm-item-done"
+    },
+    {
+      "id": "dut",
+      "title": "async_fifo",
+      "role": "被测电路",
+      "detail": "写时钟上升沿满足 winc && !wfull 才写入存储器。写指针以格雷码经过两级同步送往读时钟域，读侧据此更新空标志。非空时 rdata 已显示队首，rinc && !rempty 才推进读指针。",
+      "path": "async/rtl/async_fifo.sv",
+      "line": 69,
+      "end": 108,
+      "lesson": "uvm-driver"
+    },
+    {
+      "id": "wrmon",
+      "title": "wr_monitor",
+      "role": "写监视器",
+      "detail": "wmon_cb 同时采样驱动器送出的 winc、wdata 和电路返回的 wfull。只有接受写入时才新建 wr_item，把采样的数据交给 ap.write。满时写只增加 n_dropped，不向记分板发送期望值。",
+      "path": "async/tb/uvm/fifo_wr_agent.svh",
+      "line": 86,
+      "end": 106,
+      "lesson": "uvm-analysis"
+    },
+    {
+      "id": "rdmon",
+      "title": "rd_monitor",
+      "role": "读监视器",
+      "detail": "rmon_cb 采样读时钟沿前的 rinc、rempty 和 rdata。在有效读发生时，新建 rd_item，将弹出前的队首值交给 ap.write。空时读只增加 n_ignored。若等读指针更新后再取数据，就可能错拿下一笔。",
+      "path": "async/tb/uvm/fifo_rd_agent.svh",
+      "line": 76,
+      "end": 95,
+      "lesson": "uvm-clone"
+    },
+    {
+      "id": "scoreboard",
+      "title": "fifo_scoreboard",
+      "role": "记分板",
+      "detail": "write_wr 将接收的写数据压入参考队列 exp_q。write_rd 先检查队列是否为空，再取出最早的期望值和实测值逐位比较。check_phase 还会对队列残留或零匹配报错，避免没有检查数据也显示通过。",
+      "path": "async/tb/uvm/fifo_scoreboard.svh",
+      "line": 24,
+      "end": 54,
+      "lesson": "uvm-comparator"
+    },
+    {
+      "id": "reader",
+      "title": "rd_driver",
+      "role": "后台读激励",
+      "detail": "图中将读序列、读序列器和读驱动器合在一起。rd_seq 在 fifo_seqs.svh 第 37–45 行持续产生读请求，rd_driver 从 env.ragt.sqr 取出请求，等待若干空闲拍后拉高 rinc。它不等待 rempty 解除，读回值由独立的读监视器采集。",
+      "path": "async/tb/uvm/fifo_rd_agent.svh",
+      "line": 24,
+      "end": 44,
+      "lesson": "uvm-try-next"
+    }
+  ],
+  "edges": [
+    {
+      "from": "test",
+      "to": "sequence",
+      "label": "ws.start"
+    },
+    {
+      "from": "test",
+      "to": "reader",
+      "label": "rs.start"
+    },
+    {
+      "from": "sequence",
+      "to": "sequencer",
+      "label": "wr_item"
+    },
+    {
+      "from": "sequencer",
+      "to": "driver",
+      "label": "req"
+    },
+    {
+      "from": "driver",
+      "to": "dut",
+      "label": "winc, wdata"
+    },
+    {
+      "from": "driver",
+      "to": "wrmon",
+      "label": "winc, wdata"
+    },
+    {
+      "from": "dut",
+      "to": "wrmon",
+      "label": "wfull"
+    },
+    {
+      "from": "reader",
+      "to": "dut",
+      "label": "rinc"
+    },
+    {
+      "from": "reader",
+      "to": "rdmon",
+      "label": "rinc"
+    },
+    {
+      "from": "dut",
+      "to": "rdmon",
+      "label": "rempty, rdata"
+    },
+    {
+      "from": "wrmon",
+      "to": "scoreboard",
+      "label": "wr_imp"
+    },
+    {
+      "from": "rdmon",
+      "to": "scoreboard",
+      "label": "rd_imp"
+    }
+  ],
+  "trace": [
+    {
+      "node": "env",
+      "text": "先看连线。写监视器提供期望值，读监视器提供实际值。两条通路在 run_phase 开始前就接到了同一个记分板。"
+    },
+    {
+      "node": "test",
+      "text": "以 fifo_random_test 为例。测试安排后台读和前台写并行运行。下面追踪复位后第一笔被接受的写入，用 D 代表这笔数据。"
+    },
+    {
+      "node": "sequence",
+      "text": "ws 创建 wr_item，等到授权后随机得到数据 D 和延迟拍数。调用 finish_item，把请求交给写序列器。"
+    },
+    {
+      "node": "sequencer",
+      "text": "env.wagt.sqr 接收请求。写驱动器通过已连接的端口取到这个 wr_item。此时还没有发生硬件写入。"
+    },
+    {
+      "node": "driver",
+      "text": "驱动器按 delay 留出空闲拍，再安排 winc 为 1、wdata 为 D，并调用 item_done()。序列可以继续发下一笔，D 是否写入还要看接口。"
+    },
+    {
+      "node": "dut",
+      "text": "在采到 winc 为 1 且 wfull 为 0 的写时钟沿，电路把 D 写进当前地址，写指针前进一格。"
+    },
+    {
+      "node": "wrmon",
+      "text": "同一个写时钟沿，监视器也看到有效写。它把采样得到的 D 装入一个新事务，通过 ap.write 发送。"
+    },
+    {
+      "node": "scoreboard",
+      "text": "wr_imp 触发 write_wr。参考队列原来为空，push_back(D) 后，下一笔有效读应当返回 D。"
+    },
+    {
+      "node": "reader",
+      "text": "后台读序列一直在独立运行。写指针同步到读时钟域需要时间，读侧可能仍显示空。这期间即使发出 rinc，也不会取走 D。"
+    },
+    {
+      "node": "rdmon",
+      "text": "等到读时钟沿采到 rinc 为 1 且 rempty 为 0，监视器把该沿前的 rdata 送到 rd_imp。现在才有可比较的实测值。"
+    },
+    {
+      "node": "scoreboard",
+      "text": "write_rd 用 pop_front() 取出 D，与这次 rdata 比较。相同就增加 n_match，不同则报告 MISMATCH 并打印期望值和实测值。"
+    },
+    {
+      "node": "test",
+      "text": "写序列结束后，测试等待参考队列排空。对照本次 fifo_random_test 日志，500 次写尝试中 203 次遇满，297 次被接受，读回匹配 297 次，失配 0 次。"
+    }
+  ]
+}

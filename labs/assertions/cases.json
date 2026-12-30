@@ -1,0 +1,203 @@
+[
+  {
+    "id": "same-cycle",
+    "title": "同一拍就要应答",
+    "summary": "接口约定 req 为 1 的每个上升沿都要看到 ack 为 1。先圈出 req 为 1 的拍，再判断有没有违例。",
+    "property": "@(posedge clk) req |-> ack",
+    "signals": [
+      "req",
+      "ack"
+    ],
+    "rows": [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [0, 0],
+      [0, 0]
+    ],
+    "failCycle": 4,
+    "explanation": "第 4 拍 req=1、ack=0，检查当场失败。第 5 拍 ack 才拉高，已经来不及。第 3 拍 req=0、ack=1 不违反这条单向约束，它没有禁止无请求的应答。",
+    "tip": "这里的前件只有 req 一个采样点。|-> 让后件从前件结束的这一拍开始。",
+    "label": "ap_same",
+    "triggerCycles": [
+      2,
+      4,
+      6
+    ],
+    "checkCycles": [
+      2,
+      4,
+      6
+    ],
+    "abortedCycles": [],
+    "repair": "保持请求不变，仅把第 4 拍 ack 改为 1。",
+    "goodRows": [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 1],
+      [0, 1],
+      [1, 1],
+      [0, 0],
+      [0, 0]
+    ],
+    "source": "labs/assertions/src/same-cycle.sv",
+    "log": "labs/assertions/logs/same-cycle.log",
+    "faultLog": "labs/assertions/logs/same-cycle.fault.log"
+  },
+  {
+    "id": "next-cycle",
+    "title": "下一拍检查应答",
+    "summary": "沿用上一题的故障波形，改成每次 req 为 1 后，下一拍都要看到 ack 为 1。前一题的首错拍还成立吗？",
+    "property": "@(posedge clk) req |=> ack",
+    "signals": [
+      "req",
+      "ack"
+    ],
+    "rows": [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [0, 0],
+      [0, 0]
+    ],
+    "failCycle": 7,
+    "explanation": "第 4 拍虽然 ack=0，第 5 拍 ack=1，满足这一次检查。第 6 拍 req=1，已为 1 的 ack 仍须在第 7 拍保持为 1。第 7 拍 ack=0，首次失败。断言只约束下一拍的电平，不要求出现新的上升沿。",
+    "tip": "给每个 req=1 的格子画一条箭头，落到下一行的 ack。即使下一行 req=0，也要检查上一次请求。",
+    "label": "ap_next",
+    "triggerCycles": [
+      2,
+      4,
+      6
+    ],
+    "checkCycles": [
+      3,
+      5,
+      7
+    ],
+    "abortedCycles": [],
+    "repair": "只把第 7 拍 ack 改为 1。第 4 拍仍然可以是 0。",
+    "goodRows": [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [0, 1],
+      [0, 0]
+    ],
+    "source": "labs/assertions/src/next-cycle.sv",
+    "log": "labs/assertions/logs/next-cycle.log",
+    "faultLog": "labs/assertions/logs/next-cycle.fault.log"
+  },
+  {
+    "id": "backpressure",
+    "title": "解除背压的那一拍",
+    "summary": "valid=1 表示发送方拿出了数据，ready=0 表示接收方还接不了。等待期间，发送方必须保持 valid 和当前数据，直至成功交接。",
+    "property": "@(posedge clk) (valid && !ready) |=> (valid && $stable(data))",
+    "signals": [
+      "valid",
+      "ready",
+      "data"
+    ],
+    "rows": [
+      [0, 0, 0],
+      [1, 0, 42],
+      [1, 0, 42],
+      [1, 1, 43],
+      [1, 1, 63],
+      [1, 0, 11],
+      [1, 1, 11],
+      [0, 1, 0]
+    ],
+    "failCycle": 4,
+    "explanation": "第 2 拍开始等待，第 3 拍仍为 42，检查通过并再次触发。第 4 拍 ready 升为 1，交接的却变成了 43，违反第 3 拍产生的保持要求。第 5 拍换成 63 合法，因为第 4 拍已经完成握手。",
+    "tip": "$stable(data) 在本例中比较本拍与上一拍的采样值。先看上一拍有没有被堵住，再看本拍能否更换数据。",
+    "label": "ap_hold",
+    "triggerCycles": [
+      2,
+      3,
+      6
+    ],
+    "checkCycles": [
+      3,
+      4,
+      7
+    ],
+    "abortedCycles": [],
+    "repair": "将第 4 拍 data 恢复为上拍的 42。交接之后再换下一笔数据。",
+    "goodRows": [
+      [0, 0, 0],
+      [1, 0, 42],
+      [1, 0, 42],
+      [1, 1, 42],
+      [1, 1, 63],
+      [1, 0, 11],
+      [1, 1, 11],
+      [0, 1, 0]
+    ],
+    "source": "labs/assertions/src/backpressure.sv",
+    "log": "labs/assertions/logs/backpressure.log",
+    "faultLog": "labs/assertions/logs/backpressure.fault.log"
+  },
+  {
+    "id": "reset-guard",
+    "title": "复位会取消哪次检查",
+    "summary": "rst_n=0 表示正在复位。复位会撤销尚未完成的检查，也会阻止新的检查。复位释放后，每次请求都必须在下一拍得到应答。",
+    "property": "@(posedge clk) disable iff (!rst_n) req |=> ack",
+    "signals": [
+      "rst_n",
+      "req",
+      "ack"
+    ],
+    "rows": [
+      [1, 0, 0],
+      [1, 1, 0],
+      [0, 0, 0],
+      [0, 1, 0],
+      [1, 1, 0],
+      [1, 0, 1],
+      [1, 1, 0],
+      [1, 0, 0],
+      [1, 0, 1]
+    ],
+    "failCycle": 8,
+    "explanation": "第 2 拍触发的检查在第 3 拍之前被复位取消。第 4 拍仍在复位，不启动检查。第 5 拍请求、第 6 拍应答，通过。第 7 拍再次请求，第 8 拍 ack=0，首次失败。第 9 拍才应答已经晚了。",
+    "tip": "disable iff 异步生效。本实验从下降沿开始改变复位，保持到下一个采样沿。先划掉被复位取消的检查，再看后续请求。",
+    "label": "ap_reset",
+    "triggerCycles": [
+      2,
+      5,
+      7
+    ],
+    "checkCycles": [
+      6,
+      8
+    ],
+    "abortedCycles": [
+      2
+    ],
+    "repair": "将第 8 拍 ack 置为 1。第 3 拍保持复位，已取消的检查无需补应答。",
+    "goodRows": [
+      [1, 0, 0],
+      [1, 1, 0],
+      [0, 0, 0],
+      [0, 1, 0],
+      [1, 1, 0],
+      [1, 0, 1],
+      [1, 1, 0],
+      [1, 0, 1],
+      [1, 0, 1]
+    ],
+    "source": "labs/assertions/src/reset-guard.sv",
+    "log": "labs/assertions/logs/reset-guard.log",
+    "faultLog": "labs/assertions/logs/reset-guard.fault.log"
+  }
+]

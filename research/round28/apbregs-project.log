@@ -1,0 +1,264 @@
+Mahendr99ar/apb-regs-uvm 30ef5bbd3fe3810c9da4642eed095239a77e5426
+$ vivado.bat -mode batch -source batch.tcl
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source batch.tcl
+# source sim/create_vivado_project.tcl
+## set script_dir [file dirname [file normalize [info script]]]
+## set root       [file normalize "$script_dir/.."]
+## create_project apb_regs_uvm "$root/vivado_proj" -force
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 566.746 ; gain = 179.973
+## add_files -norecurse [glob "$root/rtl/*.sv"]
+## set_property top prbs_link_subsys [get_filesets sources_1]
+## add_files -fileset sim_1 -norecurse [glob "$root/tb/uvm/*.sv" "$root/tb/uvm/*.svh"]
+## set_property include_dirs [list "$root/tb/uvm"] [get_filesets sim_1]
+## set_property top     tb_top         [get_filesets sim_1]
+## set_property top_lib xil_defaultlib [get_filesets sim_1]
+## set sim [get_filesets sim_1]
+## set_property -name {xsim.compile.xvlog.more_options}   -value {-L uvm} -objects $sim
+## set_property -name {xsim.elaborate.xelab.more_options} -value {-L uvm} -objects $sim
+## set_property -name {xsim.simulate.xsim.more_options} -value {-testplusarg UVM_TESTNAME=reg_func_test} -objects $sim
+## set_property -name {xsim.simulate.runtime} -value {all} -objects $sim
+## update_compile_order -fileset sources_1
+## update_compile_order -fileset sim_1
+update_compile_order: Time (s): cpu = 00:00:00 ; elapsed = 00:00:13 . Memory (MB): peak = 566.746 ; gain = 0.000
+## puts "\nProject ready. Run Simulation -> Run Behavioral Simulation"
+
+Project ready. Run Simulation -> Run Behavioral Simulation
+## puts "Other tests: reg_reset_test, reg_bitbash_test, reg_random_test"
+Other tests: reg_reset_test, reg_bitbash_test, reg_random_test
+# launch_simulation -mode behavioral
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'tb_top'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '<Vivado>/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_top' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -L uvm -prj tb_top_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/apb_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "rtl/apb_prbs_regs.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apb_prbs_regs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/regs_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/regs_sva.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module regs_sva
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/tb_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '3' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_top_behav xil_defaultlib.tb_top xil_defaultlib.glbl -log elaborate.log -L uvm"
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_top_behav xil_defaultlib.tb_top xil_defaultlib.glbl -log elaborate.log -L uvm 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+WARNING: [XSIM 43-4100] "tb/uvm/regs_pkg.sv" Line 5. Module regs_pkg has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/regs_pkg.sv" Line 5. Module regs_pkg has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/tb_top.sv" Line 6. Module tb_top has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 5. Module apb_if has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 20. Module drv_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 26. Module mon_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "rtl/apb_prbs_regs.sv" Line 22. Module apb_prbs_regs has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/regs_sva.sv" Line 5. Module regs_sva has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/tb_top.sv" Line 6. Module tb_top has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 5. Module apb_if has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 20. Module drv_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 20. Module drv_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 26. Module mon_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/apb_if.sv" Line 26. Module mon_cb has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "rtl/apb_prbs_regs.sv" Line 22. Module apb_prbs_regs has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "tb/uvm/regs_sva.sv" Line 5. Module regs_sva has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim/glbl.v" Line 6. Module glbl has a timescale but at least one module in design doesn't have timescale.
+WARNING: [XSIM 43-4100] "vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim/glbl.v" Line 6. Module glbl has a timescale but at least one module in design doesn't have timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.regs_pkg
+Compiling module xil_defaultlib.drv_cb
+Compiling module xil_defaultlib.mon_cb
+Compiling module xil_defaultlib.apb_if
+Compiling module xil_defaultlib.regs_sva
+Compiling module xil_defaultlib.apb_prbs_regs
+Compiling module xil_defaultlib.tb_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_top_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:47 . Memory (MB): peak = 570.688 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '47' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'vivado_proj/apb_regs_uvm.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_top_behav -key {Behavioral:sim_1:Functional:tb_top} -tclbatch {tb_top.tcl} -log {simulate.log} -testplusarg UVM_TESTNAME=reg_func_test"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_top.tcl
+## current_wave_config
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test reg_func_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                       Type                           Size  Value
+---------------------------------------------------------------------
+uvm_test_top               reg_func_test                  -     @341 
+  env                      regs_env                       -     @354 
+    agt                    apb_agent                      -     @369 
+      drv                  apb_driver                     -     @601 
+        rsp_port           uvm_analysis_port              -     @620 
+        seq_item_port      uvm_seq_item_pull_port         -     @610 
+      mon                  apb_monitor                    -     @630 
+        ap                 uvm_analysis_port              -     @639 
+      sqr                  uvm_sequencer                  -     @464 
+        rsp_export         uvm_analysis_export            -     @473 
+        seq_item_export    uvm_seq_item_pull_imp          -     @591 
+        arbitration_queue  array                          0     -    
+        lock_queue         array                          0     -    
+        num_last_reqs      integral                       32    'd1  
+        num_last_rsps      integral                       32    'd1  
+    cov                    apb_coverage                   -     @378 
+      analysis_imp         uvm_analysis_imp               -     @387 
+    predictor              uvm_reg_predictor #(apb_item)  -     @397 
+      bus_in               uvm_analysis_imp               -     @410 
+      reg_ap               uvm_analysis_port              -     @420 
+---------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Name                     Type            Size  Value                           
+-------------------------------------------------------------------------------
+rm                       prbs_reg_block  -     @431                            
+  cmd                    cmd_reg         -     @435                            
+    clr                  uvm_reg_field   ...    WO cmd[0:0]=1'h0               
+  status                 status_reg      -     @437                            
+    locked               uvm_reg_field   ...    RO status[0:0]=1'h0            
+  err_count              count_reg       -     @439                            
+    value                uvm_reg_field   ...    RO err_count[31:0]=32'h00000000
+  bit_count              count_reg       -     @441                            
+    value                uvm_reg_field   ...    RO bit_count[31:0]=32'h00000000
+  irq_status             irq_reg         -     @443                            
+    lol_seen             uvm_reg_field   ...    W1C irq_status[0:0]=1'h0       
+    lock_seen            uvm_reg_field   ...    W1C irq_status[1:1]=1'h0       
+  scratch                scratch_reg     -     @445                            
+    value                uvm_reg_field   ...    RW scratch[31:0]=32'h00000000  
+  id                     id_reg          -     @447                            
+    value                uvm_reg_field   ...    RO id[31:0]=32'h00000000       
+  ctrl                   ctrl_reg        -     @433                            
+    en                   uvm_reg_field   ...    RW ctrl[0:0]=1'h0              
+    mode                 uvm_reg_field   ...    RW ctrl[2:1]=2'h0              
+    lol_irq_en           uvm_reg_field   ...    RW ctrl[3:3]=1'h0              
+    lock_irq_en          uvm_reg_field   ...    RW ctrl[4:4]=1'h0              
+  map                    uvm_reg_map     -     @461                            
+    endian                               ...   UVM_LITTLE_ENDIAN               
+    effective sequencer  uvm_sequencer   ...   uvm_test_top.env.agt.sqr        
+    cmd                  cmd_reg         ...   @435 +'h4                       
+    status               status_reg      ...   @437 +'h8                       
+    err_count            count_reg       ...   @439 +'hc                       
+    bit_count            count_reg       ...   @441 +'h10                      
+    irq_status           irq_reg         ...   @443 +'h14                      
+    scratch              scratch_reg     ...   @445 +'h18                      
+    id                   id_reg          ...   @447 +'h1c                      
+    ctrl                 ctrl_reg        ...   @433 +'h0                       
+-------------------------------------------------------------------------------
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 185000: uvm_test_top [CHK] ctrl_en pin: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 185000: uvm_test_top [CHK] ctrl_mode pin: 0x00000002 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 345000: uvm_test_top [CHK] clr pulses after CMD write: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 385000: uvm_test_top [CHK] CMD reads back as 0: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 425000: uvm_test_top [CHK] ERR_COUNT: 0x209ada7f ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 465000: uvm_test_top [CHK] BIT_COUNT: 0xabea5c89 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 505000: uvm_test_top [CHK] STATUS.locked: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 545000: uvm_test_top [CHK] ERR_COUNT: 0x34a30854 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 585000: uvm_test_top [CHK] BIT_COUNT: 0xa77d0d63 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 625000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 665000: uvm_test_top [CHK] ERR_COUNT: 0x142d4685 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 705000: uvm_test_top [CHK] BIT_COUNT: 0x6d4062f3 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 745000: uvm_test_top [CHK] STATUS.locked: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 785000: uvm_test_top [CHK] ERR_COUNT: 0x7cf05d92 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 825000: uvm_test_top [CHK] BIT_COUNT: 0xa2f29222 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 865000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 905000: uvm_test_top [CHK] ERR_COUNT: 0x572d39a5 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 945000: uvm_test_top [CHK] BIT_COUNT: 0xa5d4248e ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 985000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1115000: uvm_test_top [CHK] irq pin after events: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1155000: uvm_test_top [CHK] IRQ_STATUS both set: 0x00000003 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1235000: uvm_test_top [CHK] IRQ_STATUS after W1C bit0: 0x00000002 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1285000: uvm_test_top [CHK] irq pin masked: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1365000: uvm_test_top [CHK] IRQ_STATUS after W1C bit1: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1455000: uvm_test_top [CHK] IRQ_STATUS: set wins over W1C: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1535000: uvm_test_top [CHK] PSLVERR on read of 0x40: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1535000: uvm_test_top [CHK] PRDATA on read of 0x40: 0x00000000 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1575000: uvm_test_top [CHK] PSLVERR on write to 0xFC: 0x00000001 ok
+UVM_INFO ../../../../../tb/uvm/regs_tests.svh(60) @ 1615000: uvm_test_top [CHK] PSLVERR on SCRATCH read: 0x00000000 ok
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 1665000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../../../../../tb/uvm/apb_agent.svh(109) @ 1665000: uvm_test_top.env.agt.mon [APBMON] transfers: writes=11 reads=24 pslverr=2 wait_cycles=35
+UVM_INFO ../../../../../tb/uvm/regs_env.svh(38) @ 1665000: uvm_test_top.env.cov [COV] apb coverage=94.4% (addr=100.0% dir=100.0% err=100.0% addr_x_dir=77.8%)
+
+==============================================
+  reg_func_test : PASSED
+==============================================
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 1665000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   37
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APBMON]     1
+[CHK]    29
+[COV]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 1665 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_top_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for all
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:52 . Memory (MB): peak = 585.406 ; gain = 18.660
+# close_sim
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+# exit
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 30 09:35:44 2026...
+EXIT 0

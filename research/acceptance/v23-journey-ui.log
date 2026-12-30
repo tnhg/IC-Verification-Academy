@@ -1,0 +1,10 @@
+PASS 320 browse
+PASS 320 portfolio
+PASS 320 schedule
+PASS 390 browse
+PASS 390 portfolio
+PASS 390 schedule
+PASS 1440 browse
+PASS 1440 portfolio
+PASS 1440 schedule
+PASS journey | browser profiles isolated | no POST

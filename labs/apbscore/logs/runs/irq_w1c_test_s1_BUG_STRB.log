@@ -1,0 +1,51 @@
+[TB] running irq_w1c_test
+[1195000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 120: RD addr=0x018 data=0x34606c21 err=0 ws=1 (DATA2) expected 0x34606ce2
+-Info: ../tb/scoreboard.sv:44: Verilog $stop, ignored due to +verilator+error+limit
+[2615000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 262: RD addr=0x01c data=0x1d919a3e err=0 ws=1 (DATA3) expected 0x1d00003e
+[2845000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 285: RD addr=0x010 data=0xde461b9c err=0 ws=1 (DATA0) expected 0xde4d28a9
+[2935000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 294: RD addr=0x01c data=0x1d919a3e err=0 ws=1 (DATA3) expected 0x1d00003e
+[5535000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 554: RD addr=0x01c data=0x184d27f9 err=0 ws=1 (DATA3) expected 0xbce527e1
+[7535000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 754: RD addr=0x018 data=0x2ee777a9 err=0 ws=1 (DATA2) expected 0x81e777a9
+[7655000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 766: RD addr=0x018 data=0x2ee777a9 err=0 ws=1 (DATA2) expected 0x81e777a9
+[COV] ------------------------------------------------
+[COV] rd_CTRL                  11               
+[COV] wr_CTRL                  12               
+[COV] rd_STATUS                15               
+[COV] wr_STATUS                10               
+[COV] rd_INT_STAT              15               
+[COV] wr_INT_STAT              9                
+[COV] rd_SCRATCH               7                
+[COV] wr_SCRATCH               17               
+[COV] rd_DATA0                 10               
+[COV] wr_DATA0                 13               
+[COV] rd_DATA1                 14               
+[COV] wr_DATA1                 10               
+[COV] rd_DATA2                 12               
+[COV] wr_DATA2                 13               
+[COV] rd_DATA3                 9                
+[COV] wr_DATA3                 6                
+[COV] rd_ID                    8                
+[COV] wr_ID                    18               
+[COV] err_rd                   5                
+[COV] err_wr                   0        <-- HOLE
+[COV] err_misaligned           3                
+[COV] strb_full                66               
+[COV] strb_single_byte         25               
+[COV] strb_partial             13               
+[COV] strb_none                4                
+[COV] rd_with_wait_state       45               
+[COV] back_to_back             78               
+[COV] evt_during_w1c_clear     3                
+[COV] evt_during_ctrl_write    4                
+[COV] irq_asserted             205              
+[COV] evt_while_disabled       69               
+[COV] functional coverage (bin table): 96.8%
+[COV] ------------------------------------------------
+[SB] transfers checked : 214
+[SB] individual checks : 1139
+[SB] mismatches        : 7
+[TB] *** TEST FAILED : irq_w1c_test (7 mismatches) ***
+- ../tb/../tb/tb_top.sv:96: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 8us; walltime 0.214 s; speed 529.961 us/s
+- Verilator: cpu 0.016 s on 1 threads; allocated 6 MB

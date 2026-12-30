@@ -1,0 +1,4 @@
+PASS 320 px, archives, all edits, history and reset, steps, exclusions, thresholds, budgets and downloads
+PASS 390 px, archives, all edits, history and reset, steps, exclusions, thresholds, budgets and downloads
+PASS 1360 px, archives, all edits, history and reset, steps, exclusions, thresholds, budgets and downloads
+PASS XSim retry, navigation during live run, evidence deduplication and restore

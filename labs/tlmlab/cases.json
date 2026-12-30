@@ -1,0 +1,56 @@
+[
+  {
+    "id": "tlm-peek",
+    "title": "看过两次，为什么队尾还剩一笔",
+    "lesson": "uvm-tlm-peek",
+    "file": "src/tlm-peek.sv",
+    "log": "logs/tlm-peek.log",
+    "faultLog": "logs/tlm-peek-fault.log",
+    "question": "容量为 2 的 FIFO 已按 A5、3C 入队。故障组先调用一次 peek，再调用一次 get，中途没人写入。读到了什么，最后还剩几笔？",
+    "options": [
+      "A5、3C，剩 0 笔",
+      "A5、A5，剩 1 笔",
+      "3C、A5，剩 0 笔"
+    ],
+    "answer": 1,
+    "why": "peek 先看队首 A5，队列占用仍是 2。get 再取出 A5，队尾的 3C 留了下来。reads 统计成功读到值的次数，taken 只统计实际移走的条目。正常组连续两次 get 才依次取出 A5、3C。",
+    "result": "RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=22",
+    "faultResult": "RESULT accepted=2 reads=2 taken=1 pending=1 first=a5 second=a5 end_ns=22"
+  },
+  {
+    "id": "tlm-snapshot",
+    "title": "队列有两项，第一笔的值去哪儿了",
+    "lesson": "uvm-tlm-snapshot",
+    "file": "src/tlm-snapshot.sv",
+    "log": "logs/tlm-snapshot.log",
+    "faultLog": "logs/tlm-snapshot-fault.log",
+    "question": "监视器把同一个 stamp 对象的 data 先写成 A5，再写成 3C，每次都通过 ap.write 发布。故障组不做 clone，等两次发布完成才连续 get。消费者读到什么？",
+    "options": [
+      "A5、3C，FIFO 自动复制对象",
+      "A5、A5，第二次写入被拒绝",
+      "3C、3C，两项指向同一个对象"
+    ],
+    "answer": 2,
+    "why": "两次写入都成功，队列也已排空。故障组保存了两份指向同一对象的句柄。15 ns 改写 data 后，两项都指向内容为 3C 的对象。第二次 get 记录 same=1，表示两次取出的句柄相等。正常组在每次发布前 clone，并靠 do_copy 复制字节。",
+    "result": "RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=22",
+    "faultResult": "RESULT accepted=2 reads=2 taken=2 pending=0 first=3c second=3c end_ns=22"
+  },
+  {
+    "id": "tlm-full",
+    "title": "结束时是空队列，还能丢过数据吗",
+    "lesson": "uvm-tlm-full",
+    "file": "src/tlm-full.sv",
+    "log": "logs/tlm-full.log",
+    "faultLog": "logs/tlm-full-fault.log",
+    "question": "容量为 1 的 FIFO 在 5 ns 接受 A5，15 ns 又尝试 try_put(3C)。20 ns 才第一次 get，故障组没有重试。22 ns 再调用 try_get 会怎样？",
+    "options": [
+      "立即返回 0，没有第二笔有效数据",
+      "立即返回 1，读到 3C",
+      "一直等待到有新数据写入"
+    ],
+    "answer": 0,
+    "why": "15 ns 时 A5 仍占着唯一的位置，try_put 返回 0。20 ns 取走 A5 后，先前失败的写入不会自动补上。正常组保留 3C 并在 21 ns 重试，故障组跳过重试，22 ns 读空。日志中的 -- 表示没有有效值。",
+    "result": "RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=23",
+    "faultResult": "RESULT accepted=1 reads=1 taken=1 pending=0 first=a5 second=-- end_ns=23"
+  }
+]

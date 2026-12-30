@@ -1,0 +1,127 @@
+[
+  {
+    "id": "vending",
+    "title": "自动售货机 · 刚好够钱却没出货",
+    "subtitle": "从按键抖动走到出货、扣库存和找零，查出一个比较符号引发的错误。",
+    "level": "入门",
+    "minutes": 65,
+    "tags": [
+      "Verilog",
+      "按键去抖",
+      "状态机",
+      "边界值",
+      "记分板"
+    ],
+    "repo": "https://github.com/VisVegetal/Vending-Machine",
+    "commit": "42d8df2d908f43f61eb25f438023372c5e2834cf",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · GNU Make · Python 3",
+    "command": "python labs/vending/run.py vending",
+    "passed": 12,
+    "log": "logs/vending.log",
+    "summary": "上游 56 项检查按 1、1b、2、3、4、5 六段计数，加平台 6 组探针。穷举 65,536 个金额与三种计数器宽度下的 12 拍按键历史。连续确认 128 次，售出 75 次、余额不足 15 次、缺货全退 38 次。仅验证数字逻辑，有意缩短去抖窗口。",
+    "files": [
+      {
+        "path": "vendor/vending/src/vending_machine_top.v",
+        "note": "连接按键、商品价格、库存和金额显示。"
+      },
+      {
+        "path": "vendor/vending/src/debouncer.v",
+        "note": "第一个变化样本清零计数器，随后连续稳定才输出一个上升脉冲。"
+      },
+      {
+        "path": "vendor/vending/src/main_controller.v",
+        "note": "在第 78、123 行对照状态转移与余额不足标志。"
+      },
+      {
+        "path": "vendor/vending/src/price_rom.v",
+        "note": "16 种商品的价格表。"
+      },
+      {
+        "path": "vendor/vending/src/stock_ram.v",
+        "note": "上电初始化，按存储器写使能扣减库存。"
+      },
+      {
+        "path": "vendor/vending/src/change_calculator.v",
+        "note": "把找零金额拆成 50、10、5、1 四种面额。"
+      },
+      {
+        "path": "vendor/vending/src/bcd_converter.v",
+        "note": "通过移位加 3 算法生成五位十进制显示码。"
+      },
+      {
+        "path": "vendor/vending/sim/tb_vending_machine.v",
+        "note": "上游自检，从购买到二进制转十进制。"
+      },
+      {
+        "path": "vendor/vending/Makefile",
+        "note": "查看原版 sim 与 lint 使用的命令。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "逐拍对照物理按键、单拍脉冲、余额和库存。"
+      },
+      {
+        "path": "logs/vending.fault.log",
+        "note": "只在临时副本把金额相等误判为不足。"
+      },
+      {
+        "path": "buttons.sv",
+        "note": "按连续相同样本数预测去抖结果。"
+      },
+      {
+        "path": "amounts.sv",
+        "note": "从显示数字和退币枚数分别重建金额。"
+      },
+      {
+        "path": "sales.sv",
+        "note": "通过外部按键连续购买，每一拍核对余额、库存和返回时刻。"
+      },
+      {
+        "path": "logs/sales.txt",
+        "note": "128 笔交易结果，列说明见 README。"
+      },
+      {
+        "path": "checks.py",
+        "note": "独立复算脉冲、交易明细、时序和守恒条件。"
+      },
+      {
+        "path": "README.md",
+        "note": "依赖、时序约定、重跑、文件列及验证边界。"
+      },
+      {
+        "path": "vendor/vending/LICENSE",
+        "note": "上游 MIT 许可全文。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "找到第一次真正计币",
+        "text": "第 1 到 4 拍，面额 1 的按键短暂拉高。切到第 11 拍观察 p50，再走一拍，看余额什么时候变成 50。"
+      },
+      {
+        "title": "检查相等边界",
+        "text": "本次商品价格是 50，库存有 5 件。比较第 21 拍两份 AFTER 记录中的 low。第 22 拍再看 dispense 是否符合预期。"
+      },
+      {
+        "title": "分开出货和扣库存",
+        "text": "正常第 22 拍给出出货脉冲和库存扣减请求。第 23 拍库存从 5 变成 4，valid=1 同时带着 0 找零。"
+      },
+      {
+        "title": "核对钱和货",
+        "text": "打开交易明细，比较 0 号商品的第 1、2、3 次确认。把上次留存和新投金额相加，再与价格、找零、库存变化交叉核对。"
+      }
+    ],
+    "challenge": "0 号商品第 7 次确认时，金额只到 49，库存已经为 0。这次应该保留余额还是退款？到控制器的 CHECK 分支找到判断顺序。",
+    "quiz": {
+      "q": "商品有库存，金额恰好等于价格。正常出货后的下一拍应看到什么？",
+      "options": [
+        "valid=0，因为没有找零",
+        "valid=1、找零为 0，库存减一",
+        "余额不足，等待补投"
+      ],
+      "answer": 1,
+      "why": "有效标志声明本次交易的结果已经送达。刚好付款时找零金额为零，仍要交付结果。库存存储器在这个沿采样到上一拍的扣减信号。"
+    }
+  }
+]

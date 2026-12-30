@@ -1,0 +1,74 @@
+https://github.com/vrctsssundaram/32-bit-secded-memory @ 50b25152d3637c457724ac10c448110c8304478a
+2026-12-30T00:14:44.738765+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+DEB yosys c950e58a1f554546a91602e5124eb05019a92040e57b0aaa43cf33b032ee9c40
+DEB yosys-abc f54c92c5ce88959f6aedc71c7b01eaf2b39d6c8c3e5f02784b6ce24736dc50e4
+DEB libtcl8.6 7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB libffi8 0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68
+DEB libreadline8t64 eeadf2b5e755c9f183883feea2d9b5b28560284275d5f54d3e55d0923b1d0967
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+$ make test
+mkdir -p build
+iverilog -g2012 -Wall -s tb_secded_sram -o build/sim rtl/secded_sram.sv tb/tb_secded_sram.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: rtl/secded_sram.sv:1
+vvp build/sim
+PASS: SECDED clean, single data, double data, parity and overall parity faults
+tb/tb_secded_sram.sv:57: $finish called at 280000 (1ps)
+EXIT 0
+$ yosys -V
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+EXIT 0
+$ make synth
+mkdir -p build
+yosys -Q -T -l build/synthesis.log -p 'read_verilog -sv rtl/secded_sram.sv; hierarchy -check -top secded_sram; synth -top secded_sram; stat'
+REPORT synthesis.log
+EXIT 0
+SYNTH PASS cells=3537 register_array=624 problems=0 warnings=1 report_sha256=badacfeb75f0d15142bbaab893ada245e1b2d0016c73014e36c261b41f127c82
+$ iverilog -g2012 -Wall -s sweep -o sweep.vvp rtl/secded_sram.sv sweep.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: rtl/secded_sram.sv:1
+EXIT 0
+$ vvp -N sweep.vvp
+SWEEP PASS rows=12496 disabled=12496 addresses=16 reverse_reads=16
+sweep.sv:85: $finish called at 375226000 (1ps)
+EXIT 0
+MODEL PASS clean=16 single=624 double=11856 rows=12496 sha256=5632e3963b7b7b4f489ffd9d98485ffde5b019f586df248c5f3491b1f4e5149e
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/secded_sram.sv timeline.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: rtl/secded_sram.sv:1
+EXIT 0
+$ vvp -N timeline.vvp
+TRACE tick=0 ns=16 op=reset mask=0000000000 raw=xxxxxxxxxx valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=1 ns=26 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=2 ns=36 op=read mask=0000000000 raw=2ca5a51234 valid=1 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TRACE tick=3 ns=46 op=flip mask=0000000001 raw=2ca5a51235 valid=0 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TRACE tick=4 ns=56 op=read mask=0000000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=5 ns=66 op=read mask=0000000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=6 ns=76 op=flip mask=0000000002 raw=2ca5a51237 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=7 ns=86 op=read mask=0000000000 raw=2ca5a51237 valid=1 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=8 ns=96 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=9 ns=106 op=flip mask=0100000000 raw=2da5a51234 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=10 ns=116 op=read mask=0000000000 raw=2da5a51234 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=11 ns=126 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=12 ns=136 op=flip mask=4000000000 raw=6ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=13 ns=146 op=read mask=0000000000 raw=6ca5a51234 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=14 ns=156 op=read mask=0000000000 raw=6ca5a51234 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=15 ns=166 op=reset mask=0000000000 raw=6ca5a51234 valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=16 ns=176 op=read mask=0000000000 raw=6ca5a51234 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=17 ns=186 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=18 ns=196 op=read mask=0000000000 raw=2ca5a51234 valid=1 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TRACE tick=19 ns=206 op=idle mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TIMELINE PASS steps=20
+timeline.sv:80: $finish called at 206000 (1ps)
+EXIT 0
+PASS secded | upstream=1 test, 5 checks | synthesis=3537 cells | sweep=12496 | timeline=20

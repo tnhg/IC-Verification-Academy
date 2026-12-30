@@ -1,0 +1,4 @@
+GET {'visible': 1487, 'requests': 87, 'library': 1, 'start': 98, 'end': 984, 'css': 0, 'js': 84}
+GET {'visible': 1051, 'requests': 87, 'library': 1, 'start': 99, 'end': 898, 'css': 0, 'js': 84}
+GET {'visible': 1465, 'requests': 87, 'library': 1, 'start': 108, 'end': 927, 'css': 0, 'js': 84}
+Median home heading ms 1465

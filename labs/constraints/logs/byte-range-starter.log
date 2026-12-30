@@ -1,0 +1,56 @@
+LAB byte-range SHA256 5f5355f1e0a423d78bc7e34bcf332397b340df74af3c86bca8dfd9a26c3a8a1c
+$ xvlog -sv work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module classroom
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off classroom -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off classroom -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.classroom
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 7 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 7
+Time resolution is 1 ps
+run -all
+DOMAIN bits=0000000000000000000000000000110000000000001111000000000001111100000000010111110000000001011111000000000101111100000000010111110000000001011111000000000101111100000000010111110000000001011111000000000101111100000000010111110000000001011111000000000101111100
+DRAW n=1 key=131
+DRAW n=2 key=168
+DRAW n=3 key=34
+DRAW n=4 key=114
+DRAW n=5 key=227
+DRAW n=6 key=85
+DRAW n=7 key=165
+DRAW n=8 key=100
+DRAW n=9 key=180
+DRAW n=10 key=197
+DRAW n=11 key=195
+DRAW n=12 key=3
+DRAW n=13 key=5
+DRAW n=14 key=181
+DRAW n=15 key=67
+DRAW n=16 key=226
+TARGET key=2
+END domain=83 unique=16
+$finish called at time : 0 fs : File "work.sv" Line 53
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:00:05 2026...
+EXIT 0

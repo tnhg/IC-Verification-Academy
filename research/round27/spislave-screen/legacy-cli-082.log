@@ -1,0 +1,73 @@
+$ sby -f formal/seg7_reset.sby
+SBY  9:14:16 [formal/seg7_reset_reset] Removing directory '/tmp/seg7p-x1_7j4oc/src/formal/seg7_reset_reset'.
+SBY  9:14:16 [formal/seg7_reset_reset] Copy '/tmp/seg7p-x1_7j4oc/src/src/tt_um_kouskos56_seg7.v' to '/tmp/seg7p-x1_7j4oc/src/formal/seg7_reset_reset/src/tt_um_kouskos56_seg7.v'.
+SBY  9:14:16 [formal/seg7_reset_reset] Copy '/tmp/seg7p-x1_7j4oc/src/formal/seg7_props.svh' to '/tmp/seg7p-x1_7j4oc/src/formal/seg7_reset_reset/src/seg7_props.svh'.
+SBY  9:14:16 [formal/seg7_reset_reset] engine_0: smtbmc bitwuzla
+SBY  9:14:16 [formal/seg7_reset_reset] base: starting process "cd formal/seg7_reset_reset/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:14:16 [formal/seg7_reset_reset] base: finished (returncode=0)
+SBY  9:14:16 [formal/seg7_reset_reset] prep: starting process "cd formal/seg7_reset_reset/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:14:16 [formal/seg7_reset_reset] prep: finished (returncode=0)
+SBY  9:14:16 [formal/seg7_reset_reset] smt2: starting process "cd formal/seg7_reset_reset/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:14:16 [formal/seg7_reset_reset] smt2: finished (returncode=0)
+SBY  9:14:16 [formal/seg7_reset_reset] engine_0.basecase: starting process "cd formal/seg7_reset_reset; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:14:16 [formal/seg7_reset_reset] engine_0.induction: starting process "cd formal/seg7_reset_reset; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: Traceback (most recent call last):
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/bin/yosys-smtbmc", line 1794, in <module>
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: smt_assert_design_assumes(step)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/bin/yosys-smtbmc", line 1602, in smt_assert_design_assumes
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: smt_assert_consequent("(|%s_u| s%d)" % (topmod, step))
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/bin/yosys-smtbmc", line 1650, in smt_assert_consequent
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: smt.write("(assert %s)" % expr)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 498, in write
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: stmt = self.unparse(self.unroll_stmt(s))
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: ^^^^^^^^^^^^^^^^^^^
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 319, in unroll_stmt
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: recursion_helper(self._unroll_stmt_into, stmt, result)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 88, in recursion_helper
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: request = next(top)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: ^^^^^^^^^
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: [Previous line repeated 1 more time]
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 364, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(decl, tmp, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 330, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: yield from self._unroll_stmt_into(s, new_stmt, depth - 1)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 369, in _unroll_stmt_into
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: self.write(self.unparse(decl), unroll=False)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 532, in write
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: self.p_write(stmt + "\n", True)
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: File "/tmp/seg7p-x1_7j4oc/trixie/usr/share/yosys/smtio.py", line 401, in p_write
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: if flush: self.p.stdin.flush()
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: ^^^^^^^^^^^^^^^^^^^^
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: BrokenPipeError: [Errno 32] Broken pipe
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.induction: finished (returncode=1)
+SBY  9:14:17 [formal/seg7_reset_reset] ERROR: engine_0: Engine terminated without status.
+SBY  9:14:17 [formal/seg7_reset_reset] engine_0.basecase: terminating process
+SBY  9:14:17 [formal/seg7_reset_reset] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:14:17 [formal/seg7_reset_reset] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:14:17 [formal/seg7_reset_reset] summary: engine_0 (smtbmc bitwuzla) did not return a status
+SBY  9:14:17 [formal/seg7_reset_reset] summary: engine_0 did not produce any traces
+SBY  9:14:17 [formal/seg7_reset_reset] DONE (ERROR, rc=16)
+SBY  9:14:17 The following tasks failed: ['reset']
+EXIT 16

@@ -1,0 +1,6 @@
+# Build and simulation output
+build/
+*.vvp
+*.vcd
+*.wlf
+obj_dir/

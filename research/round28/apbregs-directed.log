@@ -1,0 +1,28 @@
+Mahendr99ar/apb-regs-uvm 30ef5bbd3fe3810c9da4642eed095239a77e5426
+$ make directed
+iverilog -g2012 -o sim/directed.vvp rtl/prbs_tx.sv rtl/prbs_rx.sv rtl/apb_prbs_regs.sv rtl/prbs_link_subsys.sv tb/directed/tb_apb_directed.sv
+vvp -n sim/directed.vvp | tee sim/directed.log
+[A] register block
+  CTRL reset                         0x00000000 ok
+  ID                                 0x50524253 ok
+  IRQ_STATUS reset                   0x00000000 ok
+  SCRATCH write/read                 0xa5a55a5a ok
+  ID after write (RO)                0x50524253 ok
+  CTRL only 5 bits stored            0x0000001f ok
+  CMD reads 0                        0x00000000 ok
+  CMD write gives one clr pulse      ok
+  unmapped read -> PSLVERR           ok
+  unmapped write -> PSLVERR          ok
+[B] PRBS link through APB (PRBS15, lock IRQ enabled)
+  STATUS.locked                      ok (23 polls)
+  IRQ_STATUS lock_seen               0x00000002 ok
+  IRQ_STATUS after W1C               0x00000000 ok
+  ERR_COUNT after 7 flips            0x00000007 ok
+  BIT_COUNT                          472 bits ok
+  IRQ_STATUS lol_seen after burst    ok
+  STATUS relocked                    0x00000001 ok
+--------------------------------------------
+ RESULT: PASS
+--------------------------------------------
+tb/directed/tb_apb_directed.sv:119: $finish called at 11500000 (1ps)
+EXIT 0

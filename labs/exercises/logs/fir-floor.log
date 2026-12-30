@@ -1,0 +1,77 @@
+SHA256 7270ae7caccb3fe7fa0eca9b3a1968f82d615ec91442c80901b854a90c5da709 src/fir-floor.sv
+DUT https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+RTL 08d39ac240239c809dd37ef025aa7e6c8bcd33b0d37b5dc2b01e5a9217e58368 rtl/fir4.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v30-fixed/.build/fir-floor-8hiyuc_i/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module fir_math
+INFO: [VRFC 10-311] analyzing module fir4
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fir_math_default
+Compiling module work.fir_math(OPT=1)
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+POINT ns=1 w=-262144 taps=-32768,-32768,-32768,-32768 raw=-1073741824 shift=-32768 div=-32768
+POINT ns=262136 w=-9 taps=-1,-1,-1,-2 raw=-36864 shift=-2 div=-1
+POINT ns=262137 w=-8 taps=-1,-1,-1,-1 raw=-32768 shift=-1 div=-1
+POINT ns=262138 w=-7 taps=0,-1,-1,-1 raw=-28672 shift=-1 div=0
+POINT ns=262139 w=-6 taps=0,-1,-1,0 raw=-24576 shift=-1 div=0
+POINT ns=262140 w=-5 taps=-1,0,-1,-1 raw=-20480 shift=-1 div=0
+POINT ns=262141 w=-4 taps=0,0,-1,-1 raw=-16384 shift=-1 div=0
+POINT ns=262142 w=-3 taps=0,0,-1,0 raw=-12288 shift=-1 div=0
+POINT ns=262143 w=-2 taps=-1,0,0,-1 raw=-8192 shift=-1 div=0
+POINT ns=262144 w=-1 taps=0,0,0,-1 raw=-4096 shift=-1 div=0
+POINT ns=262145 w=0 taps=0,0,0,0 raw=0 shift=0 div=0
+POINT ns=262146 w=1 taps=1,0,0,0 raw=4096 shift=0 div=0
+POINT ns=262147 w=2 taps=1,0,0,1 raw=8192 shift=0 div=0
+POINT ns=262148 w=3 taps=0,1,0,0 raw=12288 shift=0 div=0
+POINT ns=262149 w=4 taps=1,1,0,0 raw=16384 shift=0 div=0
+POINT ns=262150 w=5 taps=1,1,0,1 raw=20480 shift=0 div=0
+POINT ns=262151 w=6 taps=0,1,1,0 raw=24576 shift=0 div=0
+POINT ns=262152 w=7 taps=1,1,1,0 raw=28672 shift=0 div=0
+POINT ns=262153 w=8 taps=1,1,1,1 raw=32768 shift=1 div=1
+POINT ns=262154 w=9 taps=2,1,1,1 raw=36864 shift=1 div=1
+POINT ns=524281 w=262136 taps=32767,32767,32767,32767 raw=1073709056 shift=32767 div=32767
+BIN r=0 neg=32768 nonneg=32768
+BIN r=1 neg=32768 nonneg=32767
+BIN r=2 neg=32768 nonneg=32767
+BIN r=3 neg=32768 nonneg=32767
+BIN r=4 neg=32768 nonneg=32767
+BIN r=5 neg=32768 nonneg=32767
+BIN r=6 neg=32768 nonneg=32767
+BIN r=7 neg=32768 nonneg=32767
+SWEEP weights=524281 sum_y=-491513
+RESULT w=-9 shift=-2 div=-1 misses=229376
+$finish called at time : 524281 ns : File "D:/codex_project/20261229-IC/.work/v30-fixed/.build/fir-floor-8hiyuc_i/exercise.sv" Line 43
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 10:20:35 2026...
+

@@ -1,0 +1,14 @@
+python -B -u -X utf8 .work\v23-pulse\tests\pulse_ui.py --shots .work\v23-pulse\shots
+PASS archives | 7 hashes | 800 columns | 525 lines | 17 edges | 4 builds x 4 pin samples
+PASS 320 | cross-links | plot geometry and values | predictions | edges | 16 BOOT readings | 3 code viewers
+PASS 390 | cross-links | plot geometry and values | predictions | edges | 16 BOOT readings | 3 code viewers
+PASS 1440 | cross-links | plot geometry and values | predictions | edges | 16 BOOT readings | 3 code viewers
+PASS rejects and recovers window.log
+PASS rejects and recovers window.sv
+PASS rejects and recovers vga_timing.v
+PASS rejects and recovers startup.v
+PASS rejects and recovers language.log
+PASS rejects and recovers xsim-v.log
+PASS rejects and recovers xsim-sv.log
+PASS isolated VGA lessons | no simulator requests
+EXIT 0

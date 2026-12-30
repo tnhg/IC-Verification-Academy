@@ -1,0 +1,127 @@
+[
+  {
+    "id": "mesi",
+    "title": "MESI 缓存一致性 · 怎样证明没有两个写者",
+    "subtitle": "用三份缓存的一条共享地址，跟踪读写权限，再对照形式证明、覆盖见证和故障反例。",
+    "level": "进阶",
+    "minutes": 75,
+    "tags": [
+      "形式验证",
+      "MESI",
+      "SystemVerilog",
+      "断言",
+      "SymbiYosys"
+    ],
+    "repo": "https://github.com/nimishadeepak10/mesi-cache-coherence-verification",
+    "commit": "2a06a8d2186392b827b8d814404fe2fa47224d5d",
+    "license": "MIT",
+    "tool": "Yosys / SymbiYosys 0.52 · Yices 2.8.0 · Icarus 12.0",
+    "command": "python labs/mesi/run.py mesi",
+    "passed": 4,
+    "log": "logs/mesi.log",
+    "summary": "原版 4 个形式验证任务全部通过。两项归纳证明分别检查 1 条和 25 条断言，其中 4 条二位编码范围检查在二值模型里恒真。两项覆盖任务命中 3 和 19 个实例。平台另验证 36 个触发条件，并用仿真检查单缓存 36 组和三缓存 141 组可达状态与输入。结论限于初始复位、请求约束和一条缓存行的权限状态，不含实际数据、X/Z 或物理总线时序。",
+    "files": [
+      {
+        "path": "vendor/mesi/rtl/mesi_cache_core.v",
+        "note": "状态机。先找 ST_M 收到远端读请求时该进入哪个状态。"
+      },
+      {
+        "path": "vendor/mesi/rtl/mesi_multi_cache.v",
+        "note": "三份缓存相连。第 67、85 行是输入假设，第 102、148 行检查写权限和远端读降级。"
+      },
+      {
+        "path": "vendor/mesi/formal/mesi_multi_cache.sby",
+        "note": "原版证明入口。先看 mode prove、depth 20 和 smtbmc。"
+      },
+      {
+        "path": "vendor/mesi/formal/mesi_multi_cache_cover.sby",
+        "note": "原版覆盖入口。最多查 30 步，输出命中路径。"
+      },
+      {
+        "path": "vendor/mesi/rtl/mesi_line.v",
+        "note": "单行参考模型。它没有其他持有者信息，读缺失总进入 E。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台自检。上升沿前核对权限与总线请求，沿后核对新状态。"
+      },
+      {
+        "path": "oracle.py",
+        "note": "平台参考模型。根据权限和 CPU 请求枚举 11 个可达状态的 141 种合法输入组合。"
+      },
+      {
+        "path": "activation.svh",
+        "note": "平台追加的 36 个触发条件覆盖点，保持上游约束不变。"
+      },
+      {
+        "path": "logs/mesi.fault.log",
+        "note": "注错后的形式反例与同一串请求的 Icarus 报错，对照 IMS 和 ISS。"
+      },
+      {
+        "path": "logs/formal.log",
+        "note": "完整运行输出。搜索 successful proof by k-induction 和 Reached cover statement。"
+      },
+      {
+        "path": "logs/formal.fault.log",
+        "note": "原证明任务在临时故障副本上报告 P2 与 P8，求解器找到反例。"
+      },
+      {
+        "path": "logs/ownership.vcd",
+        "note": "上游正常覆盖见证的原始波形，C0 写后 C1 读。"
+      },
+      {
+        "path": "logs/counterexample.vcd",
+        "note": "故障证明的原始波形，C1 写后 C2 读。"
+      },
+      {
+        "path": "formal.py",
+        "note": "逐个核对断言、环境假设、见证与反例，检查波形中的实际状态转移。"
+      },
+      {
+        "path": "run.py",
+        "note": "在临时目录运行四组原始任务和平台检查，--fault 仅改变降级逻辑。"
+      },
+      {
+        "path": "README.md",
+        "note": "工具准备、证明边界、条目口径与限制。"
+      },
+      {
+        "path": "vendor/mesi/docs/verification_plan.md",
+        "note": "上游验证计划，重点读 A2 如何限制真正的总线竞争。"
+      },
+      {
+        "path": "vendor/mesi/LICENSE",
+        "note": "原版 MIT 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "给三份缓存各写一个字母",
+        "text": "I 表示没有有效副本，S 表示只读共享，E 表示独占且未修改，M 表示已修改且独占。状态 IMI 按 C0、C1、C2 阅读，只有 C1 持有写权限。请求位串的最低位在右边，表示 C0。"
+      },
+      {
+        "title": "先预测远端读会改变谁",
+        "text": "第 1 拍 C1 写入，状态从 III 变为 IMI。第 2 拍 C1 和 C2 同时读。C1 命中，只有 C2 要发出 BusRd。两者都应变为共享，状态为 ISS。"
+      },
+      {
+        "title": "检查证明到底允许了哪些输入",
+        "text": "每份缓存同一拍最多读或写一种。一次真实总线请求和一次无需总线的本地写也不能同时发生。已经共享的多份缓存可以一起读，第 6 拍就是一例。用状态查询复核这条路径。"
+      },
+      {
+        "title": "从反例回到源码",
+        "text": "注错后第 2 拍沿后出现 IMS。此时只有一个 M，却已有另一份有效副本，违反单写者约束。形式反例的第 3 步出现错误状态，第 4 步才报告 P2 和 P8。把两条路径分别对照原始日志。"
+      }
+    ],
+    "challenge": "在状态查询中从 III 出发，先后让三个缓存读取，再让 C2 写。记录每次 BusRd 或 BusRdX 和新状态。运行 python labs/mesi/run.py mesi --fault，解释为什么只检查 M 的数量抓不到这个错误。",
+    "quiz": {
+      "q": "C1 处于 M，C2 读缺失。哪组结果满足此模型的远端读规则？",
+      "options": [
+        "C1 保持 M，C2 进入 S",
+        "C1、C2 都进入 S",
+        "C1、C2 都进入 M"
+      ],
+      "answer": 1,
+      "why": "远端读需要共享。原写者必须交出独占权限，否则其他持有者可能在它继续写入时看到旧副本。"
+    }
+  }
+]

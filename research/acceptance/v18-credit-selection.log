@@ -1,0 +1,8 @@
+PASS 19 original covergroup extracts · 988 counters · 19 UVM summaries · order and infrastructure logs
+PASS 524288 subsets, hit distribution {0: 1, 15: 1, 16: 1, 18: 2, 21: 1, 22: 7, 23: 1, 24: 2, 25: 7, 26: 2, 27: 15, 28: 1, 29: 6, 30: 5, 31: 93, 32: 1216, 33: 4059, 34: 6961, 35: 4103, 36: 3, 37: 20, 38: 1, 39: 3, 40: 141, 41: 3114, 42: 29112, 43: 99942, 44: 15114, 45: 566, 46: 21078, 47: 121694, 48: 85984, 49: 8208, 50: 8192, 51: 16376, 52: 98256}
+PASS any 52/52 total=98256 minimum=4 minimal_solutions=22
+PASS including seed 710 52/52 total=49128 minimum=5 minimal_solutions=22
+PASS 320 credit selectors, witnesses, row deltas, zero-exit classifications, Markdown and week 9
+PASS 390 credit selectors, witnesses, row deltas, zero-exit classifications, Markdown and week 9
+PASS 1440 credit selectors, witnesses, row deltas, zero-exit classifications, Markdown and week 9
+PASS all 44 optimal selections, 52 bin lookups, 4 independently damaged files, no POST

@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-30",
+  "scope": "First 30 public repositories per GitHub connector search. Discovery only.",
+  "results": [
+    {
+      "query": "\"watchdog\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "frhnbadar/watchdog_timer",
+        "AnuragChauhan-vlsi/AXI4-Lite-Watchdog-Timer",
+        "ErenYagar/fault-tolerant-fpga-soc-accelerator",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals"
+      ]
+    },
+    {
+      "query": "\"watchdog\" language:Verilog license:mit size:<600",
+      "names": [
+        "mennyt11/SaCriWaB",
+        "Neehu-jasmine/handshake-watchdog-rtl",
+        "azariasoke-eng/fpga-wdt",
+        "je101el/SaCriWaB",
+        "rejohnsleebac/SaCriWaB",
+        "annzack/SaCriWaB",
+        "dhanushsalunke/leo-fpga-fault-tolerant-telemetry",
+        "Kankana2005/Smart-Adaptive-Traffic-Light-controller-using-Verilog-HDL"
+      ]
+    },
+    {
+      "query": "\"watchdog\" \"iverilog\" size:<600",
+      "names": []
+    },
+    {
+      "query": "\"watchdog\" \"verilator\" size:<600",
+      "names": [
+        "praneethmandalapu/pitcheck"
+      ]
+    },
+    {
+      "query": "\"timeout\" \"AXI\" language:SystemVerilog size:<600",
+      "names": []
+    },
+    {
+      "query": "\"timeout\" \"AXI\" language:Verilog size:<600",
+      "names": [
+        "lontimenosee/axi4-full-timeout-checker"
+      ]
+    },
+    {
+      "query": "\"timeout\" \"handshake\" language:SystemVerilog size:<600",
+      "names": [
+        "vrctsssundaram/power-island-sequencer"
+      ]
+    },
+    {
+      "query": "\"timeout\" \"handshake\" language:Verilog size:<600",
+      "names": [
+        "Neehu-jasmine/handshake-watchdog-rtl",
+        "YarinDigmi/Averager"
+      ]
+    },
+    {
+      "query": "\"timeout\" \"APB\" language:SystemVerilog size:<600",
+      "names": [
+        "Vindhyad2705/Watchdog-Timer-APB-SystemVerilog",
+        "swathika0401/apb-watchdog-timer-systemverilog",
+        "jandhyammohanganga/APB-based-UART-Master-Core-RTL-Verification",
+        "Rahul-h-p/Verification-of-APB-UART-core-using-UVM-Architecture-in-Questa-Simulator"
+      ]
+    },
+    {
+      "query": "\"timeout\" \"SVA\" language:SystemVerilog size:<600",
+      "names": []
+    },
+    {
+      "query": "\"watchdog\" language:SystemVerilog license:apache-2.0 size:<1000",
+      "names": []
+    },
+    {
+      "query": "\"watchdog\" language:Verilog license:apache-2.0 size:<1000",
+      "names": [
+        "shalan/MS_WDT32",
+        "efabless/EF_WDT32",
+        "ignaciosim/tt06-triple-watchdog",
+        "Taz33m/tiny-sentinel",
+        "suryakarnaa10/tt-chip-uart-relay-watchdog-uav",
+        "ankitmawle/EF_WDT32",
+        "efabmore-org/EF_WDT32",
+        "chipfoundry/EF_WDT32-1",
+        "Serenenarratives/RTL-to-GDSII-Fail-safe-Complementary-PWM-controller-with-WAtchdog-timer-and-Dead-time-protection",
+        "vyges-ip/ef-wdt32-1",
+        "shantanuw9/Signal-Integrity-Monitor"
+      ]
+    },
+    {
+      "query": "\"handshake\" \"self-checking\" \"iverilog\" language:SystemVerilog size:<500",
+      "names": [
+        "sindhelohitaksh/fsm-seq-handshake",
+        "sindhelohitaksh/uart-tx-sv"
+      ]
+    },
+    {
+      "query": "\"handshake\" \"self-checking\" \"iverilog\" language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"request\" \"acknowledge\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "saibhanutejaswini/Design-and-verification-of-CDC"
+      ]
+    },
+    {
+      "query": "\"request\" \"acknowledge\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"credit\" \"flow control\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "reyan1144/credit-mesh-noc",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "Ken-LuWeiRu-AI/pcie6-flit-uvm"
+      ]
+    },
+    {
+      "query": "\"credit\" \"flow control\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"handshake\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "NguyenDinhNhatNguyen/uvm-cdc-async",
+        "saibhanutejaswini/Design-and-verification-of-CDC",
+        "RivoryxaTechnologies/riscv-sva-library",
+        "srikarvela/ptp-timestamping-unit"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"handshake\" language:Verilog license:mit size:<500",
+      "names": [
+        "johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+        "PCChang-CSR/CDC-Safe-Ping-Pong-Buffer"
+      ]
+    },
+    {
+      "query": "\"backpressure\" \"SVA\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Nitishkumar-eng/Round-Robin-Arbiter-SVA"
+      ]
+    },
+    {
+      "query": "\"handshake\" \"timeout\" \"ack\" size:<500 language:Verilog",
+      "names": []
+    },
+    {
+      "query": "\"power\" \"sequencer\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "vrctsssundaram/power-island-sequencer",
+        "nakulkumarh9/veripower-x"
+      ]
+    },
+    {
+      "query": "\"arbiter\" \"SVA\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Nitishkumar-eng/Round-Robin-Arbiter-SVA",
+        "luay-bh/fifo-arbiter-formal",
+        "hjsanjana/gpu-warp-scheduler-sva"
+      ]
+    }
+  ],
+  "unique": 46
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fac-type",
+    "title": "登记了类型替换，为什么只有一路做加法",
+    "lesson": "uvm-fac-type",
+    "file": "src/fac-type.sv",
+    "log": "logs/fac-type.log",
+    "faultLog": "logs/fac-type-fault.log",
+    "question": "and_tester 的虚方法做按位与，add_tester 改做加法。ctrl 在登记替换之前由工厂创建。故障组在登记之后直接 new 出 left，再由工厂创建 right。三个组件分别对 6 和 3 运算，结果依次是什么？",
+    "options": [
+      "9、9、9",
+      "2、2、9",
+      "2、9、9"
+    ],
+    "answer": 1,
+    "why": "ctrl 已经存在，登记规则不会重建它。left 直接 new 出声明的 and_tester，也执行 6 & 3，得到 2。right 在登记后通过 type_id::create 创建，实际为 add_tester，得到 9。正常组的 left 也走工厂。",
+    "result": "RESULT ctrl=2 left=9 right=9 end_ns=15",
+    "faultResult": "RESULT ctrl=2 left=2 right=9 end_ns=15"
+  },
+  {
+    "id": "fac-path",
+    "title": "只差两个字符，左路会创建成什么",
+    "lesson": "uvm-fac-path",
+    "file": "src/fac-path.sv",
+    "log": "logs/fac-path.log",
+    "faultLog": "logs/fac-path-fault.log",
+    "question": "默认类型替换把 and_tester 换成 add_tester。测试类用 this 作为父上下文，再指定 env.left 要换成 mul_tester。实际左路路径为 uvm_test_top.env_h.left。故障组的 left、right 对 6 和 3 运算，结果分别是多少？",
+    "options": [
+      "18、9",
+      "2、9",
+      "9、9"
+    ],
+    "answer": 2,
+    "why": "实例规则登记成 uvm_test_top.env.left。它与实际父实例 env_h 不符。左路仍通过工厂创建，因此继续使用类型替换，和右路一样得到 9。正常组把相对路径改成 env_h.left 后，左路变为乘法，得到 18。",
+    "result": "RESULT ctrl=9 left=18 right=9 end_ns=15",
+    "faultResult": "RESULT ctrl=9 left=9 right=9 end_ns=15"
+  },
+  {
+    "id": "fac-order",
+    "title": "两条规则都匹配，工厂先选哪条",
+    "lesson": "uvm-fac-order",
+    "file": "src/fac-order.sv",
+    "log": "logs/fac-order.log",
+    "faultLog": "logs/fac-order-fault.log",
+    "question": "故障组先登记 env_h.* 使用 xor_tester，再登记 env_h.left 使用 mul_tester。所有组件通过工厂创建，另有类型替换指向 add_tester。left 和 right 对 6 和 3 运算，结果分别是多少？",
+    "options": [
+      "5、5",
+      "18、5",
+      "9、9"
+    ],
+    "answer": 0,
+    "why": "本例按登记顺序查找适用的实例规则。故障组里，较早登记的 env_h.* 已经匹配左路和右路，两者都执行 6 ^ 3 得到 5。正常组把左路的精确规则提前，才会得到 18、5。两组的 ctrl 都在 env_h 之外，仍执行加法。",
+    "result": "RESULT ctrl=9 left=18 right=5 end_ns=15",
+    "faultResult": "RESULT ctrl=9 left=5 right=5 end_ns=15"
+  }
+]

@@ -1,0 +1,45 @@
+COMMIT 9ece07f4ea9d29547b73c478fb0d2c473f242120
+RTL SHA256 2b4dd86048b433b7b0d5eb0e9f0de20fe80e7b9fc018a4304961a43858a820f7
+PROBE SHA256 612f517ed0bf2b0cbc6e0ddf5c623a00f6627492ae867ee5f23efa3f8244cf86
+paths.hex SHA256 b585775f0dd201268cb750947485903b863e7ca7c7fa8989300071f2e148a046
+truth.hex SHA256 10256a54ecf7fb1f69dcd53b5857a8a26ba904ef71609bf2d02eb9c01fb1cd71
+$ xvlog -sv ttt_engine.sv probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "ttt_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module ttt_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module board_scan
+EXIT xvlog 0
+$ xelab -timescale 1ns/1ps board_scan -s board_scan -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps board_scan -s board_scan -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ttt_engine
+Compiling module work.board_scan
+Built simulation snapshot board_scan
+EXIT xelab 0
+$ xsim board_scan -R
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/board_scan/xsim_script.tcl
+# xsim {board_scan} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+SCAN boards=5478 anchors=219120 moves=175296 idle=10956 clear=10956 both=10956 reset=10956 recovery=219120 checks=679274
+$finish called at time : 20262684 ns : File "probe.sv" Line 93
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 01:51:50 2026...
+EXIT xsim 0

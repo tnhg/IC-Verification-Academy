@@ -1,0 +1,60 @@
+SHA256 431615018d481ea12a23406f525e05830a3a6260e6a8eea319f9f37f1248a70a src/full-witness.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BOUND depth=2 paths=4 seen=0 pending=0 checked=0
+WITNESS depth=3 bits=111 first=3 pending=1
+BOUND depth=3 paths=8 seen=1 pending=1 checked=0
+WITNESS depth=4 bits=0111 first=4 pending=1
+WITNESS depth=4 bits=1011 first=4 pending=1
+WITNESS depth=4 bits=1101 first=4 pending=1
+
+Time: 1185 ns Started: 1175 ns Scope: /experiment File: D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv Line:23
+
+Time: 1185 ns Started: 1175 ns Scope: /experiment File: D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv Line:28
+CAUGHT bits=1110 n=4 used=2 bad=3
+WITNESS depth=4 bits=1110 first=3 pending=0
+
+Time: 1235 ns Started: 1225 ns Scope: /experiment File: D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv Line:23
+
+Time: 1235 ns Started: 1225 ns Scope: /experiment File: D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv Line:28
+CAUGHT bits=1111 n=4 used=2 bad=3
+WITNESS depth=4 bits=1111 first=3 pending=0
+BOUND depth=4 paths=16 seen=5 pending=3 checked=2
+RESULT seen=0,1,5 pending=0,1,3 good=2 caught=2
+$finish called at time : 1240 ns : File "D:/codex_project/20261229-IC/.work/v20-sv/.build/full-witness-rjvmuoyx/exercise.sv" Line 69
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 06:29:59 2026...
+

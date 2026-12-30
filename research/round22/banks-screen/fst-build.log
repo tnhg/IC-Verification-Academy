@@ -1,0 +1,14 @@
+# first make waves in full pipeline, unmodified code
+$ make waves CFG=4x4 TEST=T3_SameBankConflictTest SEED=1
+python3 scripts/sim.py --cfg 4x4 --test T3_SameBankConflictTest --seed 1 --waves
+FAIL  4x4 T3_SameBankConflictTest seed=1  log: /tmp/banks-pfxj1g6f/banks/results/runs/4x4_T3_SameBankConflictTest_1/sim.log
+make: *** [Makefile:29: waves] Error 1
+EXIT 2
+/tmp/banks-pfxj1g6f/vl052/include/fstcpp/fstcpp_writer.cpp:18:10: fatal error: lz4.h: No such file or directory
+compilation terminated.
+# fresh source with private Ubuntu 20.04 liblz4-dev 1.9.2-2ubuntu0.20.04.1
+python3 scripts/sim.py --cfg 4x4 --test T10_RandomTest --seed 7
+PASS  4x4 T10_RandomTest seed=7  log: /tmp/banks-fst-thg6767f/banks/results/runs/4x4_T10_RandomTest_7/sim.log
+python3 scripts/sim.py --cfg 4x4 --test T3_SameBankConflictTest --seed 1 --waves
+PASS  4x4 T3_SameBankConflictTest seed=1  log: /tmp/banks-fst-thg6767f/banks/results/runs/4x4_T3_SameBankConflictTest_1/sim.log
+[('results/runs/4x4_T3_SameBankConflictTest_1/dump.fst', 3161)]

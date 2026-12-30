@@ -1,0 +1,5 @@
+PASS source lines, lesson fields and debug evidence
+1440 PASS 265 normal + 258 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+360 PASS 265 normal + 258 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+320 PASS 265 normal + 258 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+Malformed, swapped or missing log pairs rejected: 38

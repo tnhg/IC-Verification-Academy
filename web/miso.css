@@ -1,0 +1,55 @@
+#misoLab{container-type:inline-size;background:var(--card);border:1px solid var(--border);border-radius:14px;margin:20px 0;padding:clamp(10px,2vw,18px);color:var(--text);font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+#misoLab,#misoLab *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#misoLab [hidden],#misoLab :is(p,small):empty{display:none}
+#misoLab h3,#misoLab b{color:var(--text);margin:0}
+#misoLab h3{font-size:18px}
+#misoLab p{margin:9px 0 13px;font-size:14px;line-height:1.7;color:var(--body)}
+#misoLab small{font-size:12px;color:var(--body)}
+#misoLab button{min-height:40px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;line-height:1.4;cursor:pointer}
+#misoLab button:hover:not(:disabled),#misoLab button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#misoLab button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+#misoLab button:focus-visible,#misoLab summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#misoLab button:disabled{opacity:.5;cursor:default}
+#misoLab .miHead,#misoLab .miHead>div{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#misoLab #misoTimes,#misoLab #misoSignals,#misoLab #misoOptions{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 14px}
+#misoLab #misoTimes{grid-template-columns:repeat(6,minmax(0,1fr))}
+#misoLab[data-mode=share] #misoTimes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#misoLab #misoTimes button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 7px;padding:5px 2px}
+#misoLab[data-mode=release] #misoTimes button{display:grid}
+#misoLab #misoAdvance{margin-top:8px}
+#misoLab #misoTimes b,#misoLab #misoTimes small{color:inherit}
+#misoLab #misoTimes b{font-size:13px}
+#misoLab #misoSignals>div{text-align:center;padding:7px 2px;border-radius:9px;background:var(--tint)}
+#misoLab #misoSignals span{font-size:12px;color:var(--body)}
+#misoLab #misoSignals b{display:block;font:bold 24px/1.25 ui-monospace,Consolas,monospace}
+#misoLab #misoSignals b[data-level=Z]{color:var(--blue)}
+#misoLab #misoSignals b[data-level=X]{color:var(--bad)}
+#misoLab .miTitle{font-size:14px;font-weight:650}
+#misoLab #misoOptions{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+#misoLab #misoOptions button{font:600 16px/1.3 ui-monospace,Consolas,monospace}
+#misoLab #misoHint{padding:9px 12px;border-radius:8px;background:var(--tint);color:var(--text)}
+#misoLab #misoHint[data-ok=false]{background:var(--rose)}
+#misoLab #misoTests{margin:8px 0 12px}
+#misoLab #misoTests>[data-test]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-top:1px solid var(--border);padding:8px 0}
+#misoLab #misoTests b{display:block;font-size:13px}
+#misoLab #misoTests code{white-space:pre-wrap;background:none;color:var(--body);padding:0;font:12px/1.4 ui-monospace,Consolas,monospace}
+#misoLab #misoTests button{min-width:41px;padding:7px 8px}
+#misoLab #misoTests button+button{margin-left:5px}
+#misoLab #misoTests small{grid-column:1/-1;font-size:13px}
+#misoLab #misoTests [data-hit=false] small{color:var(--bad)}
+#misoLab #misoCheck:enabled{background:var(--blue);border-color:var(--blue);color:var(--card)}
+#misoLab #misoVerdict{font-size:13px;margin-bottom:0}
+#misoLab summary{cursor:pointer;color:var(--blue);padding:9px 0;font-size:13px}
+#misoLab #misoRaw{white-space:pre-wrap;word-break:break-word;max-width:100%;padding:10px;border-radius:8px;background:var(--tint);color:var(--text);font:13px/1.7 ui-monospace,Consolas,monospace;margin:0}
+@container (max-width:520px){
+  #misoLab #misoTimes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #misoLab #misoTimes button{display:grid}
+  #misoLab #misoTests>[data-test]{gap:6px}
+  #misoLab button{font-size:12px;padding-inline:7px}
+}
+@container (max-width:330px){
+  #misoLab #misoTimes,#misoLab #misoSignals,#misoLab #misoOptions{gap:4px}
+  #misoLab #misoTimes b{font-size:12px}
+  #misoLab #misoSignals span{display:block;line-height:1.4}
+  #misoLab #misoTests code{font-size:11px}
+}

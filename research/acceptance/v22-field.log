@@ -1,0 +1,5 @@
+Started 2026-12-30T07:10:15+08:00
+fld-compare PASS 43.0 s
+fld-print PASS 43.7 s
+fld-pack PASS 42.2 s
+All selected checks passed 2026-12-30T07:12:24+08:00

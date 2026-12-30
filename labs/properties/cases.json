@@ -1,0 +1,110 @@
+[
+  {
+    "id": "no-entry",
+    "title": "目标出口堵住，还能接新包吗",
+    "lesson": "sva-grant",
+    "project": "router2",
+    "week": 8,
+    "base": "same-cycle",
+    "task": "只看出口 0。它已有有效包且下游不接时，这一拍不得接纳任何发往它的新包。请以“出口正在等待”为触发条件，直接检查放行。",
+    "flags": {
+      "valid": "出口 0 有包",
+      "ready": "下游准备取走出口 0 的包",
+      "take": "任一入口本拍获准交给出口 0"
+    },
+    "history": {},
+    "starter": "valid |-> !take",
+    "reference": "valid && !ready |-> !take",
+    "example": [
+      "改成下一拍",
+      "valid && !ready |=> !take"
+    ],
+    "hint": "允许下游取走旧包的同一拍填入新包。第 5 拍就是这种情况。锁定需要等待的拍，再检查 take。",
+    "trace": "TRACE 里的 take 有两位，分别对应两个入口。断言中的 take 只在获准的入口以 0 为目的地时才为 1。ir 和 dest 都要看。",
+    "repair": "用目标出口自己的就绪位计算空位。复测等待时不能覆盖，还要保留同拍取走再填入的能力。",
+    "first": 3,
+    "last": 3
+  },
+  {
+    "id": "keep-word",
+    "title": "暂停时数据和来源都要保留",
+    "lesson": "sva-hold",
+    "project": "router2",
+    "week": 8,
+    "base": "backpressure",
+    "task": "出口 0 有包且下游暂停时，到下一拍必须仍然有效，16 位数据和来源编号均保持。即便下一拍已经就绪，仍要检查。",
+    "flags": {
+      "valid": "出口 0 有包",
+      "ready": "出口 0 的下游就绪"
+    },
+    "history": {
+      "data": "出口数据，16 位十六进制",
+      "src": "发送包的入口编号"
+    },
+    "starter": "valid && !ready |=> valid && $stable(data)",
+    "reference": "valid && !ready |=> valid && $stable(data) && $stable(src)",
+    "example": [
+      "只查有效位",
+      "valid && !ready |=> valid"
+    ],
+    "hint": "有效位保证包还在，$stable(data) 检查内容。两个入口完全可以发相同的数据，如何避免来源悄悄改变？",
+    "trace": "断言信号取自出口 0。PINS 行保留真实值，TRACE 行只在有效时显示来源和数据，空闲时显示零。",
+    "repair": "定位第 3 拍目标出口的空位判断。复测除数据不同的情况外，还要让两个入口发送相同的数据，单查来源是否保持。",
+    "first": 3,
+    "last": 4
+  },
+  {
+    "id": "flush-run",
+    "title": "一段已满，尾位属于谁",
+    "lesson": "sva-tail",
+    "project": "rle",
+    "week": 9,
+    "base": "next-cycle",
+    "task": "压缩器尚未亮出输出段，输入有效却未被接收。此时正在收集的旧段应在下一拍有效，且不能带帧尾。本题只验证这条分支。",
+    "flags": {
+      "sv": "输入样本有效",
+      "sr": "输入可接收",
+      "mv": "输出段有效",
+      "ml": "输出段带帧尾"
+    },
+    "history": {},
+    "starter": "sv && !sr |=> mv && !ml",
+    "reference": "sv && !sr && !mv |=> mv && !ml",
+    "example": [
+      "只查有输出",
+      "sv && !sr && !mv |=> mv"
+    ],
+    "hint": "输入被挡住也可能是因为压缩器正在输出另一段。收集阶段的 mv 为 0。新段要到下一拍才有效。",
+    "trace": "第 256 拍输入尾样本在等，旧段已有 255 个样本。第 257 拍下游还没准备好，但输出已有效。检查时不必等 mr 为 1。",
+    "repair": "只有输入真正交接后才能采用该样本的尾位。复测 255、256 和 257 个相同样本，逐帧检查每段长度和尾位。",
+    "first": 256,
+    "last": 257
+  },
+  {
+    "id": "idle-count",
+    "title": "没有接收时，计数能变吗",
+    "lesson": "sva-counter",
+    "project": "rle",
+    "week": 9,
+    "base": "backpressure",
+    "task": "只要这拍没有输入交接，下一拍看到的累计接收数必须与这拍相同。要同时包含没有样本和样本被阻塞两种情形。",
+    "flags": {
+      "sv": "输入样本有效",
+      "sr": "可以接收输入"
+    },
+    "history": {
+      "samples": "累计接收数，32 位无符号整数"
+    },
+    "starter": "!sv |=> $stable(samples)",
+    "reference": "!(sv && sr) |=> $stable(samples)",
+    "example": [
+      "只看是否准备好",
+      "!sr |=> $stable(samples)"
+    ],
+    "hint": "握手条件是 sv && sr。取反时要对整个表达式取反。$stable(samples) 在后件所在拍比较当前与上次采样值。",
+    "trace": "此题独立注错。收集阶段遇到未接收的样本时，变体额外记了一次接收。平台的原项目负例改的是尾位，本题只改计数。",
+    "repair": "仅在 sv 与 sr 同为 1 的上升沿累加输入计数。回归应包含空闲、持续阻塞和再次接收，还需另一条规则检查正常递增。",
+    "first": 256,
+    "last": 257
+  }
+]

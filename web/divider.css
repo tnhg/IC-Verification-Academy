@@ -1,0 +1,90 @@
+#dividerLab{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;
+  margin:20px 0;padding:clamp(14px,2vw,24px);container-type:inline-size;
+  border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);
+  --dv-mono:Consolas,"SFMono-Regular","Liberation Mono",monospace
+}
+#dividerLab p{margin:0;font-size:14px;line-height:1.8;white-space:normal}
+#dividerLab .dvTitle,#dividerLab .dvNav,#dividerLab .dvTools,#dividerLab .dvMath{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap
+}
+#dividerLab h3,#dividerLab .dvComment strong,#dividerLab .dvProof b{display:flex;align-items:center;gap:7px}
+#dividerLab h3 .ic,#dividerLab .dvTools button{color:var(--blue)}
+#dividerLab .dvTitle small{color:var(--green)}
+#dividerLab .dvRail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#dividerLab .dvRail button{
+  display:grid;gap:2px;padding:8px 0;text-align:center;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);min-width:0
+}
+#dividerLab .dvRail b{font:600 24px/1.2 var(--dv-mono)}
+#dividerLab .dvRail .dvTaken{background:var(--soft);color:var(--muted)}
+#dividerLab .dvRail button:is(:hover,[aria-current=step]){
+  border-color:var(--blue);background:var(--tint);color:var(--blue)
+}
+#dividerLab .dvRail [aria-current=step]{box-shadow:inset 0 0 0 1px currentColor}
+#dividerLab .dvRail [aria-current=step] small{color:inherit;font-weight:600}
+#dividerLab .dvNav .sub{padding:0 12px;min-height:39px;font-size:13px;gap:3px}
+#dividerLab .dvNav button:disabled{cursor:default;color:var(--muted);opacity:.65}
+#dividerLab .dvNav output{font-size:13px;color:var(--body);font-variant-numeric:tabular-nums}
+#dividerLab .dvDetail{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#dividerLab .dvCalc{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:8px;background:var(--tint);padding:14px 10px;
+  color:var(--blue);text-align:center;border-radius:10px
+}
+#dividerLab .dvCalc div{display:grid;gap:4px}
+#dividerLab .dvCalc small,#dividerLab .dvResult small{color:var(--body)}
+#dividerLab .dvCalc b{font-size:clamp(15px,3.2cqw,19px);font-variant-numeric:tabular-nums}
+#dividerLab .dvMath{justify-content:space-around;color:var(--body);font-size:14px}
+#dividerLab .dvCompare,#dividerLab .dvChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#dividerLab .dvResult{
+  background:var(--soft);border-radius:10px;padding:12px 15px;display:flex;
+  flex-direction:column;gap:3px;align-items:flex-start
+}
+#dividerLab .dvResult b{font-size:17px;font-weight:600}
+#dividerLab .dvResult code{font:13px/1.6 var(--dv-mono);color:var(--body)}
+#dividerLab .dvOK,#dividerLab .dvProof{color:var(--green);background:var(--mint)}
+#dividerLab .dvBad{color:var(--bad);background:var(--rose)}
+#dividerLab .dvComment strong{color:var(--bad);margin-bottom:3px;font-weight:600}
+#dividerLab .dvGuess{border-top:1px solid var(--border);padding-top:14px}
+#dividerLab .dvGuess>p{margin:3px 0 9px}
+#dividerLab .dvChoices button{padding:5px 8px;font-size:14px;min-height:42px}
+#dividerLab .dvChoices button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:var(--blue)}
+#dividerLab .dvGuess .dvRight,#dividerLab .dvGuess .dvTry{margin-top:9px;border-radius:8px;padding:8px 12px}
+#dividerLab .dvGuess .dvRight{background:var(--mint)}
+#dividerLab .dvGuess .dvTry{background:var(--warm)}
+#dividerLab .dvProof{border-radius:10px;padding:12px 15px}
+#dividerLab .dvProof b{margin-bottom:5px;font-size:16px}
+#dividerLab .dvTools button{min-height:36px;font-size:13px;font-weight:600;gap:5px}
+#dividerLab .dvTools button:hover,#dividerLab summary:hover{text-decoration:underline;text-underline-offset:4px}
+#dividerLab .dvLog{border-top:1px solid var(--border);padding-top:10px}
+#dividerLab .dvLog summary{color:var(--body);font-size:13px;font-weight:550;cursor:pointer;padding:4px 0}
+#dividerLab .dvLog p{margin:6px 0}
+#dividerLab .dvLog pre{
+  background:var(--soft);color:var(--body);border:0;border-radius:8px;margin:8px 0 0;padding:10px 12px;
+  font:12px/1.7 var(--dv-mono);white-space:pre-wrap;overflow-wrap:anywhere
+}
+@container (max-width:395px){
+  #dividerLab .dvTitle h3{font-size:15px}
+  #dividerLab .dvNav{gap:4px}
+  #dividerLab .dvNav .sub{padding:0 7px;gap:2px;min-height:41px}
+  #dividerLab .dvNav output,#dividerLab .dvCalc small,#dividerLab .dvRail small{font-size:12px}
+  #dividerLab .dvRail{gap:4px}
+  #dividerLab .dvCalc{padding:12px 6px;gap:3px}
+  #dividerLab .dvCalc b{font-size:14px}
+  #dividerLab .dvResult{padding:10px}
+  #dividerLab .dvResult b{font-size:15px}
+  #dividerLab .dvMath{font-size:13px}
+  #dividerLab .dvChoices button{font-size:13px;padding:4px}
+}
+@container (max-width:280px){
+  #dividerLab .dvNav .ic{display:none}
+  #dividerLab .dvNav .sub{padding:0 5px}
+  #dividerLab .dvCalc{grid-template-columns:1fr;gap:6px}
+  #dividerLab .dvCalc div{gap:0}
+  #dividerLab .dvCalc .ic{justify-self:center;transform:rotate(90deg)}
+  #dividerLab .dvResult{padding:9px 7px}
+  #dividerLab .dvMath{display:grid;justify-content:start;gap:2px}
+  #dividerLab .dvTools{gap:2px}
+  #dividerLab .dvTools button{font-size:12px;gap:3px}
+}

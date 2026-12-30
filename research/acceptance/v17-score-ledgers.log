@@ -1,0 +1,11 @@
+PASS score-fire starter 74 reference queues
+PASS score-fire solution 74 reference queues
+PASS score-predict starter 74 reference queues
+PASS score-predict solution 74 reference queues
+PASS score-match starter 74 reference queues
+PASS score-match solution 74 reference queues
+PASS score-close starter 74 reference queues
+PASS score-close solution 74 reference queues
+PASS score-all starter 74 reference queues
+PASS score-all solution 74 reference queues
+PASS 740 ledger positions 320px

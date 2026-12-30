@@ -1,0 +1,14 @@
+python -B -u -X utf8 .work\v17-learner\scorecode_ui.py --port 38180 --live --artifacts .work\v17-learner\scorecode-live
+PASS delayed invalid and valid previews left edited draft untouched
+PASS score-fire 320px hand estimates, archives, preview, downloads, undo and reload
+PASS score-predict 1320px hand estimates, archives, preview, downloads, undo and reload
+PASS score-match 360px hand estimates, archives, preview, downloads, undo and reload
+PASS score-close 390px hand estimates, archives, preview, downloads, undo and reload
+PASS score-all 320px, four actual drafts, stale preview, and both control archives
+PASS paired tabs, live draft synchronization and stale combined preview
+RUN XSim, edit a single submission in flight
+RUN XSim solution score-fire
+RUN XSim solution score-all
+PASS live wrong/correct, combined progress isolation, Markdown and stale guards
+PASS scorecode browser checks, 3 live XSim jobs
+EXIT 0

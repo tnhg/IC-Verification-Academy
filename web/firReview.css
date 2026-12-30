@@ -1,0 +1,17 @@
+#firReview{padding:16px;border:1px solid var(--border);border-radius:15px;margin:16px 0;min-width:0;overflow-wrap:anywhere;scroll-margin-top:100px}
+#firReview .frTabs{margin:12px 0}
+#firReview button{display:inline-flex;align-items:center;text-align:left;padding:8px 12px;min-height:41px;border:1px solid var(--border);border-radius:9px;background:var(--card);font-size:14px;font-weight:550}
+#firReview button:hover,#firReview button[aria-pressed=true]{border-color:var(--blue);background:var(--tint);color:var(--blue)}
+#firReview p{font-size:14px;margin:8px 0}
+#firReview .frLines{display:grid;gap:5px;margin:10px 0}
+#firReview .frLines button{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;width:100%;max-width:100%;padding:9px;font:13px/1.6 Consolas,monospace}
+#firReview .frLines b{color:var(--blue)}
+#firReview .frLines code{overflow-wrap:anywhere;white-space:pre-wrap}
+#firReview mark{color:var(--text);background:var(--warm);font-weight:700;text-decoration:underline;text-decoration-color:var(--amber)}
+#firReview summary{cursor:pointer;color:var(--blue);padding:9px 0}
+#firReview pre{background:var(--soft);margin:6px 0 12px;padding:12px;border-radius:10px;font-size:13px;max-height:365px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+#firReview[data-result=correct] #frFeedback{background:var(--mint);color:var(--body);border-radius:9px;padding:12px}
+#firReview[data-result=retry] #frFeedback{color:var(--bad)}
+#firReview #frNext{margin-bottom:12px}
+#firReview>small{display:block}
+@media(max-width:410px){#firReview{padding:10px}#firReview .frTabs{gap:5px}#firReview .frTabs button{padding:7px 9px}}

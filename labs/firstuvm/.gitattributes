@@ -1,0 +1,3 @@
+src/*.sv text eol=lf
+*.json text eol=lf
+logs/*.log text eol=lf

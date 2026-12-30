@@ -1,0 +1,12 @@
+PASS 80 HTTP rejections, byte limits, canonical previews, busy lock
+PASS archive score-fire starter 59/74 first=3
+PASS archive score-fire solution 74/74 first=None
+PASS archive score-predict starter 51/74 first=5
+PASS archive score-predict solution 74/74 first=None
+PASS archive score-match starter 57/74 first=6
+PASS archive score-match solution 74/74 first=None
+PASS archive score-close starter 67/74 first=18
+PASS archive score-close solution 74/74 first=None
+PASS archive score-all starter 64/74 first=5
+PASS archive score-all solution 74/74 first=None
+PASS 10 damaged archive rejections on temporary copies

@@ -1,0 +1,3 @@
+PASS firfixed 21 weighted sums, 13 steady outputs, 102 predictions, exact excerpts and binary/axis views
+PASS firfixed widths 1280/768/390/320, dark mode, keyboard, controls and reset
+PASS firfixed 8 missing, truncated, changed or swapped inputs refused and intact records recovered

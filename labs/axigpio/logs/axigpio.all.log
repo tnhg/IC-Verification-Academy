@@ -1,0 +1,583 @@
+https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench @ aa13c1b716692e1709f5e1244eec5aa8639d5d86
+2026-12-29T17:24:22.732607+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+VERIFIED verilator.whl sha256=10b031668dd82c879c1bed9848d8e46ef836b7410a091faec0692edb7461d693
+VERIFIED yosys_0.9-1build2_amd64.deb sha256=373c008aa853b60c9bbbf1a876908d79e12b48d5ab57fe86816a2bbe2a9a1830
+VERIFIED libtcl8.6_8.6.10+dfsg-1_amd64.deb sha256=390780dbbccaad89676577ebe681e588ee170637a6f272e6f74fcb041f90785f
+
+$ make all
+verilator --lint-only -Wall --top-module axi4l_gpio_timer rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.097 MB sources in 5 modules, into 0.084 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.002, cvt=0.005, bld=0.000); cpu 0.011 s on 1 threads; allocated 16.375 MB
+verilator --lint-only -Wall --top-module axi4l_gpio_timer -GADDR_WIDTH=12 -GGPIO_WIDTH=32 rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.097 MB sources in 5 modules, into 0.085 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.002, cvt=0.005, bld=0.000); cpu 0.012 s on 1 threads; allocated 16.500 MB
+verilator --lint-only -Wall --top-module axi4l_gpio_timer -GADDR_WIDTH=8  -GGPIO_WIDTH=8  rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.097 MB sources in 5 modules, into 0.087 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.002, cvt=0.005, bld=0.000); cpu 0.011 s on 1 threads; allocated 16.375 MB
+mkdir -p build
+iverilog -g2012 -Wall -s tb_axi4l_gpio_timer -o build/sim.vvp rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v tb/axi4l_protocol_checker.sv tb/tb_axi4l_gpio_timer.sv
+vvp build/sim.vvp
+=== AXI4-Lite GPIO/Timer Testbench Start ===
+[TEST 1] Reset values and ID register
+[TEST 2] AXI4-Lite channel skew, backpressure, concurrent R/W
+[TEST 3] SLVERR on unaligned/unmapped accesses & RO writes
+[TEST 4] Byte-strobe masking
+[TEST 5] GPIO outputs, atomic SET/CLR/TGL, sync, interrupts
+[TEST 6] Timer down/up, one-shot, prescaler, CMP/OVF IRQ, PWM
+[TEST 7] Same-cycle HW event vs SW W1C priority
+[TEST 8] Randomized AXI4-Lite stress test (200 iterations)
+[TEST 9] Mid-operation reset recovery
+==============================================
+Checks passed : 856
+Checks failed : 0
+AXI4L errors  : 0
+==============================================
+RESULT: ALL TESTS PASSED
+tb/tb_axi4l_gpio_timer.sv:862: $finish called at 23865000 (1ps)
+yosys -p "read_verilog rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v; hierarchy -check -top axi4l_gpio_timer; proc; opt; check -assert; stat" > build/yosys_stat.txt
+tail -n 30 build/yosys_stat.txt
+
+   Number of wires:                376
+   Number of wire bits:           3903
+   Number of public wires:         160
+   Number of public wire bits:    1668
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                286
+     $add                            2
+     $and                           39
+     $dff                           28
+     $eq                            40
+     $ge                             1
+     $logic_and                     31
+     $logic_not                      7
+     $logic_or                       4
+     $lt                             1
+     $mux                           87
+     $not                           17
+     $or                            22
+     $pmux                           2
+     $reduce_or                      3
+     $sub                            1
+     $xor                            1
+
+End of script. Logfile hash: 8d1902f455
+CPU: user 0.11s system 0.00s, MEM: 19.01 MB total, 12.99 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 22% 3x opt_clean (0 sec), 17% 4x opt_expr (0 sec), ...
+EXIT 0
+YOSYS REPORT
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Running command `read_verilog rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v; hierarchy -check -top axi4l_gpio_timer; proc; opt; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/gpio_core.v
+Parsing Verilog input from `rtl/gpio_core.v' to AST representation.
+Generating RTLIL representation for module `\gpio_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/timer_core.v
+Parsing Verilog input from `rtl/timer_core.v' to AST representation.
+Generating RTLIL representation for module `\timer_core'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/axi4l_gpio_timer.v
+Parsing Verilog input from `rtl/axi4l_gpio_timer.v' to AST representation.
+Generating RTLIL representation for module `\axi4l_gpio_timer'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \axi4l_gpio_timer
+Used module:     \timer_core
+Used module:     \gpio_core
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\gpio_core'.
+Parameter \GPIO_WIDTH = 16
+Generating RTLIL representation for module `$paramod\gpio_core\GPIO_WIDTH=16'.
+
+4.3. Analyzing design hierarchy..
+Top module:  \axi4l_gpio_timer
+Used module:     \timer_core
+Used module:     $paramod\gpio_core\GPIO_WIDTH=16
+
+4.4. Analyzing design hierarchy..
+Top module:  \axi4l_gpio_timer
+Used module:     \timer_core
+Used module:     $paramod\gpio_core\GPIO_WIDTH=16
+Removing unused module `\gpio_core'.
+Removed 1 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/axi4l_gpio_timer.v:351$196 in module axi4l_gpio_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/axi4l_gpio_timer.v:319$192 in module axi4l_gpio_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/axi4l_gpio_timer.v:189$151 in module axi4l_gpio_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/axi4l_gpio_timer.v:149$145 in module axi4l_gpio_timer.
+Marked 9 switch rules as full_case in process $proc$rtl/timer_core.v:69$82 in module timer_core.
+Marked 4 switch rules as full_case in process $proc$rtl/gpio_core.v:79$227 in module $paramod\gpio_core\GPIO_WIDTH=16.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_INIT pass (extract init attributes).
+
+5.4. Executing PROC_ARST pass (detect async resets in processes).
+
+5.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+     1/3: $0\rresp_q[1:0]
+     2/3: $0\rdata_q[31:0]
+     3/3: $0\rvalid_q[0:0]
+Creating decoders for process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:319$192'.
+     1/7: $2\rd_data_mux[31:0] [31:16]
+     2/7: $2\rd_data_mux[31:0] [15:0]
+     3/7: $2\rd_slverr[0:0]
+     4/7: $1\rd_slverr[0:0]
+     5/7: $1\rd_data_mux[31:0]
+     6/7: $0\rd_slverr[0:0]
+     7/7: $0\rd_data_mux[31:0]
+Creating decoders for process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+     1/7: $0\bresp_q[1:0]
+     2/7: $0\bvalid_q[0:0]
+     3/7: $0\wstrb_q[3:0]
+     4/7: $0\wdata_q[31:0]
+     5/7: $0\w_captured_q[0:0]
+     6/7: $0\awaddr_q[7:0]
+     7/7: $0\aw_captured_q[0:0]
+Creating decoders for process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:149$145'.
+     1/3: $2\wr_slverr[0:0]
+     2/3: $1\wr_slverr[0:0]
+     3/3: $0\wr_slverr[0:0]
+Creating decoders for process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+     1/9: $0\ctrl_q[4:0] [4:1]
+     2/9: $0\ctrl_q[4:0] [0]
+     3/9: $0\cmp_q[31:0]
+     4/9: $0\count_q[31:0]
+     5/9: $0\load_q[31:0]
+     6/9: $0\presc_cnt_q[15:0]
+     7/9: $0\prescale_q[15:0]
+     8/9: $0\int_sts_q[1:0]
+     9/9: $0\int_en_q[1:0]
+Creating decoders for process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+     1/10: $0\sync2_d_q[15:0]
+     2/10: $0\sync2_q[15:0]
+     3/10: $0\sync1_q[15:0]
+     4/10: $0\edge_latch_q[15:0]
+     5/10: $0\int_both_q[15:0]
+     6/10: $0\int_pol_q[15:0]
+     7/10: $0\int_type_q[15:0]
+     8/10: $0\int_en_q[15:0]
+     9/10: $0\dir_q[15:0]
+    10/10: $0\data_out_q[15:0]
+
+5.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\axi4l_gpio_timer.\rd_data_mux' from process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:319$192'.
+No latch inferred for signal `\axi4l_gpio_timer.\rd_slverr' from process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:319$192'.
+No latch inferred for signal `\axi4l_gpio_timer.\wr_slverr' from process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:149$145'.
+
+5.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\axi4l_gpio_timer.\rvalid_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+  created $dff cell `$procdff$528' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\rdata_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+  created $dff cell `$procdff$529' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\rresp_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+  created $dff cell `$procdff$530' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\aw_captured_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$531' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\awaddr_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$532' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\w_captured_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$533' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\wdata_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$534' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\wstrb_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\bvalid_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `\axi4l_gpio_timer.\bresp_q' using process `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `\timer_core.\int_en_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `\timer_core.\ctrl_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `\timer_core.\prescale_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `\timer_core.\presc_cnt_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `\timer_core.\load_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `\timer_core.\count_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `\timer_core.\cmp_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `\timer_core.\int_sts_q' using process `\timer_core.$proc$rtl/timer_core.v:69$82'.
+  created $dff cell `$procdff$545' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\data_out_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$546' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\dir_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$547' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\int_en_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\int_type_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$549' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\int_pol_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$550' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\int_both_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$551' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\edge_latch_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\sync1_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\sync2_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$554' with positive edge clock.
+Creating register for signal `$paramod\gpio_core\GPIO_WIDTH=16.\sync2_d_q' using process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+  created $dff cell `$procdff$555' with positive edge clock.
+
+5.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+Removing empty process `axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:351$196'.
+Found and cleaned up 2 empty switches in `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:319$192'.
+Removing empty process `axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:319$192'.
+Found and cleaned up 5 empty switches in `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+Removing empty process `axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:189$151'.
+Found and cleaned up 2 empty switches in `\axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:149$145'.
+Removing empty process `axi4l_gpio_timer.$proc$rtl/axi4l_gpio_timer.v:149$145'.
+Found and cleaned up 15 empty switches in `\timer_core.$proc$rtl/timer_core.v:69$82'.
+Removing empty process `timer_core.$proc$rtl/timer_core.v:69$82'.
+Found and cleaned up 10 empty switches in `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+Removing empty process `$paramod\gpio_core\GPIO_WIDTH=16.$proc$rtl/gpio_core.v:79$227'.
+Cleaned up 37 empty switches.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4l_gpio_timer.
+<suppressed ~28 debug messages>
+Optimizing module timer_core.
+<suppressed ~11 debug messages>
+Optimizing module $paramod\gpio_core\GPIO_WIDTH=16.
+<suppressed ~10 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4l_gpio_timer'.
+<suppressed ~135 debug messages>
+Finding identical cells in module `\timer_core'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `$paramod\gpio_core\GPIO_WIDTH=16'.
+<suppressed ~51 debug messages>
+Removed a total of 69 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4l_gpio_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$316.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$294.
+Running muxtree optimizer on module \timer_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\gpio_core\GPIO_WIDTH=16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 4 multiplexer ports.
+<suppressed ~38 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4l_gpio_timer.
+    New input vector for $reduce_or cell $procmux$403_ANY: { $procmux$403_CMP [0] $procmux$403_CMP [1] $procmux$403_CMP [2] $procmux$403_CMP [3] $procmux$403_CMP [4] $procmux$403_CMP [5] $procmux$403_CMP [6] $procmux$403_CMP [7] $procmux$403_CMP [8] $procmux$403_CMP [9] $procmux$403_CMP [10] $procmux$403_CMP [11] $procmux$403_CMP [12] $procmux$403_CMP [13] $procmux$403_CMP [14] $procmux$403_CMP [15] $procmux$403_CMP [16] }
+    New input vector for $reduce_or cell $procmux$404_ANY: { $procmux$404_CMP [0] $procmux$404_CMP [1] $procmux$404_CMP [2] }
+    New input vector for $reduce_or cell $procmux$333_ANY: { $procmux$333_CMP [0] $procmux$333_CMP [1] $procmux$333_CMP [2] }
+    New ctrl vector for $pmux cell $procmux$319: $auto$opt_reduce.cc:132:opt_mux$557
+    New ctrl vector for $pmux cell $procmux$402: $auto$opt_reduce.cc:132:opt_mux$559
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$556: { $procmux$337_CMP $procmux$334_CMP $procmux$336_CMP $procmux$335_CMP $procmux$333_CMP [0] $procmux$333_CMP [1] $procmux$333_CMP [2] $procmux$332_CMP $procmux$326_CMP $procmux$330_CMP $procmux$331_CMP $procmux$329_CMP $procmux$328_CMP $procmux$327_CMP $procmux$325_CMP $procmux$324_CMP $procmux$322_CMP $procmux$321_CMP $procmux$320_CMP $procmux$323_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$558: { $procmux$403_CMP [0] $procmux$403_CMP [1] $procmux$403_CMP [2] $procmux$403_CMP [3] $procmux$403_CMP [4] $procmux$403_CMP [5] $procmux$403_CMP [6] $procmux$403_CMP [7] $procmux$403_CMP [8] $procmux$403_CMP [9] $procmux$403_CMP [10] $procmux$403_CMP [11] $procmux$403_CMP [12] $procmux$403_CMP [13] $procmux$403_CMP [14] $procmux$403_CMP [15] $procmux$403_CMP [16] $procmux$404_CMP [0] $procmux$404_CMP [1] $procmux$404_CMP [2] }
+  Optimizing cells in module \axi4l_gpio_timer.
+  Optimizing cells in module \timer_core.
+  Optimizing cells in module $paramod\gpio_core\GPIO_WIDTH=16.
+    New input vector for $reduce_or cell $reduce_or$rtl/gpio_core.v:145$264: { $and$rtl/gpio_core.v:145$263_Y [0] $and$rtl/gpio_core.v:145$263_Y [1] $and$rtl/gpio_core.v:145$263_Y [2] $and$rtl/gpio_core.v:145$263_Y [3] $and$rtl/gpio_core.v:145$263_Y [4] $and$rtl/gpio_core.v:145$263_Y [5] $and$rtl/gpio_core.v:145$263_Y [6] $and$rtl/gpio_core.v:145$263_Y [7] $and$rtl/gpio_core.v:145$263_Y [8] $and$rtl/gpio_core.v:145$263_Y [9] $and$rtl/gpio_core.v:145$263_Y [10] $and$rtl/gpio_core.v:145$263_Y [11] $and$rtl/gpio_core.v:145$263_Y [12] $and$rtl/gpio_core.v:145$263_Y [13] $and$rtl/gpio_core.v:145$263_Y [14] $and$rtl/gpio_core.v:145$263_Y [15] }
+  Optimizing cells in module $paramod\gpio_core\GPIO_WIDTH=16.
+Performed a total of 8 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4l_gpio_timer'.
+Finding identical cells in module `\timer_core'.
+Finding identical cells in module `$paramod\gpio_core\GPIO_WIDTH=16'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4l_gpio_timer..
+Finding unused cells or wires in module \timer_core..
+Finding unused cells or wires in module $paramod\gpio_core\GPIO_WIDTH=16..
+Removed 8 unused cells and 222 unused wires.
+<suppressed ~11 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\gpio_core\GPIO_WIDTH=16.
+Optimizing module axi4l_gpio_timer.
+Optimizing module timer_core.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\gpio_core\GPIO_WIDTH=16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \axi4l_gpio_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \timer_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\gpio_core\GPIO_WIDTH=16.
+  Optimizing cells in module \axi4l_gpio_timer.
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:126:opt_mux$556: { $procmux$310_CMP $procmux$309_CMP $procmux$308_CMP $procmux$307_CMP $procmux$306_CMP $procmux$333_CMP [0] $procmux$333_CMP [1] $procmux$333_CMP [2] $procmux$298_CMP $procmux$292_CMP $procmux$291_CMP $procmux$290_CMP $procmux$289_CMP $procmux$288_CMP $procmux$287_CMP $procmux$286_CMP $procmux$285_CMP $procmux$311_CMP $procmux$313_CMP $procmux$312_CMP }
+  Optimizing cells in module \axi4l_gpio_timer.
+  Optimizing cells in module \timer_core.
+Performed a total of 1 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\gpio_core\GPIO_WIDTH=16'.
+Finding identical cells in module `\axi4l_gpio_timer'.
+Finding identical cells in module `\timer_core'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\gpio_core\GPIO_WIDTH=16..
+Finding unused cells or wires in module \axi4l_gpio_timer..
+Finding unused cells or wires in module \timer_core..
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\gpio_core\GPIO_WIDTH=16.
+Optimizing module axi4l_gpio_timer.
+Optimizing module timer_core.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\gpio_core\GPIO_WIDTH=16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \axi4l_gpio_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \timer_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\gpio_core\GPIO_WIDTH=16.
+  Optimizing cells in module \axi4l_gpio_timer.
+  Optimizing cells in module \timer_core.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\gpio_core\GPIO_WIDTH=16'.
+Finding identical cells in module `\axi4l_gpio_timer'.
+Finding identical cells in module `\timer_core'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_RMDFF pass (remove dff with constant values).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\gpio_core\GPIO_WIDTH=16..
+Finding unused cells or wires in module \axi4l_gpio_timer..
+Finding unused cells or wires in module \timer_core..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\gpio_core\GPIO_WIDTH=16.
+Optimizing module axi4l_gpio_timer.
+Optimizing module timer_core.
+
+6.23. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing CHECK pass (checking for obvious problems).
+checking module $paramod\gpio_core\GPIO_WIDTH=16..
+checking module axi4l_gpio_timer..
+checking module timer_core..
+found and reported 0 problems.
+
+8. Printing statistics.
+
+=== $paramod\gpio_core\GPIO_WIDTH=16 ===
+
+   Number of wires:                100
+   Number of wire bits:           1405
+   Number of public wires:          42
+   Number of public wire bits:     477
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 75
+     $and                           22
+     $dff                           10
+     $mux                           20
+     $not                            8
+     $or                            13
+     $reduce_or                      1
+     $xor                            1
+
+=== axi4l_gpio_timer ===
+
+   Number of wires:                169
+   Number of wire bits:           1054
+   Number of public wires:          76
+   Number of public wire bits:     735
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                129
+     $dff                           10
+     $eq                            38
+     $logic_and                     27
+     $logic_not                      4
+     $logic_or                       2
+     $mux                           37
+     $not                            4
+     $or                             1
+     $paramod\gpio_core\GPIO_WIDTH=16      1
+     $pmux                           2
+     $reduce_or                      2
+     timer_core                      1
+
+=== timer_core ===
+
+   Number of wires:                107
+   Number of wire bits:           1444
+   Number of public wires:          42
+   Number of public wire bits:     456
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 84
+     $add                            2
+     $and                           17
+     $dff                            8
+     $eq                             2
+     $ge                             1
+     $logic_and                      4
+     $logic_not                      3
+     $logic_or                       2
+     $lt                             1
+     $mux                           30
+     $not                            5
+     $or                             8
+     $sub                            1
+
+=== design hierarchy ===
+
+   axi4l_gpio_timer                  1
+     $paramod\gpio_core\GPIO_WIDTH=16      1
+     timer_core                      1
+
+   Number of wires:                376
+   Number of wire bits:           3903
+   Number of public wires:         160
+   Number of public wire bits:    1668
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                286
+     $add                            2
+     $and                           39
+     $dff                           28
+     $eq                            40
+     $ge                             1
+     $logic_and                     31
+     $logic_not                      7
+     $logic_or                       4
+     $lt                             1
+     $mux                           87
+     $not                           17
+     $or                            22
+     $pmux                           2
+     $reduce_or                      3
+     $sub                            1
+     $xor                            1
+
+End of script. Logfile hash: 8d1902f455
+CPU: user 0.11s system 0.00s, MEM: 19.01 MB total, 12.99 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 22% 3x opt_clean (0 sec), 17% 4x opt_expr (0 sec), ...
+
+
+$ make wave
+iverilog -g2012 -Wall -s tb_axi4l_gpio_timer -o build/sim.vvp rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v tb/axi4l_protocol_checker.sv tb/tb_axi4l_gpio_timer.sv
+vvp build/sim.vvp +VCD
+VCD info: dumpfile build/tb_axi4l_gpio_timer.vcd opened for output.
+=== AXI4-Lite GPIO/Timer Testbench Start ===
+[TEST 1] Reset values and ID register
+[TEST 2] AXI4-Lite channel skew, backpressure, concurrent R/W
+[TEST 3] SLVERR on unaligned/unmapped accesses & RO writes
+[TEST 4] Byte-strobe masking
+[TEST 5] GPIO outputs, atomic SET/CLR/TGL, sync, interrupts
+[TEST 6] Timer down/up, one-shot, prescaler, CMP/OVF IRQ, PWM
+[TEST 7] Same-cycle HW event vs SW W1C priority
+[TEST 8] Randomized AXI4-Lite stress test (200 iterations)
+[TEST 9] Mid-operation reset recovery
+==============================================
+Checks passed : 856
+Checks failed : 0
+AXI4L errors  : 0
+==============================================
+RESULT: ALL TESTS PASSED
+tb/tb_axi4l_gpio_timer.sv:862: $finish called at 23865000 (1ps)
+EXIT 0
+VCD bytes=332346 end_ps=23865000
+
+$ make clean
+rm -rf build
+EXIT 0
+PASS axigpio | make all + wave + clean | 3 lint configurations | 0 structural problems

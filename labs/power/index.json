@@ -1,0 +1,111 @@
+[
+  {
+    "id": "power",
+    "title": "电源域启动与限时应答",
+    "subtitle": "应答恰好在等待窗口的最后一拍到达，控制器应该继续启动还是报告超时？",
+    "level": "进阶",
+    "tags": [
+      "时序断言",
+      "握手",
+      "超时",
+      "状态机",
+      "故障隔离"
+    ],
+    "minutes": 90,
+    "repo": "https://github.com/vrctsssundaram/power-island-sequencer",
+    "commit": "06d3d91d7b47a9cf04c588584b5c143ec414e211",
+    "license": "MIT",
+    "tool": "Icarus 12.0 · Verilator 5.020 · Yosys 0.52 · Python 3",
+    "command": "python labs/power/run.py power",
+    "log": "logs/power.log",
+    "passed": 5,
+    "summary": "上游原始自检和综合通过。独立检查覆盖 81 组限时应答、1,280 组状态与输入组合、沿间故障及异步复位、27 拍启动回放。六条并发断言的前件都实际出现。正常计 5 项，综合和注错另验。故障版在第 4 拍沿后首次进入错误状态，第 5 拍断言报告 ACK_LOST。",
+    "files": [
+      {
+        "path": "vendor/power/rtl/power_island_fsm.sv",
+        "note": "第 25–33 行看等待窗口下限和故障屏蔽。第 41–48 行先处理外部故障及关机，第 52–72 行再看三个阶段里谁先于超时得到处理。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "第 15–36 行定义应答前提和六条并发断言。第 45–61 行记录上升沿前后的状态，最后核实每个前件都曾命中。"
+      },
+      {
+        "path": "logs/power.fault.log",
+        "note": "比较第 4 拍的 TRACE 和 AFTER。第 5 拍上升沿触发 pg_progress，日志在此停止。"
+      },
+      {
+        "path": "deadline.sv",
+        "note": "分别在期满前一拍、最后一拍、超时后一拍发出应答。每个前置阶段也用满自己的窗口，检查阶段切换后是否重新计时。"
+      },
+      {
+        "path": "interlock.sv",
+        "note": "在两个上升沿之间分别施加短故障和异步复位，再比较跨越两个采样沿的持续故障。"
+      },
+      {
+        "path": "matrix.sv",
+        "note": "将 7 个输入位的 128 种组合施加到每个起始状态，还会在三个阶段最后一拍各测一轮。"
+      },
+      {
+        "path": "logs/transitions.txt",
+        "note": "每行一组独立实验，按顺序记录起始状态、是否在最后一拍、7 位输入、沿前的门控与故障记录、沿后的状态与输出。列定义见 README。"
+      },
+      {
+        "path": "checks.py",
+        "note": "predict 用输入条件和阶段预测下一状态。check_matrix 核对所有 1,280 行，check_trace 用绝对截止拍独立复算时间线。"
+      },
+      {
+        "path": "vendor/power/tb/tb_power_island_fsm.sv",
+        "note": "上游原始测试台。先检查正常启动与关机，再制造电源应答超时，清错后检查外部故障的立即隔离和事件数。"
+      },
+      {
+        "path": "vendor/power/Makefile",
+        "note": "原始 make test 和 make synth 分别负责 Icarus 自检和 Yosys 通用综合。"
+      },
+      {
+        "path": "run.py",
+        "note": "看 OLD 与 NEW 如何仅在故障副本中拒绝最后一拍的 power_good。定向回放会重新编译并启用 Verilator --assert。"
+      },
+      {
+        "path": "README.md",
+        "note": "首次运行的三套共享工具、信号缩写、组合表格式及实验边界。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "看懂三个许可条件",
+        "text": "电源域是一组可以单独控制供电的电路。启动时，控制器先允许供电，等到 power_good 再开时钟。等 clock_ok 后释放复位，收到 reset_done 才解除隔离并给出 ready。到达 RUN 之前，外部逻辑应继续忽略该域的数据。"
+      },
+      {
+        "title": "先在纸上圈出三次机会",
+        "text": "第 1 拍上升沿后进入 POWERING，等待窗口为 3。第 2、3、4 拍是三次等待机会。第 4 拍 pg=1，当前应答优先级高于超时，所以沿后进入 CLOCKING。新阶段的截止拍重新计算为第 7 拍。"
+      },
+      {
+        "title": "把沿前与沿后对起来",
+        "text": "TRACE 是本拍的沿前值，AFTER 是寄存器更新后的值。比较正常和故障日志第 4 拍的两行。再看第 5 拍采样。pg_progress 使用 |=>，当本拍命中应答条件，就在下一次上升沿检查是否处于 CLOCKING。"
+      },
+      {
+        "title": "区分立即隔离和登记故障",
+        "text": "第 12 拍外部 fault 与关机、清错一起出现。上升沿前 state 仍是 RUN，输出已关闭、隔离已打开。沿后才进入 FAULT，事件数变为 1。第 13 拍故障仍在，清错无效。第 14 拍故障撤去，清错回到 OFF，累计事件数保留。"
+      },
+      {
+        "title": "找一次真正的超时",
+        "text": "第 15 拍重新启动。第 16、17、18 拍都没有收到 pg，所以第 18 拍沿后进入 FAULT。这次是设计规定的超时。对照注错版的第 4 拍，说明出现相同状态为什么可能有两种结论。"
+      },
+      {
+        "title": "检查断言有没有真正触发",
+        "text": "在正常日志中搜索 TIMELINE PASS。pg、ck、rd、mask、fault、clear 后的数字是各前件实际出现的次数。再运行 python labs/power/run.py power --fault，看准时应答被拒绝后究竟由哪条断言抓到。"
+      }
+    ],
+    "challenge": "另做一次纸上推演。把 cfg_timeout 设为 1，第 1 拍进入 POWERING，第 2 拍没有应答，第 3 拍 power_good=1。查 RTL 的 timeout_limit，判断第 3 拍沿后的状态。若应答推迟到第 4 拍，又会发生什么？",
+    "quiz": {
+      "q": "第 1 拍沿后进入 POWERING，等待窗口为 3。只有第 4 拍 power_good=1，外部故障和关机都未请求。pg_progress 使用 |=>，应在哪一拍采样到什么？",
+      "options": [
+        "第 4 拍沿前，已经是 CLOCKING",
+        "第 5 拍上升沿，采样到 CLOCKING",
+        "第 5 拍上升沿，采样到 FAULT"
+      ],
+      "answer": 1,
+      "why": "第 4 拍是该阶段的第三次等待机会，准时到达的应答优先。第 4 拍沿后状态更新，第 5 拍上升沿的非重叠蕴含检查才读取这个新状态。"
+    }
+  }
+]

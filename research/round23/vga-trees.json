@@ -1,0 +1,604 @@
+[
+  {
+    "repo": "https://github.com/abdelazeem201/APB-I2S",
+    "commit": "d752373db7e73cf932d1ecd762371a555f345505",
+    "files": 6,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "TB/I2S_TB.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/Ashna-2021/RV32-CAN-SoC",
+    "commit": "8356200c97940ce6609246211539eb42ae5b09b4",
+    "files": 56,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "scripts/run_riscv_tests.sh",
+      "sim/tb_can_crc15.v",
+      "sim/tb_soc.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/AVRDude-MS07/CAN_Controller",
+    "commit": "796c67f6ef31e5d1ce71e6ef01d16735686a3134",
+    "files": 47,
+    "scan": "size",
+    "license_names": [
+      "LICENSE.txt"
+    ],
+    "test_paths": [
+      "CAN_Controller Test Bench/CAN_C.v",
+      "CAN_Controller Test Bench/can_acf.v",
+      "CAN_Controller Test Bench/can_bsp.v",
+      "CAN_Controller Test Bench/can_btl.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/ayala-stein/i2s_tx_uvm_verification",
+    "commit": "b6f0474778a69b7911685f14592a572d7f7d167d",
+    "files": 36,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb/its_tx_test.sv.txt",
+      "tb/testbench.sv.txt"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/bhagwat-rahul/tinyqv-can-bus",
+    "commit": "de77180e1f9b6938273eb48bcc1614d13d6b1d6b",
+    "files": 34,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/BigTurtle8/tt-i2s-transmitter",
+    "commit": "629381410b88ec5f790990f776557e6826453b10",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/bristol-silicon/periph-video",
+    "commit": "0bef59df1d70ae342626a2eb43580cb4f9762649",
+    "files": 36,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "src/test_harness/falling_edge_detector.sv",
+      "src/test_harness/reclocking.sv",
+      "src/test_harness/rising_edge_detector.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/DFiantWorks/vga-monitor-sim",
+    "commit": "4fb79a2f32ef1eb5572903eb7494105716e85c14",
+    "files": 38,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/artifact-test.yml",
+      ".github/workflows/test.yml",
+      "Makefile",
+      "examples/tb_gradient.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/diegofa2004/i2s-modules",
+    "commit": "29af695b0c35e9bdaa3405b85f79d697397f6b66",
+    "files": 10,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/ACES_mock_mic_sine_tb.v",
+      "tb/i2s_tb.v",
+      "tb/sine_512.mif",
+      "tb/sinemifgen.py"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/dlutccj/liteCAN",
+    "commit": "ac911a049299937643364519afdf872761d5de53",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "SIM/tb_can_top.sv",
+      "SIM/tb_can_top_run_iverilog.bat"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/DootDoot4567/vga-display-controller",
+    "commit": "01597ec5ca0360c5b4650a719fe9a7d3e4b093ed",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "uart_tb.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/efabless/EF_I2S",
+    "commit": "d335705ff10cbaf1eae6e42da9d41871551c5245",
+    "files": 56,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "verify/utb/EF_I2S_tb.v",
+      "verify/utb/Makefile",
+      "verify/utb/i2s_mic.v",
+      "verify/uvm-python/Makefile"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/emredusunsel/vga_controller",
+    "commit": "c52d5aeb7cbad9cbda7205c78808f9e4f8b4e27f",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "vga_core_bars_tb.sv",
+      "vga_core_grad_tb.sv",
+      "vga_core_rect_tb.sv",
+      "vga_core_signal_tb.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/eoD-141/Video-Stream-Transmission-Between-FPGAs-",
+    "commit": "244eb8af0e5a43c1d167205121355c460660356c",
+    "files": 98,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "constraints/rx_test_top.sdc",
+      "constraints/sdram_test.sdc",
+      "docs/STRESS_TESTS.md",
+      "hmi/test/mock_quartus.tcl"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/etherblade-net/VIDEO_downscaler_2x2",
+    "commit": "83396057d015b797dbd1697836a102651c8b8303",
+    "files": 37,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "converter_cocotb/.gitignore",
+      "converter_cocotb/Makefile_sc1",
+      "converter_cocotb/Makefile_sc2",
+      "converter_cocotb/README.md"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/fahaddalii301/VGA",
+    "commit": "0c7e55fdadb87ff3172660ef7eaf6594320b099d",
+    "files": 14,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Test.mem",
+      "tb_vga_top_fb.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/feipenghhq/VGA_controller",
+    "commit": "6108c9a0a129be3a28be0d44a72b920e725fd429",
+    "files": 31,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "fpga/arty/Makefile",
+      "fpga/de2/Makefile",
+      "rtl/vga/Makefile",
+      "scripts/quartus/makefile.mk"
+    ],
+    "omitted_asset_paths": [
+      "doc/assets/demo.png",
+      "doc/assets/vga_sync.drawio.png"
+    ]
+  },
+  {
+    "repo": "https://github.com/freecores/i2s_to_wb",
+    "commit": "0063db8729c491a35e5aa79994ce7fa7ce573369",
+    "files": 29,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "libs/Makefile",
+      "sim/src/tb_clk.v",
+      "sim/src/tb_reset.v",
+      "sim/src/tb_top.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/gandhiishere/CAN_controller",
+    "commit": "8a5e52d2ed0e70711f57ab621484a8452edef20b",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "BitshiftTest.v",
+      "CANIPCORETEST.v",
+      "Main_test.v",
+      "One-ShotTest.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/gayathriduddela8-tech/CAN-Communication-Controller",
+    "commit": "33c299cbc3bc2cd8333205b00ff829f56e0ce33a",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "can_controller_tb.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/groundctrl2/fpga-video-compositor",
+    "commit": "ec150c84951198612188ba390d00332e426e7dc8",
+    "files": 12,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tests/.gitkeep"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/inchident/I2S",
+    "commit": "66ce1e1dbc535b84eead7728beac15402dd80f9b",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "src/i2s_rx/tb_rx.v",
+      "src/i2s_tx/tb_tx.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/jaya1240/Can-stm32-automotive-monitor",
+    "commit": "5c0fdbba1d85a602050713d51aa200a8e29fb194",
+    "files": 15,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb_can_controller.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/jbp261/VGA-Timing-Controller",
+    "commit": "12e39114893a1d94e17b855cd514b948a58c7761",
+    "files": 10,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "testbench.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/kabirvirk1206/vga-timing-generator",
+    "commit": "fed155c0f02517fdb6feb6faf3c5ce27ce6cbcfe",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/.gitkeep"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/kartikeyasriv3005-oss/CAN_Controller_Project",
+    "commit": "3858cc5b3ba7c5c76af1d3b26e451a1e683180bd",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb_can_tx.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/MasterPlayer/axis_i2s_interface",
+    "commit": "b9c14d4fcce707af03da0305882318eeb9d8ecc7",
+    "files": 11,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/i2s_transmitter_model.sv",
+      "tb/tb_axis_i2s_receiver.sv"
+    ],
+    "omitted_asset_paths": [
+      "matlab/sample.wav"
+    ]
+  },
+  {
+    "repo": "https://github.com/mayankish/Controller_Area_Network-SV-UVM",
+    "commit": "51639579552b6ec73f14628d033f03fe94d73148",
+    "files": 25,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "docs/can_arch_test_render.png",
+      "golden_model/test_vectors.py",
+      "tb/Makefile",
+      "tb/can_agent.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/noritsuna/ttihp25b-tt_um_noritsuna_CAN_CTRL",
+    "commit": "7b938188ff7440edfcfe3272614e9efb24164260",
+    "files": 29,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/novi/i2s_to_lj16",
+    "commit": "a2402a1637a759e3d0bc071c0035b145eedd4a7a",
+    "files": 25,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/opengateware-modules/video-framebuffer",
+    "commit": "15fbc167816261ffb311c025ffd0e1fe2ebc18f4",
+    "files": 14,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/popura404/fpga_video_gray",
+    "commit": "14e116d37e99db02d79d6a9d4ec258bdde003f91",
+    "files": 14,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "scripts/sim.py",
+      "sim/gray_benchmark.sv",
+      "sim/tb_video.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/Rohit-Jagadeesha/CAN-Controller-RTL-to-GDSII",
+    "commit": "304aebd52a7f2b02210c02c8a1716f896dfc656d",
+    "files": 11,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/tb_CAN_Controller.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/rrrh/i2s_loopback_tt",
+    "commit": "12eea25c5d10e503c375dcab09180723ee93fd58",
+    "files": 23,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/rubinsteina13/SV_I2S_RX_CORE",
+    "commit": "2713563efc5e84798ffce6fe9bb15655f26efae5",
+    "files": 7,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/saper6569/Verilog-I2S-Transmitter",
+    "commit": "24ae8f840598c8608b1dcdbad789cb3e4db1c65e",
+    "files": 4,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Example/I2S_Test_Square_TopLevel.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/SHJ-GitHub/FPGA-LiteCAN",
+    "commit": "ac911a049299937643364519afdf872761d5de53",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "SIM/tb_can_top.sv",
+      "SIM/tb_can_top_run_iverilog.bat"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/Sumanthsegu/I2S-Verification-IP",
+    "commit": "0c29c7170334e71c1f04f01a01c93345400ae801",
+    "files": 25,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "i2s_base_test.sv",
+      "i2s_smoke_test.sv",
+      "tb_top.sv",
+      "test_scenarios.md"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/WangXuan95/FPGA-CAN",
+    "commit": "49e4413d2cd74747e42d00c2f079e4d8253147b3",
+    "files": 13,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "SIM/tb_can_top.v",
+      "SIM/tb_can_top_run_iverilog.bat"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/wen-ethan/serial-vga-display",
+    "commit": "1c84aefe93236760607ef0c15199e2ad78fe850f",
+    "files": 39,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "bringup/Test_Writer.v",
+      "bringup/VGA_Test_Patterns_Top.v",
+      "common/VGA/Test_Pattern_Gen.v"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/xinghuaman/Pmod-I2S2",
+    "commit": "2452a946c6fe3a47b2b2379343bfb70e6140f995",
+    "files": 65,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/xshangyong/uvm_cam2vga_tb",
+    "commit": "2f2817279ba5b13550ee6dbcdf21e97d87a79b1a",
+    "files": 58,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "makefile",
+      "tb/cmos2vga_tb.sv",
+      "tb/cmos_agent.sv",
+      "tb/cmos_driver.sv"
+    ],
+    "omitted_asset_paths": []
+  },
+  {
+    "repo": "https://github.com/zaaynn123/VGA_FPGA",
+    "commit": "cdb6c2caa74cc42a7987e1331f463236440bc44c",
+    "files": 12,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "rtl/test_pattern.v",
+      "sim/vga_top_tb.v"
+    ],
+    "omitted_asset_paths": []
+  }
+]

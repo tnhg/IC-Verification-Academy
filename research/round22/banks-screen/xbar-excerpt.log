@@ -1,0 +1,58 @@
+# unmodified
+$ make -C sim sim
+ADDR_DECODE TB: PASS (12 checks)
+RR_ARBITER2 TB: PASS (130 checks)
+WRITE_SLAVE_PORT TB: PASS (17 checks)
+READ_SLAVE_PORT TB: PASS (16 checks)
+DECERR_RESPONDER TB: PASS (10 checks)
+CROSSBAR TB: PASS (131 checks)
+EXIT 0
+$ make -C sim bridge
+APB_BRIDGE TB: PASS (6 checks)
+EXIT 0
+$ make -C sim uvm TEST=contention_fairness_test
+UVM_INFO tb/uvm/tests/contention_fairness_test.sv(129) @ 2036000: uvm_test_top [FAIR] 50-txn burst per master under sustained contention: M0 granted 51 times, M1 granted 50 times, longest consecutive same-master streak = 1
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 2136000: uvm_test_top.env.sb [SB] scoreboard: 101 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+$ ./sim/uvm_obj_dir/sim_uvm +UVM_TESTNAME=smoke_test
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 176000: uvm_test_top.env.sb [SB] scoreboard: 3 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+$ ./sim/uvm_obj_dir/sim_uvm +UVM_TESTNAME=single_master_test
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 1096000: uvm_test_top.env.sb [SB] scoreboard: 49 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+$ ./sim/uvm_obj_dir/sim_uvm +UVM_TESTNAME=back_to_back_test
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 456000: uvm_test_top.env.sb [SB] scoreboard: 17 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+$ ./sim/uvm_obj_dir/sim_uvm +UVM_TESTNAME=decerr_test
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 456000: uvm_test_top.env.sb [SB] scoreboard: 17 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+# passive tap
+$ make -C sim uvm TEST=smoke_test
+TAP ns=25 port=m0 AW addr=00000004
+TAP ns=25 port=m0 W data=cafe0001 strb=f
+TAP ns=25 port=s0 AW addr=00000004
+TAP ns=25 port=s0 W data=cafe0001 strb=f
+TAP ns=35 port=m0 B resp=0
+TAP ns=35 port=s0 B resp=0
+TAP ns=45 port=m0 AW addr=00000004
+TAP ns=45 port=m0 W data=cafe0001 strb=f
+TAP ns=45 port=s0 AW addr=00000004
+TAP ns=45 port=s0 W data=cafe0001 strb=f
+TAP ns=55 port=m0 B resp=0
+TAP ns=55 port=s0 B resp=0
+TAP ns=65 port=m0 AR addr=00000004
+TAP ns=75 port=m0 R data=cafe0001
+UVM_INFO tb/uvm/axi4l_scoreboard.sv(109) @ 176000: uvm_test_top.env.sb [SB] scoreboard: 3 passed, 0 failed
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0

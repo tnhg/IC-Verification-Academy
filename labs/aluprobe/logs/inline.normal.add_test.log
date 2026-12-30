@@ -1,0 +1,80 @@
+ALU b64fdf16bda2dfb3ab7eff975551c45f1d624c5c inline.normal add_test
+-testplusarg UVM_TESTNAME=add_test
+$ xsim alu_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/alu_lab/xsim_script.tcl
+# xsim {alu_lab} -testplusarg UVM_TESTNAME=add_test -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test add_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+AT_REQ ns=45 id=1 op=0 a=206 b=198
+AT_RES ns=55 id=1 done=1 result=0194
+ALU_TRACE sample=1 a=206 b=198 result=404
+AT_REQ ns=75 id=2 op=0 a=255 b=160
+AT_RES ns=85 id=2 done=1 result=019f
+ALU_TRACE sample=2 a=255 b=160 result=415
+AT_REQ ns=105 id=3 op=0 a=66 b=81
+AT_RES ns=115 id=3 done=1 result=0093
+ALU_TRACE sample=3 a=66 b=81 result=147
+AT_REQ ns=135 id=4 op=0 a=208 b=47
+AT_RES ns=145 id=4 done=1 result=00ff
+ALU_TRACE sample=4 a=208 b=47 result=255
+AT_REQ ns=165 id=5 op=0 a=161 b=111
+AT_RES ns=175 id=5 done=1 result=0110
+ALU_TRACE sample=5 a=161 b=111 result=272
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 300475000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/alu_classes/coverage.svh(44) @ 300475000: uvm_test_top.env_h.coverage_h [coverage] Coverage is: 74.50%
+UVM_INFO tb/alu_classes/scoreboard.svh(42) @ 300475000: uvm_test_top.env_h.scoreboard_h [scoreboard] Test PASS: 10000/10000
+UVM_INFO tb/alu_classes/add_test.svh(17) @ 300475000: uvm_test_top [add_test] add_test FINISHED
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 300475000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[add_test]     1
+[coverage]     1
+[scoreboard]     1
+
+ALU_CHECK n=10000 add=10000 and=0 xor=0 mul=0 pending=0
+$finish called at time : 300475 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:08:23 2026...
+EXIT 0

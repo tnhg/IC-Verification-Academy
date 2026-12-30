@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bar-count",
+    "title": "两名观察者到场，两个时钟域都采到了吗",
+    "lesson": "uvm-bar-count",
+    "file": "src/bar-count.sv",
+    "log": "logs/bar-count.log",
+    "faultLog": "logs/bar-count-fault.log",
+    "question": "门槛是 2 个等待进程。源端观察者在 16 ns 调用 wait_for。故障组让另一名源端观察者在 22 ns 也调用 wait_for，目的端只记录收到的数据。目的端在 45 ns 才记录 A1。第一名观察者何时返回？",
+    "options": [
+      "一直等到目的端调用 wait_for",
+      "在 22 ns 返回，目的端此时尚未登记",
+      "在源端 busy 降低时才返回"
+    ],
+    "answer": 1,
+    "why": "uvm_barrier 只数进入等待的进程，不认识时钟域。两名源端观察者就能凑足门槛。返回时 seen=0，课堂把这次宣告完成记为 early=1。目的端后来确实记录 A1，最终收发总数相等仍掩盖不了过早放行。",
+    "result": "RESULT sent=1 seen=1 cancelled=0 committed=1 early=0 stale=0 end_ns=100",
+    "faultResult": "RESULT sent=1 seen=1 cancelled=0 committed=1 early=1 stale=0 end_ns=100"
+  },
+  {
+    "id": "bar-reuse",
+    "title": "第一轮会等齐，第二轮为什么直接返回",
+    "lesson": "uvm-bar-reuse",
+    "file": "src/bar-reuse.sv",
+    "log": "logs/bar-reuse.log",
+    "faultLog": "logs/bar-reuse-fault.log",
+    "question": "两笔复用同一个门槛为 2 的 uvm_barrier，故障组从一开始就 set_auto_reset(0)，中途没有手动 reset。第一轮在 45 ns 等齐。第二轮源端在 106 ns 进入，目的端在 135 ns 才登记。第二轮源端会怎样？",
+    "options": [
+      "仍在 135 ns 等齐后返回",
+      "第一轮结束后永远阻塞",
+      "在 106 ns 立即返回，112 ns 查看等待数为 0"
+    ],
+    "answer": 2,
+    "why": "关闭自动复位时，首次达到门槛会留下已放行状态。后续调用在入口直接返回，第二轮没有重新计数。第二笔实际仍会被目的端收到，early=1 暴露的是观察程序过早宣布完成。",
+    "result": "RESULT sent=2 seen=2 cancelled=0 committed=2 early=0 stale=0 end_ns=190",
+    "faultResult": "RESULT sent=2 seen=2 cancelled=0 committed=2 early=1 stale=0 end_ns=190"
+  },
+  {
+    "id": "bar-reset",
+    "title": "复位唤醒后，旧请求可以算交付吗",
+    "lesson": "uvm-bar-reset",
+    "file": "src/bar-reset.sv",
+    "log": "logs/bar-reset.log",
+    "faultLog": "logs/bar-reset-fault.log",
+    "question": "第一笔 A1 处于飞行中。25 ns 同时拉低 RTL 复位并调用 gate.reset(1)。源侧等待进程被唤醒，目的端从未收到 A1。故障组把所有返回都算成功，复位释放后第二笔 B2 正常送达。最后会看到哪些计数？",
+    "options": [
+      "发出 2，收到 1，取消 1，却宣告完成 2",
+      "发出 2，收到 2，取消 0",
+      "reset(1) 保证旧进程不会返回，因此只宣告完成 1"
+    ],
+    "answer": 0,
+    "why": "复位把代号从 0 改为 1。第一笔返回时 start_epoch=0、epoch=1，正常组放弃提交，故障组把取消也计成成功，stale=1。第二笔在新一代传输，两组都能正确登记 B2。",
+    "result": "RESULT sent=2 seen=1 cancelled=1 committed=1 early=0 stale=0 end_ns=118",
+    "faultResult": "RESULT sent=2 seen=1 cancelled=1 committed=2 early=0 stale=1 end_ns=118"
+  }
+]

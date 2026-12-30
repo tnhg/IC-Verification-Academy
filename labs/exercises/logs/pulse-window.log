@@ -1,0 +1,49 @@
+SHA256 147d6e93d9f06d136c96eaf220a76c452daee8fe56b636d5df02882afbe15aca src/pulse-window.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/exercises/.build/pulse-window-sjggfjbv/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PIX x=0 h=11
+PIX x=1 h=11
+PIX x=2 h=01
+PIX x=3 h=00
+PIX x=4 h=00
+PIX x=5 h=10
+PIX x=6 h=11
+PIX x=7 h=11
+RESULT low_a=3 low_b=3 diffs=2 first=2
+$finish called at time : 0 fs : File "D:/codex_project/20261229-IC/labs/exercises/.build/pulse-window-sjggfjbv/exercise.sv" Line 19
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:54:29 2026...
+

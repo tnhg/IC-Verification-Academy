@@ -1,0 +1,56 @@
+LAB timer-mask SHA256 3272029de44664c85994a85769ce99b2eb2fb19d48c1b36d1eaa3b9113e11e34
+$ xvlog -sv work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module classroom
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off classroom -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off classroom -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.classroom
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 7 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 7
+Time resolution is 1 ps
+run -all
+DOMAIN bits=00000000000000100000000000000001000000000000001000000000000000010000000000000000000000000000000111111111111111100000000000000001
+DRAW n=1 key=32
+DRAW n=2 key=24
+DRAW n=3 key=19
+DRAW n=4 key=113
+DRAW n=5 key=29
+DRAW n=6 key=64
+DRAW n=7 key=32
+DRAW n=8 key=32
+DRAW n=9 key=64
+DRAW n=10 key=32
+DRAW n=11 key=32
+DRAW n=12 key=32
+DRAW n=13 key=32
+DRAW n=14 key=113
+DRAW n=15 key=64
+DRAW n=16 key=32
+TARGET key=0
+END domain=21 unique=6
+$finish called at time : 0 fs : File "work.sv" Line 55
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:00:30 2026...
+EXIT 0

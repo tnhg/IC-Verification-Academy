@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub ZIP of the default branch, a separate fixed ZIP for the selected repository. License labels for other repositories are discovery hints only. GitLab and Gitee queries request the first 50 results per phrase. GitLab trees request 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/10-TUX/Sync-FIFO",
+      "commit": "c9d2f8ab7ade7eb8243f365cf05ff2445e1677a0",
+      "files": 10,
+      "archive_sha256": "b8bdb35563220bc505405e64d99791fa385341953a8d5bf0cbb1e012f1b87f6f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Aakash-Bhardwaj/fifo-sv-core",
+      "commit": "9f9fca5d2fc670100dae21e6c71f2076ce83c55c",
+      "files": 31,
+      "archive_sha256": "17a7b831e69aee0a51a96d5db7d928a9cceffe3bfe2acf68228c3dca0de524ab",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AbhigyanPS/Synchronous-FIFO",
+      "commit": "f88a3a358a20708496173c55b5ae59050a327b76",
+      "files": 7,
+      "archive_sha256": "6065be7cb527f24b7bd33c78ecea7614807f6c5c96dacacf7ac882fe9c95cec4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/alemanmig/FIFO_Exercise_1",
+      "commit": "c29f31c07321308e9f9acca2c1405e7c190947b1",
+      "files": 19,
+      "archive_sha256": "9318414eb52e57b90cc7a2b6e9474b3b58931f44800b986b95ee19ca2c019d6d",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ameetgohil/elastic-buffer",
+      "commit": "f5e8029451efe0bc282e026b7c96981d76c03ae0",
+      "files": 8,
+      "archive_sha256": "aed020d2d845459f9b34f5005be9bfd14c15a77ca7360fd2a8f7852c3665d0d5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/b-ston3/param-sync-fifo",
+      "commit": "024ad9be9567fe5eed08e83029b1103b6cd25ada",
+      "files": 8,
+      "archive_sha256": "58493b2adc9e5b591f90abadccbbf2ce5eb3440dc66672b0e14faac29c6f6aea",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/bharathc0605/tt-synchronous-fifo",
+      "commit": "0bd8f3b5d3236dd8857dbd5846c02ef065d5c23e",
+      "files": 23,
+      "archive_sha256": "c41f51ea660730c8510da7b842d5899d9b3a0b75247c032b915251b2c988fb40",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/bmartini/skid-buffer",
+      "commit": "b7e84ac9368ce5edc92f03db83cf81ef83d70318",
+      "files": 7,
+      "archive_sha256": "472cb11ee3e4d8da56b8a7d5ce467ff385953784237914f5d6ddcaf954fe6a32",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CurcanRazvan/synchronous-fifo-verification",
+      "commit": "c33afb6ab58c8e0b6e2b089409c91413cbf3cdd6",
+      "files": 12,
+      "archive_sha256": "a41e93cb9a89d3d9abdb64b63b60856176caa015575cf13b37056d5429bc4b39",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/felipx/pipeline_skid_buffer",
+      "commit": "7d65c1c714be550fa9db4ca34b00a49e5c2e8353",
+      "files": 3,
+      "archive_sha256": "b06f9b87ff8c736f3005d8c3650f1c5f95ccc1a6ef1d924b293fcca986068cef",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/FLASHICON/synchronous-fifo-ip",
+      "commit": "2eb5e89dde89ff4fdb549f19340692afb457c551",
+      "files": 3,
+      "archive_sha256": "f3ffd789195833e3da74a01d5cfcd938da956322c72dd1bdfb2cdf76a9f0b700",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Grogu17/synchronous_fifo",
+      "commit": "a369785886fdcee52ea27662285e778e8cdc1b60",
+      "files": 9,
+      "archive_sha256": "518a78bdf8b0f2fe396c6eab92a0c0d48473a3c0e4ed00501c49d796dfb70153",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/guhaneshS12/sync-fifo",
+      "commit": "78b51d3a13c47aea2b60d0185e137458b10ceece",
+      "files": 4,
+      "archive_sha256": "4e5ca316e46e1ea934232b8c144441867361bfe23c180d743912e3c2d09a4301",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ishitavaid6/sync-fifo",
+      "commit": "17346dee4721d87869276a9402cc363155497430",
+      "files": 9,
+      "archive_sha256": "3a0ae5d6201d21d23042f2416563dec16d8a1243238ff910a0a8c283aa5c8b8a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ivanchen401-alt/parameterized-sync-fifo",
+      "commit": "00e34a55db6c47000c4fc293f20e9e96a9b7f23c",
+      "files": 7,
+      "archive_sha256": "3915d51461cc2dba404147d7bb54a1803301d8ac81c29df5ad9151cb83b3b13d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JaiminKadiwal/verified-rtl-blocks",
+      "commit": "f09d7da3c6868e1d0081e883b85b4120589739a9",
+      "files": 23,
+      "archive_sha256": "eb882e1dd1922e7d3d1446a0d37396406be7627b29dec234a9b322f3f140a948",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/matztron/qy_elastic_buffer",
+      "commit": "a381abe5e3273116b6a300f07c86d311dc032c18",
+      "files": 11,
+      "archive_sha256": "ebf1fd96e3fab3709844af40c9fb049eb87b9647beef030bd579dd6fba2d8bed",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/messak-amine/synchronous-fifo-sv",
+      "commit": "2ec8c13a5423a710c6e24a4054578d611c268f40",
+      "files": 6,
+      "archive_sha256": "5cfc3a0a22d451d4032e0a0bb4d8320f19ce6a3cff460b5ea2af166430124813",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/MohamedTahaElshishtawy/fifo-verification",
+      "commit": "648498eae2782c3df053664cb7b317ad0080fa41",
+      "files": 2,
+      "archive_sha256": "aba0819e14635a657002b931b5edabba32b888a2afd6c250e7cc503e348e5ef8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mpmadhan/Synchronous-FIFO",
+      "commit": "0bf7d173c9304be5830ba337dec00a68d02d1bf4",
+      "files": 4,
+      "archive_sha256": "5de65064b790327b067f33462490e64a71a883965721d840e83c8fb65bc9e229",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ngquochung19/sync-fifo-systemverilog",
+      "commit": "1bb4a6c3f2fa8ef82fe2d9a29f9a4aaeada16804",
+      "files": 7,
+      "archive_sha256": "fbba85033f0aa4f74badeab1bc8d42be70cacd1a7dd461764ae2bca1651769c8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nithesh259/verilog-sync-fifo-ppa",
+      "commit": "2d5f2738d984ca508ec149ac2a482ab155b685b8",
+      "files": 32,
+      "archive_sha256": "1b5cc4d754c6a906a99be70b25409e92f4c07dd05c4314b03c056d87268b4897",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/Synchronous-FIFO",
+      "commit": "7047e111ad490c9af65bfcb17eb446c3089b695c",
+      "files": 11,
+      "archive_sha256": "651e2ba5d3410d8a01ebdf443cb97441c25c53db9b12a9c1f8869e310f20c14b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/partialHuman/Transactional_FIFO",
+      "commit": "6f0415dff771efa4112d633d8437982d432eb849",
+      "files": 30,
+      "archive_sha256": "008aefb9ba14065db2613c599a665a326dd07c8874bfdc8e8d4147f64999a2e5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/QuasarCrypt/sync-fifo",
+      "commit": "c2881d9d25722a9bdeaf4cd1a729cbe13bd145a4",
+      "files": 7,
+      "archive_sha256": "be87f5744f08c2ae9e2fd0953a38a10b3d091e7788f964694d252165683ac518",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/SAKB-sakb/SyncFifo",
+      "commit": "9a4b626dbe3b4e96ad9284cceb2e97fee726d8c5",
+      "files": 7,
+      "archive_sha256": "502b3ee537f68b244cca28afa5a6c7e16c86999cccc00ac0c5a3ea89c4133f22",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/shreekanthkapparagaon/parameterized-sync-fifo",
+      "commit": "98165b881d42024bc054f8bbf167e9d4fd616db7",
+      "files": 12,
+      "archive_sha256": "87630071764155732148f4678b97d9d60812c809d1bea5dd9797e37aee9e92d7",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/sindhelohitaksh/sync-fifo-verilog",
+      "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+      "files": 13,
+      "archive_sha256": "97ba9f26f2d1d6af35c68967c9be3aff7781d1b931673760d2852357505fe1c6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+      "commit": "ed22541d930e458360e0c55c86df7bb06794ec3f",
+      "files": 20,
+      "archive_sha256": "c74eb82ab77c5d75745409131b170c303c011e1b8ad38bd799b068730b14cb7d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SutejVedula/Parameterized-Synchronous-FIFO",
+      "commit": "b2062046df0a7b72385d55da075aaa6d50ae92c6",
+      "files": 16,
+      "archive_sha256": "96077531503e40b2aeb0cbb753c25ed6d714b760990644268b77d73e5940d75f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/umutcanaykut/sync-fifo-verification",
+      "commit": "af87a9e34a205353197fc21a2d0c0a4f6924680f",
+      "files": 7,
+      "archive_sha256": "e5145f7aa9f6d992a97d00e76ac3f6f1bb09e8066bc5e526dae4c90c031abcd2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Vigg07/Synchronous-FIFO",
+      "commit": "96fadcc4ebeed77f9806ac7b15c7f281876534ce",
+      "files": 9,
+      "archive_sha256": "c1cc10b9edf2732915b8c72f23d989e20ef23102e530cbc40da8655b07be197e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/x-Muthanna-x/fifo-rtl-verification",
+      "commit": "2064902f9ef24d7755b5ff8c3d574c01fc77b4ca",
+      "files": 8,
+      "archive_sha256": "4e304f09b266ff79a7e0ad8ab42d085cd11f5e3fee57fd3b4b8ea7d337485631",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Yousseffekramy/SV-Verification-of-a-Synchronous-FIFO",
+      "commit": "568289594693a31a223b34c4f83071e63a6dbcc1",
+      "files": 13,
+      "archive_sha256": "35c2ab99a539dea710058e348f59eaac26a7c9e9683a3badc86f73a46cbd435a",
+      "license": "Apache-2.0"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "elastic buffer",
+      "names": []
+    },
+    {
+      "query": "elastic pipeline",
+      "names": [
+        "valtersit/elastic-integration",
+        "ananthu-cloud-devops/aws-containerized-cicd-pipeline",
+        "venkibadduri2802/CICD_BlueGreen_EC2",
+        "maazkhan97111-group/vprofile-project",
+        "alben-mustafalic/using-aws-ecr-eks-jenkins-kubernetes-docker-for-a-full-cicd-pipeline",
+        "vishnusaik/CICD_BlueGreen_EC2",
+        "kyleyap/sonarqube_cicd_gitlab",
+        "tapas.rwth/spring-boot-react-rest-api",
+        "armbiant/apache-elastic-logstash",
+        "awsprojects23/data-engineering/airflow-pipeline-with-taskflowapi",
+        "DecayDemon/project-1-CI-CD",
+        "ksuriya0304/docker-gitlab-ebs",
+        "asyed5839/build-pipelines-and-deploy-on-elastic-beanstalk",
+        "Innovation-Product-Builders/golden-nuggets/ci-cd-pipeline-to-django-elasticsearch",
+        "bc-scale/CICD_flask_app_with_BlueGreen",
+        "vishnusaik/cdk-pipelines-ecs-cross-account",
+        "Andr1500/CICD_BlueGreen_EC2",
+        "han-notes/laravel-to-beanstalk",
+        "path0gen/elastic-ingest",
+        "sbondar05/github-actions-part-2-cicd-to-aws",
+        "0peration/logstash",
+        "Prashanth.venumula/netcore5-ebs-demo",
+        "sikki254/logstash",
+        "flovearth/Project_Pet_Clinic",
+        "rluna-database/apache/elastic/logstash",
+        "kim3/gitlab-eb-wordpress-angular-s3"
+      ]
+    },
+    {
+      "query": "fifo cocotb",
+      "names": []
+    },
+    {
+      "query": "fifo verification",
+      "names": [
+        "JaberDara/fifo_uvm_verification",
+        "gb-code/design-verification-projects/verification-of-synchronous-fifo"
+      ]
+    },
+    {
+      "query": "fifo verilog",
+      "names": [
+        "maunil.n.p07/uart_fifo_verilog",
+        "ohwr/project/wishbone-gen",
+        "gnalexandridis/FIFO_HUA-MCA-2016-2017"
+      ]
+    },
+    {
+      "query": "fifo vhdl",
+      "names": [
+        "ohwr/project/wishbone-gen",
+        "hoffma/fifo-vhdl",
+        "jcorrecher/fifo"
+      ]
+    },
+    {
+      "query": "FWFT",
+      "names": [
+        "rhtap-qe/backend-tests-dotnet-basic-bufwftmq",
+        "rhtap-qe/backend-tests-dotnet-basic-bufwftmq-gitops"
+      ]
+    },
+    {
+      "query": "skid buffer",
+      "names": []
+    },
+    {
+      "query": "skidbuffer",
+      "names": []
+    },
+    {
+      "query": "sync_fifo",
+      "names": [
+        "Diyar.m/async_fifo",
+        "alikeramatipour/async_fifo"
+      ]
+    },
+    {
+      "query": "synch_fifo",
+      "names": []
+    },
+    {
+      "query": "synchronous fifo",
+      "names": [
+        "JaberDara/fifo_uvm_verification",
+        "hreysenbach-vhdl/open-source/synchronous-fifo",
+        "gb-code/design-verification-projects/verification-of-synchronous-fifo"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/jcorrecher/fifo",
+      "commit": "8bb77718ceb0f7fef8e71accb7b4abd2858abaaf",
+      "license": "gpl-3.0",
+      "files": 15
+    },
+    {
+      "repo": "https://gitlab.com/hreysenbach-vhdl/open-source/synchronous-fifo",
+      "commit": "7664bca517147827adb21ace907be9fae0f7e6b2",
+      "license": "cern-ohl-w-2.0",
+      "files": 3
+    },
+    {
+      "repo": "https://gitlab.com/hoffma/fifo-vhdl",
+      "commit": "655ecf8b9ed501ef9ec4253b25ea28377048cc23",
+      "license": null,
+      "files": 7
+    },
+    {
+      "repo": "https://gitlab.com/JaberDara/fifo_uvm_verification",
+      "commit": "471be148b577cbffd60b3f533103b22c0fbcaa9a",
+      "license": null,
+      "files": 23
+    },
+    {
+      "repo": "https://gitlab.com/gb-code/design-verification-projects/verification-of-synchronous-fifo",
+      "commit": "87c059d6f996030a6b29bfc99cdbdb4ac3cfa63b",
+      "license": null,
+      "files": 23
+    }
+  ],
+  "gitee": [
+    {
+      "query": "fifo Verilog",
+      "names": []
+    },
+    {
+      "query": "FWFT",
+      "names": []
+    },
+    {
+      "query": "skid buffer",
+      "names": []
+    },
+    {
+      "query": "同步FIFO",
+      "names": []
+    },
+    {
+      "query": "同步队列",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "synchronous fifo",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/sindhelohitaksh/sync-fifo-verilog",
+    "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+    "license": "MIT",
+    "archive_sha256": "b5d841a6257e2c86c3b674c233dc75eebb6e3dd313d781beeeae5d89fff96cee"
+  }
+}

@@ -1,0 +1,6 @@
+PASS fir4 three route initial states and 3/7/8 fault stops
+PASS fir4 30 measured trace pairs and 10 transaction paths incl. simultaneous push/pop
+PASS fir4 what-if arithmetic, range checks and raw trace isolation
+PASS fir4 widths 1280/768/390/320, calculator and raw evidence
+PASS fir4 seven missing, swapped, truncated or edited evidence cases refused and recovery
+PASS fir4 lesson bookmarks and note restoration at fault tick=7

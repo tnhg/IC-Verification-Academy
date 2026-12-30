@@ -1,0 +1,10 @@
+PASS 320 rnd-guard rows=16+21 fixture, jumps, pins, predictions and course links
+PASS 320 rnd-macro rows=10+12 fixture, jumps, pins, predictions and course links
+PASS 320 rnd-hook rows=11+12 fixture, jumps, pins, predictions and course links
+PASS 390 rnd-guard rows=16+21 fixture, jumps, pins, predictions and course links
+PASS 390 rnd-macro rows=10+12 fixture, jumps, pins, predictions and course links
+PASS 390 rnd-hook rows=11+12 fixture, jumps, pins, predictions and course links
+PASS 1360 rnd-guard rows=16+21 fixture, jumps, pins, predictions and course links
+PASS 1360 rnd-macro rows=10+12 fixture, jumps, pins, predictions and course links
+PASS 1360 rnd-hook rows=11+12 fixture, jumps, pins, predictions and course links
+PASS source topic, job links and three independent evidence corruptions

@@ -1,0 +1,26 @@
+$ sby -f formal/seg7_decode2.sby
+SBY  9:16:41 [formal/seg7_decode2_decode2] Removing directory '/tmp/seg7p-st6z2yh0/src/formal/seg7_decode2_decode2'.
+SBY  9:16:41 [formal/seg7_decode2_decode2] Copy '/tmp/seg7p-st6z2yh0/src/src/tt_um_kouskos56_seg7.v' to '/tmp/seg7p-st6z2yh0/src/formal/seg7_decode2_decode2/src/tt_um_kouskos56_seg7.v'.
+SBY  9:16:41 [formal/seg7_decode2_decode2] Copy '/tmp/seg7p-st6z2yh0/src/formal/seg7_props.svh' to '/tmp/seg7p-st6z2yh0/src/formal/seg7_decode2_decode2/src/seg7_props.svh'.
+SBY  9:16:41 [formal/seg7_decode2_decode2] engine_0: smtbmc bitwuzla
+SBY  9:16:41 [formal/seg7_decode2_decode2] base: starting process "cd formal/seg7_decode2_decode2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:16:42 [formal/seg7_decode2_decode2] base: finished (returncode=0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] prep: starting process "cd formal/seg7_decode2_decode2/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:16:42 [formal/seg7_decode2_decode2] prep: finished (returncode=0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] smt2: starting process "cd formal/seg7_decode2_decode2/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:16:42 [formal/seg7_decode2_decode2] smt2: finished (returncode=0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: starting process "cd formal/seg7_decode2_decode2; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: ##   0:00:00  Status: passed
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: finished (returncode=0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] engine_0: Status returned by engine: pass
+SBY  9:16:42 [formal/seg7_decode2_decode2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:42 [formal/seg7_decode2_decode2] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY  9:16:42 [formal/seg7_decode2_decode2] summary: engine_0 did not produce any traces
+SBY  9:16:42 [formal/seg7_decode2_decode2] DONE (PASS, rc=0)
+EXIT 0

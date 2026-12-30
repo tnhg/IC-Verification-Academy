@@ -1,0 +1,62 @@
+EXPERIMENT bin-gate SHA256 109d6f3012457985aca7ead3198613ca74ccb7ed971602fb64adf253074556bc
+$ xvlog -sv cover.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "cover.sv" into library work
+INFO: [VRFC 10-311] analyzing module explore
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off explore -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off explore -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.explore
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+GATE n=0 yes=0
+GATE n=1 yes=0
+GATE n=2 yes=0
+GATE n=3 yes=0
+GATE n=4 yes=0
+GATE n=5 yes=0
+GATE n=6 yes=0
+GATE n=7 yes=0
+GATE n=8 yes=0
+GATE n=9 yes=0
+GATE n=10 yes=0
+GATE n=11 yes=0
+GATE n=12 yes=0
+GATE n=13 yes=0
+GATE n=14 yes=1
+GATE n=15 yes=1
+CHECK n=1 key=0 take=0 pct=0.000000
+CHECK n=2 key=0 take=0 pct=0.000000
+CHECK n=3 key=0 take=0 pct=0.000000
+CHECK n=4 key=0 take=0 pct=0.000000
+CHECK n=5 key=0 take=0 pct=0.000000
+CHECK n=6 key=1 take=1 pct=25.000000
+CHECK n=7 key=2 take=0 pct=25.000000
+CHECK n=8 key=3 take=1 pct=50.000000
+DONE pct=50.000000
+$finish called at time : 0 fs : File "cover.sv" Line 42
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:40:58 2026...
+EXIT 0

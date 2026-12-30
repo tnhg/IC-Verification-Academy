@@ -1,0 +1,106 @@
+[
+  {
+    "id": "memuvm",
+    "title": "单端口 RAM · 一笔请求怎样走完整套 UVM",
+    "subtitle": "复位清零了读输出，为什么下一笔还能暴露误写？",
+    "level": "进阶",
+    "tags": [
+      "UVM",
+      "单端口 RAM",
+      "记分板",
+      "采样时序"
+    ],
+    "minutes": 65,
+    "repo": "https://github.com/KhoaLe-IC/uvm_memory",
+    "commit": "1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+    "license": "MIT",
+    "tool": "Verilator 5.052 · UVM 2020.3.2 · Icarus 12.0",
+    "command": "python labs/memuvm/run.py memuvm",
+    "log": "logs/memuvm.log",
+    "passed": 3,
+    "summary": "原版 mem_test 的 3 个种子全部通过，各检查 138 笔读写，另检查 1 次复位中写尝试。平台独立枚举 32,768 组二值输入，每组回读 16 格。仅验证 16×8 默认配置和已写单元。上游编译保留外部 uvm_pkg 的一条时标提示，UVM 运行报告的警告和错误均为零。",
+    "files": [
+      {
+        "path": "vendor/memuvm/rtl/sync_memory.sv",
+        "note": "第 10–21 行。同步复位清两项输出，只有非复位且 req 与 we 同时有效才写存储。"
+      },
+      {
+        "path": "vendor/memuvm/tb/mem_if.sv",
+        "note": "接口中的三根控制线、地址、写数据和两项响应。"
+      },
+      {
+        "path": "vendor/memuvm/tb/top.sv",
+        "note": "第 7–12 行。实例化接口，把虚接口交给 UVM，再启动 mem_test。"
+      },
+      {
+        "path": "vendor/memuvm/tb/mem_pkg.sv",
+        "note": "从第 40 行跟随激励，第 68 行看监视器如何采样，第 113 行查复位处理，第 161 行查分析端口连接，第 242 行看如何等到最后一笔被检查。"
+      },
+      {
+        "path": "vendor/memuvm/SPEC.md",
+        "note": "上游越南文规格。M01 至 M04 定义复位、写、读、空闲，M05 排除未写先读。"
+      },
+      {
+        "path": "vendor/memuvm/TESTPLAN.md",
+        "note": "上游 T01 至 T07 是测试场景，同一轮会覆盖多项。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台独立的四态探针。第 18–47 行比较引脚，第 51 行起是短测，第 70 行起展开控制、地址及数据扫描。"
+      },
+      {
+        "path": "logs/memuvm.fault.log",
+        "note": "独立注错回放。比较第 7、9、10 拍的 cell0、data 与 exp_data。"
+      },
+      {
+        "path": "logs/seed-1.fault.log",
+        "note": "原 UVM 测试台检查临时故障副本。两次报错按皮秒计时。"
+      },
+      {
+        "path": "logs/seed-1.log",
+        "note": "原工程种子 1 的完整报告，77 写和 61 读。"
+      },
+      {
+        "path": "logs/seed-17.log",
+        "note": "种子 17 的完整报告，66 写和 72 读。"
+      },
+      {
+        "path": "logs/seed-42.log",
+        "note": "种子 42 的完整报告，67 写和 71 读。"
+      },
+      {
+        "path": "logs/build.log",
+        "note": "原版完整构建记录，保留外部 uvm_pkg 的时间单位提示。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先读原理图中的接口",
+        "text": "按 top.sv 的 DUT 连线找出 req、we、addr。上升沿提交一个请求，读数与有效位在该沿的非阻塞更新完成后才可比较。"
+      },
+      {
+        "title": "沿两条路径读 UVM",
+        "text": "在 mem_pkg.sv 中找到 get_next_item、item_done、ap.write 三处。第一条路径派发请求，第二条采集引脚。检查握手完成后还有谁在等监视器。"
+      },
+      {
+        "title": "看一次有意忽略的写",
+        "text": "跳到第 7 拍。同步复位期间，地址 0 上的写请求应被忽略。内部 cell0 只是诊断信号，检查器从后续端口读数独立判定。"
+      },
+      {
+        "title": "复核两条报错",
+        "text": "注错后，第 9 拍的读数和第 10 拍的保持值都与模型不符。打开 seed-1.fault.log，核对 RDATA 和 HOLD 的时间差等于一个 10 ns 周期。"
+      }
+    ],
+    "challenge": "切换到注错记录。先遮住 cell0，只看端口，写下能证明故障的最早一拍。再把内部数据加回来，倒推误写实际发生在哪一拍。",
+    "quiz": {
+      "q": "同一个复位期间，req=1、we=1，地址 0 此前已写入 0x58。满足规格的操作是什么？",
+      "options": [
+        "保存写数据，等复位解除后补写",
+        "清零读输出，保持地址 0 的内容",
+        "清零整个 RAM 和读输出"
+      ],
+      "answer": 1,
+      "why": "同步复位只清读输出并忽略当前请求，存储内容要保留。应通过复位后的有效读来核对。"
+    }
+  }
+]

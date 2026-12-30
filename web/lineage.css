@@ -1,0 +1,85 @@
+#lineageLab{
+  container-type:inline-size;min-width:0;margin:18px 0;border-radius:12px;
+  color:var(--body);border:1px solid var(--border);overflow-wrap:anywhere;
+  font:14px/1.65 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --ln-mono:Consolas,"Liberation Mono",monospace
+}
+#lineageLab>summary{
+  display:flex;align-items:center;gap:7px;list-style:none;padding:13px;
+  color:var(--text);font-weight:600;cursor:pointer
+}
+#lineageLab summary::-webkit-details-marker{display:none}
+#lineageLab>summary svg{flex-shrink:0;color:var(--blue)}
+#lineageLab>summary svg:last-child{margin-left:auto}
+#lineageLab[open]>summary svg:last-child{transform:rotate(180deg)}
+#lineageLab #lineageBody{display:grid;gap:10px;padding:0 14px 14px;grid-template-columns:minmax(0,1fr)}
+#lineageLab p{margin:0;white-space:normal;font-size:14px;line-height:1.68}
+#lineageLab section{
+  min-width:0;display:grid;gap:9px;grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--border);padding-top:12px
+}
+#lineageLab h4{margin:0;font-size:15px;color:var(--text)}
+#lineageLab .lnIntro{background:var(--tint);padding:8px 10px;border-radius:8px}
+#lineageLab .lnAtom{white-space:nowrap}
+#lineageLab .lnMeter,#lineageLab .lnTicks,#lineageLab .lnChoices,#lineageLab .lnKeys{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px
+}
+#lineageLab .lnMeter>div{
+  background:var(--soft);display:grid;text-align:center;border-radius:8px;padding:6px 0;gap:3px
+}
+#lineageLab .lnMeter b{font:700 18px/1.25 var(--ln-mono);color:var(--text)}
+#lineageLab .lnMeter small{font-size:12px;line-height:1.3}
+#lineageLab .lnMeter.lnPins,#lineageLab .lnChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lineageLab .lnPins{margin-bottom:6px}
+#lineageLab .lnKeys{grid-template-columns:repeat(16,minmax(0,1fr))}
+#lineageLab .lnKeys span{
+  border-radius:5px;padding:4px 1px;background:var(--soft);
+  color:var(--text);text-align:center;font:600 13px/1.3 var(--ln-mono)
+}
+#lineageLab .lnTest{display:flex;gap:7px;align-items:center;color:var(--text);cursor:pointer;min-height:36px}
+#lineageLab .lnTest input{margin:0;flex-shrink:0;accent-color:var(--blue);width:16px;height:16px}
+#lineageLab #lineagePlan{border-left:3px solid var(--border);padding-left:8px;font-size:13px}
+#lineageLab .lnTest:has(input:checked)+#lineagePlan{border-color:var(--amber)}
+#lineageLab details>summary,#lineageLab .lnFoot a{
+  font-weight:600;cursor:pointer;color:var(--blue);font-size:13px;line-height:2.5
+}
+#lineageLab .lnFoot{display:flex;gap:4px 14px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:6px}
+#lineageLab .lnFile{
+  display:grid;gap:4px;grid-template-columns:minmax(0,1fr);
+  padding:9px 10px;border-radius:8px;background:var(--soft);margin:7px 0
+}
+#lineageLab .lnFile b{font-size:13px}
+#lineageLab .lnFile code{
+  display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);background:transparent;
+  padding:0;font:13px/1.6 var(--ln-mono)
+}
+#lineageLab button,#lineageLab select{
+  color:var(--body);background:var(--card);border:1px solid var(--border);
+  min-height:38px;border-radius:8px;padding:3px 1px;font-size:14px;font-weight:500
+}
+#lineageLab button:disabled{opacity:.5;cursor:default}
+#lineageLab button[aria-current=step],#lineageLab button:not(:disabled):hover,#lineageLab button[aria-pressed=true]{
+  color:var(--blue);background:var(--tint);border-color:var(--blue)
+}
+#lineageLab .lnStep{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px}
+#lineageLab select{width:100%;min-width:0;text-align:center}
+#lineageLab #lineageAsk{font-weight:600;color:var(--text)}
+#lineageLab #lineageFeedback:empty{display:none}
+#lineageLab #lineageFeedback{padding:8px 10px;border-radius:8px;background:var(--mint)}
+#lineageLab #lineageFeedback>b{color:var(--green)}
+#lineageLab #lineageFeedback p{margin-top:3px}
+#lineageLab[data-result=wrong] #lineageFeedback{background:var(--warm)}
+#lineageLab[data-result=wrong] #lineageFeedback>b{color:var(--amber)}
+#lineageLab .lnList{display:grid;gap:4px;margin:6px 0}
+#lineageLab .lnList button{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;text-align:center}
+@container (max-width:550px){
+  #lineageLab .lnKeys{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@container (max-width:340px){
+  #lineageLab>summary{font-size:13px;padding:10px 8px;gap:4px}
+  #lineageLab #lineageBody{padding:0 9px 12px}
+  #lineageLab .lnKeys,#lineageLab .lnTicks,#lineageLab .lnMeter{gap:3px}
+  #lineageLab .lnKeys span{font-size:12px}
+  #lineageLab .lnList button,#lineageLab .lnTicks button,#lineageLab select{font-size:12px}
+  #lineageLab .lnStep{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}
+}

@@ -1,0 +1,8 @@
+Mahendr99ar/apb-regs-uvm 30ef5bbd3fe3810c9da4642eed095239a77e5426
+$ make lint
+verilator --lint-only -Wall --top-module prbs_link_subsys rtl/prbs_tx.sv rtl/prbs_rx.sv rtl/apb_prbs_regs.sv rtl/prbs_link_subsys.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 0.112 MB sources in 5 modules, into 0.149 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.156 s (elab=0.041, cvt=0.044, bld=0.000); cpu 0.066 s on 1 threads; allocated 21.750 MB
+Lint: clean
+EXIT 0

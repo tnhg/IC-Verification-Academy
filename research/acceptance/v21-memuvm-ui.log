@@ -1,0 +1,7 @@
+$ python -B -X utf8 memuvm_ui.py --shots shots
+PASS memuvm three routes, reset, RDATA, HOLD and halt
+PASS memuvm all 12+11 events, pin values, debug data and transaction counts
+PASS memuvm 1440, 768, 390, 320 px, both themes, keyboard and hidden tap
+PASS memuvm nine missing, swapped or altered logs blocked, then restored
+PASS memuvm lesson bookmarks and note restoration at fault tick=7
+EXIT 0

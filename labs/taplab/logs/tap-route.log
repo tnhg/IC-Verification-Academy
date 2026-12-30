@@ -1,0 +1,97 @@
+SOURCE src/fixture.sv SHA256 a2cf04d8347fc43ab09caecdb8e75bde9776e82f70da2487e02c38d6e966159a
+SOURCE src/tap-route.sv SHA256 60aa3ec44b1f38cbcfd01a08db494ef2cdb1fc7824617018228f6fc68a632b03
+SOURCE src/tap-order.sv SHA256 b0ff4bd81d07ea3c9a5d7705eb36c5750a33bafb42beab32a8203e3d5d7a5866
+SOURCE src/tap-reset.sv SHA256 df0ae5f193a26bca60e99e6e452fd6a30b8d3c9cbc0cfa2d54fddf880c91f944
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s tap_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s tap_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.fixture
+Built simulation snapshot tap_lab
+EXIT 0
+test.args
+-testplusarg CASE=tap-route
+$ xsim tap_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tap_lab/xsim_script.tcl
+# xsim {tap_lab} -testplusarg CASE=tap-route -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test tap_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+TAP_BEGIN ns=0 case=tap-route fault=0 in_links=2 out_links=2
+TAP_PIN ns=5 tick=1 epoch=0 rst=0 push=1 din=a0000000 pop=0 dout=00000000 order=IO
+TAP_CALL ns=5 tick=1 port=I data=a0000000 seen=1
+TAP_RAW ns=5 tick=1 accepted=1 paired=0 extra=0 cancel=0 pending=1 bad=0
+TAP_FIFO ns=5 tick=1 in_seen=1 out_seen=0 in_fifo=1 out_fifo=0
+TAP_PIN ns=15 tick=2 epoch=0 rst=0 push=1 din=a0000001 pop=1 dout=a0000000 order=IO
+TAP_CALL ns=15 tick=2 port=I data=a0000001 seen=2
+TAP_CALL ns=15 tick=2 port=O data=a0000000 seen=1
+TAP_RAW ns=15 tick=2 accepted=2 paired=1 extra=0 cancel=0 pending=1 bad=0
+TAP_FIFO ns=15 tick=2 in_seen=2 out_seen=1 in_fifo=2 out_fifo=1
+TAP_PIN ns=25 tick=3 epoch=0 rst=0 push=0 din=00000000 pop=1 dout=a0000001 order=IO
+TAP_CALL ns=25 tick=3 port=O data=a0000001 seen=2
+TAP_RAW ns=25 tick=3 accepted=2 paired=2 extra=0 cancel=0 pending=0 bad=0
+TAP_FIFO ns=25 tick=3 in_seen=2 out_seen=2 in_fifo=2 out_fifo=2
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 26000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT ticks=3 route_bad=0 order_bad=0 reset_bad=0 end_ns=26
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 26000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 26 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:58:59 2026...
+EXIT 0

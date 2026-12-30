@@ -1,0 +1,53 @@
+[
+  {
+    "id": "report-filter",
+    "title": "三笔比较，只有一条明细",
+    "lesson": "uvm-report-filter",
+    "file": "src/report-filter.sv",
+    "log": "logs/report-filter.log",
+    "faultLog": "logs/report-filter-fault.log",
+    "question": "正常场景中三笔的实测值都与各自期望值相同。第一笔 DETAIL 要求 HIGH，但阈值为 MEDIUM。第二笔调高该 ID 的阈值，第三笔将同一 ID 的动作设为 UVM_NO_ACTION。最终比较次数和 DETAIL 计数各是多少？",
+    "options": [
+      "1 次比较，1 条 DETAIL",
+      "3 次比较，1 条 DETAIL",
+      "3 次比较，3 条 DETAIL"
+    ],
+    "answer": 1,
+    "why": "比较语句独立于报告宏。第一笔的详细程度超过阈值，第二笔可见，第三笔的动作关闭。对照故障日志，第三笔实际收到 32，期望为 33，DETAIL 连错误也被关闭，独立的 FILTER_GUARD 仍通过失配计数检出了故障。数据按十六进制显示。",
+    "result": "RESULT checked=3 matched=3 mismatched=0 detail_count=1"
+  },
+  {
+    "id": "report-action",
+    "title": "终端只打印一次，服务器数了几条",
+    "lesson": "uvm-report-action",
+    "file": "src/report-action.sv",
+    "log": "logs/report-action.log",
+    "faultLog": "logs/report-action-fault.log",
+    "question": "正常场景中三条 EVENT 均为信息级。第一条只显示，第二条只计退出次数但退出上限为 0，第三条仍只计退出次数且上限改成 4。最终 EVENT 计数、信息级增量和退出计数分别是多少？",
+    "options": [
+      "1、1、0",
+      "3、3、2",
+      "3、3、1"
+    ],
+    "answer": 2,
+    "why": "三条都进入服务器执行流程，所以 EVENT 和信息级各增加 3。第二条的 UVM_COUNT 遇到退出上限 0，不累加退出次数。第三条使退出次数增加 1。负例把第三条设为 UVM_NO_ACTION，终端里的 EVENT 明细和正常时相同，服务器计数却变成 2、2、0。",
+    "result": "RESULT id_count=3 info_delta=3 quit=1"
+  },
+  {
+    "id": "report-catcher",
+    "title": "两次预期失配，哪一条还在汇总里",
+    "lesson": "uvm-report-catcher",
+    "file": "src/report-catcher.sv",
+    "log": "logs/report-catcher.log",
+    "faultLog": "logs/report-catcher-fault.log",
+    "question": "正常场景中，两条预期错误共用 COMPARE。捕获器将第一条降为 UVM_INFO 后返回 THROW，第二条直接返回 CAUGHT，第三笔数据相等。服务器的 COMPARE 计数、UVM_ERROR 计数和退出计数分别是多少？",
+    "options": [
+      "1、0、0",
+      "2、0、0",
+      "1、1、1"
+    ],
+    "answer": 0,
+    "why": "第一条按信息级继续执行，因此 COMPARE 计 1。第二条直接被截住，只留下捕获证据。捕获器摘要另列降级 1、截获 1。负例的第三笔收到 71 而非 70，其 ID 相同但内容不匹配预期规则，原始错误继续上报，三个数变成 2、1、1。",
+    "result": "RESULT demoted=1 caught=1 id_count=1 errors=0 quit=0"
+  }
+]

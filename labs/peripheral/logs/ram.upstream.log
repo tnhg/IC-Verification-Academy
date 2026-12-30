@@ -1,0 +1,17 @@
+https://github.com/Galeon12/Dual-Port-RAM-Controller @ d5a1ee7f30d06dfbb910a0aea5444253d8471245
+MODE upstream
+RTL original
+SHA256 782356e75f0ec6aa3ef43ec052f0a7868310ecc6fbd78e41c652f434247ae2c1 rtl/simple_dual_port_ram.sv
+SHA256 64ca431e30c904aa1e17115d7c26dbef3a38734009900c6b68b210da4327e81e tb/tb_simple_dual_port_ram.sv
+2026-12-29T16:00:10.840921+00:00
+Icarus Verilog version 11.0 (stable) ()
+$ bash scripts/run_sim.sh
+==> Compiling simple_dual_port_ram
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module simple_dual_port_ram declared here: rtl/simple_dual_port_ram.sv:1
+==> Running simulation
+PASS: simple_dual_port_ram
+EXIT 0
+OBSERVED ram | original upstream test passed | one timescale warning

@@ -1,0 +1,14 @@
+python -B -u -X utf8 .work\v22-learner\bankmap_ui.py --shots .work\v22-learner\shots
+PASS 5,120 XSim MAP records checked by inverse addressing; aliases 0 vs 512
+PASS 320px presets, aliases, duplicate addresses, boundaries, tile selection and reload
+PASS 390px presets, aliases, duplicate addresses, boundaries, tile selection and reload
+PASS 1440px all 5120 displayed locations in 20 configurations
+PASS 1440px presets, aliases, duplicate addresses, boundaries, tile selection and reload
+PASS rejected alias
+PASS rejected bank
+PASS rejected truncated
+PASS rejected summary
+PASS rejected sweep
+PASS rejected rtl
+PASS bank mapping lesson, no simulation
+EXIT 0

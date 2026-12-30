@@ -1,0 +1,26 @@
+https://github.com/Galeon12/Dual-Port-RAM-Controller @ d5a1ee7f30d06dfbb910a0aea5444253d8471245
+MODE fault
+RTL timescale 1ns/1ps
+FAULT both ports index modulo (DEPTH / 2)
+SHA256 91277e9c1343f32a145c1d1a994a23ce518d27fc7ac93f82be045b2669be1458 rtl/simple_dual_port_ram.sv
+SHA256 64ca431e30c904aa1e17115d7c26dbef3a38734009900c6b68b210da4327e81e tb/tb_simple_dual_port_ram.sv
+SHA256 d9b9df3d19cd8e30aa4644758739186ff04e93dde11b7bf2cef785966222e97b ram_check.sv
+2026-12-29T16:00:11.918826+00:00
+Icarus Verilog version 11.0 (stable) ()
+$ bash scripts/run_sim.sh
+==> Compiling simple_dual_port_ram
+==> Running simulation
+PASS: simple_dual_port_ram
+EXIT 0
+$ iverilog -g2012 -Wall -s ram_check -Pram_check.AW=3 -Pram_check.DW=8 -o matrix rtl/simple_dual_port_ram.sv ram_check.sv
+EXIT 0
+$ vvp matrix
+INIT wa=0 wd=a0 ra=0 expected=a0 got=a0
+INIT wa=1 wd=a1 ra=0 expected=a0 got=a0
+INIT wa=2 wd=a2 ra=0 expected=a0 got=a0
+INIT wa=3 wd=a3 ra=0 expected=a0 got=a0
+INIT wa=4 wd=a4 ra=0 expected=a0 got=a4
+FATAL: ram_check.sv:57: INIT_MISMATCH wa=4 ra=0 expected=a0 got=a4
+       Time: 551000 Scope: ram_check
+EXIT 1
+DETECTED ram | INIT_MISMATCH wa=4 ra=0 expected=a0 got=a4

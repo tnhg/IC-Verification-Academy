@@ -1,0 +1,26 @@
+{
+  "handle-input.sv": {
+    "file": "labs/exercises/src/handle-input.sv",
+    "sha": "4e9692c703d8734c4c09751ce2c6bcad75b99ffced45d0cfd689178175e4f339"
+  },
+  "xsim-handle-input.log": {
+    "file": "labs/exercises/logs/handle-input.log",
+    "sha": "027b11471223f15cbf375485952d2395273839b744544a6ac46f8654b1c13ce1"
+  },
+  "verilator-handle-input.log": {
+    "file": "research/round24/handles/handle-input.log",
+    "sha": "71cc44046caaad82e155533bda0421f1ec6d7cd269095bce5c914b851fb4ba08"
+  },
+  "handle-inout.sv": {
+    "file": "labs/exercises/src/handle-inout.sv",
+    "sha": "814cb6addce9cc7f8c17c75c8da762840caca137515105151ac14f62462ef74e"
+  },
+  "xsim-handle-inout.log": {
+    "file": "labs/exercises/logs/handle-inout.log",
+    "sha": "abce07169f3d3509ab69cf80350352cfbae3cce9e56d7add5461f9d80a536d72"
+  },
+  "verilator-handle-inout.log": {
+    "file": "research/round24/handles/handle-inout.log",
+    "sha": "605098bf9875f962fde165f604ad72c0d6f5671727e88b05247fdf7baa86e0a2"
+  }
+}

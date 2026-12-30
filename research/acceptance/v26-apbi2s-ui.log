@@ -1,0 +1,9 @@
+PASS 2,014 time labels matched by file/line, address, value, replay and independent time
+PASS 320 all routes, shortcuts, frame links, raw lines, two source excerpts, upstream ×10 time scale
+PASS 320 bookmark + note at access 20 in both modes and fault access 25
+PASS 390 all routes, shortcuts, frame links, raw lines, two source excerpts, upstream ×10 time scale
+PASS 390 bookmark + note at access 20 in both modes and fault access 25
+PASS 25 × 2 APB visits, queue at 3 boundaries, both IRQ samples, errors and raw line numbers
+PASS 1440 all routes, shortcuts, frame links, raw lines, two source excerpts, upstream ×10 time scale
+PASS 1440 bookmark + note at access 20 in both modes and fault access 25
+PASS 16 missing, swapped, changed and truncated inputs fail closed, healthy reload restores

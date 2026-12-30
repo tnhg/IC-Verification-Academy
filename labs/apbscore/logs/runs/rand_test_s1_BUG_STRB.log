@@ -1,0 +1,55 @@
+[TB] running rand_test
+[275000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 28: RD addr=0x014 data=0x8a54fee9 err=0 ws=1 (DATA1) expected 0x0054fe00
+-Info: ../tb/scoreboard.sv:44: Verilog $stop, ignored due to +verilator+error+limit
+[335000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 34: RD addr=0x014 data=0x8a54fee9 err=0 ws=1 (DATA1) expected 0x0054fe00
+[715000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 72: RD addr=0x018 data=0x34606c21 err=0 ws=1 (DATA2) expected 0x34606c00
+[2135000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 214: RD addr=0x01c data=0x1d919a3e err=0 ws=1 (DATA3) expected 0x1d00003e
+[2365000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 237: RD addr=0x010 data=0xde461b9c err=0 ws=1 (DATA0) expected 0xde4d28a9
+[2455000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 246: RD addr=0x01c data=0x1d919a3e err=0 ws=1 (DATA3) expected 0x1d00003e
+[5045000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 505: RD addr=0x01c data=0x184d27f9 err=0 ws=1 (DATA3) expected 0xbce527e1
+[7045000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 705: RD addr=0x018 data=0x2ee777a9 err=0 ws=1 (DATA2) expected 0x81e777a9
+[7165000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 717: RD addr=0x018 data=0x2ee777a9 err=0 ws=1 (DATA2) expected 0x81e777a9
+[7975000] %Error: scoreboard.sv:44: Assertion failed in regbank_tb_pkg.scoreboard.report_mismatch: [SB] cycle 798: RD addr=0x014 data=0x2aa8f749 err=0 ws=1 (DATA1) expected 0x2aa32b00
+[SB] further mismatches suppressed
+[COV] ------------------------------------------------
+[COV] rd_CTRL                  103              
+[COV] wr_CTRL                  108              
+[COV] rd_STATUS                90               
+[COV] wr_STATUS                110              
+[COV] rd_INT_STAT              88               
+[COV] wr_INT_STAT              103              
+[COV] rd_SCRATCH               92               
+[COV] wr_SCRATCH               119              
+[COV] rd_DATA0                 99               
+[COV] wr_DATA0                 118              
+[COV] rd_DATA1                 96               
+[COV] wr_DATA1                 124              
+[COV] rd_DATA2                 106              
+[COV] wr_DATA2                 119              
+[COV] rd_DATA3                 88               
+[COV] wr_DATA3                 106              
+[COV] rd_ID                    92               
+[COV] wr_ID                    122              
+[COV] err_rd                   52               
+[COV] err_wr                   67               
+[COV] err_misaligned           68               
+[COV] strb_full                626              
+[COV] strb_single_byte         265              
+[COV] strb_partial             106              
+[COV] strb_none                32               
+[COV] rd_with_wait_state       389              
+[COV] back_to_back             946              
+[COV] evt_during_w1c_clear     4                
+[COV] evt_during_ctrl_write    32               
+[COV] irq_asserted             1853             
+[COV] evt_while_disabled       775              
+[COV] functional coverage (bin table): 100.0%
+[COV] ------------------------------------------------
+[SB] transfers checked : 2002
+[SB] individual checks : 9744
+[SB] mismatches        : 158
+[TB] *** TEST FAILED : rand_test (158 mismatches) ***
+- ../tb/../tb/tb_top.sv:96: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 68us; walltime 2.232 s; speed 423.444 us/s
+- Verilator: cpu 0.162 s on 1 threads; allocated 6 MB

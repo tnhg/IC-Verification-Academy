@@ -1,0 +1,60 @@
+https://github.com/VisVegetal/Vending-Machine @ 42d8df2d908f43f61eb25f438023372c5e2834cf
+2026-12-29T21:05:23.630147+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Temporary RTL: insufficient if balance <= price, sha256=c134638404eb5e9f23a6d7c08d0eae96c378d41356f91e6812bf7461e03ad4b2
+
+$ iverilog -g2012 -Wall -s timeline -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v timeline.sv
+EXIT 0
+
+$ vvp -N test.vvp
+TRACE tick=0 rst_n=0 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=0 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=1 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=1 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=2 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=2 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=3 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=3 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=4 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=4 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=5 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=5 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=6 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=6 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=7 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=7 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=8 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=8 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=9 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=9 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=10 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=10 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=11 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=11 p1=0 p50=1 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=12 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=1 pc=0 balance=0 stock=5
+AFTER tick=12 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=13 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=13 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=14 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=14 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=15 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=15 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=16 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=16 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=17 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=17 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=18 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=18 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=19 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=19 p1=0 p50=0 pc=1 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=20 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=1 balance=50 stock=5
+AFTER tick=20 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=21 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=21 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=1 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=22 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=22 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+FATAL: timeline.sv:33: DISPENSE_MISSING tick=22 expected=1 actual=0 balance=50 price=50
+       Time: 236000  Scope: timeline
+EXIT 1
+DETECTED vending | DISPENSE_MISSING tick=22 expected=1 actual=0 balance=50 price=50

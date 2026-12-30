@@ -1,0 +1,634 @@
+{
+  "round": "round23",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, up to 30 names per query, discovery only.",
+  "results": [
+    {
+      "query": "i2s cocotb",
+      "names": [
+        "Dyumnin-Interns/cocotbext-i2s"
+      ]
+    },
+    {
+      "query": "i2s cocotb in:readme license:mit size:<3000",
+      "names": [
+        "minhdungtran/fpga-audio-dsp-chain",
+        "mebner86/icesugar-pro_sound2fft",
+        "theotacconi/openPIO",
+        "S-Dileepkumar/Atlas"
+      ]
+    },
+    {
+      "query": "i2s cocotb in:readme license:apache-2.0 size:<3000",
+      "names": [
+        "Jesper-Jung/Lovanus-2",
+        "kassemmkk/nc-project-20260204-071906",
+        "kassemmkk/nc-project-20260211-073609",
+        "yuri-panchul/ttsky-verilog-calpoly-slo-final",
+        "Sarkar22/pe-asic",
+        "verilog-meetup/ttsky-verilog-template-for-verilog-meetup",
+        "arshadri/ips-janestreet-competition",
+        "chipscale/nc-project-20260204-072105",
+        "AasheikSaran-web/Jane-Street-ASIC-Emulator",
+        "yuri-panchul/test_tt_20260805",
+        "VT-Vo/verilog-vt-copy",
+        "ryancramuh/ttsky-verilog-calpoly-slo",
+        "rogeliocorrea/tinytapeout-hackathon",
+        "joshdagan05/tiny-tapeout-hackathon",
+        "citlali48/tiny-tapeout-hackathon",
+        "yuri-panchul/ttsky-verilog-calpoly-slo",
+        "lupusludensest/ttsky-verilog-calpoly-slo",
+        "JackKarp/FPGAHackathon",
+        "isha0305jadhav/verilog-hackathon",
+        "bradybrown/verilog-calpoly",
+        "nartlnave/ttsky-verilog-calpoly-slo",
+        "jorgenkraghjakobsen/ttsky-fpga-verilog-meetup",
+        "pavanbellam/FPGAHackathonCalpoly25",
+        "AdaMahdavi/Verilog_Meetup",
+        "AshaSmith27/ttsky-verilog-calpoly-slo",
+        "nolansachs/fpga-hackathon",
+        "camzilla66/ttsk-verilog-calpoly-slo",
+        "Olga21730/ttsky-verilog-calpoly-slo",
+        "lg13git/ttsky-verilog-12bit-floating-point-multiplier",
+        "RichSlide/ttsky-verilog-calpoly"
+      ]
+    },
+    {
+      "query": "i2s uvm",
+      "names": [
+        "ayala-stein/i2s_tx_uvm_verification",
+        "moxuanhan/audio_for_uvm_study",
+        "Sumanthsegu/I2S-Verification-IP",
+        "abuimtiaz22/digital-design-of-an-audioport-IP-block-I2S-output-interface-"
+      ]
+    },
+    {
+      "query": "i2s language:Verilog license:mit size:<2000",
+      "names": [
+        "abdelazeem201/APB-I2S",
+        "diegofa2004/i2s-modules",
+        "iitzex/i2s_spdif",
+        "saper6569/Verilog-I2S-Transmitter",
+        "beckdac/synthX",
+        "mukullokhande99/APB-I2S",
+        "schmido1/APB-I2S",
+        "xinghuaman/Pmod-I2S2",
+        "mebner86/icesugar-pro_sound2fft",
+        "Halfairy702/TP20K_MusicPlayer",
+        "kun370821-cpu/-",
+        "Muzhou-exe/FPGA-Based-Guitar-Digital-Multi-effect-pedal",
+        "sharmatanu2092/FPGA-Real-Time-Audio-Engine-using-Artix-7"
+      ]
+    },
+    {
+      "query": "i2s language:SystemVerilog license:mit size:<2000",
+      "names": [
+        "rubinsteina13/SV_I2S_RX_CORE",
+        "MasterPlayer/axis_i2s_interface",
+        "sledward-dot-com/I2S2Test",
+        "xinghuaman/SV_I2S_RX_CORE",
+        "farxial-forks-collection/SV_I2S_RX_CORE"
+      ]
+    },
+    {
+      "query": "i2s language:Verilog license:apache-2.0 size:<2000",
+      "names": [
+        "efabless/EF_I2S",
+        "arghunter/I2S-to-PWM-Verilog",
+        "Chlorophytus/SharkPSG",
+        "fossi-foundation/EF_I2S",
+        "rrrh/i2s_loopback_tt",
+        "BigTurtle8/tt-i2s-transmitter",
+        "novi/i2s_to_lj16",
+        "ankitmawle/EF_I2S",
+        "jeffdi/EF_I2S",
+        "efabmore-org/EF_I2S",
+        "n43ee7/EFABLESS-EF_I2S",
+        "seanpm2001/EFabless_EF_I2S",
+        "elixir-hls/atomvm-tang25k-i2s",
+        "benpayne/ttihp-spdif-recv",
+        "jorgenkraghjakobsen/tt04-spdif_decoder"
+      ]
+    },
+    {
+      "query": "i2s language:SystemVerilog license:apache-2.0 size:<2000",
+      "names": [
+        "oVadim/bit-serial-processor",
+        "mfkiwl/bit-serial-processor"
+      ]
+    },
+    {
+      "query": "i2s verilator in:readme license:mit size:<1700",
+      "names": [
+        "vmunoz82/eda_tools",
+        "kamejoko80/litex-pdm2pcm",
+        "abdelazeem201/APB-I2S",
+        "mebner86/icesugar-pro_sound2fft",
+        "minhdungtran/fpga-audio-dsp-chain",
+        "1553926531-sudo/EG4S32-FPGA2026-SourceFirst",
+        "GrouchoGlasses42/openfpga-ColorTVGame",
+        "slepp/fireflies",
+        "iitzex/ecp5-JTAGG",
+        "mukullokhande99/APB-I2S",
+        "schmido1/APB-I2S",
+        "inQuitiVe/rtl-interview-practice",
+        "iitzex/i2s_spdif",
+        "dkgrizzly/pano5250",
+        "mxe191/litex-pdm2pcm",
+        "PythonLinks/pdm2pcm",
+        "lukipedio/eda_tools",
+        "5ky9uy/eda_tools",
+        "dittyape/eda_tools",
+        "tiagosr/eda_tools",
+        "tommie-jp/verilog-reversi-board",
+        "HsiangTW1031/riscv-apsoc-showcase",
+        "Twinbox-dev/FPGA",
+        "avinblrdal-dot/riscv-inference-accelerator"
+      ]
+    },
+    {
+      "query": "i2s iverilog in:readme license:mit size:<1700",
+      "names": [
+        "DakshRazdan/cognitive-assistive-hearing-device",
+        "AryanPROFFESOR/Zynq-7000-and-DEFENCE-Satellite-Communication-terminal",
+        "StarEis/Audio_Codec_Synthesizer",
+        "iitzex/ecp5-JTAGG",
+        "1553926531-sudo/EG4S32-FPGA2026-SourceFirst",
+        "iitzex/i2s_spdif",
+        "Stefeg8/FIR_Filter",
+        "aeris1024/playground-TangPrimer25K",
+        "dkgrizzly/pano5250",
+        "passwocao/watchman-system",
+        "aagatep/lte-asic-sky130",
+        "Rudra-ravi/shrike-fi-logic-analyzer",
+        "Limingyang-CN/fpga-vision-pipeline",
+        "hyperswine/hdl",
+        "avinblrdal-dot/riscv-inference-accelerator",
+        "GOROman/tang-primer-20k-z80"
+      ]
+    },
+    {
+      "query": "i2s testbench language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "i2s wishbone language:Verilog",
+      "names": [
+        "freecores/i2s_to_wb"
+      ]
+    },
+    {
+      "query": "i2s self-checking in:readme language:Verilog",
+      "names": [
+        "russell-merrick/fpga-synth",
+        "inchident/I2S",
+        "StarEis/Audio_Codec_Synthesizer",
+        "aslyilmaz/verilog-communication-protocols",
+        "Kush3225/ArtixMix",
+        "aksitha888-create/D-Akshitha-Projects",
+        "drunkseal/skream",
+        "AryanPROFFESOR/Zynq-7000-and-DEFENCE-Satellite-Communication-terminal",
+        "konark-icdesign/adaptive-noise-canceller-rtl",
+        "xufooo/zybo-dsp",
+        "dpavlo55/pdm-to-pcm-verif",
+        "eoD-141/FPGA-AV-System-",
+        "23f3000709/-FIR_Filter_FPGA",
+        "EdwinYam/ntu-dclab-fpga",
+        "rudrasishG/Multisensor-ASIC-with-NPU",
+        "iitzex/i2s_spdif",
+        "Shailesh-A-hub/int8-transformer-de2-115",
+        "kdp1965/ttgf26e-um-pettit-tiny-voice",
+        "mfzhang/Multisensor-ASIC-with-NPU",
+        "Rdcraze/pianoFPGA",
+        "optimusprimeboi/VL401-P06-Audio-Front-End",
+        "raymuhnd/ECE-3710",
+        "Yaseen01225/DTMF-Generator-Implemented-in-FPGA",
+        "qwertyu518518/nes_fpga_emu",
+        "HungPhat-CE/FPGA-GAME-VGA",
+        "JTK2201/GBA_TCC",
+        "Dhhoyt/6710-RTL",
+        "worstcasebc/C64-DE25"
+      ]
+    },
+    {
+      "query": "i2s self-checking in:readme language:SystemVerilog",
+      "names": [
+        "tonythetiger168/open-ip-portfolio",
+        "nguyenquanicd/VLSIT_OPEN_IP_CORE",
+        "rishitha1907/Illayaraja",
+        "eeyrw/music-box-fpga",
+        "inQuitiVe/rtl-interview-practice",
+        "pbarcelona-ai/digital_ip",
+        "yangyt96/sv-light-vip",
+        "brnhrdtsn/ld-endgame",
+        "DivyaTala/voxcore",
+        "mithro/eurosynth",
+        "courageheart/open-ip-portfolio",
+        "dv365lab/dv365-open-ip-portfolio",
+        "Tungle0210/dsp_fpga_lab3",
+        "hhashmi4/nintendo-fpga",
+        "pryzmatpl/aud",
+        "thanhbinh89/VLSIT_OPEN_IP_CORE",
+        "chili-chips/eduBOS5",
+        "BaiTian6641/SoC_IPs",
+        "matthods/SystemVerilogGameBoy"
+      ]
+    },
+    {
+      "query": "i2s language:VHDL license:mit size:<1000",
+      "names": [
+        "c2titan/I2S-simultaneous-TDA1541A",
+        "danesgo/i2s-rec-zybo",
+        "c2titan/I2S-TDA1540",
+        "c2titan/I2S-simultaneous-D20400",
+        "c2titan/I2S-simultaneous-TDA1541A_Balanced",
+        "Chaosnap/I2S-transceiver-ZYNQ-7000-SoC",
+        "zorkzorkus/ZorkCores",
+        "xinghuaman/I2S-TDA1540",
+        "fleursee/basys3-audio"
+      ]
+    },
+    {
+      "query": "i2s self-checking language:VHDL in:readme",
+      "names": [
+        "bobbrysonn/engs128-lab-final",
+        "Ofrank-design/fir-iir-equalizer",
+        "arfaali-naikar/fpga-fir-audio-filter",
+        "s0b0s/first-person-gate-array"
+      ]
+    },
+    {
+      "query": "vga timing cocotb",
+      "names": [
+        "kabirvirk1206/vga-timing-generator",
+        "bristol-silicon/periph-video"
+      ]
+    },
+    {
+      "query": "vga controller cocotb",
+      "names": [
+        "venusjoel/JA-Achtung-Full",
+        "venusjoel/JA-Achtung-Compact"
+      ]
+    },
+    {
+      "query": "vga controller cocotb in:readme license:mit size:<1300",
+      "names": [
+        "feipenghhq/VGA_controller",
+        "syedsk/cocotbext-nvme",
+        "david-mle/cocotbext-nvme",
+        "thecompanionhub/practical-fpga-sv",
+        "Divyansh12-86/SPARK"
+      ]
+    },
+    {
+      "query": "video timing cocotb in:readme license:mit size:<1200",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "whut09/Awesome-AI-Engineering-Agents",
+        "splinedrive/awesome-opensource-hardware",
+        "feipenghhq/VGA_controller",
+        "kabirvirk1206/vga-timing-generator",
+        "groundctrl2/fpga-video-compositor",
+        "JaiminKadiwal/fpga-gpu",
+        "etherblade-net/VIDEO_downscaler_2x2",
+        "ReyanshBarmeda/gpx-core",
+        "R-Adoma/fpga_market_data_smartnic",
+        "OrangeTangy/systolic-lab",
+        "GalenMui/pynq-retro-video-processor",
+        "useless-husband/raycast-fpga",
+        "thecompanionhub/practical-fpga-sv",
+        "ccj507/rtl-agent-team",
+        "mebner86/icesugar-pro_sound2fft",
+        "luk036/agent-skills",
+        "birdybro/86C911_sv",
+        "secworks/awesome-opensource-hardware",
+        "ishandutta2007/awesome-awesome-awesome",
+        "SarahLakzit/mini-npu-chiplet-link",
+        "stevehoover/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "sahil-baligar/keyframe-fpga",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Pirate-Silicon/All-Aboard-ALU",
+        "sahil-baligar/framecmp",
+        "Lcrypto/awesome-opensource-hardware",
+        "raylei50653/rtlflow",
+        "000MatthewJamesKalasky/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "VGA self-checking in:readme license:mit size:<900",
+      "names": [
+        "mmacionczyk1/fpga-vga-spectrum-analyzer",
+        "TiPSilva/egpu-switch",
+        "eoD-141/Video-Stream-Transmission-Between-FPGAs-",
+        "ShrinidhiAR/vga-pong-zedboard",
+        "Remanth031/Honours_Project",
+        "AbdelbakiJeddi/FPGA-Project",
+        "Aeeonn/tilt-sand-fpga",
+        "SREERAJSANTHOSH/FPGA-Digital-Oscilloscope",
+        "zaaynn123/VGA_FPGA",
+        "AahyanS/fpga-raycaster",
+        "wen-ethan/serial-vga-display",
+        "yibo-hou/fpga-components",
+        "chipxpertofficial/btech-vlsi-projects",
+        "chpap/ice40-oscilloscope",
+        "Taher-ujjainwala/fpga-gpu",
+        "ayanayvleo/Yana_GPU",
+        "reyan1144/dual-mode-tiny-gpu",
+        "Moksh636/tinynpu-rtl-to-gds",
+        "ankit-rawani/minimal-os",
+        "EdisonSenpai/custom-os",
+        "Divyansh12-86/SPARK",
+        "h-illman/eye-bert",
+        "MJoergen/PuzzleMEGA65",
+        "bhseo98/board-framework",
+        "BruceLanLan/life-tapeout",
+        "thecompanionhub/practical-fpga-sv",
+        "phanisrikar231-svg/ghostos",
+        "cunderw/openstep-dev",
+        "Xiwei-web/ActSpace",
+        "StanleyCWestII/riscv-pipelined-core"
+      ]
+    },
+    {
+      "query": "VGA assertions in:readme language:SystemVerilog license:mit size:<1400",
+      "names": [
+        "Moksh636/tinynpu-rtl-to-gds",
+        "gb-075/BFS-pathfinder-maze-solver",
+        "thecompanionhub/practical-fpga-sv",
+        "dhirajkrishnas/Vivado_Examples",
+        "StanleyCWestII/riscv-pipelined-core"
+      ]
+    },
+    {
+      "query": "VGA UVM",
+      "names": [
+        "xshangyong/uvm_cam2vga_tb",
+        "JayaKushal24/TTO_2048Game_Verification",
+        "gurwn031107-web/ov7670-fpga-label-inspection",
+        "elijahbaez/RISCV-FPGA",
+        "ana-boskovski/pico-computer-cpu",
+        "hudarizwan/RV32i-vga",
+        "EOW319/DE1-Soc-TFcard-Reader",
+        "RSoleym/fpga-camera-pipeline",
+        "MatejaMitic/PicoComputer"
+      ]
+    },
+    {
+      "query": "vga language:SystemVerilog verilator testbench in:readme license:mit size:<900",
+      "names": [
+        "GAlexakis/FPGA-Simulator",
+        "Benny-Chippers/wizardCore",
+        "JaiminKadiwal/fpga-gpu",
+        "puttaparthysrini/Image-processing-using-fpga",
+        "yibo-hou/fpga-components",
+        "thecompanionhub/practical-fpga-sv",
+        "Auresol/ppu-bench",
+        "Divyansh12-86/SPARK",
+        "cheeseluk/RV32I-core",
+        "Alpha-Science-Lab/Swadheen-SoC"
+      ]
+    },
+    {
+      "query": "VGA sync self-checking in:readme license:apache-2.0 size:<900",
+      "names": [
+        "riadhbenabdelhamid/BRISKI",
+        "spersvold/vctrl"
+      ]
+    },
+    {
+      "query": "video timing language:Verilog license:mit size:<800",
+      "names": [
+        "jbp261/VGA-Timing-Controller",
+        "mohammas3983/FPGA-Display-Sync-Lab",
+        "Hengpro913/Mizar-Z7-Embedded-Multi-Game-Console"
+      ]
+    },
+    {
+      "query": "video timing language:SystemVerilog size:<1400",
+      "names": [
+        "opengateware-modules/video-framebuffer",
+        "popura404/fpga_video_gray",
+        "Coppola-J/starsoc",
+        "shaeon/video-framebuffer",
+        "subcriticalia/video-framebuffer",
+        "emredusunsel/vga_controller",
+        "fahaddalii301/VGA",
+        "AkarshSri34/MIPI-DSI-AHB-Verification-UVM",
+        "Michaelr07/OV7670-AXI4-Stream-Camera-Controller"
+      ]
+    },
+    {
+      "query": "VGA sync generator language:Verilog license:mit size:<1200",
+      "names": [
+        "mohammas3983/FPGA-Display-Sync-Lab",
+        "Kiya-rb/fpga-image-processing-vga"
+      ]
+    },
+    {
+      "query": "vga timing iverilog in:readme license:mit size:<700",
+      "names": [
+        "DFiantWorks/vga-monitor-sim",
+        "xHexlabx/fpga-image-game-slide",
+        "zaaynn123/VGA_FPGA",
+        "yibo-hou/fpga-components",
+        "nabwei/verilog-golden-regression",
+        "lowfreq-quant/isp-verification",
+        "jk2102/vivado-uart-basys3",
+        "Vishnu2005-ops/sobel-ov7670-de2-115",
+        "s155003/mmio-soc",
+        "newton1306/VeePire-Survivors",
+        "syedsk/cocotbext-nvme",
+        "Parthiv1506/Pipelined-MIPS-Processor-with-FPGA-based-Tetris",
+        "wen-ethan/serial-vga-display",
+        "Gitratter/RISCV_Pipeline_Puyo_v2",
+        "MohmdNaeem/de2-115-shape-detection",
+        "s155003/arcade-graphics-pipeline",
+        "ErRennI/risc-v-soc",
+        "david-mle/cocotbext-nvme",
+        "ad-lynn/fpga-laplacian-edge-detection",
+        "dkgrizzly/pano5250",
+        "StanleyCWestII/riscv-pipelined-core",
+        "henshenry2026-lab/tiny-fpga-npu-baseline",
+        "Rajmali-22/fpga-canny-bitexact",
+        "TigaLogic/tinycpu_8stage",
+        "mfkiwl/tiny-fpga-npu",
+        "TigaLogic/tinycpu",
+        "joao-terra-png/guia-ld-aoc1"
+      ]
+    },
+    {
+      "query": "VGA generator monitor language:SystemVerilog",
+      "names": [
+        "DootDoot4567/vga-display-controller"
+      ]
+    },
+    {
+      "query": "AXI video Stream cocotb in:readme license:mit size:<1000",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "splinedrive/awesome-opensource-hardware",
+        "etherblade-net/VIDEO_downscaler_2x2",
+        "ReyanshBarmeda/gpx-core",
+        "GalenMui/pynq-retro-video-processor",
+        "ZZAAHID/image-pipeline-axi-stream",
+        "secworks/awesome-opensource-hardware",
+        "R-Adoma/fpga_market_data_smartnic",
+        "mattvenn/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "mksaha245/Ethernet-Verilog",
+        "stevehoover/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "ccj507/rtl-agent-team",
+        "Lcrypto/awesome-opensource-hardware",
+        "XePHYNetwork/opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "rogerlarsson/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "lehaianh1986/awesome-opensource-hardware",
+        "idlethread/awesome-hardware-tools",
+        "mkorbel1/awesome-opensource-hardware",
+        "mohammadfatemieh/awesome-opensource-hardware",
+        "simone-machetti/awesome-opensource-hardware",
+        "sebo83910/awesome-opensource-hardware",
+        "maomran/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "pramitpal/awesome-opensource-hardware",
+        "fkhalek/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "AXI video timing language:SystemVerilog license:mit size:<1000",
+      "names": []
+    },
+    {
+      "query": "video timing verilog testbench license:mit",
+      "names": []
+    },
+    {
+      "query": "\"CAN bus\" language:Verilog license:mit size:<1500",
+      "names": [
+        "jaya1240/Can-stm32-automotive-monitor"
+      ]
+    },
+    {
+      "query": "\"CAN bus\" language:SystemVerilog license:mit size:<1500",
+      "names": []
+    },
+    {
+      "query": "\"CAN bus\" language:Verilog license:apache-2.0 size:<1200",
+      "names": [
+        "bhagwat-rahul/tinyqv-can-bus"
+      ]
+    },
+    {
+      "query": "canbus cocotb in:readme license:mit size:<1600",
+      "names": []
+    },
+    {
+      "query": "\"CAN protocol\" language:SystemVerilog in:readme license:mit size:<1500",
+      "names": [
+        "Thirumavalavasethurayar/Automated-Sequence-Item-Generation-for-Different-Serial-Communication-Protocols"
+      ]
+    },
+    {
+      "query": "\"CAN controller\" language:Verilog license:mit",
+      "names": [
+        "gandhiishere/CAN_controller",
+        "Rohit-Jagadeesha/CAN-Controller-RTL-to-GDSII",
+        "noritsuna/ttihp25b-tt_um_noritsuna_CAN_CTRL"
+      ]
+    },
+    {
+      "query": "\"CAN controller\" language:SystemVerilog license:apache-2.0",
+      "names": []
+    },
+    {
+      "query": "\"CAN 2.0\" testbench in:readme language:Verilog license:mit",
+      "names": [
+        "martin-k-m/mkm-chip",
+        "Ashna-2021/RV32-CAN-SoC"
+      ]
+    },
+    {
+      "query": "\"CAN 2.0\" testbench in:readme language:SystemVerilog license:mit",
+      "names": [
+        "mehrpooya/VHDL",
+        "shanyinshuiyue/VHDL",
+        "courageheart/VHDL"
+      ]
+    },
+    {
+      "query": "\"CAN 2.0\" cocotb in:readme",
+      "names": [
+        "madsr2d2/madsr2d2",
+        "AbijahKaj/loom-pio-chip",
+        "mtharrison/edgewise",
+        "HARSHITSHARMA2208/FPGA-Prototype",
+        "sidtara1301/js-protocol-emulator-asic",
+        "jaxongrove/HERMES",
+        "adamblumoff/js-protocol-emulator",
+        "jeffadickson/SharpTestBench",
+        "zephyr-atomi/zephyr-atomi",
+        "quynhdatabase/Design_Library",
+        "Aishwary-Kumar-25/Jane-Street-PS",
+        "alexandercoabad/AgilA32_PIO",
+        "shadow30812/tt-pex-jsc",
+        "skoranne/ProtoWeave",
+        "tonyqiu123/origami",
+        "patrickzx2026/edgewise",
+        "fjpolo/ProtocolEmulatorr",
+        "hashinisraq/omnibus-asic",
+        "MWP/edgewise"
+      ]
+    },
+    {
+      "query": "canbus simulator language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "\"CAN bus\" \"scoreboard\" in:readme language:SystemVerilog size:<1000",
+      "names": [
+        "mayankish/Controller_Area_Network-SV-UVM",
+        "npcarter2025/System_Verilog_Workshop"
+      ]
+    },
+    {
+      "query": "\"CAN controller\" iverilog testbench in:readme size:<1000",
+      "names": [
+        "WangXuan95/FPGA-CAN",
+        "vyges/vyges-ip-template",
+        "jaya1240/Can-stm32-automotive-monitor",
+        "gayathriduddela8-tech/CAN-Communication-Controller",
+        "kartikeyasriv3005-oss/CAN_Controller_Project",
+        "baibhavgiriec23-dev/CAN-Bus-Monitor-Fault-Detector",
+        "thanhmaikmt/maidao",
+        "Eldho-PM-7rays/Eldho-Test-vyges",
+        "AVRDude-MS07/CAN_Controller",
+        "Ashna-2021/RV32-CAN-SoC",
+        "saravanakumart362-create/intership-project-ashna",
+        "FPGANexus/FPGA-CAN",
+        "museecho/FPGA-CAN",
+        "SHJ-GitHub/FPGA-LiteCAN",
+        "caicaidabing/FPGA-CAN",
+        "AlexWXZ/FPGA-CAN",
+        "hopehit/FPGA-CAN",
+        "zhuangzard/FPGA-CAN",
+        "erguoyi/FPGA-CAN",
+        "manxoh/FPGA-CAN",
+        "Jerryhp/FPGA-CAN",
+        "Ausiren/FPGA-CAN",
+        "xushoucai/FPGA-CAN",
+        "ahchit/FPGA-CAN",
+        "rong81117/FPGA-CAN",
+        "zhoasda233/FPGA-CAN",
+        "sczh01/FPGA-CAN",
+        "HuXioAn/FPGA-CAN",
+        "fqw1727252209/FPGA-CAN",
+        "dlutccj/liteCAN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+PASS XSim alternate addr-set seed 37 random unique 4 chosen 28
+PASS XSim alternate byte-range seed 37 random unique 14 chosen 243
+PASS XSim alternate timer-mask seed 37 random unique 9 chosen 113
+PASS XSim alternate fifo-legal seed 37 random unique 8 chosen 18
+PASS rejected 110 altered transcript checks
+PASS grammar, malformed payloads, origin, busy lock and offline access
+PASS original lesson range, single legal value and irreducible conflict
+PASS real no-solution guard, XSim seed 11 replayed exactly

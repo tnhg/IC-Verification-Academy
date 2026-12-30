@@ -1,0 +1,6 @@
+$ xvlog -sv -d UVM_NO_DPI -i <core> <core>\uvm_pkg.sv <fixture>\probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<core>/uvm_pkg.sv" into library work
+ERROR: [VRFC 10-900] incompatible complex type assignment [<core>/seq/uvm_sequence_base.svh:314]
+ERROR: [VRFC 10-8530] package 'uvm_pkg' is ignored due to previous errors [<core>/uvm_pkg.sv:54]
+
+EXIT 1

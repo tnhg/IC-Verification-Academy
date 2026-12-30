@@ -1,0 +1,320 @@
+{
+  "round": "round27",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIPs for static screening after git tree checks. License labels are preliminary. GitLab and Gitee return up to 50 names per term.",
+  "github": [
+    {
+      "repo": "https://github.com/adankvitschal/tt-spi",
+      "commit": "7e23237bfbb02f02e3b6769f08c1ab9877f1fc75",
+      "files": 22,
+      "archive_sha256": "8bfd4fb21d79d98164e4c249898b6bd4efd438c409f8239996b0e3c68e86725c",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ayoub-ac/spi-fpga-core",
+      "commit": "c569ea0dacd06e6cd1afe8761861fbab8672424d",
+      "files": 71,
+      "archive_sha256": "6f5a3ccf93680977f279370bf82fc725b978e185e5386ff964f4c7620df060ca",
+      "license": "unknown"
+    },
+    {
+      "repo": "https://github.com/bushbecky/spi-slave",
+      "commit": "6f989cde12efbb354f392a289aa051f73c45d43b",
+      "files": 5,
+      "archive_sha256": "31834ebf05201b12a6fd1fd979bc68a604d23cc25a45a56bb4632db37fe4614a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Entritarus/tt_sergejsumnovs_spi_slave",
+      "commit": "4393da0ac29364e1647eef73e5c0637e629b67de",
+      "files": 40,
+      "archive_sha256": "553633959a784df834f3e57c70106be01c0df0b03cc5ff62a60c30f602d5e381",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/garima19bajpayi/tt10-spi-7seg",
+      "commit": "69e30e7d7583b207f092d5e1d4a561aa020aaa79",
+      "files": 23,
+      "archive_sha256": "6ebbae1aa8dc52672853d6ed2f2b0dbdb90088940d657c34dbd119e3373c94e9",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/GustavsSinats/tt-seven-segment-decoder",
+      "commit": "5123584337a96a843feaf25b919f91dc4093fcea",
+      "files": 22,
+      "archive_sha256": "78d867aa6cf8adabdc345ada045464b82689844b2cb6ed854852e8461a7d9555",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/JARVISONFIRE/SPI_Slave",
+      "commit": "60135ef4f461cb2fce1f0cc9d6f560711b72f202",
+      "files": 6,
+      "archive_sha256": "c71b48bf0498085f3b53e2e83e2be8c6c95028828f985180aa2b5b517e7c1475",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/KaiPereira/SPI-Slave-ASIC",
+      "commit": "6f919a401a33e5b74510d14c246d0ab113c86dba",
+      "files": 34,
+      "archive_sha256": "71cc98f515374b6ea2996bf9c6d3e9f390afdfefc191d8861fb606c66c0d8640",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Kouskous56/ttsky-7seg-counter",
+      "commit": "7572e2a10ebea0da58ede673c64cee3ec6c97181",
+      "files": 34,
+      "archive_sha256": "3a8eb145741f673978580f9ca814963632e0f5381a1ba30f7786f2991eb8e523",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/lixiaobo0922/tt10-spi-slave",
+      "commit": "11964764883e590d9388a67da211f21bd10d2aac",
+      "files": 22,
+      "archive_sha256": "16352732ebaaeb48d20d03a854db73d952ce72b9914e26a02487e314728402b7",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Materloon/spi_slave_reg16b",
+      "commit": "8a7581cc8ca9b94f099528526620b99a71013cb1",
+      "files": 22,
+      "archive_sha256": "40a435ca1be6ded530265543467c311031c41f93887bd1e9da286e53b74e16d3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/mattvenn/seven_segment_seconds",
+      "commit": "3aa8c135aac24c28ccf4729df4447fdeabdf7df2",
+      "files": 11,
+      "archive_sha256": "aa0443a737359bb5a7ae4acf4f51e080ed8f1ad1300e3e1e7a20d684951ea8fe",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/MichaelBell/tt05-spi-peripheral",
+      "commit": "02fe913d3f8b4f3bb686408dbafe071dad55c2e5",
+      "files": 18,
+      "archive_sha256": "950540c8b9c9a8aaeeb7a6cef0ca951a256f8c905ade2720decbda2ee6fa2755",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/mihail-ivan-ov/tt-priority-encoded-fault-code-display",
+      "commit": "f001c32a06095c53b825b796836346507bc24c28",
+      "files": 22,
+      "archive_sha256": "03dfab21460b23029a518da0f62f0a766976c0f4806eb48f41cca48b1e380eff",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/NA-varez/tt-seven-segment",
+      "commit": "97f63187a52a5047935f98d8ac1315a901b0b5d1",
+      "files": 17,
+      "archive_sha256": "c777934002e99b107f4cf63cfc80073847a468268dfcbeb64bc7e71ce498b53f",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/nandland/spi-slave",
+      "commit": "e12af3489df78d30dd745b00d163a3848bdcea69",
+      "files": 5,
+      "archive_sha256": "91452d8004791e6c2db5ec7669c295b8693300dd7d09bdd83fa5f0f64e398e2a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/opensatellite/spireg",
+      "commit": "09fb5874f60c206df6ca7b093db1e804fcf159c4",
+      "files": 5,
+      "archive_sha256": "2dcd5c0302a826a1b6d03376d170784a699f25cbd2a3e43d796de2869cd45180",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/paulkia/2-counters-seven-segment-display-fsm",
+      "commit": "fa85fe85c89a2587dcf34d1ebf8e6236919a98ed",
+      "files": 7,
+      "archive_sha256": "7ff16ca10b99153657fb7e7dd89cdf1a00d961f82ec2c18e7899855248038cdc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/XhovaniM8/spi-register-slave",
+      "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+      "files": 10,
+      "archive_sha256": "167ebef83f95d40bbfc6e54351b2a904d0d11a2f2a3cdf1879d8a6e7eb3ae801",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "seven segment Verilog",
+      "names": [
+        "chusovles/spi"
+      ]
+    },
+    {
+      "query": "7 segment Verilog",
+      "names": [
+        "ric96/tm1637-7segment-hex-verilog",
+        "ric96/7seg-4_verilog"
+      ]
+    },
+    {
+      "query": "7 segment SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "7seg FPGA",
+      "names": []
+    },
+    {
+      "query": "sevenseg verilog",
+      "names": []
+    },
+    {
+      "query": "7seg verilog",
+      "names": [
+        "ric96/tm1637-7segment-hex-verilog",
+        "Barrow099/verilog7seg",
+        "ric96/7seg-4_verilog"
+      ]
+    },
+    {
+      "query": "seven segment VHDL",
+      "names": []
+    },
+    {
+      "query": "display cocotb",
+      "names": []
+    },
+    {
+      "query": "7segment VHDL",
+      "names": []
+    },
+    {
+      "query": "matrix keypad verilog",
+      "names": []
+    },
+    {
+      "query": "matrix keyboard vhdl",
+      "names": []
+    },
+    {
+      "query": "keyboard scanner verilog",
+      "names": []
+    },
+    {
+      "query": "SPI slave cocotb",
+      "names": []
+    },
+    {
+      "query": "SPI slave Verilog",
+      "names": [
+        "chusovles/spi_slave_verilog"
+      ]
+    },
+    {
+      "query": "SPI slave SystemVerilog",
+      "names": [
+        "vborshch/spi-core"
+      ]
+    },
+    {
+      "query": "SPI slave iverilog",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/ric96/tm1637-7segment-hex-verilog",
+      "license": null,
+      "commit": "8049044bdf487c831536f82667628b6b1d739c45",
+      "entries": 2,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/ric96/7seg-4_verilog",
+      "license": "gpl-2.0+",
+      "commit": "1fa7102bece716d999b2b7ae0e0e3f34e3bc54a5",
+      "entries": 4,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/Barrow099/verilog7seg",
+      "license": null,
+      "commit": "f04b29a64fae065d1065e8ee24ddd0e190d5d261",
+      "entries": 100,
+      "limit_reached": true
+    },
+    {
+      "repo": "https://gitlab.com/chusovles/spi",
+      "license": null,
+      "commit": "f528422c3c858b3bbb8b8e3ab3ab287a151c8474",
+      "entries": 28,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/vborshch/spi-core",
+      "license": null,
+      "commit": "ef7adea092d08eb68f242cbf7679f74c699db43a",
+      "entries": 3,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/chusovles/spi_slave_verilog",
+      "license": null,
+      "commit": "5ea19cc7cd7d306128f28bd594d492be012baa91",
+      "entries": 2,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "数码管 Verilog",
+      "names": []
+    },
+    {
+      "query": "七段数码管 FPGA",
+      "names": []
+    },
+    {
+      "query": "矩阵键盘 Verilog",
+      "names": []
+    },
+    {
+      "query": "SPI 从机 Verilog",
+      "names": []
+    },
+    {
+      "query": "数码管",
+      "names": []
+    },
+    {
+      "query": "矩阵键盘",
+      "names": []
+    },
+    {
+      "query": "SPI从机",
+      "names": []
+    },
+    {
+      "query": "SPI slave",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "GitLab",
+      "query": "seven segment FPGA",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "7seg Verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "7segment FPGA",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/XhovaniM8/spi-register-slave",
+    "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+    "license": "MIT",
+    "archive_sha256": "f985d534ed6842fb6eefa1b80ba949ef2b5cfcef7f09874676073b3cab62accd"
+  }
+}

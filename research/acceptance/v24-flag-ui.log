@@ -1,0 +1,5 @@
+PASS 320px: four library comparisons, six policies, four IRQ rows, six regression tracks, source anchors
+PASS 390px: four library comparisons, six policies, four IRQ rows, six regression tracks, source anchors
+PASS 1440px: four library comparisons, six policies, four IRQ rows, six regression tracks, source anchors
+PASS all 10 changed resources rejected, reloaded clean evidence
+PASS flagbridge UI, no writes or simulation requests

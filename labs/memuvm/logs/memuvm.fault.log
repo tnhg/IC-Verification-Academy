@@ -1,0 +1,61 @@
+https://github.com/KhoaLe-IC/uvm_memory @ 1136d6a60fa5af10bf1f68e56295c76fc62ff179
+2026-12-29T22:54:48.605372+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+VERIFIED chip.zip 6ee3cd6bdd7f2358a6c8e25567012ecbfc13fd565115055f09c868d3ede13c30
+VERIFIED rg.deb 1da00443e45cae85e9597ec3ca96d194ae6a5d575457e33271eabca147a5739b
+UVM_HOME CHIPS Alliance 5d72b6618acfddece7f09382a032ccbc05862fdc
+ripgrep 11.0.2
+Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+BEGIN CHECKS
+$ make check
+bash -n scripts/setup_uvm.sh
+bash -n scripts/run.sh
+bash -n scripts/run_seed.sh
+EXIT 0
+$ make export
+python3 scripts/export_eda.py
+Generated eda_playground/design.sv and testbench.sv
+EXIT 0
+EXPORT identical files=24
+MUTATION RESET_WRITE sha256=bd7f06f81499d5f587c74747c8d1500d7a3a5d3cbb6d08c33e617b627daacb4b
+$ make run SEED=1
+bash scripts/run.sh 1
+UVM_ERROR :    2
+UVM_FATAL :    0
+make: *** [Makefile:15: run] Error 1
+EXIT 2
+EVIDENCE build.fault.log sha256=8eb8b3205eba68db8a4fb17d9fa146b7b7ae7f13d96b20a7e85e3ccd8ef92f09
+EVIDENCE seed-1.fault.log sha256=b72b1cec7e5e04f0e733e02c6215c59f90a6757540e788e28b4fa79cf73359ec
+$ iverilog -g2012 -s probe -o probe.vvp rtl/sync_memory.sv probe.sv
+EXIT 0
+$ vvp probe.vvp +trace
+TRACE tick=0 ps=5001 rst_n=0 req=0 we=0 addr=0 wdata=00 valid=0 data=00 exp_valid=0 exp_data=00 cell0=xx model0=xx
+TRACE tick=1 ps=15001 rst_n=1 req=1 we=1 addr=0 wdata=58 valid=0 data=00 exp_valid=0 exp_data=00 cell0=58 model0=58
+TRACE tick=2 ps=25001 rst_n=1 req=0 we=1 addr=0 wdata=58 valid=0 data=00 exp_valid=0 exp_data=00 cell0=58 model0=58
+TRACE tick=3 ps=35001 rst_n=1 req=1 we=0 addr=0 wdata=00 valid=1 data=58 exp_valid=1 exp_data=58 cell0=58 model0=58
+TRACE tick=4 ps=45001 rst_n=1 req=1 we=1 addr=f wdata=c3 valid=0 data=58 exp_valid=0 exp_data=58 cell0=58 model0=58
+TRACE tick=5 ps=55001 rst_n=1 req=1 we=0 addr=f wdata=00 valid=1 data=c3 exp_valid=1 exp_data=c3 cell0=58 model0=58
+TRACE tick=6 ps=65001 rst_n=0 req=0 we=0 addr=f wdata=00 valid=0 data=00 exp_valid=0 exp_data=00 cell0=58 model0=58
+TRACE tick=7 ps=75001 rst_n=0 req=1 we=1 addr=0 wdata=a7 valid=0 data=00 exp_valid=0 exp_data=00 cell0=a7 model0=58
+TRACE tick=8 ps=85001 rst_n=1 req=0 we=1 addr=0 wdata=a7 valid=0 data=00 exp_valid=0 exp_data=00 cell0=a7 model0=58
+TRACE tick=9 ps=95001 rst_n=1 req=1 we=0 addr=0 wdata=00 valid=1 data=a7 exp_valid=1 exp_data=58 cell0=a7 model0=58
+MISMATCH RDATA tick=9 expected=58 got=a7
+TRACE tick=10 ps=105001 rst_n=1 req=0 we=0 addr=0 wdata=00 valid=0 data=a7 exp_valid=0 exp_data=58 cell0=a7 model0=58
+MISMATCH HOLD_OR_RESET tick=10 expected=58 got=a7
+FATAL: probe.sv:44: RESPONSE tick=10 errors=2
+       Time: 105001  Scope: probe.cycle
+EXIT 1
+DETECTED memuvm | UVM RDATA 2785001ps HOLD 2795001ps | cell0 tick=7 RDATA tick=9 HOLD tick=10

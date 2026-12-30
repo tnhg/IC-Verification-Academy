@@ -1,0 +1,94 @@
+[
+  {
+    "id": "write-copy",
+    "title": "修好丢失的包尾",
+    "slot": "do_copy",
+    "week": 6,
+    "lesson": "uvm-object-copy",
+    "project": "uvm-alu",
+    "summary": "复制一条交易后，包尾标志却回到 0。",
+    "task": "把 src 的 lane、data、last、stamp 全部复制给当前对象。框架已调用父类方法，并把 rhs 安全转换成了 src。复制结束后发送方会马上改写源对象。",
+    "starter": "lane = src.lane;\ndata = src.data;\nstamp = src.stamp;",
+    "solution": "lane = src.lane;\ndata = src.data;\nlast = src.last;\nstamp = src.stamp;",
+    "hint": "先找只有 last 为 1 的记录。目标对象在每次复制前都会被清零。",
+    "explain": "copy 负责调用 do_copy。这里没有字段自动化宏，类中新加的字段需要手工复制。几个成员都是值类型，赋值后互不影响。",
+    "rules": "每句形如 data = src.data;。可以用 this. 限定左侧，或用 '0、'1 作常量。支持 // 单行注释。",
+    "keys": [
+      "lane = src.lane;",
+      "data = src.data;",
+      "last = src.last;",
+      "stamp = src.stamp;"
+    ]
+  },
+  {
+    "id": "write-compare",
+    "title": "比较内容，忽略观测时间",
+    "slot": "do_compare",
+    "week": 6,
+    "lesson": "uvm-object-compare",
+    "project": "uvm-alu",
+    "summary": "比较通道、数据和包尾，让不同时间观察到的相同内容相等。",
+    "task": "上一题完整复制了观测时间，本题只判断业务内容是否相同。写一条 return 语句，lane、data 和 last 全部一致就返回 1，忽略 stamp。相同位置的 X 与 X、Z 与 Z 视为相同，X 与 Z 不同。先看第 6 项，时间戳 7 和 88 可以不同。",
+    "starter": "return data == other.data && last == other.last;",
+    "solution": "return (lane == other.lane) &&\n       (data === other.data) &&\n       (last === other.last);",
+    "hint": "先检查只改 lane 的测试。再看含 X 的同值对。逻辑相等 == 可能给出 X，函数返回 bit 时它会变成 0。",
+    "explain": "本题以内容决定等价，stamp 是记录时间。lane 是两态值，data 和 last 保留四态。对应的 X 或 Z 要按字面值比较。这是本题的对比约定，在总线有效拍禁止 X 时还需单独报错。",
+    "rules": "只填 return 条件;。条件由同名字段比较、括号、!、&& 和 || 组成。可用 ==、===、!=、!==，允许 this. 与 // 单行注释。",
+    "keys": [
+      "return ",
+      "lane == other.lane",
+      "data === other.data",
+      "last === other.last",
+      "stamp == other.stamp",
+      " && ",
+      " || ",
+      ";"
+    ]
+  },
+  {
+    "id": "write-keep",
+    "title": "给每次广播留一份快照",
+    "slot": "write",
+    "week": 7,
+    "lesson": "uvm-object-create",
+    "project": "uvm-async",
+    "summary": "接收分析端口的广播，让队列记住每笔交易当时的内容。",
+    "task": "发送方反复修改同一个对象 t 并调用 ap.write(t)。请在 write 中只入队一次，为每次广播保存独立副本。这里已提供正确的 do_copy，不会执行你在第一题写的草稿。",
+    "starter": "snap = t;\nhistory.push_back(snap);",
+    "solution": "snap = new(\"snap\");\nsnap.copy(t);\nhistory.push_back(snap);",
+    "hint": "赋值给类变量时复制的是对象的地址。先创建独立对象，再把数据复制过去。队列的 push_back 会保存传入的句柄。",
+    "explain": "每次 write 都创建新对象，调用已经实现的 copy，最后保存新句柄。也可以用 $cast(snap, t.clone()); 创建副本后入队。实际项目需考虑类型转换失败以及子对象是否独立。",
+    "rules": "可新建 snap、赋句柄、调用 snap.copy(t)、用 $cast 取得克隆，或按字段从 t 赋值给新对象。最后一句必须向 history 放入 t 或 snap。支持 // 单行注释。",
+    "keys": [
+      "snap = t;",
+      "snap = new(\"snap\");",
+      "snap.copy(t);",
+      "$cast(snap, t.clone());",
+      "history.push_back(snap);",
+      "history.push_back(t);"
+    ]
+  },
+  {
+    "id": "write-reply",
+    "title": "给响应带上原请求的两个编号",
+    "slot": "build_reply",
+    "week": 9,
+    "lesson": "uvm-seq-id",
+    "project": "uvm-bridge",
+    "summary": "响应数据正确，序列却可能收不到它。分别核对两层编号。",
+    "task": "填写驱动器的响应构造函数。原样回送 req 的 data、lane、last，并把它的 sequence_id 与 transaction_id 交给 rsp。这里只检查发送前的对象。先看前两次检查，事务号都是 22，序列号各是多少？",
+    "starter": "rsp.lane = req.lane;\nrsp.data = req.data;\nrsp.last = req.last;\nrsp.set_transaction_id(req.get_transaction_id());",
+    "solution": "rsp.lane = req.lane;\nrsp.data = req.data;\nrsp.last = req.last;\nrsp.set_id_info(req);",
+    "hint": "不同序列都可能使用事务号 11。先核对属于哪条序列，再看同一序列中的哪一笔。",
+    "explain": "set_id_info 一次复制两个编号，响应的业务字段仍要显式赋值。这里检查返回前的对象，实际乱序返回与取响应过程可以在配套的序列回放中观察。",
+    "rules": "使用 rsp.字段 = req.字段; 和 set_id_info。也可以用 set_sequence_id、set_transaction_id 分别传入 req 的两种 get 方法。支持 // 单行注释。",
+    "keys": [
+      "rsp.lane = req.lane;",
+      "rsp.data = req.data;",
+      "rsp.last = req.last;",
+      "rsp.set_id_info(req);",
+      "rsp.set_sequence_id(req.get_sequence_id());",
+      "rsp.set_transaction_id(req.get_transaction_id());"
+    ]
+  }
+]

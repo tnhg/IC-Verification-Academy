@@ -1,0 +1,93 @@
+#uartvoteLab{
+  --uvMono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  container-type:inline-size;padding:clamp(11px,1.4vw,18px);
+  border:1px solid var(--border);border-radius:14px;margin:20px 0;
+  background:var(--card);color:var(--body);font-size:14px;overflow-wrap:anywhere
+}
+#uartvoteLab [hidden],#uartvoteLab #uartvoteCompare:empty{display:none!important}
+#uartvoteLab h3,#uartvoteLab h4,#uartvoteLab b{color:var(--text);margin:0}
+#uartvoteLab p{font-size:14px;line-height:1.65;margin:0;white-space:normal}
+#uartvoteLab .uvGuide,#uartvoteLab details p,#uartvoteLab .uvSub span,#uartvoteLab #uartvoteMatrix p{font-size:13px}
+#uartvoteLab .uvHead,#uartvoteLab .uvHead>div,#uartvoteLab .uvNav,#uartvoteLab .uvSub,
+#uartvoteLab h3,#uartvoteLab #uartvotePublished,#uartvoteLab #uartvoteVerdict{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap
+}
+#uartvoteLab .uvHead,#uartvoteLab .uvSub,#uartvoteLab .uvNav,#uartvoteLab #uartvoteVerdict{justify-content:space-between}
+#uartvoteLab button,#uartvoteLab select{
+  min-height:38px;font-weight:550;font-size:14px;border-radius:8px;color:var(--body);
+  border:1px solid var(--border);padding:4px 7px;background:var(--card);gap:4px
+}
+#uartvoteLab .uvHead button,#uartvoteLab #uartvoteReset{padding:3px;border:0;font-size:13px;color:var(--blue)}
+#uartvoteLab button:disabled{opacity:.5;cursor:default}
+#uartvoteLab button:not(:disabled):hover,#uartvoteLab [aria-current=step],#uartvoteLab [aria-pressed=true]{
+  color:var(--blue);border-color:var(--blue);background:var(--tint)
+}
+#uartvoteLab #uartvoteFault[aria-pressed=true],#uartvoteLab .uvStrip [data-diff=true],#uartvoteLab #uartvoteHalt{
+  background:var(--rose);color:var(--bad);border-color:var(--bad)
+}
+#uartvoteLab .ic,#uartvoteLab summary{color:var(--blue)}
+#uartvoteLab .uvMode,#uartvoteLab #uartvoteCompare,#uartvoteLab .uvStrip,#uartvoteLab .uvBits,
+#uartvoteLab #uartvoteSamples>div,#uartvoteLab .uvPick,#uartvoteLab .uvSwitch,#uartvoteLab #uartvoteMatrix{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px
+}
+#uartvoteLab .uvStrip{grid-template-columns:1.3fr repeat(8,1fr) 1.6fr 1.3fr;gap:3px}
+#uartvoteLab .uvStrip button{flex-direction:column;gap:2px;padding:5px 0;font-size:13px}
+#uartvoteLab .uvStrip button[aria-current=step]{box-shadow:inset 0 -3px currentColor}
+#uartvoteLab .uvStrip b,#uartvoteLab .uvBits b,#uartvoteLab .uvSwitch b,#uartvoteLab #uartvoteCompare b{
+  font:700 17px/1.2 var(--uvMono);color:inherit
+}
+#uartvoteLab .uvNav strong{color:var(--text)}
+#uartvoteLab #uartvoteSamples{background:var(--soft);padding:5px 9px;border-radius:10px}
+#uartvoteLab #uartvoteSamples>div{grid-template-columns:1.8fr repeat(3,1fr);align-items:center;gap:3px;font-size:13px}
+#uartvoteLab #uartvoteSamples b{font:600 14px/1.7 var(--uvMono);text-align:center}
+#uartvoteLab #uartvoteSamples>div:last-child b{background:var(--card);border-radius:6px;color:var(--blue);font-size:16px}
+#uartvoteLab #uartvoteSamples>div:last-child b[data-pulse=true]{background:var(--warm);color:var(--amber)}
+#uartvoteLab #uartvoteVerdict,#uartvoteLab #uartvoteHalt,#uartvoteLab #uartvoteLookup{
+  border-radius:9px;font-size:14px;padding:8px 11px
+}
+#uartvoteLab #uartvoteVerdict{background:var(--tint);font-size:13px}
+#uartvoteLab #uartvoteVerdict b{font-size:15px;color:var(--blue)}
+#uartvoteLab[data-mode=fault][data-tick="4"] #uartvoteVerdict{background:var(--rose)}
+#uartvoteLab[data-mode=fault][data-tick="4"] #uartvoteVerdict b{color:var(--bad)}
+#uartvoteLab .uvBits{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:5px;gap:4px}
+#uartvoteLab .uvBits>div{background:var(--tint);text-align:center;color:var(--blue);padding:4px 0;border-radius:7px}
+#uartvoteLab .uvBits [data-position^="-"]{background:var(--soft);color:var(--body)}
+#uartvoteLab .uvBits [data-position="3"]{color:var(--amber);background:var(--warm)}
+#uartvoteLab .uvBits small{font:12px/1.3 var(--uvMono);display:block}
+#uartvoteLab #uartvotePublished{font-size:13px}
+#uartvoteLab #uartvotePublished span{background:var(--soft);border-radius:6px;padding:3px 5px}
+#uartvoteLab #uartvoteCompare>div{display:flex;justify-content:center;align-items:center;gap:6px;border-radius:8px;padding:5px 0;background:var(--mint)}
+#uartvoteLab #uartvoteCompare>div:last-child{background:var(--rose);color:var(--bad)}
+#uartvoteLab details,#uartvoteLab #uartvoteMatrix{padding-top:6px;border-top:1px solid var(--border)}
+#uartvoteLab summary{cursor:pointer;line-height:2.3;font-weight:600}
+#uartvoteLab .uvRaw>div{padding:8px 10px;border-radius:8px;background:var(--soft);margin-top:6px}
+#uartvoteLab .uvRaw b{font-size:12px}
+#uartvoteLab .uvRaw code{display:block;font:13px/1.6 var(--uvMono);margin-top:4px;background:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#uartvoteLab #uartvoteMatrix{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:12px}
+#uartvoteLab .uvPick,#uartvoteLab .uvSwitch{grid-template-columns:repeat(3,minmax(0,1fr))}
+#uartvoteLab .uvPick label{font-size:13px}
+#uartvoteLab select{width:100%;margin-top:2px}
+#uartvoteLab .uvSwitch button{gap:9px;font-size:13px}
+#uartvoteLab #uartvoteLookup{background:var(--soft);text-align:center}
+#uartvoteLab #uartvoteSource{font:13px/1.5 var(--uvMono)}
+@container (max-width:500px){
+  #uartvoteLab .uvStrip{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #uartvoteLab .uvStrip button:nth-child(10){grid-column:span 2}
+  #uartvoteLab .uvHead{gap:0}
+}
+@container (max-width:360px){
+  #uartvoteLab button{font-size:13px;padding:4px 3px;gap:2px}
+  #uartvoteLab .uvNav .ic{display:none}
+  #uartvoteLab .uvNav,#uartvoteLab #uartvoteVerdict{gap:4px}
+  #uartvoteLab #uartvoteVerdict{padding:6px}
+  #uartvoteLab #uartvoteVerdict b{font-size:14px}
+  #uartvoteLab #uartvoteCompare>div{font-size:13px}
+  #uartvoteLab .uvBits{gap:2px}
+  #uartvoteLab .uvPick select{padding:4px 2px}
+}
+@container (max-width:290px){
+  #uartvoteLab #uartvoteVerdict{justify-content:center}
+  #uartvoteLab #uartvoteCompare>div{flex-direction:column}
+  #uartvoteLab #uartvoteSource{font-size:12px}
+}

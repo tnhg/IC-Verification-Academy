@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub default-branch ZIP snapshots and top-level license indicators. Gitee public project searches. Rate-limited or inaccessible platforms are not empty results.",
+  "github": [
+    {
+      "repo": "https://github.com/AnuragChauhan-vlsi/AXI4-Lite-Watchdog-Timer",
+      "commit": "6690976438b7e0ac43e2d6a38267049cb43ba543",
+      "files": 8,
+      "archive_sha256": "8cdda19ef6f7f27ebb32d0c75f61febb6d87a1968aecae98594818fb04c92f50",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/azariasoke-eng/fpga-wdt",
+      "commit": "549a336a33af475a9c7990379b23fd0afefd526d",
+      "files": 12,
+      "archive_sha256": "f656f56401a926e65a452e24a584a1c2fa0f38f5eb823943c4fdff072d7713c5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/efabless/EF_WDT32",
+      "commit": "1a6ab2fa4df4cdb39b153941101c6f730f10fa6b",
+      "files": 24,
+      "archive_sha256": "c61fd4fac905e226521e28e957aa8ee71749c9930bc57f7e78661fe1235fd3e3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/frhnbadar/watchdog_timer",
+      "commit": "d598b8fb6b3f34c897c1340618cc6dbf7a9d6cc3",
+      "files": 6,
+      "archive_sha256": "5d0cdb5d757d0103b26a97d6518958e0c4505219970d374fb6b0032088b5cfeb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/gpu-warp-scheduler-sva",
+      "commit": "0cc258b6a7b9c5d87631b84e035d0107a190d4a8",
+      "files": 22,
+      "archive_sha256": "458af9720ca8c87379b3f66ecc32e98f4f1a8faf88299a669cc54c3b7e42b668",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+      "commit": "59e6573d878b6189804c4a8bfd9ee9d5e2e33b5c",
+      "files": 7,
+      "archive_sha256": "c31e5f1e5e297cfd952b51ed809d3d5cc57225fa7e00f1de33907477e44e973d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/lontimenosee/axi4-full-timeout-checker",
+      "commit": "ee088e27ac3ae0b948360dd29d93c949a5d599d0",
+      "files": 49,
+      "archive_sha256": "78055341c38a4c09a26a8147d7995f66adfe38bf7dada743b60d5905c151fb79",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/luay-bh/fifo-arbiter-formal",
+      "commit": "6a1d772905f34c0eac4224f99134007fd1477dba",
+      "files": 13,
+      "archive_sha256": "80c571db5fe233a9fb6aac365e4b8289ab989b5ae46e238f050a40a2d3c4458b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nakulkumarh9/veripower-x",
+      "commit": "e223deca60d3c0ecc83dd56b012f1a0b45680082",
+      "files": 5,
+      "archive_sha256": "a967d3f9da280d3d6ffebdc11b1d0ab33f319cbf1aea404e2b1499fc4bc0f712",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Neehu-jasmine/handshake-watchdog-rtl",
+      "commit": "70df6e700edd85ed27b29cfb143384a5870529bb",
+      "files": 6,
+      "archive_sha256": "aaf06e1b3c9eef0cca437b983d89b2c981235fc06f649e17dcf05d701e711471",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-cdc-async",
+      "commit": "9253c4e5e8c7bfdd79c196026e21503057223bff",
+      "files": 73,
+      "archive_sha256": "81f5a9d7ed42ab02f1c9b04bf470f72be0ea6e169d12b2c83ea32b437dd960a1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+      "commit": "1796d2b9fa573109841f16db7107477d987db118",
+      "files": 36,
+      "archive_sha256": "a16dac80e84983c5390ef77ed571fd95b20969cacd8a17094970c616524c0621",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/PCChang-CSR/CDC-Safe-Ping-Pong-Buffer",
+      "commit": "59e6573d878b6189804c4a8bfd9ee9d5e2e33b5c",
+      "files": 7,
+      "archive_sha256": "c31e5f1e5e297cfd952b51ed809d3d5cc57225fa7e00f1de33907477e44e973d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/praneethmandalapu/pitcheck",
+      "commit": "c3d590f0dbe75c638adffbb3dc3c11946da4cf92",
+      "files": 27,
+      "archive_sha256": "7e9cf51ccc7053d5502e0118836561bc9b0b50955d35991554dc8726cdfa0599",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/reyan1144/credit-mesh-noc",
+      "commit": "d10d5009bc992c80221765caf046af7a5b4a8128",
+      "files": 26,
+      "archive_sha256": "a561c293a269bee711d5cc2df3096e8d3504510b310f5a711ea77e73b214e22d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/saibhanutejaswini/Design-and-verification-of-CDC",
+      "commit": "7fc442f928b21e2fbed7903ebfe1cd68a74a4a05",
+      "files": 4,
+      "archive_sha256": "c0905bf242967b5595c6057d8c38789c8f6a5a378b7dd1294c3ec0abad68f30c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/shalan/MS_WDT32",
+      "commit": "9dee85124a2b49f2ff2f258cdd7d3181229b4142",
+      "files": 10,
+      "archive_sha256": "0f224b9847d7b102e1738a9265ada5052eebffb1327d90de5ed84a7a5d266ebd",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/sindhelohitaksh/fsm-seq-handshake",
+      "commit": "ede0b951b38423854882af95e09ead642b74d35f",
+      "files": 11,
+      "archive_sha256": "ea0e59603c0947390b0b216f2249a49b7e73e7106e1211709913a35653ce22a6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/swathika0401/apb-watchdog-timer-systemverilog",
+      "commit": "4895f65c9afc79e9cd34e3792708ad48c6e2847b",
+      "files": 21,
+      "archive_sha256": "8fa696e45e8be197908a362e1de76cbee53d81ed9eb26af8c973e98dca227807",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Vindhyad2705/Watchdog-Timer-APB-SystemVerilog",
+      "commit": "0046efd495a33ee8c1313aa08fa7488b61e029c9",
+      "files": 20,
+      "archive_sha256": "bc6104ea44e6f968d9717a8bb9e63fe28c92785829fccc9a6841deb523e5fc8e",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/vrctsssundaram/power-island-sequencer",
+      "commit": "06d3d91d7b47a9cf04c588584b5c143ec414e211",
+      "files": 11,
+      "archive_sha256": "3aa27fd1a96765324036eab19be6be221bbdc2a41c42d0d16eef27fc687d10c7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/YarinDigmi/Averager",
+      "commit": "7f54c544f82e61a784b09792d79230475636b060",
+      "files": 4,
+      "archive_sha256": "76c567431fc150b5045d956efb19a6e3126479a84806c20f7e5b1c9b92dfd4c5",
+      "license": null
+    }
+  ],
+  "gitlab": [],
+  "gitlab_tree_checks": [],
+  "gitee": [
+    {
+      "query": "APB watchdog",
+      "names": []
+    },
+    {
+      "query": "APB",
+      "names": []
+    },
+    {
+      "query": "AXI timeout",
+      "names": []
+    },
+    {
+      "query": "AXI仲裁器",
+      "names": []
+    },
+    {
+      "query": "AXI握手",
+      "names": []
+    },
+    {
+      "query": "CDC",
+      "names": []
+    },
+    {
+      "query": "FPGA 看门狗",
+      "names": []
+    },
+    {
+      "query": "handshake FPGA",
+      "names": []
+    },
+    {
+      "query": "watchdog FPGA",
+      "names": []
+    },
+    {
+      "query": "watchdog verilog",
+      "names": []
+    },
+    {
+      "query": "Watchdog",
+      "names": []
+    },
+    {
+      "query": "仲裁器",
+      "names": []
+    },
+    {
+      "query": "异步握手",
+      "names": []
+    },
+    {
+      "query": "握手协议",
+      "names": []
+    },
+    {
+      "query": "电源时序",
+      "names": []
+    },
+    {
+      "query": "电源时序控制",
+      "names": []
+    },
+    {
+      "query": "看门狗 verilog",
+      "names": []
+    },
+    {
+      "query": "看门狗",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "GitLab",
+      "query": "watchdog RTL",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "watchdog verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "OpenCores",
+      "query": "https://opencores.org/projects/cop",
+      "status": "Timed out before source review"
+    }
+  ],
+  "compile_checks": [
+    {
+      "repo": "https://github.com/frhnbadar/watchdog_timer",
+      "tool": "Icarus Verilog 12.0",
+      "command": "make compile",
+      "exit": 2,
+      "diagnostic": "tb/watchdog_timer_tb.sv:38: syntax error"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/vrctsssundaram/power-island-sequencer",
+    "commit": "06d3d91d7b47a9cf04c588584b5c143ec414e211",
+    "license": "MIT",
+    "archive_sha256": "b039382db2ebefefd0e0b889282835abdc34d323e81aa47c72c02ca640ffa29e"
+  }
+}

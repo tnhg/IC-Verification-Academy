@@ -1,0 +1,5 @@
+PASS scrub all 118 samples, first divergence, illegal writes, diagnostic reads and terminal bounds
+PASS scrub hashes, original readme, controller and testbench line numbers
+PASS scrub 1440, 768, 390, 320 px, both themes, source and pin evidence
+PASS scrub mobile browser history between the original SRAM and the external controller
+PASS scrub blocked all 15 missing, swapped and altered responses, then restored

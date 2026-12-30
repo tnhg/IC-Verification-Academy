@@ -1,0 +1,93 @@
+{
+  "original": {
+    "mode": "original",
+    "command": "vivado -mode batch -source fpga/basys3/build.tcl",
+    "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+    "source_files": 64,
+    "exit": 0,
+    "elapsed_seconds": 138.36,
+    "unchanged": true,
+    "size": 2192118,
+    "sha256": "9bc418ff2d80490279199324e19d21cac661fe82a74e8451f9dbe4f371a92e9d",
+    "sync": 154,
+    "synced_sha256": "ec75317db054fd75ee388a7e64e9bf9c8fa4ab4f31dfe9cfdd0c30ca1520f1fd",
+    "rom": "19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc",
+    "files": {
+      "generator.log": "fe6bf59a22a88217a59ad0ede0b9d49bcc185872a186117105deb3974b0a004c",
+      "console.log": "28a488dda94af1b5f7402fb3504865f5f52157406fb36ea87c721b7fe782ce8d",
+      "tool.log": "256856ec1e978e7f505489b5fc88e8ad16d732a1149f3532b203fefa3292f8ae",
+      "simulation.log": "acc2de84418d30119ff6833f7a27234923850e7199ccc72733884725897eb6f5",
+      "drc.rpt": "c7f1d5b427b288c23d47142c6debb67b63053d0d95952781fa388098dc826534",
+      "timing.rpt": "dd64e4c414f68880dd4aeb892c266dc01cc065cc6de4fc3b6d325bf4afbe661c",
+      "utilization.rpt": "86d757f13ccb7a3e01874918cec7073fa50a8e4a4163aaab9cdcfab50399b134"
+    }
+  },
+  "inspect": {
+    "mode": "inspect",
+    "command": "vivado -mode batch -source ../inspect_board.tcl",
+    "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+    "source_files": 64,
+    "exit": 0,
+    "elapsed_seconds": 113.59,
+    "unchanged": true,
+    "size": 2192118,
+    "sha256": "3fe6aa8e3dd12a295be729be1f6ca9f9452edf51e3ed69b1102c481c78ac97fb",
+    "sync": 154,
+    "synced_sha256": "ec75317db054fd75ee388a7e64e9bf9c8fa4ab4f31dfe9cfdd0c30ca1520f1fd",
+    "rom": "19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc",
+    "files": {
+      "generator.log": "fe6bf59a22a88217a59ad0ede0b9d49bcc185872a186117105deb3974b0a004c",
+      "console.log": "4810ccc225e9dfb8be3a4cb07d7010ec2771e7e45f9b03ccc64cfce36624d933",
+      "tool.log": "eea654f2793e49386fdedb0dbb4ab35b21999fba16dc43fc690f69ce1cf5fcd6",
+      "drc.rpt": "dcbc5a0c86cad5a0f4537cdfc276774af28360aa65eed3e0d47830fe4818d164",
+      "timing.rpt": "26ed64b8e5d7c80584f1c75efc8ffe63ae7be7661e60d137fa49eea13d7d295b",
+      "utilization.rpt": "00d251561a59042cc42270871c9c4836c4720f685c1564acd90898a8bf68892b",
+      "board.txt": "1ba59dc0bc6b6164c45605bee3b49261c1e9009d38c9e4e6d89229ee9733d679",
+      "bram.txt": "852195c74aad4a2b0a552bed4fb683ff51d39d9d8cda65a56a7fafadf518bb2b",
+      "clocks.rpt": "95d7564ab809b5878b3ee25b12b53bf95501fef21a91dd7e7be90741119a5d47",
+      "coverage.rpt": "6c19646e202cf817fced5d15962a4179d5dfdc8534340c70ebf914b0fad81d72",
+      "exceptions.rpt": "5cab23312f45dc31dca971f5afb0bfac03ca31c162a5e9de5de00d08a664bf78",
+      "io.rpt": "4dc3637c55d6b82618ff62af1d5dd9479b1feda38c127caa1eaeb7dc4794f6f1",
+      "routes.rpt": "6ca5a61da66562127bfc9673a205f3604fb9b01cdd5bdf6f54c10fb88baf5ca8",
+      "drc_async.rpt": "7aa976a13e0f4e4bc19439974a74cb80bfc7047a3ff61fe9fa9576d68b03351f",
+      "fanout.txt": "e9b317eca1d9b9ffe654535a0517d74e5feea134b4f1903ebc0206c2d212a8cf"
+    }
+  },
+  "revision": {
+    "mode": "revision",
+    "command": "vivado -mode batch -source ../inspect_board.tcl",
+    "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+    "source_files": 64,
+    "exit": 0,
+    "elapsed_seconds": 120.47,
+    "unchanged": true,
+    "replacement": {
+      "fpga/basys3/basys3_top.v": "2ac5a77b54d0412635d166f1e047b06c3f22b5cb58193c3797d120ff90829853"
+    },
+    "size": 2192118,
+    "sha256": "1250d20014d1614641fd0a23eec72661bdd9896ea7733145684e5ff7b22cf96f",
+    "sync": 154,
+    "synced_sha256": "6f0899e40bca9bde3b1e2d44658cca98db01044a8d5cbd78c4a946c70e9aa20d",
+    "rom": "19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc",
+    "files": {
+      "generator.log": "fe6bf59a22a88217a59ad0ede0b9d49bcc185872a186117105deb3974b0a004c",
+      "console.log": "c7ce0ae8ce03af2dc3d9b5dee74510ce11a876eedb6a5e918af828bfde333773",
+      "tool.log": "1650a1853edc052c8f78340d96559cb95bb32c3eb4d035e67e339470cd36da2e",
+      "simulation.log": "f83a91d35286c83a00196983c01c74505a60772ec441ae7f638797f7b6248187",
+      "drc.rpt": "ef7fd9520b2d3bc96050b8662b08d9a297f2077d8794cdae08abb38fcd7f0c0e",
+      "timing.rpt": "a5cf5815d3719b85dc7f5ea41cc6e92a84e731ca998afb2df9b2de4af9597d38",
+      "utilization.rpt": "554be313dd68f1e82aa6266702921dd4c0adcfc3721c0f829b1f30930f5ffee7",
+      "board.txt": "0a51bf075dd42b32d1361a44231bcab84accf60d623c3ee3c81a47b8bba5afba",
+      "bram.txt": "852195c74aad4a2b0a552bed4fb683ff51d39d9d8cda65a56a7fafadf518bb2b",
+      "clocks.rpt": "7de1fc7e2f4a3e65ff3f50cbb271c71375e685491a072e0b8dc279a6e4f76ef6",
+      "coverage.rpt": "028d6f9282637b7eb015ad0410c43f738ed69106e6afe11a6a23d6d25696782c",
+      "exceptions.rpt": "55cc51c5329cd82946fdee435a43caad0aca7b421ea770c079318e498367fe9f",
+      "io.rpt": "b133a2da97835d3052936088cb9ff82be732832657a4f0f53e32898ebbe7ee81",
+      "routes.rpt": "1244a6f60b07926f89120a61e43f75d9ab330f46c0104fb3ecfbdc90e798ebe3",
+      "drc_async.rpt": "546602c0358a90df7bf4e09a013db5b26a20e2cd505c7b4c3a11619712c7eeda",
+      "fanout.txt": "b37dca21b96ec98933d5bfaf0d7920664642bab1de0827816544ebd16c8b9e27"
+    }
+  },
+  "identical_from_sync": true,
+  "revision_differs": true
+}

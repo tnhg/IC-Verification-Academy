@@ -1,0 +1,53 @@
+#vgaLab{margin:20px 0;color:var(--body);font-size:14px;container-type:inline-size}
+#vgaLab,#vgaLab *{min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+#vgaLab h3{margin:0;color:var(--text)}
+#vgaLab p{margin:9px 0 13px;font-size:14px;line-height:1.7}
+#vgaLab button,#vgaLab select,#vgaLab input[type=number]{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;min-height:36px}
+#vgaLab button{font-size:13px;font-weight:550}
+#vgaLab button:hover:not(:disabled){border-color:var(--blue)}
+#vgaLab button:disabled{opacity:.48;cursor:default}
+#vgaLab button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:currentColor}
+#vgaLab #vgaFault[aria-pressed=true],#vgaLab .vgBad,#vgaLab #vgaCompare[data-different=true]{color:var(--bad);background:var(--rose)}
+#vgaLab .vgLine,#vgaLab .vgLine>div,#vgaLab label,#vgaLab figcaption,#vgaLab figcaption span{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#vgaLab .vgLine,#vgaLab figcaption{justify-content:space-between}
+#vgaLab .vgNav{margin-top:12px}
+#vgaLab label{font-size:13px}
+/* Odd preview sizes keep the centre of the 2px cross visible when downsampling. */
+#vgaFrames{display:grid;grid-template-columns:1fr 1fr;grid-template-columns:repeat(2,calc(round(down, 50% - 7px, 2px) + 1px));justify-content:space-between;gap:12px;margin:12px 0 8px}
+#vgaLab figure{margin:0}
+#vgaLab figcaption{font-weight:600;font-size:13px;margin:4px 0 6px}
+#vgaLab figcaption span,#vgaLab #vgaRaw,#vgaLab #vgaFrameInfo,#vgaLab #vgaPins b{font-family:ui-monospace,Consolas,monospace}
+#vgaLab figcaption i{display:block;width:15px;height:15px;border:1px solid var(--border);border-radius:4px}
+#vgaLab figure>div{container-type:inline-size;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--border)}
+#vgaLab canvas{display:block;cursor:crosshair;image-rendering:auto;width:100%;height:auto;height:calc(round(down,75cqw,2px) + 1px)}
+#vgaLab figure>div>i{position:absolute;left:var(--vg-x);top:var(--vg-y);transform:translate(-50%,-50%);width:13px;height:13px;box-shadow:0 0 0 1px #111,inset 0 0 0 1px #111;border:2px solid #fff;border-radius:50%;pointer-events:none}
+#vgaCount,#vgaWindow{font-size:13px;line-height:1.7}
+#vgaLab #vgaLocate{justify-content:flex-start;margin:12px 0}
+#vgaLab input[type=number]{width:76px;padding:6px 5px}
+#vgaLab #vgaCompare,#vgaLab #vgaExplain{padding:9px 11px;border-radius:8px}
+#vgaLab #vgaCompare{background:var(--tint);color:var(--blue);font-weight:550}
+#vgaLab details{margin:10px 0 22px;font-size:13px}
+#vgaLab summary{color:var(--blue);cursor:pointer}
+#vgaLab pre{background:var(--soft);color:var(--text);font-size:12px;line-height:1.7;border-radius:8px;padding:10px;white-space:pre-wrap}
+#vgaLab #vgaRange{display:block;margin:12px 0;width:100%;accent-color:var(--blue)}
+#vgaNow{font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+#vgaPins{display:grid;grid-template-columns:.7fr 1.6fr repeat(3,1fr);gap:5px;margin:9px 0}
+#vgaPins>div{padding:10px 1px;text-align:center;background:var(--soft);font-size:12px;border-radius:7px}
+#vgaPins b{display:block;margin-top:4px;font-size:14px}
+#vgaLab #vgaExplain:not(.vgBad){background:var(--soft)}
+#vgaLab #vgaHalt,#vgaLab [role=alert]{color:var(--bad)}
+@container (max-width:365px){
+ #vgaFrames{gap:7px}
+ #vgaLab button{font-size:12px;padding:6px}
+ #vgaLab #vgaLocate{gap:6px}
+ #vgaLab input[type=number]{width:61px}
+ #vgaLab label{gap:4px}
+ #vgaLab .vgNav{gap:4px}
+ #vgaNow{font-size:12px;flex:1}
+ #vgaPins{gap:2px}
+ #vgaPins b{font-size:12px}
+}
+@container (max-width:265px){
+ #vgaPins{grid-template-columns:1fr 1.7fr 1fr 1fr 1fr}
+ #vgaPins b{font-size:11px}
+}

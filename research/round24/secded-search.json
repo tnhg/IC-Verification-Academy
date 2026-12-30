@@ -1,0 +1,460 @@
+{
+  "round": "round24",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector. One page per term, up to 30 names each. Discovery, not simulation.",
+  "results": [
+    {
+      "query": "spi flash cocotb",
+      "names": [
+        "jvillanuevag/VLSI"
+      ]
+    },
+    {
+      "query": "spi-flash language:Verilog",
+      "names": [
+        "osresearch/spispy",
+        "ZipCPU/qspiflash",
+        "ultraembedded/core_spiflash",
+        "sergachev/spi_mem_programmer",
+        "damdoy/ice40_ultraplus_examples",
+        "ArthurHeymans/NORbert",
+        "Arisotura/spi_flash",
+        "Yongxiang-Guo/Verilog_spi_flash",
+        "shun6-6/FLASH_spi",
+        "shalan/MS_QSPI_XIP_CACHE",
+        "jevinskie/litespih4x",
+        "ArthurHeymans/tang_20k_spi_flash",
+        "helix-osu-firmware/spi-bootload",
+        "skerr92/ice5lp4k_examples",
+        "nhasbun/nios_flash_spi_communication",
+        "HexSDR/burn_spi_flash_via_uart",
+        "shalan/QSPI_XIP_CTRL_DMC",
+        "lmEshoo/sp-i586",
+        "rkrajnc/SPIFlashController",
+        "Howie354/Flash_controller",
+        "IvanXiang/FPGA_SPI_FLASH",
+        "Ramiksha24/SPI-FLASH-Memory",
+        "AndrejChoo/UART_SpiFlash_Programmer_on_FPGA",
+        "lambdaconcept/efx-jtag-spi-flash-loader",
+        "olofk/qspiflash",
+        "Gemidge/update_flash",
+        "efabless/MS_QSPI_XIP_CACHE",
+        "bluecmd/spispy",
+        "XenoKovah/spispy",
+        "xlx-fpga/SPI_FLASH"
+      ]
+    },
+    {
+      "query": "spi flash language:SystemVerilog",
+      "names": [
+        "OpenCoreLabsX/axi-qspi-controller",
+        "stasOR4ik/SpiFlash",
+        "primitives-2011/SPI_FLASH_CONTROLLER",
+        "SinyukovMatveyIKI/processor_system_ver3",
+        "vyges-ip/opentitan-spi-device",
+        "Kaustubhbh23/Labpbl",
+        "MuduManojKumarNaik/SPI_NOR_FLASH_CONTROLLER_SV",
+        "merledu/Quad_SPI",
+        "retroSoC/spifs",
+        "Simonhg716/spi_flash_ctrl_proj",
+        "xiuminxu/spi_flash",
+        "zhuyh128/spi_flash",
+        "vyges-ip/opentitan-spi-host",
+        "xuwang141227/w25q128-uart-programmer",
+        "jrrk/spi_mem_programmer",
+        "Raghavan-04/axi-qspi-controller",
+        "crgales/axi-qspi-controller",
+        "shanyinshuiyue/axi-qspi-controller",
+        "shashumantige33/Serial-Peripheral-Interface",
+        "Thodorhs/QSPI_PMOD_controller",
+        "Md-Shamil/RISC-V-Processor-"
+      ]
+    },
+    {
+      "query": "qspi language:Verilog",
+      "names": [
+        "ZipCPU/qspiflash",
+        "caicaicai-ji/QSPI_FOR_SOC",
+        "shalan/MS_QSPI_XIP_CACHE",
+        "efabless/EF_QSPI_XIP_CTRL",
+        "vinniny/QSPI-Flash-Device-Controller",
+        "jevinskie/litespih4x",
+        "dineshannayya/yifive_r0",
+        "wuxuezhi/qspi",
+        "efabless/EF_QSPI_FLASH_CTRL",
+        "efabless/EF_QSPI_FLASH_WRITER",
+        "shalan/QSPI_XIP_CTRL_DMC",
+        "darwinbeing/qspiflash",
+        "efabless/MS_QSPI_XIP_CACHE",
+        "nbtinh2002/QSPI_Controller_IP",
+        "irfannhlm/OpenQSPI_Chipathon2026",
+        "olofk/qspiflash",
+        "Chisel-blocks/qspi_master",
+        "WeiDaZhang/qspi_flash_program_via_uart",
+        "Eren-liu/qspi_flash_update_ku",
+        "fsydere/QSPI",
+        "alexandercoabad/AgilA32_FPGA_qspi",
+        "DouglasWWolf/nexys_qspi_manager",
+        "hltcnsn/QSPI1",
+        "siva12a/caravel_peripheral_extender",
+        "austinphill6/verilog-qspi-sram-controller",
+        "Rulxury/QSPI_FLASH_CONTROLLER_SSE200_PORTING",
+        "black20441/qspi-bridge",
+        "sld0ut/qspi_top",
+        "AthurLe298/QSPI-Wishbone",
+        "flowseek/qspi"
+      ]
+    },
+    {
+      "query": "qspi language:SystemVerilog",
+      "names": [
+        "pulp-platform/udma_qspi",
+        "dineshannayya/qspis",
+        "OpenCoreLabsX/axi-qspi-controller",
+        "dineshannayya/qspim",
+        "AccurateRTL/lio_qspi_axil",
+        "varunposimsetty/QSPI",
+        "adnsemicon/qspi",
+        "NhatThai123/QSPI",
+        "Drashtibambhaniya/QSPI",
+        "ThanhTaiNguyen24/QSPI-Flash-Controller",
+        "persimmonsai/axi-qspi",
+        "lyy11123/qspi2cib",
+        "ayush130305/AXI-QSPI-Controller-with-AXI-Wrapper",
+        "TaiNguyenThien/MY_QSPI",
+        "TaiNguyenThien/Team_QSPI",
+        "NhatThai123/qspi_tb",
+        "tejasmali11/QSPI_VIP",
+        "BhoomikaPalani/AHB_LITE_QSPI_FLASH_CONTROLLER",
+        "thugiang1308/verify_qspi",
+        "vipul3112/qspi_temp",
+        "7487n8ck5j-hue/qspi-verification",
+        "ubhatshriram-hue/qspi_temp",
+        "Emin017/qspi",
+        "siska-tech/kagura",
+        "nguyenquanicd/017_QSPI_Controller",
+        "Thodorhs/QSPI_PMOD_controller",
+        "DhanalakshmiPokuri/Qspi_vip_rest",
+        "youheng7185/axi_qspi_nor",
+        "brianhz1/qspi_axi4l",
+        "NguyenPhamTheHao/QSPI_Controller-UVM-Verification"
+      ]
+    },
+    {
+      "query": "flash cocotb in:readme language:Verilog size:<1000 license:mit",
+      "names": [
+        "seojuncha/ftt-arm-cpu",
+        "mebner86/icesugar-pro_sound2fft"
+      ]
+    },
+    {
+      "query": "w25q language:Verilog",
+      "names": [
+        "lijiaxun-sgms/w25q128jvxim_v_sim",
+        "Normaluser-pk/W25q32",
+        "Biabia-o/SPI_w25q_control",
+        "maksyuki/w25q128jvxim_v_sim",
+        "luanvt1/w25q128jvxim_v_sim",
+        "llcc01/w25q128jvxim_v_sim",
+        "ACL321321/w25q128jvxim_v_sim",
+        "malinsss/w25q128jvxim_v_sim",
+        "Fahrenhell/w25q128jvxim_v_sim",
+        "zjed/w25q128jvxim_v_sim"
+      ]
+    },
+    {
+      "query": "flash controller testbench language:SystemVerilog",
+      "names": [
+        "Mayuresh-GitH/nand-controller-uvm",
+        "Md-Shamil/RISC-V-Processor-"
+      ]
+    },
+    {
+      "query": "spi flash iverilog in:readme size:<1000 language:Verilog license:mit",
+      "names": [
+        "sergachev/spi_mem_programmer",
+        "gzzyyxh/Quafu",
+        "jsramesh1990/SPI_Communication_Project",
+        "msf1zz/Beebee-Auditor",
+        "ivanantok/FPGA_logic_analyzer",
+        "HariKrishna0088/VLSI-SPI-Master-Controller",
+        "hanbin00/spi_mem_programmer",
+        "Hhhcwx/spi_mem_programmer",
+        "didima7777/spi_mem_programmer",
+        "xiaolongn100/spi_mem_programmer",
+        "ceiwa/spi_mem_programmer",
+        "davidwuya/spi_mem_programmer",
+        "zhuyh128/spi_mem_programmer",
+        "hushunkui/spi_mem_programmer",
+        "Geneticscrol/shrike-edgekit",
+        "firefly-haven/mojo-v2-logic-analyzer",
+        "1553926531-sudo/EG4S32-FPGA2026-SourceFirst",
+        "Megamemnon/iceZ0mb1e",
+        "soepyeeaung-hash/tangnano9k-logic-analyzer",
+        "agnunez/iceZ0mb1e",
+        "bdkg99/regrow8-tang-nano-9k",
+        "Zephyr308/RISC-V-SoC",
+        "kelu124/up5k_basic",
+        "proteanthread/up5k_basic",
+        "leungbless/Falco",
+        "yinxx/Quafu",
+        "aagatep/lte-asic-sky130",
+        "VaishakSCEM543/spi-master-slave-controller",
+        "vageeshgaonkar1-git/artix7-fpga-evm",
+        "charlesmmorais/tn20k-phosphor-scope"
+      ]
+    },
+    {
+      "query": "quad spi cocotb",
+      "names": []
+    },
+    {
+      "query": "nor flash verification language:SystemVerilog",
+      "names": [
+        "MuduManojKumarNaik/SPI_NOR_FLASH_CONTROLLER_SV"
+      ]
+    },
+    {
+      "query": "flash controller iverilog in:readme language:SystemVerilog size:<1000",
+      "names": [
+        "thesourcerer8/nand_controller",
+        "blackwh1p/risc-v-soc",
+        "nktkt/riscv-soc",
+        "Nisaof/risc-v-soc-pipeline",
+        "mfaizan-7/nand_controller",
+        "LinuXperia/nand_controller",
+        "PyroFlareX/Gemma12B-RISCV",
+        "dqvid3/cn03-arm-soc",
+        "joeyjoejoejr/lc3-fpga",
+        "thang43/SFDP-SPI",
+        "ErRennI/risc-v-soc",
+        "raffytaffy627/purr-v",
+        "xuwang141227/w25q128-uart-programmer",
+        "s100box/hh-sdcard",
+        "tomorroisnew/ICE40-Pipeline-Risc-V-CPU",
+        "Glorb456/comparch_project_final_akil_siddhant",
+        "nguyentrungduong/riscv-soc",
+        "ak495867/ORX-1",
+        "slowmolasses/mlpolar-ppm",
+        "LunarLogician007/bob_full_v1",
+        "shamekhing/cooda",
+        "shchuchkin-pkims/nes-pynq-z1",
+        "Flaeli/DRGN-2A03",
+        "AxC1271/FrankensteinComputer",
+        "mb5pace/ATSC",
+        "yaoese/openfpga-ngpc-cheats",
+        "jimjiang2/nes-pynq-z1",
+        "9tot-stack/nanokv-comp"
+      ]
+    },
+    {
+      "query": "CRC cocotb",
+      "names": [
+        "yimelon1/HW_CRC32_study",
+        "satishashank/cocotbext-safeSpi",
+        "johnathan-convertino-afrl/crc",
+        "Max-Sora/rtl-storage-datapath",
+        "Tomer-Harari/dvb-gse-core",
+        "nk-verif-labs/ihp-sg13g2-lz4-nvme-engine",
+        "PranayViswaraj/D2D-Link",
+        "Tomer-Harari/lora-telemetry-link"
+      ]
+    },
+    {
+      "query": "CRC iverilog",
+      "names": [
+        "bard0-design/crcZero",
+        "SamiAhmed432/DUAL-FIFO-CLOCK-CO-PROCESSOR",
+        "rafehkhan0/DUAL-FIFO-CLOCK-CO-PROCESSOR"
+      ]
+    },
+    {
+      "query": "crc8 language:SystemVerilog",
+      "names": [
+        "Moolumuri-Srivarsha/SystemVerilog-Packet-Parser-CRC8",
+        "ayoub-ac/crc-fpga-core"
+      ]
+    },
+    {
+      "query": "crc16 language:Verilog license:mit",
+      "names": [
+        "padmakarr/advance-lfsr-crc-designs-verilog-rtl-library"
+      ]
+    },
+    {
+      "query": "crc32 cocotb in:readme language:Verilog size:<500 license:mit",
+      "names": [
+        "yyane0308/fpga-itch-orderbook",
+        "theharshupatil/eth_echo",
+        "Samarth5604/10G-Packet-Filter-with-Stateful-Flow-Tracking"
+      ]
+    },
+    {
+      "query": "crc32 language:SystemVerilog size:<500 license:mit",
+      "names": []
+    },
+    {
+      "query": "crc generator testbench language:Verilog",
+      "names": [
+        "jennemahimajyothi79-creator/CRC-GENERATOR",
+        "pujithagollapalle-stack/CRC-GENERATOR"
+      ]
+    },
+    {
+      "query": "crc checker language:SystemVerilog",
+      "names": [
+        "Finnetrib/axis_crc_checker",
+        "vasista0006/CRC-Generator-and-Checker-8-bit-",
+        "Armin-kia/Ethernet_CRC_32_FCS",
+        "VamshiTeja001/Serial-CRC-16-Universal-Generator-with-CDC-control"
+      ]
+    },
+    {
+      "query": "CRC cocotb in:readme language:SystemVerilog license:apache-2.0 size:<500",
+      "names": [
+        "hasu-ic-club/hasunosora-hdl-infra",
+        "vikaskumart176/tt-protocol-emulator",
+        "Aishwary-Kumar-25/Jane-Street-PS",
+        "vyges/sd-card-controller-ip",
+        "vyges-ip/sd-card-controller"
+      ]
+    },
+    {
+      "query": "crc32 language:Verilog license:mit size:<500",
+      "names": [
+        "ThomasPham04/CRC32",
+        "aditya0si/asic-crc-engine",
+        "amineldery/fpga-packet-processing-engine",
+        "Roiasr/SmartNIC_Packet_Filter"
+      ]
+    },
+    {
+      "query": "crc8 language:Verilog license:mit",
+      "names": [
+        "Bhaumik-Thakker/xSPI_Controller_and_Slave_with_CRC8_and_Retransmission"
+      ]
+    },
+    {
+      "query": "CAN bus testbench language:Verilog",
+      "names": [
+        "Hilorijain/Modelling-and-Integration-of-CAN-Physical-Layer-in-SoC-Testbench-",
+        "baibhavgiriec23-dev/CAN-Bus-Monitor-Fault-Detector",
+        "jaya1240/Can-stm32-automotive-monitor"
+      ]
+    },
+    {
+      "query": "CAN hardware cocotb",
+      "names": [
+        "SudeepJoshi22/DHRUT-V",
+        "praneethmandalapu/pitcheck",
+        "m561247/DHRUT-V",
+        "Anirudhcodestoo/dhrut-v"
+      ]
+    },
+    {
+      "query": "CAN frame verilator",
+      "names": []
+    },
+    {
+      "query": "CAN bus language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "secded iverilog",
+      "names": []
+    },
+    {
+      "query": "secded cocotb",
+      "names": [
+        "fi21338/Hamming_Secded-arithmetic-processing-system",
+        "InsideousBot/secded-memory-controller",
+        "shiventaparia/MemShield",
+        "Tomer-Harari/lora-telemetry-link"
+      ]
+    },
+    {
+      "query": "secded language:Verilog license:mit size:<500",
+      "names": [
+        "StackedArchitect/Fault-Tolerant-RISCV",
+        "AKRAMHERE/SECDED-SCRUB",
+        "Deepanshu-2327/basys3-ecc-link"
+      ]
+    },
+    {
+      "query": "secded language:SystemVerilog license:mit size:<500",
+      "names": [
+        "smitarekar/hbm3-controller",
+        "vrctsssundaram/32-bit-secded-memory",
+        "Nitishkumar-eng/SECDED-ECC-Memory-Controller",
+        "sricharanraj/dram-controller",
+        "Tomer-Harari/lora-telemetry-link"
+      ]
+    },
+    {
+      "query": "hamming verilog self-checking",
+      "names": []
+    },
+    {
+      "query": "hamming code iverilog in:readme license:mit language:Verilog size:<1000",
+      "names": [
+        "GVictorsd/Error-correctionCodes",
+        "Shaik-Afzal03/hamming-code-project",
+        "sd2006d/artix7-verilog-dsp-noise-filter",
+        "Ganittin/riscv-tensor-core",
+        "randomkind2727/fpga-dsss-secure-comms",
+        "kumarcskmst/Error-correctionCodes",
+        "Hades-Levi/Error-correctionCodes",
+        "AKRAMHERE/SECDED-SCRUB",
+        "Tryquetra/hex-gray-3d",
+        "Amr-Said2005/verilog_lib"
+      ]
+    },
+    {
+      "query": "secded verification language:SystemVerilog",
+      "names": [
+        "fi21338/Hamming_Secded-arithmetic-processing-system",
+        "Sean184344/fault-tolerant-memory-dv",
+        "Varsha-art126/sram-mbist-ecc-verification",
+        "SyedMohammedAfzan-ECE/Rad-Hard-SECDED-SRAM",
+        "vrctsssundaram/32-bit-secded-memory",
+        "JackScott808/secded-pynq",
+        "shiventaparia/MemShield",
+        "sricharanraj/dram-controller",
+        "Srishanth6/Configurable-UART-IP-Core",
+        "gnimm05/Fault-Tolerant-RV32I-SoC-with-SECDED-Memory-and-AXI4-Lite",
+        "Asadkhan282/vecx-orbital-node"
+      ]
+    },
+    {
+      "query": "parity encoder cocoTB",
+      "names": []
+    },
+    {
+      "query": "secded SRAM testbench",
+      "names": [
+        "Varsha-art126/sram-mbist-ecc-verification",
+        "devisrikadali/Design-and-verification-of-a-memory-subsystem",
+        "devisrikadali/mem_subsystem_uvm"
+      ]
+    },
+    {
+      "query": "secded verifier hamming code",
+      "names": [
+        "pranathi0317/Hamming-Code-SECDED-Encoder-and-Decoder-in-Verilog-HDL"
+      ]
+    },
+    {
+      "query": "secded decoder cocotb in:readme language:Verilog license:apache-2.0 size:<500",
+      "names": [
+        "RVCE-ECE/tt_secded_ecc",
+        "DhruvTathicherla/tt_secded_ecc"
+      ]
+    },
+    {
+      "query": "SECDED in:readme language:SystemVerilog iverilog license:mit size:<500",
+      "names": [
+        "Baungarten-CINVESTAV/RTLChallenge_FIMPES"
+      ]
+    }
+  ]
+}

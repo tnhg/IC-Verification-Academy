@@ -1,0 +1,56 @@
+LAB addr-set SHA256 133d4b891d9b5b0ce4e65377d50265d627a3a036c684426b41a2d182ad0f0120
+$ xvlog -sv work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module classroom
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off classroom -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off classroom -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.classroom
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 7 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 7
+Time resolution is 1 ps
+run -all
+DOMAIN bits=0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111110000000000000000
+DRAW n=1 key=27
+DRAW n=2 key=25
+DRAW n=3 key=26
+DRAW n=4 key=26
+DRAW n=5 key=22
+DRAW n=6 key=28
+DRAW n=7 key=19
+DRAW n=8 key=18
+DRAW n=9 key=22
+DRAW n=10 key=29
+DRAW n=11 key=28
+DRAW n=12 key=28
+DRAW n=13 key=26
+DRAW n=14 key=31
+DRAW n=15 key=30
+DRAW n=16 key=16
+TARGET key=17
+END domain=16 unique=11
+$finish called at time : 0 fs : File "work.sv" Line 47
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 02:59:49 2026...
+EXIT 0

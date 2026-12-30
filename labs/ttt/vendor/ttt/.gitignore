@@ -1,0 +1,16 @@
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+webtalk*
+.Xil/
+xsim.covdb/
+xsim.codeCov/
+work/
+*.vcd
+directed.txt
+random.txt
+mutate_debug.txt
+__pycache__/
+*.pyc

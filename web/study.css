@@ -1,0 +1,83 @@
+.stBanner,.stDock,.stHint{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:16px 22px}
+.stBanner{margin-top:var(--gap)}
+.stSign{display:grid;place-items:center;width:40px;height:40px;background:var(--tint);color:var(--blue);border-radius:12px}
+.stBanner div:nth-child(2),.stDock>div:first-child,.stHint span{flex:1 1 250px;min-width:0}
+.stBanner b{font-size:15px}
+.stBanner p,.stDock p,.stAside p,.stRow p,.stPlan>p,.stArchive p{font-size:13px;line-height:1.75}
+.stBanner .row,.stDock .row{gap:16px}
+.stDock,.stHint,.stArchive{border-radius:13px;background:var(--tint);margin-bottom:var(--gap);overflow-wrap:anywhere}
+.stDock small,.stHint .ic{color:var(--blue);font-weight:600}
+.stArchive{padding:14px 17px;margin:12px 0}
+.stArchive .inline{margin-top:6px}
+#workSteps li{scroll-margin-top:calc(var(--bar) + 18px)}
+.stTabs{margin:0 0 20px}
+.stGrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:var(--gap);align-items:start;scroll-margin-top:calc(var(--bar) + 15px)}
+.stGrid>*{min-width:0}
+.stPlan{padding:clamp(18px,2vw,30px);overflow-wrap:anywhere;margin-bottom:var(--gap)}
+.stPlan:last-child{margin-bottom:0}
+.stPlan h2,.stPlan h3{margin:0}
+.stPlan>*+p,.stPlan>small+h2,.stProgress h2,.stProgress p{margin-top:10px}
+.stPlan>.more,.stPlan>.row,.stPlan>small,.stProgress .track,.stPlan>details{margin-top:16px}
+.stPlan>small{display:block}
+.stPlan>small:first-child{margin:0}
+.stPlan .titleline{gap:12px}
+.stPlan fieldset{border:none;margin:22px 0;padding:0;min-width:0}
+.stPlan legend{padding:0 0 10px;font-weight:550}
+.stChoices{display:flex;gap:8px;flex-wrap:wrap}
+.stChoice,.stDate,.stOption{border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--body)}
+.stChoice{padding:10px 15px;min-height:44px;flex:1 0 auto}
+.stChoice[aria-pressed=true],.stDate[aria-pressed=true]{border-color:var(--blue);background:var(--tint);color:var(--blue);font-weight:600}
+.stOption:hover,.stChoice:hover,.stDate:hover{border-color:var(--blue)}
+.stFoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--border);margin:22px 0 0;padding-top:21px}
+.stCalendar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 13px}
+.stDate{padding:11px 3px;flex-direction:column;gap:4px;line-height:1.5}
+.stDate span{font-size:12px}
+.stNum{display:grid;place-items:center;color:var(--blue);background:var(--tint);border-radius:50%;width:32px;height:32px;font-size:13px;font-weight:600}
+.stRow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;padding:19px 0;align-items:start}
+.stRow+.stRow{border-top:1px solid var(--border)}
+.stRow:last-child{padding-bottom:0}
+.stDone .stNum{background:var(--mint);color:var(--green)}
+.stTitle{display:block;font-weight:600;font-size:16px;margin:4px 0}
+.stTitle .ic{margin:0 0 2px 5px;color:var(--muted)}
+.stActions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;align-self:center}
+.stInfo{display:grid;gap:10px;padding:17px 0;margin:16px 0;border-block:1px solid var(--border)}
+.stInfo span,.stOutline summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stInfo b{font-weight:550}
+.stPlan summary{cursor:pointer;font-weight:550}
+.stOutline>p{margin-bottom:18px}
+.stOutline summary{font-size:16px}
+.stOutline summary:before{content:'›';font-size:22px;color:var(--blue);line-height:1}
+.stOutline summary span{flex:1 1 240px}
+.stOutline [open] summary:before{transform:rotate(90deg)}
+.stPlan details{border-top:1px solid var(--border);padding-top:15px}
+.stPlan details a{margin-top:10px}
+.stPlan details p{font-size:13px;margin-top:8px}
+.stReviewLine,.stEmpty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;padding:12px;background:var(--tint);border-radius:10px}
+.stReviewLine{color:var(--blue)}
+.stIntervals{display:flex;gap:5px;flex-wrap:wrap;margin-top:16px}
+.stIntervals span{background:var(--tint);color:var(--blue);border-radius:8px;flex:1 0 46px;text-align:center;font-size:13px;padding:7px 2px}
+.stLine{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.stLine b{font-weight:500}
+.stLine:last-child{padding-bottom:0;border:0}
+.stAnswers{display:grid;gap:10px;margin-top:19px}
+.stOption{padding:13px;justify-content:flex-start;text-align:left;gap:15px}
+.stOption b{background:var(--soft);border-radius:7px;width:28px;text-align:center;flex-shrink:0;line-height:28px}
+.stFeedback h2{color:var(--green)}
+.stFeedback[data-correct=false] h2{color:var(--amber)}
+@media(max-width:1130px){.stActions{grid-column:2;justify-content:flex-start}.stRow{grid-template-columns:32px minmax(0,1fr)}.stActions:empty{display:none}.stGrid{grid-template-columns:minmax(0,1.8fr) minmax(225px,1fr)}}
+@media(max-width:800px){.stGrid{display:block}.stAside{margin-top:var(--gap)}.stPlan .titleline{flex-wrap:wrap}}
+@media(max-width:620px){
+ .stBanner,.stDock,.stHint{padding:14px;gap:10px}.stBanner div:nth-child(2){flex-basis:160px}
+ .stBanner .row{flex:1 1 100%;justify-content:flex-end}
+ .stSign{width:34px;height:34px}.stBanner p,.stPlan small{font-size:12px}
+ .stCalendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .stPlan{padding:16px}.stRow{gap:9px;grid-template-columns:26px minmax(0,1fr)}.stNum{width:26px;height:26px}
+ .stChoice{padding:9px 13px}.stDays .stChoice{flex-basis:20%;padding-inline:5px}
+ .stDays .stChoice:last-child{flex-grow:0}
+ .stLine{gap:7px;font-size:13px}.stTitle{font-size:15px}
+ .stGrid .more,.stDock .more,.stBanner .more{min-height:32px}
+}
+.stEstimate{margin:18px 0;padding:13px 16px;border-left:3px solid var(--blue);background:var(--soft);border-radius:6px;font-size:14px}
+.stEstimate p{margin:5px 0 0;font-size:13px;line-height:1.7}
+.article .quizReturn{display:inline-flex;align-items:center;min-height:44px;gap:6px;white-space:normal}
+.stEstimate .more{display:inline-flex;white-space:normal}

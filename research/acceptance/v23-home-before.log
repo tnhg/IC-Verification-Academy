@@ -1,0 +1,4 @@
+GET {'visible': 1962, 'requests': 159, 'library': 1, 'start': 350, 'end': 1610, 'css': 73, 'js': 83}
+GET {'visible': 1903, 'requests': 159, 'library': 1, 'start': 265, 'end': 1499, 'css': 73, 'js': 83}
+GET {'visible': 1903, 'requests': 159, 'library': 1, 'start': 264, 'end': 1543, 'css': 73, 'js': 83}
+Median home heading ms 1903

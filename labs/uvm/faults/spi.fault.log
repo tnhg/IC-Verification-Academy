@@ -1,0 +1,243 @@
+project=spi commit=0a69f6e33df5a910764c06a2ea206d08a050562b
+NEGATIVE CONTROL RTL/spi_gpio_top.vhdl: gpio_out <= gpio_out_s; -> gpio_out <= not gpio_out_s;
+2e8bebfac47e2693fce84b220675e6ce9960c447419cfe47fab6aea6ff84ebaf lab_probe.sv
+cdc3e3d4081e917d5892d420575dcc0a105af22715d1f4d42627833cb794e1ee RTL/spi.vhdl
+5f9c41133e8228dcb110d8f13376a41061ec54967d058a375ae6c3b9af6e2cd3 RTL/spi_gpio_pkg.vhdl
+0f9302d01eff46de211386598366c70c21694b04409f108514e77a08e091d6da RTL/spi_gpio_top.vhdl
+532f7d5f8bb5e3ce3573c5aead0c2ec3ece29c59535a4c2f6981b4e29b7f3a2e RTL/synchronizer.vhdl
+f909378e5f1485289f7018cb1efcf28ba791c02aa619053ab8dbd167e5e02f63 TB/clk_rst/clk_rst_agent.sv
+88df79add65a2a3a0a42b27038f1a354fdb6d2ca10f54760263dff8e3f9a1732 TB/clk_rst/clk_rst_driver.sv
+019457b679de22f396ac4b38c12b28e9ded4b4f9c091d093280999940707c77b TB/clk_rst/clk_rst_env.sv
+b2dbabd4978e8e3d51c552631be49189365dbf7a1c5bfee0aa82df950c9eeea1 TB/clk_rst/clk_rst_if.sv
+51baad743b7d013ca9f04b295a78dffa00f1630c60bbd7e61765eb4fe636d110 TB/clk_rst/clk_rst_pkg.svh
+faec847d1c85c1a1791d431982df3c9ceed86721dbf1fcec1307ae1a022743fb TB/clk_rst/clk_rst_sequence.sv
+d1fd4c064446ccfe787fa5c0c01f19f978d42599e8bd7b8f6a525a7c8abd206b TB/clk_rst/clk_rst_sequence_item.sv
+c5a73ec7432dad5c444d10e403f5dafe9e9fb4ce34a3c95be5d45c52c2a552bb TB/clk_rst/clk_rst_sequencer.sv
+c5bbb17a98096bd3e43f11c4f70e1ca410024a8a117e27ff1cd3cedc321f09b7 TB/clk_rst/osc_model.sv
+e5542426e27c8ad9c9ac8222add7fc1018be912d5dd292ae7ef96da79c738390 TB/gpio/gpio_agent.sv
+f219536d00697a0ab7cf7d48b61410cff3f9a148505246cf2cd9caa3bdb3a22c TB/gpio/gpio_driver.sv
+b66b31331d63ca7197e21a9551992aa254c70637021376a450ac629061a8cb5e TB/gpio/gpio_env.sv
+0580f251fcaf5e39e29995fead4a204c979a2853300e02becaab5fed84244865 TB/gpio/gpio_if.sv
+72a5abb43f03b82dc4d433b86ae69d5d4ae492e2077be3760ff0b3d6aaa5bb29 TB/gpio/gpio_monitor.sv
+2204b55c044a46db1db15ad167543deff807a95c567a4b8f44991c220bd6d11f TB/gpio/gpio_pkg.svh
+db16302f0fa25f83f170eb1a590794e76e8aad87fe8a68cdc340177f233c3f7e TB/gpio/gpio_sequence.sv
+33874e613912fbb85aece5c7be748d6a0ff9148bcfcca1865e730860d1dbf276 TB/gpio/gpio_sequence_item.sv
+5d1144aa7d4e4514265981fdad0e4160be94c50de59b6da04a76db17848e1edf TB/gpio/gpio_sequencer.sv
+d9b1a6bf8e528beb521683feb0dec1a95a519227cbac12b9f2778acd36cb683f TB/irq/irq_if.sv
+ca73fe052a1e2120c811baf94d5c167b20645c6578186a8a12667c3b227da78d TB/irq/irq_item.sv
+dc159b7cff6991b466bc48135a8588eac0e84662c62ed1aada209de6db77e441 TB/irq/irq_monitor.sv
+ecbab052f1fd12bc27dfe0f45a4f90e34e2f84090924f99dcb025cf363c4e3d7 TB/irq/irq_pkg.svh
+65bf28311f562df4ef5e779095c96476071a3bfd304c980c7e48038a401f69ae TB/irq_scoreboard.sv
+c0b57f2d9ef23c35050d7689d4ab97d25a4ffd9b5d42508c08490f4db83518dc TB/spi/RAL/gpio2reg_predictor.sv
+8465a86251104c096bd978fef76cd8bdb737f27d509d734e800a9a0f0cc0a5df TB/spi/RAL/spi_ral.sv
+0621d3aaa845039170b8c36f68a75f58ebca5865b3e571d04c31691fb7e827d6 TB/spi/spi_agent.sv
+b63b842f6bdba0da0c0a0ebc21a68e1f4c2e5bc8a38d0102c59325ad91a2bfc6 TB/spi/spi_driver.sv
+9c3ff6031d9e78024578ffeddb48f678289d4c0a07c5f8c173dd630d4cd84816 TB/spi/spi_env.sv
+c7d4b047e51dd37dfc195a33529f33ab91b6255b132b48203bd8b38d75e3577c TB/spi/spi_if.sv
+060fcd621f9b9f7df956c7e5131b1cdf687116cee19a393a03ad2d82cb398e1b TB/spi/spi_monitor.sv
+24a8352067209f81e8a70489ad49a384a476a8e7f5849239cf68725972449633 TB/spi/spi_pkg.svh
+948f40b008828a1cc4943b067a8632218e01f5f937f02e88d732a1d29791bb4e TB/spi/spi_sequence.sv
+b2597e2f4f7e4af41da9e551c697d005a77c330e865e33d8a1e50732dd3b9065 TB/spi/spi_sequence_item.sv
+97c63308c50776d2b29507d30934c5e545bd1ab7f9b6ce1f62ee278a1de94bf5 TB/spi/spi_sequencer.sv
+4ebe34f5f37250a42acea80c8defa9c9a0d6ad38769ac6acdd80d3f04c5f86f4 TB/spi_gpio_scoreboard.sv
+cb32b1314076c85d9f2d8933f7eb675fea727cfc5632a1436f0b1858ddb740b6 TB/tb_top.sv
+11fb680cf05c1d7fe8260643d1c555e4935d25bd1942ab431d50a4a7e9f1659b TB/tests/base_test.sv
+9d960849a0ceb1c0acd544b24ac9ae98cffbfa217c259311550627a97b84ff2e TB/tests/basic_test.sv
+623b7800add19fb39182748b7c696c5333871fae212f5c6e9399a21899d46c6b TB/tests/gpio_in_test.sv
+3e40e89ce63d0fcc476ab0dea0fcba3b25dd43f75e14c075f25fb44a1c11fb31 TB/tests/gpio_out_RAL_test.sv
+cf5140b8aa56112246e2f821d7a5779d8ce71be3a7589fe882c1b0ddd5f2a585 TB/tests/gpio_out_test.sv
+b90ef7eb0d947b7e1b71f85c58db6ac3fff4f25c05674639cf79eab7c08f4172 TB/tests/tests_pkg.svh
+
+$ xvhdl RTL/spi_gpio_pkg.vhdl RTL/spi.vhdl RTL/synchronizer.vhdl RTL/spi_gpio_top.vhdl
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/RTL/spi_gpio_pkg.vhdl" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/RTL/spi.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/RTL/synchronizer.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'synchronizer'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/RTL/spi_gpio_top.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spi_gpio_top'
+
+
+$ xvlog -sv -L uvm -i . TB/clk_rst/osc_model.sv TB/clk_rst/clk_rst_if.sv TB/clk_rst/clk_rst_pkg.svh TB/irq/irq_if.sv TB/irq/irq_pkg.svh TB/gpio/gpio_if.sv TB/gpio/gpio_pkg.svh TB/spi/spi_if.sv TB/spi/spi_pkg.svh TB/tests/tests_pkg.svh TB/tb_top.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/clk_rst/osc_model.sv" into library work
+INFO: [VRFC 10-311] analyzing module osc_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/clk_rst/clk_rst_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/clk_rst/clk_rst_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/irq/irq_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/irq/irq_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/gpio/gpio_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/gpio/gpio_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/spi/spi_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/spi/spi_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/tests/tests_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.spi_gpio_pkg
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.gpio_pkg
+Compiling package work.irq_pkg
+Compiling package work.clk_rst_pkg
+Compiling package work.spi_pkg
+Compiling package work.tests_pkg
+Compiling module work.clk_rst_if
+Compiling module work.spi_if
+Compiling module work.gpio_if
+Compiling module work.irq_if
+Compiling module work.osc_model
+Compiling architecture rtl of entity work.synchronizer [synchronizer_default]
+Compiling architecture rtl of entity work.spi [spi_default]
+Compiling architecture rtl of entity work.spi_gpio_top [spi_gpio_top_default]
+Compiling module work.tb_top
+Compiling module work.lab_probe
+Built simulation snapshot uvm_lab
+
+
+plus.args
+-testplusarg UVM_TESTNAME=base_test
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=base_test -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test base_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 100000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO TB/irq_scoreboard.sv(83) @ 100000: uvm_test_top.m_irq_scb [IRQ SCOREBOARD NO DATA] vectors: 0, pass: 0, err: 0
+UVM_INFO TB/spi_gpio_scoreboard.sv(121) @ 100000: uvm_test_top.m_scb [SCOREBOARD NO DATA] vectors: 0, pass: 0, err: 0
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 100000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    7
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[IRQ SCOREBOARD NO DATA]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[SCOREBOARD NO DATA]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+SPI_CHECK n=0 reads=0 writes=0 masked=0 enabled=0 clears=0 pending=0
+$finish called at time : 100 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:13:37 2026...
+
+PASS base_test | smoke only, no bus stimulus
+
+plus.args
+-testplusarg UVM_TESTNAME=basic_test
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=basic_test -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test basic_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/clk_rst/clk_rst_driver.sv(30) @ 30000: uvm_test_top.clk_rst_env.agent.driver [clk_rst_driver] Driving enable_clock=1, reset=1, reset_dur= 6
+UVM_INFO D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/TB/gpio/gpio_monitor.sv(41) @ 131000: uvm_test_top.gpio_env.gpio_agent.gpio_monitor [gpio_monitor] GPIO transaction collected
+-----------------------------------------
+Name           Type           Size  Value
+-----------------------------------------
+gpio_seq_item  gpio_seq_item  -     @1513
+  gpio_in      integral       8     'hec 
+  gpio_out     integral       8     'hff 
+  gpio_pd      integral       8     'h0  
+  gpio_pu      integral       8     'h0  
+-----------------------------------------
+UVM_INFO TB/spi_gpio_scoreboard.sv(40) @ 131000: uvm_test_top.m_scb [SCOREBOARD] Got transaction: gpio_in=0xec gpio_out=0xff gpio_pd=0x00 gpio_pu=0x00
+Fatal: PROBE_FAIL output pins differ from SPI writes
+Time: 25240 ns  Iteration: 0  Process: /lab_probe/Initial16_313  Scope: lab_probe  File: D:/codex_project/20261229-IC/labs/uvm/.build/spi-6bmrlfs3/lab_probe.sv Line: 48
+$finish called at time : 25240 ns
+exit
+SPI_CHECK n=1 reads=1 writes=0 masked=0 enabled=0 clears=0 pending=1
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:13:40 2026...
+
+DETECTED intentional fault | PROBE_FAIL output pins differ from SPI writes

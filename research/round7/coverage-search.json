@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-30",
+  "scope": "Repository names found via GitHub connector. Up to 30 results per query. Search hits only.",
+  "results": [
+    {
+      "query": "\"cocotb-coverage\" license:mit",
+      "names": [
+        "JoseIuri/cocoTBCoverageView",
+        "kazt81/cocoTBCoverageView",
+        "Gabriel-Q/cocoTBCoverageView"
+      ]
+    },
+    {
+      "query": "\"cocotb-coverage\" license:apache-2.0",
+      "names": []
+    },
+    {
+      "query": "\"functional coverage\" \"cocotb\" license:mit size:<500",
+      "names": [
+        "RivoryxaTechnologies/cocotb-alu-verification",
+        "ali-abdl/uart-verilog-cocotb",
+        "JacksonBopp/i2c-target-controller-verification",
+        "amosjebastin-j/systolic-array-dv",
+        "angelinemalarvizhi/picorv32-rvfi-verification",
+        "Pratham7767/Uart-Core",
+        "omni-ar/nikasha"
+      ]
+    },
+    {
+      "query": "\"functional coverage\" \"iverilog\" license:mit size:<500",
+      "names": [
+        "Varsha-art126/rustdv_tinyalu",
+        "Varsha-art126/rustdv_fifo"
+      ]
+    },
+    {
+      "query": "\"Verilator\" \"coverage\" language:Verilog license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "\"verilator\" \"coverage\" language:SystemVerilog license:mit size:<300",
+      "names": [
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "afernandezLuc/HSI_ACCEL",
+        "tarang727/uvm-async-fifo",
+        "iamavolk/UVM_3.1_Testbench",
+        "ashishkommineni/14-days-of-rtl",
+        "AlanGabriel-CS/Network-on-Chip",
+        "hjsanjana/riscv-uvm-pipeline",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "G1974/nmea0183-fpga"
+      ]
+    },
+    {
+      "query": "\"cocotb\" \"coverage\" language:Python license:mit size:<600",
+      "names": [
+        "JoseIuri/cocoTBCoverageView",
+        "RivoryxaTechnologies/cocotb-alu-verification",
+        "ali-abdl/uart-verilog-cocotb",
+        "archana95in/gpu-mem-arbiter-uvm",
+        "Gabriel-Q/cocoTBCoverageView",
+        "kazt81/cocoTBCoverageView",
+        "syakovac-spec/python-verification-companion",
+        "JacksonBopp/i2c-target-controller-verification",
+        "hjsanjana/fpga-pcie-ethernet-bringup",
+        "fortuneolose/vericopilot",
+        "BrendanJamesLynskey/RTL_CoSim_NTT"
+      ]
+    },
+    {
+      "query": "\"functional coverage\" language:Verilog license:mit size:<100",
+      "names": [
+        "prajwal0718/Functional-Coverage",
+        "sribhanudivya-oss/configurable-uart-controller",
+        "HannaBeshoy/tablet-bottling-verification",
+        "vikgithub123/axi4-lite-verification-framework",
+        "partialHuman/Transactional_FIFO",
+        "AKHILESH-I/SPI-Design-Verification",
+        "kekoraa/async-fifo-verilog",
+        "devnull-star/Design-and-Verification-of-UART-Transmitter-and-Receiver-in-Verilog-",
+        "mohan-vlsi/riscv-rv32i-rtl-verification",
+        "angelinemalarvizhi/picorv32-rvfi-verification",
+        "Pratham7767/Uart-Core"
+      ]
+    },
+    {
+      "query": "\"coverage\" \"assertions\" \"iverilog\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"assertions\" \"cocotb\" license:mit size:<500",
+      "names": [
+        "kalyanSrinivas-G21/Spec2Assert"
+      ]
+    },
+    {
+      "query": "\"coverage\" \"verilator\" license:apache-2.0 size:<300",
+      "names": [
+        "tkp-archive/verilator-coverage-repro",
+        "google/rtl-coverage-closure",
+        "ZhangYangyi03/covagent"
+      ]
+    }
+  ],
+  "unique": 40
+}

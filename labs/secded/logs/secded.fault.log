@@ -1,0 +1,42 @@
+https://github.com/vrctsssundaram/32-bit-secded-memory @ 50b25152d3637c457724ac10c448110c8304478a
+2026-12-30T00:14:43.873841+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+MUTANT OVERALL_FLAG rtl/secded_sram.sv:75 sha256=4d58e613439f5db2b4cba9899a25f0407c802e2cd460204f71494eaf7bdd318d
+$ make test
+mkdir -p build
+iverilog -g2012 -Wall -s tb_secded_sram -o build/sim rtl/secded_sram.sv tb/tb_secded_sram.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: rtl/secded_sram.sv:1
+vvp build/sim
+FATAL: tb/tb_secded_sram.sv:37: ECC check failed: a5a51234 corrected=0 fatal=0
+       Time: 276000  Scope: tb_secded_sram.check
+make: *** [Makefile:7: test] Error 1
+EXIT 2
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/secded_sram.sv timeline.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: rtl/secded_sram.sv:1
+EXIT 0
+$ vvp -N timeline.vvp
+TRACE tick=0 ns=16 op=reset mask=0000000000 raw=xxxxxxxxxx valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=1 ns=26 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=2 ns=36 op=read mask=0000000000 raw=2ca5a51234 valid=1 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TRACE tick=3 ns=46 op=flip mask=0000000001 raw=2ca5a51235 valid=0 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=0 wu=0
+TRACE tick=4 ns=56 op=read mask=0000000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=5 ns=66 op=read mask=0000000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=6 ns=76 op=flip mask=0000000002 raw=2ca5a51237 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=7 ns=86 op=read mask=0000000000 raw=2ca5a51237 valid=1 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=8 ns=96 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=9 ns=106 op=flip mask=0100000000 raw=2da5a51234 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=10 ns=116 op=read mask=0000000000 raw=2da5a51234 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=11 ns=126 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=12 ns=136 op=flip mask=4000000000 raw=6ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=13 ns=146 op=read mask=0000000000 raw=6ca5a51234 valid=1 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=1 wu=0
+FATAL: timeline.sv:53: CORRECTED tick=13 data=a5a51234 got=0 expected=1
+       Time: 146000  Scope: timeline.step
+EXIT 1
+DETECTED secded | upstream=276ns | timeline tick=13 ns=146 data=a5a51234 corr=0 expected=1

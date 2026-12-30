@@ -1,0 +1,2 @@
+PASS concurrent metadata reuse, manifest edit, refresh, missing input and recovery
+PASS six GETs on one socket, identical live catalog and evidence, refused POST closed, new connection healthy

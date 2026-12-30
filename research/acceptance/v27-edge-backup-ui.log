@@ -1,0 +1,8 @@
+PASS actual 320 export, clean desktop import, second export, planned bookmark and scope sample
+PASS 390 local edited first D wins after restart and import
+PASS 390 local explicit reset wins after restart and import
+PASS 14 malformed bit strings, cursor values and missing fields ignored
+PASS old/new Q recomputed from D, extra fields discarded
+PASS version 1 with no waveform or task, with and without a reader record
+PASS wrong-lesson, nonexistent, malformed and non-text tasks cannot select a reading route
+PASS re-export contains no invalid schedule task

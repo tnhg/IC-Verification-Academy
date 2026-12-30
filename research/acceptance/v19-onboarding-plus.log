@@ -1,0 +1,13 @@
+PASS 320px #/lesson/edge 12 min, 6 tasks / 59 min
+PASS 320px #/first 8 min, 5 tasks / 47 min
+PASS 320px #/lesson/binary 14 min, 3 tasks / 31 min
+PASS 320px traffic quiz offers the schedule after both answers, no run credited
+PASS 390px #/lesson/edge 12 min, 6 tasks / 59 min
+PASS 390px #/first 8 min, 5 tasks / 47 min
+PASS 390px #/lesson/binary 14 min, 3 tasks / 31 min
+PASS 390px traffic quiz offers the schedule after both answers, no run credited
+PASS 320px wrong and right answers return to plans/spi-plan/2
+PASS 320px wrong and right answers return to core/1/1
+PASS 320px Saturday break opens Monday 01/04
+PASS 1440px Saturday break opens Monday 01/04
+PASS read-only schedule, project feedback, SPI test plan and portfolio origins. No simulations.

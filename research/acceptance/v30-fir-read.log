@@ -1,0 +1,185 @@
+python -B -u -X utf8 .work\v30-learner\fir_read.py --shots .work\v30-learner\fir-buttoncheck
+matches [['四抽头 FIR · 停顿与复位（教学修订版）', '#/project/fir4'], ['四抽头 FIR · 从四格样本算出下一笔', '#/lesson/fir4-window'], ['FIR 记分板 · 一次停顿怎样改坏后面的数', '#/lesson/fir4-stall'], ['有符号整数 · 右移和除法为什么差 1', '#/lesson/sv-fir-floor'], ['有符号增益 · 保护位该留到哪一步', '#/lesson/sv-fir-rails'], ['复位按钮 · 信号到了，状态清了吗', '#/lesson/fir4-button']]
+related ['lesson/fir4-window', 'lesson/sv-fir-floor', 'lesson/sv-fir-rails', 'lesson/fir4-stall', 'lesson/fir4-button', 'project/fir4']
+project 1st y positions [('#sourceCode', 1663), ('#fir4Lab', 2946), ('#quiz', 3861), ('a[href="#/lesson/fir4-window"]', 449)]
+sources fir4 start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4 start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 first-consumed ['新输入', '复位补 0', '复位补 0', '复位补 0'] [1, 5, 3]
+fir4 first-consumed 第 5 拍 / 14 第 1 笔 · 第 1 拍接收。按成交顺序往回找，遇到复位就补 0。 第 3 拍实测 raw=32768，y=1。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 second ['新输入', '第 1 笔', '复位补 0', '复位补 0'] [2, 6]
+fir4 second 第 2 拍 / 14 第 2 笔 · 第 2 拍接收。按成交顺序往回找，遇到复位就补 0。 第 6 拍实测 raw=81920，y=2。 56  TRACE tick=2 rst=0 iv=1 x=-4 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+link to lesson/fir4-window 1
+sources fir4-window start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-window start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-window fourth ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window fourth 第 6 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 64  TRACE tick=6 rst=0 iv=1 x=0 ir=1 push=1 ov=1 ordy=1 pop=1 raw=81920 y=2 exp_w=20 exp_y=2
+sources fir4-window visible ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window visible 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 70  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=180224 y=5 exp_w=44 exp_y=5
+sources fir4-window minus ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 13]
+fir4-window minus 第 13 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 78  TRACE tick=13 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=-4096 y=-1 exp_w=-1 exp_y=-1
+sources fir4-window reset-point ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-window reset-point 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 72  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=180224 y=5 exp_w=0 exp_y=0
+link to lesson/sv-fir-floor 0
+sv-fir-floor 46  POINT ns=262138 w=-7 taps=0,-1,-1,-1 raw=-28672 shift=-1 div=0
+sv-fir-floor 45  POINT ns=262137 w=-8 taps=-1,-1,-1,-1 raw=-32768 shift=-1 div=-1
+sv-fir-floor 60  POINT ns=262152 w=7 taps=1,1,1,0 raw=28672 shift=0 div=0
+sv-fir-floor after returning 本次已核对 0 / 21 个实测点。可直接选点，不用全部完成。 四格为 0、-1、-1、-1。加权和 w=-7，raw=-28672。把 w 除以 8，先判断商在数轴上的位置。
+link to lesson/sv-fir-rails 1
+sv-fir-rails 59  STAGE ns=1966086 k=196607 x=16383 a=32766 b=32766 sum=131064
+60  GAIN ns=1966105 k=196607 y=16383 raw=536838144 wide=32766 late=32766 sat=32766
+sv-fir-rails 61  STAGE ns=1966126 k=196611 x=16384 a=32768 b=32768 sum=131072
+62  GAIN ns=1966145 k=196611 y=16384 raw=536870912 wide=32768 late=-32768 sat=32767
+sv-fir-rails 47  STAGE ns=655406 k=65539 x=-16384 a=-32768 b=-32768 sum=-131072
+48  GAIN ns=655425 k=65539 y=-16384 raw=-536870912 wide=-32768 late=-32768 sat=-32768
+sv-fir-rails 45  STAGE ns=655366 k=65535 x=-16385 a=-32770 b=-32770 sum=-131080
+46  GAIN ns=655385 k=65535 y=-16385 raw=-536903680 wide=-32770 late=32766 sat=-32768
+sv-fir-rails after returning 本次已核对 0 / 13 个实测点。可直接选点，不用全部完成。 第 196607 号样本，四格均为 16383。原件输出 y=16383。外接增益乘 2，接收范围是 −32768 到 32767。
+link to lesson/fir4-stall 0
+sources fir4-stall start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 3, 7]
+fir4-stall start 第 3 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 17  TRACE tick=3 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall accepted ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall accepted 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 21  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall valid ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall valid 第 7 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 25  TRACE tick=7 rst=0 iv=0 x=0 ir=0 push=0 ov=1 ordy=0 pop=0 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall consumed ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 8, 7]
+fir4-stall consumed 第 8 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 28  TRACE tick=8 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall following ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-stall following 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 0、16、16、16，加权和为 112。第 9 拍实测 raw=458752，y=14。 31  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=458752 y=14 exp_w=44 exp_y=5
+sources fir4-stall reset ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-stall reset 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 34  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=458752 y=14 exp_w=0 exp_y=0
+link to lesson/fir4-button 1
+button controls ['0 · 取数', '1 · 送入', '2 · 等输出', '3 · 排空', '3 ns 短脉冲']
+elapsed Run4 9 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run4 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run4 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run4 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Run5 1 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run5 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run5 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run5 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Short 2 上轮自检已经完成。按钮在两个上升沿之间拉高，原版两级立刻清零，修订版尚未采样。
+elapsed Short 5 按钮在下降沿放开。原版要等时钟才能解除复位。修订版没有在高电平期间采到按钮。
+elapsed Short 10 沿后 0.1 ns 读取 rst 和 done。原版开始重启，修订版仍保持完成。这里的 captured 就是此时的 rst。
+matches [['四抽头 FIR · 停顿与复位（教学修订版）', '#/project/fir4'], ['四抽头 FIR · 从四格样本算出下一笔', '#/lesson/fir4-window'], ['FIR 记分板 · 一次停顿怎样改坏后面的数', '#/lesson/fir4-stall'], ['有符号整数 · 右移和除法为什么差 1', '#/lesson/sv-fir-floor'], ['有符号增益 · 保护位该留到哪一步', '#/lesson/sv-fir-rails'], ['复位按钮 · 信号到了，状态清了吗', '#/lesson/fir4-button']]
+related ['lesson/fir4-window', 'lesson/sv-fir-floor', 'lesson/sv-fir-rails', 'lesson/fir4-stall', 'lesson/fir4-button', 'project/fir4']
+project 1st y positions [('#sourceCode', 1468), ('#fir4Lab', 2724), ('#quiz', 3638), ('a[href="#/lesson/fir4-window"]', 422)]
+sources fir4 start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4 start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 first-consumed ['新输入', '复位补 0', '复位补 0', '复位补 0'] [1, 5, 3]
+fir4 first-consumed 第 5 拍 / 14 第 1 笔 · 第 1 拍接收。按成交顺序往回找，遇到复位就补 0。 第 3 拍实测 raw=32768，y=1。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 second ['新输入', '第 1 笔', '复位补 0', '复位补 0'] [2, 6]
+fir4 second 第 2 拍 / 14 第 2 笔 · 第 2 拍接收。按成交顺序往回找，遇到复位就补 0。 第 6 拍实测 raw=81920，y=2。 56  TRACE tick=2 rst=0 iv=1 x=-4 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+link to lesson/fir4-window 1
+sources fir4-window start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-window start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-window fourth ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window fourth 第 6 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 64  TRACE tick=6 rst=0 iv=1 x=0 ir=1 push=1 ov=1 ordy=1 pop=1 raw=81920 y=2 exp_w=20 exp_y=2
+sources fir4-window visible ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window visible 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 70  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=180224 y=5 exp_w=44 exp_y=5
+sources fir4-window minus ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 13]
+fir4-window minus 第 13 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 78  TRACE tick=13 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=-4096 y=-1 exp_w=-1 exp_y=-1
+sources fir4-window reset-point ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-window reset-point 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 72  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=180224 y=5 exp_w=0 exp_y=0
+link to lesson/sv-fir-floor 0
+sv-fir-floor 46  POINT ns=262138 w=-7 taps=0,-1,-1,-1 raw=-28672 shift=-1 div=0
+sv-fir-floor 45  POINT ns=262137 w=-8 taps=-1,-1,-1,-1 raw=-32768 shift=-1 div=-1
+sv-fir-floor 60  POINT ns=262152 w=7 taps=1,1,1,0 raw=28672 shift=0 div=0
+sv-fir-floor after returning 本次已核对 0 / 21 个实测点。可直接选点，不用全部完成。 四格为 0、-1、-1、-1。加权和 w=-7，raw=-28672。把 w 除以 8，先判断商在数轴上的位置。
+link to lesson/sv-fir-rails 1
+sv-fir-rails 59  STAGE ns=1966086 k=196607 x=16383 a=32766 b=32766 sum=131064
+60  GAIN ns=1966105 k=196607 y=16383 raw=536838144 wide=32766 late=32766 sat=32766
+sv-fir-rails 61  STAGE ns=1966126 k=196611 x=16384 a=32768 b=32768 sum=131072
+62  GAIN ns=1966145 k=196611 y=16384 raw=536870912 wide=32768 late=-32768 sat=32767
+sv-fir-rails 47  STAGE ns=655406 k=65539 x=-16384 a=-32768 b=-32768 sum=-131072
+48  GAIN ns=655425 k=65539 y=-16384 raw=-536870912 wide=-32768 late=-32768 sat=-32768
+sv-fir-rails 45  STAGE ns=655366 k=65535 x=-16385 a=-32770 b=-32770 sum=-131080
+46  GAIN ns=655385 k=65535 y=-16385 raw=-536903680 wide=-32770 late=32766 sat=-32768
+sv-fir-rails after returning 本次已核对 0 / 13 个实测点。可直接选点，不用全部完成。 第 196607 号样本，四格均为 16383。原件输出 y=16383。外接增益乘 2，接收范围是 −32768 到 32767。
+link to lesson/fir4-stall 0
+sources fir4-stall start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 3, 7]
+fir4-stall start 第 3 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 17  TRACE tick=3 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall accepted ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall accepted 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 21  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall valid ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall valid 第 7 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 25  TRACE tick=7 rst=0 iv=0 x=0 ir=0 push=0 ov=1 ordy=0 pop=0 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall consumed ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 8, 7]
+fir4-stall consumed 第 8 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 28  TRACE tick=8 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall following ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-stall following 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 0、16、16、16，加权和为 112。第 9 拍实测 raw=458752，y=14。 31  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=458752 y=14 exp_w=44 exp_y=5
+sources fir4-stall reset ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-stall reset 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 34  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=458752 y=14 exp_w=0 exp_y=0
+link to lesson/fir4-button 1
+button controls ['0 · 取数', '1 · 送入', '2 · 等输出', '3 · 排空', '3 ns 短脉冲']
+elapsed Run4 9 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run4 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run4 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run4 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Run5 1 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run5 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run5 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run5 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Short 2 上轮自检已经完成。按钮在两个上升沿之间拉高，原版两级立刻清零，修订版尚未采样。
+elapsed Short 5 按钮在下降沿放开。原版要等时钟才能解除复位。修订版没有在高电平期间采到按钮。
+elapsed Short 10 沿后 0.1 ns 读取 rst 和 done。原版开始重启，修订版仍保持完成。这里的 captured 就是此时的 rst。
+matches [['四抽头 FIR · 停顿与复位（教学修订版）\n项目实战', '#/project/fir4'], ['四抽头 FIR · 从四格样本算出下一笔\n数字电路与波形', '#/lesson/fir4-window'], ['FIR 记分板 · 一次停顿怎样改坏后面的数\n验证环境与断言', '#/lesson/fir4-stall'], ['有符号整数 · 右移和除法为什么差 1\nSystemVerilog 基础', '#/lesson/sv-fir-floor'], ['有符号增益 · 保护位该留到哪一步\nSystemVerilog 基础', '#/lesson/sv-fir-rails'], ['复位按钮 · 信号到了，状态清了吗\n验证环境与断言', '#/lesson/fir4-button']]
+related ['lesson/fir4-window', 'lesson/sv-fir-floor', 'lesson/sv-fir-rails', 'lesson/fir4-stall', 'lesson/fir4-button', 'project/fir4']
+project 1st y positions [('#sourceCode', 1181), ('#fir4Lab', 2333), ('#quiz', 3188), ('a[href="#/lesson/fir4-window"]', 413)]
+sources fir4 start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4 start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 first-consumed ['新输入', '复位补 0', '复位补 0', '复位补 0'] [1, 5, 3]
+fir4 first-consumed 第 5 拍 / 14 第 1 笔 · 第 1 拍接收。按成交顺序往回找，遇到复位就补 0。 第 3 拍实测 raw=32768，y=1。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4 second ['新输入', '第 1 笔', '复位补 0', '复位补 0'] [2, 6]
+fir4 second 第 2 拍 / 14 第 2 笔 · 第 2 拍接收。按成交顺序往回找，遇到复位就补 0。 第 6 拍实测 raw=81920，y=2。 56  TRACE tick=2 rst=0 iv=1 x=-4 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+link to lesson/fir4-window 1
+sources fir4-window start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-window start 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 第 7 拍实测 raw=114688，y=3。 62  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-window fourth ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window fourth 第 6 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 64  TRACE tick=6 rst=0 iv=1 x=0 ir=1 push=1 ov=1 ordy=1 pop=1 raw=81920 y=2 exp_w=20 exp_y=2
+sources fir4-window visible ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-window visible 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 第 9 拍实测 raw=180224，y=5。 70  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=180224 y=5 exp_w=44 exp_y=5
+sources fir4-window minus ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 13]
+fir4-window minus 第 13 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 78  TRACE tick=13 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=-4096 y=-1 exp_w=-1 exp_y=-1
+sources fir4-window reset-point ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-window reset-point 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 72  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=180224 y=5 exp_w=0 exp_y=0
+link to lesson/sv-fir-floor 0
+sv-fir-floor 46  POINT ns=262138 w=-7 taps=0,-1,-1,-1 raw=-28672 shift=-1 div=0
+sv-fir-floor 45  POINT ns=262137 w=-8 taps=-1,-1,-1,-1 raw=-32768 shift=-1 div=-1
+sv-fir-floor 60  POINT ns=262152 w=7 taps=1,1,1,0 raw=28672 shift=0 div=0
+sv-fir-floor after returning 本次已核对 0 / 21 个实测点。可直接选点，不用全部完成。 四格为 0、-1、-1、-1。加权和 w=-7，raw=-28672。把 w 除以 8，先判断商在数轴上的位置。
+link to lesson/sv-fir-rails 1
+sv-fir-rails 59  STAGE ns=1966086 k=196607 x=16383 a=32766 b=32766 sum=131064
+60  GAIN ns=1966105 k=196607 y=16383 raw=536838144 wide=32766 late=32766 sat=32766
+sv-fir-rails 61  STAGE ns=1966126 k=196611 x=16384 a=32768 b=32768 sum=131072
+62  GAIN ns=1966145 k=196611 y=16384 raw=536870912 wide=32768 late=-32768 sat=32767
+sv-fir-rails 47  STAGE ns=655406 k=65539 x=-16384 a=-32768 b=-32768 sum=-131072
+48  GAIN ns=655425 k=65539 y=-16384 raw=-536870912 wide=-32768 late=-32768 sat=-32768
+sv-fir-rails 45  STAGE ns=655366 k=65535 x=-16385 a=-32770 b=-32770 sum=-131080
+46  GAIN ns=655385 k=65535 y=-16385 raw=-536903680 wide=-32770 late=32766 sat=-32768
+sv-fir-rails after returning 本次已核对 0 / 13 个实测点。可直接选点，不用全部完成。 第 196607 号样本，四格均为 16383。原件输出 y=16383。外接增益乘 2，接收范围是 −32768 到 32767。
+link to lesson/fir4-stall 0
+sources fir4-stall start ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 3, 7]
+fir4-stall start 第 3 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 17  TRACE tick=3 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall accepted ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall accepted 第 5 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 21  TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+sources fir4-stall valid ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 7]
+fir4-stall valid 第 7 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 25  TRACE tick=7 rst=0 iv=0 x=0 ir=0 push=0 ov=1 ordy=0 pop=0 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall consumed ['新输入', '第 2 笔', '第 1 笔', '复位补 0'] [5, 8, 7]
+fir4-stall consumed 第 8 拍 / 14 第 3 笔 · 第 5 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 16、16、16、-4，加权和为 108。第 7 拍实测 raw=442368，y=13。 28  TRACE tick=8 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=442368 y=13 exp_w=28 exp_y=3
+sources fir4-stall following ['新输入', '第 3 笔', '第 2 笔', '第 1 笔'] [6, 9]
+fir4-stall following 第 9 拍 / 14 第 4 笔 · 第 6 拍接收。按成交顺序往回找，遇到复位就补 0。 注错时实际取 0、16、16、16，加权和为 112。第 9 拍实测 raw=458752，y=14。 31  TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=458752 y=14 exp_w=44 exp_y=5
+sources fir4-stall reset ['新输入', '复位补 0', '复位补 0', '复位补 0'] [11, 10, 13]
+fir4-stall reset 第 10 拍 / 14 第 5 笔 · 第 11 拍接收。按成交顺序往回找，遇到复位就补 0。 第 13 拍实测 raw=-4096，y=-1。 34  TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=458752 y=14 exp_w=0 exp_y=0
+link to lesson/fir4-button 1
+button controls ['0 · 取数', '1 · 送入', '2 · 等输出', '3 · 排空', '3 ns 短脉冲']
+elapsed Run4 9 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run4 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run4 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run4 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Run5 1 按下瞬间，原版两级异步清零，rst 已有效。自检寄存器还要等上升沿。修订版此刻不采样。
+elapsed Run5 10 原版自检读到 rst=1，首次清零。修订版只把 0 移入第一级，第二级仍是 1。
+elapsed Run5 20 修订版在这个沿读到旧 rst=0。第二级更新后，rst 才变成 1，清零要再等一拍。
+elapsed Run5 30 修订版自检终于在上升沿读到 rst=1。两版都已清零，首次清零沿相隔 20 ns。
+elapsed Short 2 上轮自检已经完成。按钮在两个上升沿之间拉高，原版两级立刻清零，修订版尚未采样。
+elapsed Short 5 按钮在下降沿放开。原版要等时钟才能解除复位。修订版没有在高电平期间采到按钮。
+elapsed Short 10 沿后 0.1 ns 读取 rst 和 done。原版开始重启，修订版仍保持完成。这里的 captured 就是此时的 rst。
+EXIT 0

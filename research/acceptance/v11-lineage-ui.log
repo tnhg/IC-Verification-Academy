@@ -1,0 +1,4 @@
+PASS lesson/sv-funnel 360 counting, plan, source lines and both independent logs
+PASS lesson/sv-implication 320 counting, plan, source lines and both independent logs
+PASS project/apbtimer 1440 counting, plan, source lines and both independent logs
+PASS 13 invalid evidence pairs rejected, stale reply ignored, no simulation

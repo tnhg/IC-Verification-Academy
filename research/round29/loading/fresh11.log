@@ -1,0 +1,36 @@
+Chrome 159.0.8154.113 source b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c
+live separate n=1 #1 http= 104 ports= 7 errors= 0 server_ms= {'/': [60], '/api/library': [722]}
+  ready=891ms painted=977 FCP=432 html=62 css=0@0-0 js=100@68-264 api=1@115-850 long=80 errors=[]
+live separate n=3 #1 http= 312 ports= 18 errors= 0 server_ms= {'/': [111, 123, 129], '/api/library': [747, 773, 781]}
+  ready=1020ms painted=1109 FCP=204 html=146 css=0@0-0 js=100@154-504 api=1@188-970 long=83 errors=[]
+  ready=1044ms painted=1128 FCP=200 html=145 css=0@0-0 js=100@157-508 api=1@211-1002 long=0 errors=[]
+  ready=1045ms painted=1130 FCP=176 html=134 css=0@0-0 js=100@147-490 api=1@187-998 long=83 errors=[]
+live shared n=3 #1 http= 312 ports= 6 errors= 0 server_ms= {'/': [59, 65, 180], '/api/library': [910, 1, 1]}
+  ready=1083ms painted=-1 FCP=160 html=79 css=0@0-0 js=100@93-237 api=1@116-1034 long=0 errors=[]
+  ready=1093ms painted=-1 FCP=252 html=122 css=0@0-0 js=100@163-347 api=1@240-1048 long=0 errors=[]
+  ready=1089ms painted=1181 FCP=380 html=306 css=0@0-0 js=100@322-468 api=1@358-1044 long=0 errors=[]
+live separate n=1 #2 http= 104 ports= 6 errors= 0 server_ms= {'/': [61], '/api/library': [719]}
+  ready=898ms painted=988 FCP=108 html=74 css=0@0-0 js=100@83-210 api=1@114-850 long=0 errors=[]
+live separate n=3 #2 http= 312 ports= 18 errors= 0 server_ms= {'/': [102, 123, 121], '/api/library': [783, 788, 695]}
+  ready=1013ms painted=1101 FCP=192 html=147 css=0@0-0 js=100@156-494 api=1@266-968 long=83 errors=[]
+  ready=1037ms painted=1120 FCP=196 html=154 css=0@0-0 js=100@146-435 api=1@180-990 long=81 errors=[]
+  ready=1015ms painted=1096 FCP=184 html=141 css=0@0-0 js=100@146-437 api=1@173-971 long=0 errors=[]
+live shared n=3 #2 http= 312 ports= 6 errors= 0 server_ms= {'/': [69, 112, 184], '/api/library': [862, 3, 3]}
+  ready=1046ms painted=-1 FCP=192 html=72 css=0@0-0 js=100@78-256 api=1@120-1002 long=0 errors=[]
+  ready=1036ms painted=-1 FCP=444 html=379 css=0@0-0 js=100@392-508 api=1@415-992 long=0 errors=[]
+  ready=1041ms painted=1130 FCP=252 html=184 css=0@0-0 js=100@202-361 api=1@256-997 long=0 errors=[]
+live separate n=1 #3 http= 104 ports= 6 errors= 0 server_ms= {'/': [58], '/api/library': [929]}
+  ready=1147ms painted=1288 FCP=144 html=60 css=0@0-0 js=100@64-238 api=1@107-1062 long=67 errors=[]
+live separate n=3 #3 http= 312 ports= 18 errors= 0 server_ms= {'/': [105, 112, 107], '/api/library': [749, 775, 748]}
+  ready=998ms painted=1084 FCP=200 html=140 css=0@0-0 js=100@153-487 api=1@188-954 long=81 errors=[]
+  ready=1027ms painted=1116 FCP=204 html=150 css=0@0-0 js=100@162-491 api=1@196-986 long=0 errors=[]
+  ready=984ms painted=1069 FCP=192 html=109 css=0@0-0 js=100@113-447 api=1@158-937 long=0 errors=[]
+live shared n=3 #3 http= 312 ports= 6 errors= 0 server_ms= {'/': [55, 76, 167], '/api/library': [847, 1, 25]}
+  ready=1012ms painted=-1 FCP=284 html=137 css=0@0-0 js=100@184-374 api=1@254-966 long=0 errors=[]
+  ready=1048ms painted=-1 FCP=440 html=293 css=0@0-0 js=100@345-490 api=1@391-1004 long=0 errors=[]
+  ready=1017ms painted=1101 FCP=156 html=81 css=0@0-0 js=100@87-248 api=1@112-970 long=82 errors=[]
+all files match: True
+source changed during run: False
+('live', 1, False) usable 3 / 3 median/min/max (898, 891, 1147)
+('live', 3, False) usable 9 / 9 median/min/max (1020, 984, 1045)
+('live', 3, True) usable 9 / 9 median/min/max (1046, 1012, 1093)

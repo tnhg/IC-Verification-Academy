@@ -1,0 +1,43 @@
+[TB] running rand_test
+[COV] ------------------------------------------------
+[COV] rd_CTRL                  106              
+[COV] wr_CTRL                  120              
+[COV] rd_STATUS                101              
+[COV] wr_STATUS                112              
+[COV] rd_INT_STAT              85               
+[COV] wr_INT_STAT              116              
+[COV] rd_SCRATCH               114              
+[COV] wr_SCRATCH               119              
+[COV] rd_DATA0                 101              
+[COV] wr_DATA0                 135              
+[COV] rd_DATA1                 80               
+[COV] wr_DATA1                 122              
+[COV] rd_DATA2                 79               
+[COV] wr_DATA2                 117              
+[COV] rd_DATA3                 93               
+[COV] wr_DATA3                 104              
+[COV] rd_ID                    75               
+[COV] wr_ID                    108              
+[COV] err_rd                   46               
+[COV] err_wr                   69               
+[COV] err_misaligned           62               
+[COV] strb_full                624              
+[COV] strb_single_byte         282              
+[COV] strb_partial             122              
+[COV] strb_none                25               
+[COV] rd_with_wait_state       353              
+[COV] back_to_back             1002             
+[COV] evt_during_w1c_clear     7                
+[COV] evt_during_ctrl_write    28               
+[COV] irq_asserted             2448             
+[COV] evt_while_disabled       681              
+[COV] functional coverage (bin table): 100.0%
+[COV] ------------------------------------------------
+[SB] transfers checked : 2002
+[SB] individual checks : 9667
+[SB] mismatches        : 0
+[TB] *** TEST PASSED : rand_test ***
+- ../tb/../tb/tb_top.sv:96: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 68us; walltime 2.382 s; speed 432.704 us/s
+- Verilator: cpu 0.157 s on 1 threads; allocated 6 MB

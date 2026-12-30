@@ -1,0 +1,383 @@
+https://github.com/SarahLakzit/cdc-toolkit @ 76e466de9ced798251e98cc456a55c2b1005b24a
+2026-12-29T22:11:06.704926+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+UPSTREAM sha256=f51637fb69063a7047033522265c19fd67893f222579df033019925782d84a0c
+BEGIN RUN
+$ make test (summary)
+python3 verification/test_p15.py
+[PASS] verilator lint rtl/twoflop_sync.sv
+[PASS] verilator lint rtl/gray_async_fifo.sv
+[PASS] verilator lint rtl/broken_binary_fifo.sv
+[PASS] verilator lint rtl/req_ack_sync.sv
+[PASS] verilator lint rtl/broken_direct_bus.sv
+[PASS] verilator build
+[PASS] icarus build
+[PASS] verilator: 2-flop synchronizer clean (200 toggles)
+[PASS] verilator: req/ack handshake 400/400 in order, zero errors
+[PASS] verilator: gray FIFO seed=3 400/400, zero errors
+[PASS] verilator: gray FIFO seed=7 400/400, zero errors
+[PASS] verilator: gray FIFO seed=11 400/400, zero errors
+[PASS] verilator: gray FIFO seed=19 400/400, zero errors
+[PASS] icarus: 2-flop synchronizer clean (200 toggles)
+[PASS] icarus: req/ack handshake 400/400 in order, zero errors
+[PASS] icarus: gray FIFO seed=3 400/400, zero errors
+[PASS] icarus: gray FIFO seed=7 400/400, zero errors
+[PASS] icarus: gray FIFO seed=11 400/400, zero errors
+[PASS] icarus: gray FIFO seed=19 400/400, zero errors
+[PASS] verilator: direct bus crossing CAUGHT (torn multi-bit samples)
+[PASS] verilator: binary-pointer FIFO CAUGHT on 10/12 seeds (intermittent: passed 2)
+[PASS] icarus: direct bus crossing CAUGHT (torn multi-bit samples)
+[PASS] icarus: binary-pointer FIFO CAUGHT on 10/12 seeds (intermittent: passed 2)
+[PASS] identical gray-FIFO verdict on both simulators
+[PASS] identical binary-FIFO verdict on both simulators
+
+25/25 checks passed.
+All Project 15 tests passed.
+EXIT 0
+$ iverilog -g2012 -s guard -o guard.vvp rtl/twoflop_sync.sv rtl/broken_direct_bus.sv rtl/gray_async_fifo.sv guard.sv
+EXIT 0
+$ vvp guard.vvp
+LEVEL PASS transitions=256 latency=2
+TORN_EXAMPLE old=07 new=08 mask=07 received=0f
+TORN PASS masks=256 mixed=224 old_or_new=32
+QUEUE cfg=0 wmask=0 rmask=0 put=256 get=256 full_stop=173 empty_stop=224
+QUEUE cfg=0 wmask=1 rmask=4 put=256 get=256 full_stop=173 empty_stop=224
+QUEUE cfg=0 wmask=2 rmask=8 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=3 rmask=c put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=4 rmask=1 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=5 rmask=5 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=6 rmask=9 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=7 rmask=d put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=8 rmask=2 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=9 rmask=6 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=a rmask=a put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=b rmask=e put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=c rmask=3 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=d rmask=7 put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=e rmask=b put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=0 wmask=f rmask=f put=256 get=256 full_stop=174 empty_stop=224
+QUEUE cfg=1 wmask=0 rmask=0 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=1 rmask=4 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=2 rmask=8 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=3 rmask=c put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=4 rmask=1 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=5 rmask=5 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=6 rmask=9 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=7 rmask=d put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=8 rmask=2 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=9 rmask=6 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=a rmask=a put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=b rmask=e put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=c rmask=3 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=d rmask=7 put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=e rmask=b put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=1 wmask=f rmask=f put=256 get=256 full_stop=11 empty_stop=546
+QUEUE cfg=2 wmask=0 rmask=0 put=256 get=256 full_stop=22 empty_stop=546
+QUEUE cfg=2 wmask=1 rmask=4 put=256 get=256 full_stop=40 empty_stop=546
+QUEUE cfg=2 wmask=2 rmask=8 put=256 get=256 full_stop=38 empty_stop=546
+QUEUE cfg=2 wmask=3 rmask=c put=256 get=256 full_stop=41 empty_stop=546
+QUEUE cfg=2 wmask=4 rmask=1 put=256 get=256 full_stop=42 empty_stop=546
+QUEUE cfg=2 wmask=5 rmask=5 put=256 get=256 full_stop=59 empty_stop=546
+QUEUE cfg=2 wmask=6 rmask=9 put=256 get=256 full_stop=51 empty_stop=546
+QUEUE cfg=2 wmask=7 rmask=d put=256 get=256 full_stop=59 empty_stop=546
+QUEUE cfg=2 wmask=8 rmask=2 put=256 get=256 full_stop=37 empty_stop=546
+QUEUE cfg=2 wmask=9 rmask=6 put=256 get=256 full_stop=52 empty_stop=546
+QUEUE cfg=2 wmask=a rmask=a put=256 get=256 full_stop=53 empty_stop=546
+QUEUE cfg=2 wmask=b rmask=e put=256 get=256 full_stop=53 empty_stop=546
+QUEUE cfg=2 wmask=c rmask=3 put=256 get=256 full_stop=42 empty_stop=546
+QUEUE cfg=2 wmask=d rmask=7 put=256 get=256 full_stop=59 empty_stop=546
+QUEUE cfg=2 wmask=e rmask=b put=256 get=256 full_stop=56 empty_stop=546
+QUEUE cfg=2 wmask=f rmask=f put=256 get=256 full_stop=59 empty_stop=546
+GUARD PASS queue_profiles=48 writes=12288 reads=12288
+guard.sv:102: $finish called at 270947000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s probe -o probe.vvp rtl/twoflop_sync.sv rtl/req_ack_sync.sv probe.sv
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=1 +words=256
+PROBE PASS sp=6 dp=10 phase=1 words=256 received=256 collisions=768 ticks=5375 ns=23049
+probe.sv:83: $finish called at 23049100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=2 +words=256
+PROBE PASS sp=6 dp=10 phase=2 words=256 received=256 collisions=0 ticks=6143 ns=23049
+probe.sv:83: $finish called at 23049100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=3 +words=256
+PROBE PASS sp=6 dp=10 phase=3 words=256 received=256 collisions=768 ticks=5375 ns=23049
+probe.sv:83: $finish called at 23049100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=4 +words=256
+PROBE PASS sp=6 dp=10 phase=4 words=256 received=256 collisions=0 ticks=6143 ns=23049
+probe.sv:83: $finish called at 23049100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=5 +words=256
+PROBE PASS sp=6 dp=10 phase=5 words=256 received=256 collisions=768 ticks=5376 ns=23049
+probe.sv:83: $finish called at 23049100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=6 +words=256
+PROBE PASS sp=6 dp=10 phase=6 words=256 received=256 collisions=0 ticks=6142 ns=23043
+probe.sv:83: $finish called at 23043100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=7 +words=256
+PROBE PASS sp=6 dp=10 phase=7 words=256 received=256 collisions=768 ticks=5374 ns=23043
+probe.sv:83: $finish called at 23043100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=8 +words=256
+PROBE PASS sp=6 dp=10 phase=8 words=256 received=256 collisions=0 ticks=6142 ns=23043
+probe.sv:83: $finish called at 23043100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=9 +words=256
+PROBE PASS sp=6 dp=10 phase=9 words=256 received=256 collisions=767 ticks=5375 ns=23043
+probe.sv:83: $finish called at 23043100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=10 +words=256
+PROBE PASS sp=6 dp=10 phase=10 words=256 received=256 collisions=0 ticks=6140 ns=23037
+probe.sv:83: $finish called at 23037100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=1 +words=256
+PROBE PASS sp=10 dp=6 phase=1 words=256 received=256 collisions=768 ticks=5375 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=2 +words=256
+PROBE PASS sp=10 dp=6 phase=2 words=256 received=256 collisions=0 ticks=6143 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=3 +words=256
+PROBE PASS sp=10 dp=6 phase=3 words=256 received=256 collisions=768 ticks=5375 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=4 +words=256
+PROBE PASS sp=10 dp=6 phase=4 words=256 received=256 collisions=0 ticks=6142 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=5 +words=256
+PROBE PASS sp=10 dp=6 phase=5 words=256 received=256 collisions=768 ticks=5374 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=10 +dp=6 +phase=6 +words=256
+PROBE PASS sp=10 dp=6 phase=6 words=256 received=256 collisions=0 ticks=6142 ns=23055
+probe.sv:83: $finish called at 23055100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=1 +words=256
+PROBE PASS sp=8 dp=8 phase=1 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=2 +words=256
+PROBE PASS sp=8 dp=8 phase=2 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=3 +words=256
+PROBE PASS sp=8 dp=8 phase=3 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=4 +words=256
+PROBE PASS sp=8 dp=8 phase=4 words=256 received=256 collisions=3328 ticks=3328 ns=26636
+probe.sv:83: $finish called at 26636100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=5 +words=256
+PROBE PASS sp=8 dp=8 phase=5 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=6 +words=256
+PROBE PASS sp=8 dp=8 phase=6 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=7 +words=256
+PROBE PASS sp=8 dp=8 phase=7 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=8 +dp=8 +phase=8 +words=256
+PROBE PASS sp=8 dp=8 phase=8 words=256 received=256 collisions=0 ticks=5631 ns=22540
+probe.sv:83: $finish called at 22540100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=1 +words=256
+PROBE PASS sp=2 dp=18 phase=1 words=256 received=256 collisions=1536 ticks=13822 ns=27655
+probe.sv:83: $finish called at 27655100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=2 +words=256
+PROBE PASS sp=2 dp=18 phase=2 words=256 received=256 collisions=0 ticks=15358 ns=27655
+probe.sv:83: $finish called at 27655100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=3 +words=256
+PROBE PASS sp=2 dp=18 phase=3 words=256 received=256 collisions=1536 ticks=13823 ns=27657
+probe.sv:83: $finish called at 27657100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=4 +words=256
+PROBE PASS sp=2 dp=18 phase=4 words=256 received=256 collisions=0 ticks=15359 ns=27657
+probe.sv:83: $finish called at 27657100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=5 +words=256
+PROBE PASS sp=2 dp=18 phase=5 words=256 received=256 collisions=1536 ticks=13824 ns=27659
+probe.sv:83: $finish called at 27659100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=6 +words=256
+PROBE PASS sp=2 dp=18 phase=6 words=256 received=256 collisions=0 ticks=15360 ns=27659
+probe.sv:83: $finish called at 27659100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=7 +words=256
+PROBE PASS sp=2 dp=18 phase=7 words=256 received=256 collisions=1536 ticks=13825 ns=27661
+probe.sv:83: $finish called at 27661100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=8 +words=256
+PROBE PASS sp=2 dp=18 phase=8 words=256 received=256 collisions=0 ticks=15361 ns=27661
+probe.sv:83: $finish called at 27661100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=9 +words=256
+PROBE PASS sp=2 dp=18 phase=9 words=256 received=256 collisions=1536 ticks=13826 ns=27663
+probe.sv:83: $finish called at 27663100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=10 +words=256
+PROBE PASS sp=2 dp=18 phase=10 words=256 received=256 collisions=0 ticks=15362 ns=27663
+probe.sv:83: $finish called at 27663100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=11 +words=256
+PROBE PASS sp=2 dp=18 phase=11 words=256 received=256 collisions=1536 ticks=13827 ns=27665
+probe.sv:83: $finish called at 27665100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=12 +words=256
+PROBE PASS sp=2 dp=18 phase=12 words=256 received=256 collisions=0 ticks=15363 ns=27665
+probe.sv:83: $finish called at 27665100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=13 +words=256
+PROBE PASS sp=2 dp=18 phase=13 words=256 received=256 collisions=1537 ticks=13828 ns=27667
+probe.sv:83: $finish called at 27667100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=14 +words=256
+PROBE PASS sp=2 dp=18 phase=14 words=256 received=256 collisions=0 ticks=15355 ns=27649
+probe.sv:83: $finish called at 27649100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=15 +words=256
+PROBE PASS sp=2 dp=18 phase=15 words=256 received=256 collisions=1536 ticks=13820 ns=27651
+probe.sv:83: $finish called at 27651100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=16 +words=256
+PROBE PASS sp=2 dp=18 phase=16 words=256 received=256 collisions=0 ticks=15356 ns=27651
+probe.sv:83: $finish called at 27651100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=17 +words=256
+PROBE PASS sp=2 dp=18 phase=17 words=256 received=256 collisions=1536 ticks=13821 ns=27653
+probe.sv:83: $finish called at 27653100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=2 +dp=18 +phase=18 +words=256
+PROBE PASS sp=2 dp=18 phase=18 words=256 received=256 collisions=0 ticks=15357 ns=27653
+probe.sv:83: $finish called at 27653100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=18 +dp=2 +phase=1 +words=256
+PROBE PASS sp=18 dp=2 phase=1 words=256 received=256 collisions=1792 ticks=16120 ns=32265
+probe.sv:83: $finish called at 32265100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=18 +dp=2 +phase=2 +words=256
+PROBE PASS sp=18 dp=2 phase=2 words=256 received=256 collisions=0 ticks=17911 ns=32265
+probe.sv:83: $finish called at 32265100 (1ps)
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=4 +words=2 +trace
+TRACE tick=0 ns=15 edge=S send=1 din=a1 busy=0 req=0 q1=0 q2=0 hold=00 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=0 ns=15 edge=S send=1 din=a1 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=1 ns=21 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=1 ns=21 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=2 ns=24 edge=D send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=2 ns=24 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=3 ns=27 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=3 ns=27 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=4 ns=33 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=4 ns=33 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=5 ns=34 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=5 ns=34 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=6 ns=39 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=6 ns=39 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=7 ns=44 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=7 ns=44 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=0 a2=0
+TRACE tick=8 ns=45 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=0 a2=0
+AFTER tick=8 ns=45 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=0
+TRACE tick=9 ns=51 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=0
+AFTER tick=9 ns=51 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=10 ns=54 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=10 ns=54 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=11 ns=57 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=11 ns=57 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=12 ns=63 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=12 ns=63 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=13 ns=64 edge=D send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=13 ns=64 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=14 ns=69 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=14 ns=69 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=15 ns=74 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=15 ns=74 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=16 ns=75 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=16 ns=75 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=17 ns=81 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=17 ns=81 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=18 ns=84 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=18 ns=84 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=1 a2=1
+TRACE tick=19 ns=87 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=1 a2=1
+AFTER tick=19 ns=87 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=1
+TRACE tick=20 ns=93 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=1
+AFTER tick=20 ns=93 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=21 ns=94 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=21 ns=94 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=22 ns=99 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=22 ns=99 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=23 ns=104 edge=D send=1 din=b2 busy=0 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=23 ns=104 edge=D send=1 din=b2 busy=0 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=24 ns=105 edge=S send=1 din=b2 busy=0 req=0 q1=0 q2=0 hold=a1 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=24 ns=105 edge=S send=1 din=b2 busy=1 req=1 q1=0 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=25 ns=111 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=25 ns=111 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=26 ns=114 edge=D send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=26 ns=114 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=27 ns=117 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=27 ns=117 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=28 ns=123 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=28 ns=123 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=29 ns=124 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=29 ns=124 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=30 ns=129 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=30 ns=129 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+TRACE tick=31 ns=134 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=0 a1=0 a2=0
+AFTER tick=31 ns=134 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=0 a2=0
+TRACE tick=32 ns=135 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=0 a2=0
+AFTER tick=32 ns=135 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=1 a2=0
+TRACE tick=33 ns=141 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=1 a2=0
+AFTER tick=33 ns=141 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=34 ns=144 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=1 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=34 ns=144 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=35 ns=147 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=35 ns=147 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=36 ns=153 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=36 ns=153 edge=S send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=37 ns=154 edge=D send=0 din=00 busy=1 req=0 q1=1 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=37 ns=154 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=38 ns=159 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=38 ns=159 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=39 ns=164 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=1 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=39 ns=164 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=40 ns=165 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=40 ns=165 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=41 ns=171 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=41 ns=171 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+TRACE tick=42 ns=174 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=1 a1=1 a2=1
+AFTER tick=42 ns=174 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=1 a2=1
+TRACE tick=43 ns=177 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=1 a2=1
+AFTER tick=43 ns=177 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=1
+TRACE tick=44 ns=183 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=1
+AFTER tick=44 ns=183 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=0
+TRACE tick=45 ns=184 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=0
+AFTER tick=45 ns=184 edge=D send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=0
+TRACE tick=46 ns=189 edge=S send=0 din=00 busy=1 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=0
+AFTER tick=46 ns=189 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=0 hold=b2 recv=0 dout=b2 ack=0 a1=0 a2=0
+PROBE PASS sp=6 dp=10 phase=4 words=2 received=2 collisions=0 ticks=47 ns=189
+probe.sv:83: $finish called at 189100 (1ps)
+EXIT 0
+PASS cdcbus | 12 positive checks | make test 25/25 | 280 repeat runs | 44 handshake profiles | 48 queue profiles

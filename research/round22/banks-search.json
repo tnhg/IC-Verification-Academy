@@ -1,0 +1,960 @@
+{
+  "round": "round22",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, up to 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "pyuvm license:mit size:<1800",
+      "names": [
+        "ttchisholm/10g-low-latency-ethernet",
+        "syosil/pyuvm_tb_example",
+        "rahul1990bhatia/pyUVM",
+        "rpjayaraman/uvm2pyuvm",
+        "RasmusGOlsen/peakrdl-pyuvm",
+        "anlit75/c4o-pyuvm",
+        "Anba-xq/pyuvm_axi4_lite_vip",
+        "diju-ms/pyuvm_axi4_lite_vip",
+        "archana95in/gpu-mem-arbiter-uvm",
+        "chengdejerrylin/peakrdl-pyuvm",
+        "npatsiatzis/gray_bin_conv",
+        "npatsiatzis/bcd_bin_conv",
+        "rothej/fpga-cicd-toolchain-demo",
+        "syakovac-spec/python-verification-companion",
+        "AkhilKushe/riscv-python-model",
+        "beom-git/Python4RTLVerification",
+        "npatsiatzis/moving_average",
+        "npatsiatzis/fir",
+        "smitarekar/apb-uart-verification",
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "warrensmith-omega/spcu-verification"
+      ]
+    },
+    {
+      "query": "pyuvm RAM license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "pyuvm AXI license:mit size:<1800",
+      "names": [
+        "Anba-xq/pyuvm_axi4_lite_vip",
+        "diju-ms/pyuvm_axi4_lite_vip"
+      ]
+    },
+    {
+      "query": "pyuvm APB license:mit size:<1800",
+      "names": [
+        "anlit75/c4o-pyuvm",
+        "syakovac-spec/python-verification-companion",
+        "smitarekar/apb-uart-verification"
+      ]
+    },
+    {
+      "query": "pyuvm UART license:mit size:<1800",
+      "names": [
+        "anlit75/c4o-pyuvm",
+        "smitarekar/apb-uart-verification"
+      ]
+    },
+    {
+      "query": "pyuvm I2C license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "pyuvm SPI license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "cocotb arbiter license:mit size:<1800",
+      "names": [
+        "NiranjankumarKatragadda/axis-skid-arbiter-cocotb-vip",
+        "archana95in/gpu-mem-arbiter-uvm",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "UVM multiport license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "UVM Wishbone license:mit size:<1800",
+      "names": [
+        "NguyenDinhNhatNguyen/uvm-bus-bridges"
+      ]
+    },
+    {
+      "query": "UVM crossbar license:mit size:<1800",
+      "names": [
+        "smitarekar/axi4-crossbar",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "CraftedByDavid/axi3-4x4-interconnect-uvm-verification"
+      ]
+    },
+    {
+      "query": "UVM PCIe license:mit size:<1800",
+      "names": [
+        "gopro-uvm-rtl-verification/PCIe-Gen3-Endpoint-Subsystem-Verification",
+        "VishalAyyappan/pcie-endpoint-uvm",
+        "AdarshPrakash789/-Coverage-Driven-Verification-of-High-Speed-Interface",
+        "saravana-kumar-T-J-A/PCIe-Gen4-Protocol-Verification-Environment",
+        "Ibrahiiiiim/PCIe_UVM_Project",
+        "Ken-LuWeiRu-AI/pcie6-flit-uvm",
+        "AdarshPrakash789/Coverage-Driven-Verification-of-High-Speed-Interface-PCIe-",
+        "HsiangTW1031/pcie-tl-uvm",
+        "jayanth-dharmapuri/pcie-tlp-axil-uvm",
+        "hjsanjana/pcie-tlp-uvm-verif",
+        "maskapurivarshini-beep/pcie-gen6-dma-uvm-verification",
+        "sqlmap3/PCIe-Gen3-Endpoint-Subsystem-Verification",
+        "saxaboomcc/PCIe-Gen3-Endpoint-Subsystem-Verification",
+        "SwiftLikeWind/PCIe-Gen3-Endpoint-Subsystem-Verification",
+        "georgeskho/PCIe-Gen3-Endpoint-Subsystem-Verification"
+      ]
+    },
+    {
+      "query": "UVM arbiter license:mit size:<1800",
+      "names": [
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "archana95in/gpu-mem-arbiter-uvm",
+        "124107157-KV/Parameterized-Round-Robin-Arbiter",
+        "VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB"
+      ]
+    },
+    {
+      "query": "UVM AXI4 RAM license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "UVM dual RAM license:mit size:<1800",
+      "names": [
+        "MSaqi/DUAL_PORT_AXI_RAM_DESIGN_UVM_TB",
+        "KartikVerma07/Design-and-Verification-of-Dual-Port-RAM"
+      ]
+    },
+    {
+      "query": "UVM DMA license:mit size:<1800",
+      "names": [
+        "sskonda/AI-Inference-Accelerator-SoC",
+        "AriBandyo/axi-dma-uvm-verification",
+        "maskapurivarshini-beep/pcie-gen6-dma-uvm-verification",
+        "AdarshPrakash789/Verification-of-System-on-Chip-SoC-Design-using-UVM",
+        "Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller",
+        "JKunal11/dot-product-accelerator-riscv",
+        "amosjebastin-j/systolic-array-dv"
+      ]
+    },
+    {
+      "query": "pyuvm parallel license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "cocotb CSR license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "cocotb interrupt license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "cocotb crossbar license:mit size:<1800",
+      "names": [
+        "useless-husband/spikeline"
+      ]
+    },
+    {
+      "query": "pyuvm register license:mit size:<1800",
+      "names": [
+        "RasmusGOlsen/peakrdl-pyuvm",
+        "chengdejerrylin/peakrdl-pyuvm"
+      ]
+    },
+    {
+      "query": "apb cocotb coverage license:mit size:<1800",
+      "names": [
+        "syakovac-spec/python-verification-companion",
+        "smitarekar/apb-uart-verification"
+      ]
+    },
+    {
+      "query": "Wishbone cocotb license:mit size:<1800",
+      "names": [
+        "johnathan-convertino-afrl/cocotbext-wishbone",
+        "sparkletron/cocotbext-wishbone",
+        "Aleksandar1567/rvgrid"
+      ]
+    },
+    {
+      "query": "verilog register file cocotb license:mit size:<1800",
+      "names": [
+        "Pratham7767/-riscv3-core"
+      ]
+    },
+    {
+      "query": "multiport arbiter verilog license:mit size:<1800",
+      "names": []
+    },
+    {
+      "query": "systemverilog arbiter testbench license:mit size:<1800",
+      "names": [
+        "malepatilikhithareddy-bot/Index-Based-Round-Robin-Arbiter",
+        "madhumitha-m24/weighted-roundrobin-arbiter"
+      ]
+    },
+    {
+      "query": "pyuvm license:apache-2.0 size:<1800",
+      "names": [
+        "fvutils/pyuvm-dataclasses",
+        "calonso88/pyuvm-spi",
+        "SikoVerilog/pyuvm_adder_turtorial",
+        "Blinduzzi/md_pyuvm_tb",
+        "Pragathiu2/Verification-of-FIFO-using-PyUVM",
+        "semitov/verif-env",
+        "dz3ai/verif-template",
+        "m561247/DHRUT-V",
+        "Anirudhcodestoo/dhrut-v"
+      ]
+    },
+    {
+      "query": "pyuvm spi license:apache-2.0 size:<1800",
+      "names": [
+        "calonso88/pyuvm-spi"
+      ]
+    },
+    {
+      "query": "pyuvm APB license:apache-2.0 size:<1800",
+      "names": []
+    },
+    {
+      "query": "pyuvm I2C license:apache-2.0 size:<1800",
+      "names": []
+    },
+    {
+      "query": "pyuvm AXI license:apache-2.0 size:<1800",
+      "names": []
+    },
+    {
+      "query": "UVM verilator license:apache-2.0 size:<1800",
+      "names": [
+        "antmicro/verilator-uvm-example",
+        "MikeCovrado/GettingVerilatorStartedWithUVM",
+        "tymonx/logic",
+        "universal-verification-methodology/verilator-uvm-example",
+        "chanum/uvm-verilator-tbs",
+        "saxaboomcc/verilator_uvm",
+        "AsFigo/af_vlt_uvm",
+        "5GApp/uvm",
+        "wangfeng012316/uvm",
+        "wizaac/uvm",
+        "dorofeevv/uvm",
+        "RV-AT/uvm",
+        "haojiangwang/verilator-uvm-example",
+        "VoskenAI/verilator-uvm-example",
+        "Datum-Technology-Corporation/verilator-uvm-example",
+        "gkamendje/verilator-uvm-example",
+        "open-tronics/verilator-uvm-example",
+        "kazt81/verilator-uvm-example",
+        "kerimturak/verilator-uvm-example",
+        "MikeOpenHWGroup/verilator-uvm-example",
+        "arikorhun/verilator-uvm-example",
+        "aionhw/GettingVerilatorStartedWithUVM",
+        "antmicro/GettingVerilatorStartedWithUVM",
+        "Datum-Technology-Corporation/GettingVerilatorStartedWithUVM",
+        "5ky9uy/GettingVerilatorStartedWithUVM",
+        "YilouWang/GettingVerilatorStartedWithUVM",
+        "diju-ms/GettingVerilatorStartedWithUVM",
+        "open-tronics/GettingVerilatorStartedWithUVM",
+        "yusefkarim/GettingVerilatorStartedWithUVM",
+        "d4u-b/GettingVerilatorStartedWithUVM"
+      ]
+    },
+    {
+      "query": "UVM arbiter license:apache-2.0 size:<1800",
+      "names": [
+        "haberme42/arbiter_verification"
+      ]
+    },
+    {
+      "query": "cocotb arbiter license:apache-2.0 size:<1800",
+      "names": []
+    },
+    {
+      "query": "UVM interrupt license:apache-2.0 size:<1800",
+      "names": [
+        "Amagicman/uvm_verify_exercise"
+      ]
+    },
+    {
+      "query": "systemverilog crossbar license:apache-2.0 size:<1800",
+      "names": [
+        "ISURCL/A-Scalable-Unsegmented-Multi-port-Memory-for-FPGA-based-Systems"
+      ]
+    },
+    {
+      "query": "pyuvm RAM license:apache-2.0 size:<1800",
+      "names": []
+    },
+    {
+      "query": "cocotb SPI license:apache-2.0 size:<1800",
+      "names": [
+        "Prathik28/TinyMAC",
+        "boli-del/SPI_Peripheral",
+        "Mostafas889a/SPI_TRIAL2",
+        "LOVE4KIMCHAEWON/pinscript-asic",
+        "ydimian/spi-pwm-peripheral-asic",
+        "blackhawk005/reprogrammable-protocol-engine",
+        "ryanchen-dev/uwasic-spi-pwm-peripheral",
+        "devanandanj/protocol-emulator-asic",
+        "panda-aditya/duet"
+      ]
+    },
+    {
+      "query": "pyuvm license:bsd-3-clause size:<1500",
+      "names": [
+        "merledu/coco-rvtb"
+      ]
+    },
+    {
+      "query": "cocotb UART license:bsd-3-clause size:<1500",
+      "names": []
+    },
+    {
+      "query": "AXI Stream license:bsd-3-clause size:<1500",
+      "names": [
+        "ros-drivers/axis_camera",
+        "TheRealGlumfish/AXIS-UART",
+        "RobotnikAutomation/axis_camera_ptz",
+        "jfzazo/axis2disk",
+        "wkentaro/axis_camera",
+        "tradr-project/axis_camera",
+        "k-okada/axis_camera",
+        "ebimor/axis_camera",
+        "pakocero/axis_camera",
+        "cushybots/axis_camera",
+        "deniz-hofmeister/axis_camera",
+        "ARG-NCTU/axis_camera",
+        "EEGKit/axis_camera",
+        "lumenstech/axis_camera",
+        "jmastrangelo-cpr/axis_camera",
+        "generationrobots-lab/axis_camera",
+        "pal-robotics-forks/axis_camera",
+        "DemineRobotics/axis_camera",
+        "fazzrazz/axis_camera",
+        "neerajkanhere/axis_camera",
+        "socrob/axis_camera",
+        "gstavrinos/axis_camera",
+        "fsarfraz/axis_camera",
+        "OZZIE-robotics/axis_camera",
+        "sbgisen/axis_camera",
+        "mcorah/axis_camera",
+        "TRI-jaguar4x4/axis_camera",
+        "dniewinski/axis_camera",
+        "wellyowo/axis_camera",
+        "DarthBubi/axis_camera"
+      ]
+    },
+    {
+      "query": "arbiter license:bsd-3-clause size:<1500",
+      "names": [
+        "mohamed/tdm-hw-arbiter",
+        "madjar/arbiter",
+        "personal-army-of-4o/spw_router_arbiter",
+        "timmyboy22/echo6-harness"
+      ]
+    },
+    {
+      "query": "APB Verilator license:bsd-3-clause size:<1500",
+      "names": []
+    },
+    {
+      "query": "simple SPI license:bsd-3-clause size:<1500",
+      "names": [
+        "ChaiScript/Spiced",
+        "pholmes2012/Simple_FRAM_FileSystem",
+        "aykevl/tilegraphics",
+        "julienschmidt/spinlock",
+        "Anonymous1157/spinner",
+        "seanpquinn/simple_spi_fanout",
+        "dragonmaus/spike",
+        "spl/spine",
+        "decksoda/spicedeck",
+        "CentreForDigitalHumanities/spindle-server",
+        "BrentK-ADI/SPI_Exerciser",
+        "ysBach/SPICEtools",
+        "ZephyrLabs/LonganNanoPlayer",
+        "mjs513/Simple_FRAM_FileSystem",
+        "eyeWonder/Simple_FRAM_FileSystem",
+        "FRAMNexus/Simple_FRAM_FileSystem",
+        "Danny24/Simple_FRAM_FileSystem",
+        "OptifyIndustrialSolutions/Simple_FRAM_FileSystem",
+        "uds5501/Soccer-Spider",
+        "toxinu/spilleliste",
+        "911992/WAsys_lib_adesto_flash_spi",
+        "tejainece/itd_flutter_spinner_widget",
+        "CodeFrizzlers-Public/spindle-menu",
+        "leesander1/tilegraphics",
+        "Solace7/tilegraphics",
+        "farhaven/tilegraphics",
+        "forkkit/tilegraphics",
+        "Miksu2001/Spigot-RecipeUnlocker",
+        "tempbottle/Spiced",
+        "bryanchance/Spiced"
+      ]
+    },
+    {
+      "query": "UVM monitor license:bsd-3-clause size:<1500",
+      "names": []
+    },
+    {
+      "query": "pyuvm license:bsd-2-clause size:<1800",
+      "names": []
+    },
+    {
+      "query": "UVM Verilator language:SystemVerilog license:mit size:<1000",
+      "names": [
+        "KhoaLe-IC/uvm_memory",
+        "Fergarl/aes-axil-uvm",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "tarang727/uvm-async-fifo",
+        "bharathposina60-rgb/uvm-fifo-apb-lab",
+        "robbiewei0618/axi4-uvm-vip",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "kwe777/axi-matrix-uvm-windows",
+        "Sindhugd6472/apb-uvm-ral",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "iamavolk/UVM_3.1_Testbench",
+        "hjsanjana/riscv-uvm-pipeline",
+        "robbiewei0618/fp32-axi4lite-uvm",
+        "duytan1412/AXI4_Lite_APB_UVM_Verification_Platform",
+        "hjsanjana/pcie-tlp-uvm-verif",
+        "JaishyamReddivari/systolic_array_dv",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+        "AlanGabriel-CS/Network-on-Chip",
+        "avinashkollu-git/rv32-emu-verif",
+        "yash-agrawal20/dram-controller-dv",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "adibis/repair-and-continue"
+      ]
+    },
+    {
+      "query": "pyuvm apb in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "anlit75/c4o-pyuvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "smitarekar/apb-uart-verification",
+        "syakovac-spec/python-verification-companion",
+        "vardhansuthar0/mx-tensor-core",
+        "splinedrive/awesome-opensource-hardware",
+        "SherTheCoder/dma-arbiter",
+        "JoshuaYeung-CS/coverpoint",
+        "smitarekar/apb-uart",
+        "smitarekar/uart-asic-flow",
+        "secworks/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "maomran/awesome-opensource-hardware",
+        "pramitpal/awesome-opensource-hardware",
+        "lehaianh1986/awesome-opensource-hardware",
+        "mkorbel1/awesome-opensource-hardware",
+        "mohammadfatemieh/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm AHB in:readme license:mit size:<900",
+      "names": [
+        "RDSik/FPGA-Awesome-list",
+        "SherTheCoder/dma-arbiter"
+      ]
+    },
+    {
+      "query": "pyuvm Wishbone in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "splinedrive/awesome-opensource-hardware",
+        "stevehoover/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "XePHYNetwork/opensource-hardware",
+        "Flians/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware",
+        "daquintero/awesome-opensource-hardware",
+        "antelligent-org/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "guptayush2112/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "mbautista-lab/awesome-opensource-hardware",
+        "pramitpal/awesome-opensource-hardware",
+        "maomran/awesome-opensource-hardware",
+        "mkorbel1/awesome-opensource-hardware",
+        "mohammadfatemieh/awesome-opensource-hardware",
+        "jwfaye/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm spi in:readme license:mit size:<900",
+      "names": [
+        "npatsiatzis/spi_master",
+        "RDSik/FPGA-Awesome-list",
+        "ohho96/hdl-workstation",
+        "yanxp2github/open_source"
+      ]
+    },
+    {
+      "query": "pyuvm arbiter in:readme license:mit size:<900",
+      "names": [
+        "archana95in/gpu-mem-arbiter-uvm",
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "markrthomas/chi-to-cxl-bridge",
+        "ucf-draco-mike/vv-ds-01",
+        "SherTheCoder/dma-arbiter",
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm interrupt in:readme license:mit size:<900",
+      "names": [
+        "Aryaman9999/open-verifier",
+        "prathihas2003/SYSTOLIC-ARRAY",
+        "dpavlo55/usb-device",
+        "anlit75/c4o-pyuvm",
+        "tarunpratapsingh17/systolic-mac-array",
+        "martinribelotta/rv32e-design",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "syakovac-spec/python-verification-companion",
+        "JoshuaYeung-CS/coverpoint",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "akerlund/vip_axi4s_agent",
+        "smitarekar/apb-uart"
+      ]
+    },
+    {
+      "query": "pyuvm I2C in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "npatsiatzis/i2c_master",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "splinedrive/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "stevehoover/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "Flians/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware",
+        "daquintero/awesome-opensource-hardware",
+        "antelligent-org/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "mkorbel1/awesome-opensource-hardware",
+        "mohammadfatemieh/awesome-opensource-hardware",
+        "jwfaye/awesome-opensource-hardware",
+        "maomran/awesome-opensource-hardware",
+        "mbautista-lab/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm register in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "RasmusGOlsen/peakrdl-pyuvm",
+        "prathihas2003/SYSTOLIC-ARRAY",
+        "anlit75/c4o-pyuvm",
+        "tarunpratapsingh17/systolic-mac-array",
+        "rahul1990bhatia/pyUVM",
+        "dpavlo55/usb-device",
+        "martinribelotta/rv32e-design",
+        "archana95in/gpu-mem-arbiter-uvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "warrensmith-omega/spcu-verification",
+        "chengdejerrylin/peakrdl-pyuvm",
+        "akerlund/rtl_bch",
+        "jworozco/pm32",
+        "syakovac-spec/python-verification-companion",
+        "vardhansuthar0/mx-tensor-core",
+        "splinedrive/awesome-opensource-hardware",
+        "vb-2002/RTLStructLib",
+        "akerlund/rtl_afifo",
+        "always-debug/RTLStructLib",
+        "AyushmanMalla/RTLStructLib",
+        "betbatesc/RTLStructLib",
+        "JoshuaYeung-CS/coverpoint",
+        "8307820421/RTLStructLib"
+      ]
+    },
+    {
+      "query": "pyuvm DMA in:readme license:mit size:<900",
+      "names": [
+        "tarunpratapsingh17/systolic-mac-array",
+        "sunilnanjiani/ai-hardware-design-roadmap",
+        "SherTheCoder/dma-arbiter"
+      ]
+    },
+    {
+      "query": "pyuvm timer in:readme license:mit size:<900",
+      "names": [
+        "hongping/pytbv",
+        "martinribelotta/rv32e-design",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "chenbhil/pytbv",
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm packet in:readme license:mit size:<900",
+      "names": [
+        "ttchisholm/10g-low-latency-ethernet",
+        "markrthomas/chi-to-cxl-bridge",
+        "dpavlo55/usb-device",
+        "MehanathanS/packet-router",
+        "Yi-Che-816/10G_GTY",
+        "ucf-draco-mike/vv-ds-01",
+        "mfkiwl/10g-low-latency-ethernet",
+        "lotusdew/10g-low-latency-ethernet",
+        "likewise/10g-low-latency-ethernet",
+        "periperipea/10g-low-latency-ethernet",
+        "Eureka00/10g-low-latency-ethernet",
+        "xdcesc/10g-low-latency-ethernet",
+        "sinocxg/10g-low-latency-ethernet",
+        "Arryboom/10g-low-latency-ethernet",
+        "krawq/10g-low-latency-ethernet",
+        "ravv-vvspn/10g-low-latency-ethernet",
+        "JuiYuHung-craftcat/10g-low-latency-ethernet",
+        "ruanyz/10g-low-latency-ethernet",
+        "ktheseus/10g-low-latency-ethernet",
+        "TomHuangsrc/10g-low-latency-ethernet",
+        "luanvux/10g-low-latency-ethernet",
+        "javadtaghia/10g-low-latency-ethernet",
+        "captainliuy/10g-low-latency-ethernet",
+        "frozenkold/10g-low-latency-ethernet"
+      ]
+    },
+    {
+      "query": "pyuvm router in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "RDSik/FPGA-Awesome-list",
+        "martinribelotta/rv32e-design",
+        "MehanathanS/packet-router",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "anlit75/my-chip",
+        "vardhansuthar0/mx-tensor-core",
+        "splinedrive/awesome-opensource-hardware",
+        "akerlund/rtl_fifo",
+        "Saicharan-malyala/opensource-vlsi-toolkit",
+        "sunilnanjiani/ai-hardware-design-roadmap",
+        "jsvenker/DV_MCP",
+        "ishandutta2007/awesome-awesome-awesome",
+        "stevehoover/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "akerlund/rtl_cordic",
+        "smitarekar/uart-asic-flow",
+        "Lcrypto/awesome-opensource-hardware",
+        "DumbSilicon/awesome-hardware-tools",
+        "muhammadali201/awesome-hardware-tools",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "yuntaolu/awesome-hardware-tools"
+      ]
+    },
+    {
+      "query": "pyuvm crossbar in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "XePHYNetwork/opensource-hardware",
+        "iceshy/awesome-opensource-hardware",
+        "bsaberla/awesome-opensource-hardware",
+        "schwimmbeck/awesome-opensource-hardware",
+        "salitronic/awesome-opensource-hardware",
+        "timb-machine-mirrors/aolofsson-awesome-hardware-tools",
+        "teja-91/awesome-opensource-hardware",
+        "liuyongsheng7807/awesome-opensource-hardware",
+        "chattydogmagazine/awesome-opensource-hardware",
+        "LordChrix/awesome-opensource-hardware",
+        "Eyantra698Sumanto/awesome-opensource-hardware",
+        "harryjones32232/awesome-opensource-hardware",
+        "brucefern88-blip/awesome-opensource-hardware",
+        "pavel-kirienko/awesome-opensource-hardware",
+        "Nar7407/awesome-opensource-hardware",
+        "LewisLiuLiuLiu/awesome-opensource-hardware",
+        "sdefsdf3453/awesome-opensource-hardware",
+        "salikshah/awesome-opensource-hardware",
+        "sunilnanjiani/awesome-opensource-hardware",
+        "m-kru/awesome-opensource-hardware",
+        "ktheseus/awesome-opensource-hardware",
+        "SprBull/aolofsson-awesome-opensource-hardware",
+        "yalexx/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm protocol in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "Aryaman9999/open-verifier",
+        "markrthomas/chi-to-cxl-bridge",
+        "npatsiatzis/1_wire",
+        "anlit75/c4o-pyuvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "dpavlo55/usb-device",
+        "syakovac-spec/python-verification-companion",
+        "smitarekar/apb-uart-verification",
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "JoshuaYeung-CS/coverpoint",
+        "vardhansuthar0/mx-tensor-core",
+        "splinedrive/awesome-opensource-hardware",
+        "akerlund/vip_axi4s_agent",
+        "jsvenker/DV_MCP",
+        "ishandutta2007/awesome-awesome-awesome",
+        "stevehoover/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "smitarekar/apb-uart",
+        "000MatthewJamesKalasky/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm bridge in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "markrthomas/chi-to-cxl-bridge",
+        "Gmj080305/AXI4-Dual-Clock-Bridge-DV-Automation",
+        "hackko/uvm-to-emulation",
+        "splinedrive/awesome-opensource-hardware",
+        "SherTheCoder/dma-arbiter",
+        "Saicharan-malyala/opensource-vlsi-toolkit",
+        "ishandutta2007/awesome-awesome-awesome",
+        "stevehoover/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "Flians/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "XePHYNetwork/opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "daquintero/awesome-opensource-hardware",
+        "antelligent-org/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm PCIe in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "splinedrive/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "stevehoover/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "XePHYNetwork/opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "daquintero/awesome-opensource-hardware",
+        "antelligent-org/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "mkorbel1/awesome-opensource-hardware",
+        "mohammadfatemieh/awesome-opensource-hardware",
+        "mbautista-lab/awesome-opensource-hardware",
+        "pramitpal/awesome-opensource-hardware",
+        "maomran/awesome-opensource-hardware",
+        "jwfaye/awesome-opensource-hardware",
+        "lehaianh1986/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm filter in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "Amirk97/IIR-FIR_IP_SystemVerilog",
+        "npatsiatzis/fir",
+        "npatsiatzis/moving_average",
+        "GreatlyU/IIR-FIR_IP_SystemVerilog",
+        "ishandutta2007/awesome-awesome-awesome",
+        "mattvenn/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "XePHYNetwork/opensource-hardware",
+        "sergioagp/awesome-opensource-hardware",
+        "morenes/awesome-opensource-hardware",
+        "Azzam-Alhussain/awesome-opensource-hardware",
+        "hominhquan/awesome-opensource-hardware",
+        "huddlesklar/awesome-opensource-hardware",
+        "pConst/awesome-opensource-hardware",
+        "UjvalMadhu/awesome-opensource-hardware",
+        "sergeiandreyev/awesome-opensource-hardware",
+        "Metamorphart/awesome-opensource-hardware",
+        "FLLFFL1234/awesome-opensource-hardware",
+        "yacymelo/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm counter in:readme license:mit size:<900",
+      "names": [
+        "markrthomas/chi-to-cxl-bridge",
+        "tarunpratapsingh17/systolic-mac-array",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "syakovac-spec/python-verification-companion",
+        "vardhansuthar0/mx-tensor-core",
+        "jworozco/pm32",
+        "akerlund/rtl_afifo",
+        "JoshuaYeung-CS/coverpoint",
+        "Saicharan-malyala/opensource-vlsi-toolkit",
+        "akerlund/vip_axi4s_agent",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "SherTheCoder/dma-arbiter",
+        "ohho96/hdl-workstation",
+        "smitarekar/apb-uart"
+      ]
+    },
+    {
+      "query": "pyuvm encoder in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "markrthomas/chi-to-cxl-bridge",
+        "akerlund/rtl_bch",
+        "splinedrive/awesome-opensource-hardware",
+        "secworks/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "stevehoover/awesome-opensource-hardware",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "ohho96/hdl-workstation",
+        "Flians/awesome-opensource-hardware",
+        "XePHYNetwork/opensource-hardware",
+        "siriusm46/awesome-opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware",
+        "mmehari/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "daquintero/awesome-opensource-hardware",
+        "antelligent-org/awesome-opensource-hardware",
+        "iCAS-SJTU/awesome-opensource-hardware",
+        "mbautista-lab/awesome-opensource-hardware",
+        "pramitpal/awesome-opensource-hardware",
+        "jwfaye/awesome-opensource-hardware"
+      ]
+    },
+    {
+      "query": "pyuvm ALU in:readme license:mit size:<900",
+      "names": [
+        "MameMame777/VerilatorPlusCoCotb",
+        "martinribelotta/rv32e-design",
+        "ucf-draco-mike/vv-ds-01",
+        "Toucanfan/simplhdl",
+        "urvantsev/simplhdl",
+        "sunilnanjiani/ai-hardware-design-roadmap",
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm DUT in:readme license:mit size:<900",
+      "names": [
+        "hongping/pytbv",
+        "Aryaman9999/open-verifier",
+        "syosil/pyuvm_tb_example",
+        "MameMame777/VerilatorPlusCoCotb",
+        "ucf-draco-mike/vv-ds-01",
+        "anlit75/c4o-pyuvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "rahul1990bhatia/pyUVM",
+        "smitarekar/apb-uart-verification",
+        "jworozco/pm32",
+        "syakovac-spec/python-verification-companion",
+        "tarunpratapsingh17/systolic-mac-array",
+        "rothej/fpga-cicd-toolchain-demo",
+        "ArushDwivedi11/Asynchronous-FIFO-RTL-Verif",
+        "EngineeredByShubh/Asynchronous-FIFO",
+        "chenbhil/pytbv",
+        "hackko/uvm-to-emulation",
+        "OmPrajapati2110/sram-arbiter-uvm",
+        "akerlund/vip_axi4s_agent",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "smitarekar/uart-asic-flow",
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm LED in:readme license:mit size:<900",
+      "names": [
+        "anlit75/my-chip",
+        "anlit75/ChipForAll",
+        "martinribelotta/rv32e-design",
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm PWM in:readme license:mit size:<900",
+      "names": [
+        "ohho96/hdl-workstation"
+      ]
+    },
+    {
+      "query": "pyuvm Manchester in:readme license:mit size:<900",
+      "names": [
+        "ishandutta2007/awesome-awesome-awesome",
+        "incrediblemohnish5/awesome-awesome-awesome"
+      ]
+    },
+    {
+      "query": "pyuvm decoder in:readme license:mit size:<900",
+      "names": [
+        "aolofsson/awesome-opensource-hardware",
+        "anlit75/c4o-pyuvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "akerlund/rtl_bch",
+        "martinribelotta/rv32e-design",
+        "smitarekar/apb-uart-verification",
+        "splinedrive/awesome-opensource-hardware",
+        "sunilnanjiani/ai-hardware-design-roadmap",
+        "ishandutta2007/awesome-awesome-awesome",
+        "secworks/awesome-opensource-hardware",
+        "mattvenn/awesome-opensource-hardware",
+        "stevehoover/awesome-opensource-hardware",
+        "jsvenker/DV_MCP",
+        "smitarekar/apb-uart",
+        "00MattJKalasky/awesome-opensource-hardware",
+        "Lcrypto/awesome-opensource-hardware",
+        "000MatthewJamesKalasky/awesome-opensource-hardware",
+        "ohho96/hdl-workstation",
+        "XePHYNetwork/opensource-hardware",
+        "Flians/awesome-opensource-hardware",
+        "yanxp2github/open_source",
+        "siriusm46/awesome-opensource-hardware",
+        "rogerlarsson/awesome-opensource-hardware",
+        "mahmudulislam299/awesome-opensource-hardware"
+      ]
+    }
+  ]
+}

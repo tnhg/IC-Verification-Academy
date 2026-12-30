@@ -1,0 +1,34 @@
+python -B -u -X utf8 .work\v27-learner\tests\flow_resume_ui.py --shots .work\v27-learner\before
+FAIL 320px /lesson/edge/study-l.edge.0: resume opened the chapter title instead of the exercise
+FAIL 320px /lesson/edge/study-l.edge.0: expected D=0100 cursor=4, got D=0110 第 2 / 4 拍
+FAIL 320px /lesson/edge/study-l.edge.0: selected D cell differs from cursor
+FAIL 320px /lesson/edge/study-l.edge.0: expected old Q=0010 and updated Q=0100, got ['1234', '0011', '0110']
+FAIL 320px /lesson/edge/study-l.edge.0: feedback for the changed third D bit disappeared
+FAIL 320 primary 30 min
+FAIL 390px /lesson/edge/at/work: expected D=0100 cursor=3, got D=0110 第 2 / 4 拍
+FAIL 390px /lesson/edge/at/work: selected D cell differs from cursor
+FAIL 390px /lesson/edge/at/work: expected old Q=0010 and updated Q=0100, got ['1234', '0011', '0110']
+FAIL 390px /lesson/edge/at/work: feedback for the changed third D bit disappeared
+FAIL 390px /lesson/edge/at/work: wrong first return goes to None instead of schedule
+FAIL 390px /lesson/edge/at/work: right first return goes to #/first instead of schedule
+FAIL 390 reading bookmark 15 min
+FAIL 1440px /lesson/sv-enable-delay/peek/edge/code: a supplemental reading offered an unrelated check-in
+FAIL 1440px /lesson/sv-enable-delay/peek/edge/code: new topic replaced current task in the supplemental lesson
+FAIL 1440px /lesson/edge/at/code: expected D=0100 cursor=3, got D=0110 第 2 / 4 拍
+FAIL 1440px /lesson/edge/at/code: selected D cell differs from cursor
+FAIL 1440px /lesson/edge/at/code: expected old Q=0010 and updated Q=0100, got ['1234', '0011', '0110']
+FAIL 1440px /lesson/edge/at/code: feedback for the changed third D bit disappeared
+FAIL 1440px /lesson/edge/at/code: wrong first return goes to None instead of schedule
+FAIL 1440px /lesson/edge/at/code: right first return goes to #/first instead of schedule
+FAIL 1440 supplement and term note
+FAIL 320px /lesson/edge: expected D=1111 cursor=4, got D=0110 第 2 / 4 拍
+FAIL 320px /lesson/edge: selected D cell differs from cursor
+FAIL 320px /lesson/edge: expected old Q=0111 and updated Q=1111, got ['1234', '0011', '0110']
+FAIL 320 plain lesson and reset
+Traceback (most recent call last):
+  File "D:\codex_project\20261229-IC\.work\v27-learner\tests\flow_resume_ui.py", line 209, in <module>
+    main()
+  File "D:\codex_project\20261229-IC\.work\v27-learner\tests\flow_resume_ui.py", line 205, in main
+    assert not issues,f'{len(issues)} continuation issues, see FAIL rows'
+AssertionError: 22 continuation issues, see FAIL rows
+EXIT 1

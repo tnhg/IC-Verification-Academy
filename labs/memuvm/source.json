@@ -1,0 +1,33 @@
+{
+  "repo": "https://github.com/KhoaLe-IC/uvm_memory",
+  "commit": "1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/KhoaLe-IC/uvm_memory/zip/1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+  "archive_sha256": "c8e14de8eaa6e567f981de5e34ccfec3b00e912defbbcd8586eae2a43dc1cb95",
+  "files": {
+    ".editorconfig": "caacebe78733f61da22adf55e3fc219f24be26578c30861a32886d7528b70b85",
+    ".gitattributes": "5b06c52889372fb851448a22f058882a046e6675beaab99e454c5467bb6d4820",
+    ".github/ISSUE_TEMPLATE/bug_report.md": "69c7a90ac9db40843beb1435d459064af1cd706a46125d04b4aea25fee824d0f",
+    ".github/pull_request_template.md": "2d65d39dac6866dbb1702f37ca36515a2651c7ba82093533fccd04f6ba84c026",
+    ".gitignore": "9e2e2937cb06dbc6fab640b54e9c9d7aa1ec0950d45ad0b8c2be43f6ced65100",
+    "CONTRIBUTING.md": "d71bfe416cf94864e58dee9e8672b70167b3ae6d4a8725ebca29dc68994018ac",
+    "DEPENDENCIES.md": "33fb362ac382671e9937c3b65166c9d83c880bbcb99c87274a99f68e1dbf5a55",
+    "LEARNING_GUIDE.md": "032f4c708c24072aeb6bd2817925cdddbf7de4294270b659cb8fa934a15dc011",
+    "LICENSE": "a3fcc9d39231b3b236eff111ba93b4ce4075bcab36dc64f6dae0ffc44b4a211b",
+    "Makefile": "f6ede5c848bc02a4ea3320dc18e69acc63d633d0e9f86eab0d37dcf935381754",
+    "README.md": "2dad0839bb2f518d310d425d5dd2b6b40dd77fbe70afdf17840a88baab4ed570",
+    "SPEC.md": "37388645a225c93ccd39329553081996206b253fd21f1a6e0233c9c23817c9ab",
+    "TESTPLAN.md": "5f40a4c16296609576eb40eb4477e9bc0c0bec3065d2e3cf9068c351d35e22fc",
+    "eda_playground/design.sv": "ef21ba090de9c65cd768dcd87f5a6913a0c485fa79ccb863c66f89e67c264fa7",
+    "eda_playground/testbench.sv": "ef61307b7de6f963c29563ff95481f52e1693197f80734cddc5c1694e5c5d1fc",
+    "results/VALIDATION.md": "545820c7acd0645c9f6588e63f1bbbf84f45c45fbea603599c5eae78ca256ae5",
+    "rtl/sync_memory.sv": "ef21ba090de9c65cd768dcd87f5a6913a0c485fa79ccb863c66f89e67c264fa7",
+    "scripts/export_eda.py": "1e6ee448db5ca47bdd8a5ba3c9e9f22103b4f2a7705f93739047ce4f7fe5087b",
+    "scripts/run.sh": "ddcc1945af22d0c79dc8a06c7be23b98ebd8237a41510e26465f9e5b58a26ecc",
+    "scripts/run_seed.sh": "abd78ac15e85ae0b9a97233eba78ca134cdca7dee03ed1b0490c7b062c7c2b26",
+    "scripts/setup_uvm.sh": "0eaeefb0d8ab7b3ac29cf00d00dfef1bdc654600ca752a9fe99334154fdd3974",
+    "tb/mem_if.sv": "953d5b015bf8756b29f00dbd075aee27cd01f37a290556531308a67b46f49764",
+    "tb/mem_pkg.sv": "2ae27f79d4792dab1d240bb2f1e363fd54c50031a495b0412b5bb1b35dcb02cd",
+    "tb/top.sv": "ed8f0a4ae8ce14c4a1300155d2b4fab9c60931593629d0e45b6c6012c2d5577f"
+  }
+}

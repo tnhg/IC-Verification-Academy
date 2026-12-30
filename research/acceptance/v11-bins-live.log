@@ -1,0 +1,8 @@
+PASS four offline previews, eight archives and step counts
+PASS 22 invalid input checks, separate origins and busy simulation
+PASS all 128 supplement sets, precisely 2 minimal solutions
+PASS XSim bin-gate 2 samples, 2 of 4 target met False
+PASS XSim bin-space 10 samples, 2 of 4 target met False
+PASS XSim bin-twice 11 samples, 4 of 4 target met True
+PASS XSim bin-twice 0 samples, 0 of 4 target met False
+PASS XSim bin-waits 38 samples, 12 of 12 target met True

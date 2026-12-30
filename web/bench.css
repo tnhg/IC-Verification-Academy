@@ -1,0 +1,97 @@
+.numeric{margin:18px 0 8px;border:1px solid var(--border);padding:17px;border-radius:11px}
+.numeric h3{font-size:15px}
+.numeric .titleline,.pulsePrompt{flex-wrap:wrap}
+.numInputs,.numResult{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:14px 0}
+.numInputs input{display:block;width:100%;padding:0;accent-color:var(--blue);margin:8px 0 2px;min-width:0}
+.numInputs label{min-width:0;font-size:13px}
+.numInputs output{color:var(--blue);font-weight:700;margin-left:3px}
+.slotScroll{overflow:auto;margin:0 0 7px}
+.slotGrid{display:grid;grid-template-columns:max-content repeat(16,minmax(29px,1fr));border:1px solid var(--border);border-radius:8px;width:100%}
+.slotGrid>button,.slotGrid>div{display:grid;gap:0;justify-content:stretch;grid-template-rows:27px 38px 38px;line-height:38px;font:14px Consolas,monospace;text-align:center}
+.slotGrid>div{position:sticky;left:0;background:var(--card);z-index:1;min-width:44px}
+.slotGrid>div span{font:12px/38px system-ui,sans-serif}
+.slotGrid b{font:12px/27px Consolas,monospace;color:var(--muted);background:var(--soft)}
+.slot{border-left:1px dashed var(--border);overflow:hidden}
+.slot:focus-visible{outline-offset:-3px}
+.slot span{line-height:35px}
+.slot .digit1{border-top:3px solid var(--blue);background:var(--tint);color:var(--blue)}
+.slot .digit0{border-bottom:3px solid var(--border)}
+.slot:hover,.slot:hover span,.slot:hover b{background:var(--soft);color:var(--blue)}
+.numeric .yes,.numeric .yes b,.numeric .yes span{color:var(--green);background:var(--mint)}
+.numeric .no,.numeric .no b,.numeric .no span{color:var(--bad);background:var(--rose)}
+.pulsePrompt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:15px 0 9px}
+.pulseNote{color:var(--body);background:var(--soft);border-radius:9px;padding:12px 14px;line-height:1.8}
+.numeric .sub{min-height:34px;padding:4px 12px}
+.numeric [aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.numResult{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.numResult span{text-align:center;background:var(--tint);color:var(--body);border-radius:9px;padding:9px 3px;font-size:13px}
+.numResult b{display:block;font:600 16px/1.8 Consolas,monospace;color:var(--blue)}
+.quantOut{margin-bottom:8px}
+@media(max-width:620px){.numeric{padding:12px}.numResult span:first-child{grid-column:1/-1}.numResult{grid-template-columns:1fr 1fr}.slotScroll:after{content:'左右滑动查看全部 16 拍';font-size:12px;color:var(--muted);position:sticky;left:0}}
+.bench.article{padding:clamp(18px,2.1vw,32px)}
+.bench h2{margin:14px 0 8px}
+.bench h3{font-size:15px}
+.bench .more{white-space:nowrap}
+.benchIndex hr{margin:15px 0}
+.bench .titleline{flex-wrap:wrap}
+.bench .snippet pre{padding-right:14px;white-space:pre-wrap}
+.tickHelp{font-size:12px;color:var(--muted);margin-top:7px}
+.tickHelp span{display:none}
+.tickScroll{margin:5px 0 6px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.ticks{display:grid;grid-template-columns:max-content repeat(var(--n),minmax(42px,1fr))}
+.tick,.tickLabels{display:grid;grid-auto-rows:46px;grid-template-rows:34px;justify-content:stretch;align-items:stretch;gap:0;background:var(--card);border-inline-end:1px dashed var(--border)}
+.tickLabels{position:sticky;left:0;z-index:1;text-align:left;border-right:1px solid var(--border)}
+.tick strong,.tickLabels strong{line-height:34px;font-size:12px;color:var(--muted);background:var(--soft)}
+.tickLabels>*{padding:0 12px}
+.tick span,.tickLabels span{display:grid;align-items:center;font:600 14px Consolas,monospace;position:relative;border-top:1px solid var(--border)}
+.tickLabels span{color:var(--body)}
+.tick span b{pointer-events:none}
+.tick svg{position:absolute;inset:4px 0;width:100%;height:38px;stroke:var(--blue);stroke-width:1.7;fill:none;pointer-events:none}
+.tick path{vector-effect:non-scaling-stroke}
+.tick:focus-visible{outline-offset:-3px}
+.tick:hover:not(:disabled),.tick:hover:not(:disabled) strong{background:var(--tint);color:var(--blue)}
+.tick.hit,.tick.hit strong,.tick span.different{background:var(--mint);color:var(--green)}
+.tick.miss,.tick.miss strong{color:var(--bad);background:var(--rose)}
+.tick:disabled{cursor:default;opacity:1}
+.bench .feedback{margin:15px 0 6px}
+.bench .feedback pre{margin-top:9px}
+.bench .keyhint{color:var(--body);font-size:13px;margin:7px 0 15px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px}
+.events button{min-height:61px;flex-direction:column;gap:1px;border-radius:9px;background:var(--soft);padding:7px 0;border:1px solid transparent}
+.events button b{font:600 14px/1.5 Consolas,monospace}
+.events button.selected,.events button:hover{border-color:var(--blue);background:var(--tint);color:var(--blue)}
+.events button.selected small{color:inherit}
+.queueControls{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:center;margin:19px 0 14px}
+.queueControls small{display:block}
+.queuePair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin-bottom:7px}
+.qbox{border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;padding:13px 14px}
+.qbox h3{padding-bottom:9px}
+.qrow{display:flex;gap:7px;align-items:baseline;margin:0 0 6px}
+.qrow small{white-space:nowrap;min-width:32px}
+.qrow>div{display:flex;gap:5px;flex-wrap:wrap}
+.qrow b,.qrow span{padding:3px 8px;line-height:19px;font:600 13px/19px Consolas,monospace;background:var(--tint);color:var(--blue);border-radius:5px}
+.qrow span{background:var(--soft);color:var(--muted);font-weight:400}
+.bench .qbox p{border-top:1px dashed var(--border);font-size:13px;line-height:1.6;padding-top:10px;margin-top:auto}
+.bench .qbox .issue{color:var(--bad)}
+.queuePair+small+h3{margin:17px 0 9px}
+.bench .sub{min-height:36px;padding:5px 12px}
+.bench .sub.right,.bench .sub.bad{border-color:currentColor}
+@media(max-width:620px){
+ .benchTabs{gap:6px}
+ .benchTabs a{padding:7px 11px;font-size:13px}
+ .bench .titleline h3{font-size:14px}
+ .tickHelp span{display:inline}
+ .tickLabels>*{padding:0 7px}
+ .tickLabels span,.tick span{font-size:13px}
+ .ticks{grid-template-columns:max-content repeat(var(--n),minmax(25px,1fr))}
+ .events{grid-template-columns:repeat(3,1fr)}
+ .events button small,.qrow small,.queueControls small{font-size:12px}
+ .queuePair{gap:8px}
+ .queueControls .sub{font-size:12px;padding:0 7px;gap:3px}
+ .qbox{padding:10px 8px}
+ .qbox h3{font-size:14px}
+ .qrow{gap:2px}
+ .qrow b{padding:3px 5px}
+ .bench .feedback{padding:12px 13px}
+}
+@media(max-width:355px){.queuePair{grid-template-columns:1fr}.queueControls .ic{display:none}}

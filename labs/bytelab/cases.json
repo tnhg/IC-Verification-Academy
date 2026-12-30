@@ -1,0 +1,56 @@
+[
+  {
+    "id": "byt-mask",
+    "title": "高字节写入，为什么镜像却改了低字节",
+    "lesson": "uvm-byte-mask",
+    "file": "src/byt-mask.sv",
+    "log": "logs/byt-mask.log",
+    "faultLog": "logs/byt-mask-fault.log",
+    "question": "硬件和镜像初值都是 A63C，两个独立的 8 位 RW 字段组成一个 16 位寄存器。使能 10 只写高字节，数据 C35A。故障组适配器却把 byte_en 固定成 01。沿后硬件与镜像分别是什么？",
+    "options": [
+      "C33C、C33C",
+      "C33C、A65A",
+      "C35A、A65A"
+    ],
+    "answer": 1,
+    "why": "硬件按引脚上的 10 写入 C3 并保留 3C。适配器把 01 交给预测器，模型保留高字节 A6，把低字节改成 5A。对照 BYT_PIN 和 BYT_MAP 可定位到掩码转换。",
+    "result": "RESULT writes=1 predictions=1 errors=0 end_ns=16",
+    "faultResult": "RESULT writes=1 predictions=1 errors=1 end_ns=16"
+  },
+  {
+    "id": "byt-field",
+    "title": "最后读数相同，能证明每次部分写都正确吗",
+    "lesson": "uvm-byte-field",
+    "file": "src/byt-field.sv",
+    "log": "logs/byt-field.log",
+    "faultLog": "logs/byt-field-fault.log",
+    "question": "正常组模型有两个 8 位 RW 字段，故障组合成一个从位 0 起的 16 位 RW 字段。当前库按字段起始字节的使能决定是否更新整个字段。依次只写低字节、只写高字节、最后全写。故障组实际有几笔硬件与镜像不同？",
+    "options": [
+      "0 笔，最终都是 915E",
+      "1 笔，只有全写出错",
+      "2 笔，前两笔不符，第三笔一致"
+    ],
+    "answer": 2,
+    "why": "初值 A63C。低字节写时，硬件为 A652，整字段模型却变为 D452。高字节写时，硬件成为 7B52，整字段模型仍为 D452。全写 915E 让二者重新相同，逐笔检查保留了前两次差异。",
+    "result": "RESULT writes=3 predictions=3 errors=0 end_ns=36",
+    "faultResult": "RESULT writes=3 predictions=3 errors=2 end_ns=36"
+  },
+  {
+    "id": "byt-repeat",
+    "title": "只有一次写入，镜像为什么翻转了两次",
+    "lesson": "uvm-byte-repeat",
+    "file": "src/byt-repeat.sv",
+    "log": "logs/byt-repeat.log",
+    "faultLog": "logs/byt-repeat-fault.log",
+    "question": "初值 A63C，高字节按 W1T 写 1 翻转，低字节为 RW。引脚只接收一次全字写 1342。故障组将同一采样发布两次。两个预测回调看到的镜像依次是什么？",
+    "options": [
+      "B542、A642",
+      "B542、B542",
+      "1342、1342"
+    ],
+    "answer": 0,
+    "why": "A6 与 13 按位异或得到 B5，再异或同一个 13 会回到 A6。低字节两次写 42 都得到 42。硬件只写一次，最终为 B542。不能把两个预测回调统计成两笔硬件成交。",
+    "result": "RESULT writes=1 predictions=1 errors=0 end_ns=16",
+    "faultResult": "RESULT writes=1 predictions=2 errors=1 end_ns=16"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "seq-arb",
+    "title": "晚来的高优先级请求能先走吗",
+    "lesson": "uvm-seq-arb",
+    "file": "src/seq-arb.sv",
+    "log": "logs/seq-arb.log",
+    "faultLog": "logs/seq-arb-fault.log",
+    "question": "低优先级请求在 1 ns 调用 start_item，优先级为 10。高优先级请求在 2 ns 到达，优先级为 90。两者均未被锁阻塞。正常组使用 UVM_SEQ_ARB_STRICT_FIFO，驱动器在 10 ns 才开始取件。取件顺序是什么？",
+    "options": [
+      "先 10，再 90",
+      "先 90，再 10",
+      "两个请求同时交给驱动器"
+    ],
+    "answer": 1,
+    "why": "10 ns 时两条序列都已在等。严格优先级模式从可选请求中挑出优先级最高者，所以先取 90。第一笔的 item_done() 在 11 ns 发出，随后取到 10。故障组误用普通 FIFO，先到的 10 获胜。若高优先级请求在首次授权之后才到，就不能抢走已发出的那一笔。",
+    "result": "RESULT first=90 second=10 end_ns=12"
+  },
+  {
+    "id": "seq-done",
+    "title": "finish_item 返回时，接口收到了吗",
+    "lesson": "uvm-item-done",
+    "file": "src/seq-done.sv",
+    "log": "logs/seq-done.log",
+    "faultLog": "logs/seq-done-fault.log",
+    "question": "驱动器在 10 ns 拉高 valid，ready 在 30 ns 拉高。时钟上升沿是 5、15、25、35 ns 等。正常组在有效握手后的第一个下降沿调用 item_done()。接收和 finish_item 返回各在什么时候？",
+    "options": [
+      "10 ns 接收，15 ns 返回",
+      "30 ns 接收，35 ns 返回",
+      "35 ns 接收，40 ns 返回"
+    ],
+    "answer": 2,
+    "why": "在 15 和 25 ns 两个上升沿，接收方还没有准备好。35 ns 才同时采到 valid 和 ready，40 ns 驱动器撤销 valid 并通知完成。负例在 10 ns 就通知完成，此时接收计数为 0。这个实验要求通知时接口已接收，流水化驱动器也可采用其他明确约定。",
+    "result": "RESULT finish_ns=40 accept_ns=35 seen_at_return=1"
+  },
+  {
+    "id": "seq-id",
+    "title": "先回来的响应一定先被取走吗",
+    "lesson": "uvm-seq-id",
+    "file": "src/seq-id.sv",
+    "log": "logs/seq-id.log",
+    "faultLog": "logs/seq-id-fault.log",
+    "question": "同一条序列先发事务 11，再发事务 22。响应按 22、11 的顺序在 5 ns 和 8 ns 返回。正常组先调用 get_response(reply, 11)，再调用不指定编号的 get_response(reply)。两次取出结果怎样？",
+    "options": [
+      "8 ns 取 11，再在 8 ns 取 22",
+      "5 ns 取 22，再在 8 ns 取 11",
+      "8 ns 只取到 11，22 已丢弃"
+    ],
+    "answer": 0,
+    "why": "驱动器先复制请求的身份信息，再用 put_response 逆序返回。指定编号的调用在 5 ns 看到 22 时继续等待，直到 8 ns 才取到 11 和 A1。22 和 A2 留在队列里，可以立即取出。故障组省略第一次编号选择，导致把先到的 22 配给了第一笔请求。",
+    "result": "RESULT first=11/a1 second=22/a2 end_ns=8"
+  }
+]

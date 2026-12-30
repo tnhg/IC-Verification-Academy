@@ -1,0 +1,51 @@
+$ sby -f formal/seg7_eq_free.sby
+SBY  9:16:11 [formal/seg7_eq_free_eq_free] Removing directory '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_free_eq_free'.
+SBY  9:16:11 [formal/seg7_eq_free_eq_free] Copy '/tmp/seg7p-u0gfdsoq/src/formal/negative_control/tt_um_kouskos56_seg7_eq.v' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_free_eq_free/src/tt_um_kouskos56_seg7_eq.v'.
+SBY  9:16:11 [formal/seg7_eq_free_eq_free] Copy '/tmp/seg7p-u0gfdsoq/src/formal/seg7_props.svh' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_free_eq_free/src/seg7_props.svh'.
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] engine_0: smtbmc bitwuzla
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] base: starting process "cd formal/seg7_eq_free_eq_free/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] base: finished (returncode=0)
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] prep: starting process "cd formal/seg7_eq_free_eq_free/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] prep: finished (returncode=0)
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] smt2: starting process "cd formal/seg7_eq_free_eq_free/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] smt2: finished (returncode=0)
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] engine_0.basecase: starting process "cd formal/seg7_eq_free_eq_free; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:16:14 [formal/seg7_eq_free_eq_free] engine_0.induction: starting process "cd formal/seg7_eq_free_eq_free; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:175.13-175.52 (_witness_.check_assert_seg7_props_svh_175_41)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:169.13-169.53 (_witness_.check_assert_seg7_props_svh_169_38)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: ##   0:00:00  Status: failed
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Temporal induction failed!
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:175.13-175.52 (_witness_.check_assert_seg7_props_svh_175_41)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:169.13-169.53 (_witness_.check_assert_seg7_props_svh_169_38)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: ##   0:00:00  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: finished (returncode=1)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] engine_0.induction: terminating process
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary: engine_0 (smtbmc bitwuzla) returned FAIL for basecase
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary: counterexample trace [basecase]: formal/seg7_eq_free_eq_free/engine_0/trace.vcd
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_169_38 at seg7_props.svh:169.13-169.53 in step 1
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_175_41 at seg7_props.svh:175.13-175.52 in step 1
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary: counterexample trace [induction]: formal/seg7_eq_free_eq_free/engine_0/trace_induct.vcd
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_169_38 at seg7_props.svh:169.13-169.53 in step 0
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_175_41 at seg7_props.svh:175.13-175.52 in step 0
+SBY  9:16:15 [formal/seg7_eq_free_eq_free] DONE (FAIL, rc=2)
+SBY  9:16:15 The following tasks failed: ['eq_free']
+EXIT 2

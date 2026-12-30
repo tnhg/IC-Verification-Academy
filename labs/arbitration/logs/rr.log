@@ -1,0 +1,98 @@
+2026-12-29T16:20:19.604261+00:00
+https://github.com/Rivoryxa-Technologies/round-robin-verification @ 9d136e7edb72b26904a9c33c0ea7717c208abf70
+RTL next_priority <= index_of_grant(grant) + 1'b1;
+SHA256 b1a0274319a1edf40f9b8b0f08f3a14c144b627f3541346ee92f1ad83b6cd007 rtl/round_robin_arbiter.sv
+SHA256 d56241fcd721954a202b1720b3fd84293d9b5f96ff9f9bc4000596ad315c7bd3 rtl/fixed_priority_mutant.sv
+SHA256 9914bf78098cc7f313c05348780dbd040136865d20802a2cf528c6eac50094d5 tb/arbiter_tb.sv
+SHA256 cd8ccf130fa46f3d134977f9b1f531870240cf952eb7719410cdd2e4f722181b tools/run.py
+SHA256 5693d338cee9f734fe4b0d243e69b1aa32be96eaba37f99433a3c1566f032205 rr_probe.sv
+UPSTREAM CI: the missing-tool unit test intentionally prints a mocked ERROR.
+$ make test
+cd tools && python3 -m unittest -v test_runner.py
+test_arbitrary_nonzero_is_rejected (test_runner.OutcomeEvaluationTests) ... ok
+test_expected_failure_with_extra_assertion_is_rejected (test_runner.OutcomeEvaluationTests) ... ok
+test_invoke_enforces_timeout_and_retains_log (test_runner.OutcomeEvaluationTests) ... ok
+test_missing_tool_returns_configuration_error (test_runner.OutcomeEvaluationTests) ... ERROR missing required tool(s): iverilog, vvp
+ok
+test_named_expected_failure_is_accepted (test_runner.OutcomeEvaluationTests) ... ok
+test_pass_with_stray_assertion_is_rejected (test_runner.OutcomeEvaluationTests) ... ok
+test_timeout_is_rejected_even_with_marker (test_runner.OutcomeEvaluationTests) ... ok
+test_wrong_failure_marker_is_rejected (test_runner.OutcomeEvaluationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.069s
+
+OK
+python3 tools/run.py
+PASS correct_w1_s1: matched expected pass
+PASS correct_w1_s17: matched expected pass
+PASS correct_w1_s2026: matched expected pass
+PASS correct_w2_s1: matched expected pass
+PASS correct_w2_s17: matched expected pass
+PASS correct_w2_s2026: matched expected pass
+PASS correct_w3_s1: matched expected pass
+PASS correct_w3_s17: matched expected pass
+PASS correct_w3_s2026: matched expected pass
+PASS correct_w4_s1: matched expected pass
+PASS correct_w4_s17: matched expected pass
+PASS correct_w4_s2026: matched expected pass
+PASS correct_w7_s1: matched expected pass
+PASS correct_w7_s17: matched expected pass
+PASS correct_w7_s2026: matched expected pass
+PASS mutant_starvation_w4_s17: matched named expected failure
+Evidence: artifacts/20261229T162019.772709Z/summary.json
+EXIT 0
+Icarus Verilog version 11.0 (stable) ()
+Icarus Verilog runtime version 11.0 (stable) ()
+correct_w1_s1 EXIT 0
+TEST_RESULT PASS test=all width=1 seed=1 accepted=1
+correct_w1_s17 EXIT 0
+TEST_RESULT PASS test=all width=1 seed=17 accepted=1
+correct_w1_s2026 EXIT 0
+TEST_RESULT PASS test=all width=1 seed=2026 accepted=1
+correct_w2_s1 EXIT 0
+TEST_RESULT PASS test=all width=2 seed=1 accepted=2
+correct_w2_s17 EXIT 0
+TEST_RESULT PASS test=all width=2 seed=17 accepted=2
+correct_w2_s2026 EXIT 0
+TEST_RESULT PASS test=all width=2 seed=2026 accepted=2
+correct_w3_s1 EXIT 0
+TEST_RESULT PASS test=all width=3 seed=1 accepted=3
+correct_w3_s17 EXIT 0
+TEST_RESULT PASS test=all width=3 seed=17 accepted=3
+correct_w3_s2026 EXIT 0
+TEST_RESULT PASS test=all width=3 seed=2026 accepted=3
+correct_w4_s1 EXIT 0
+TEST_RESULT PASS test=all width=4 seed=1 accepted=4
+correct_w4_s17 EXIT 0
+TEST_RESULT PASS test=all width=4 seed=17 accepted=4
+correct_w4_s2026 EXIT 0
+TEST_RESULT PASS test=all width=4 seed=2026 accepted=4
+correct_w7_s1 EXIT 0
+TEST_RESULT PASS test=all width=7 seed=1 accepted=7
+correct_w7_s17 EXIT 0
+TEST_RESULT PASS test=all width=7 seed=17 accepted=7
+correct_w7_s2026 EXIT 0
+TEST_RESULT PASS test=all width=7 seed=2026 accepted=7
+UPSTREAM NEGATIVE: one intentional STARVATION failure follows.
+mutant_starvation_w4_s17 EXIT 1
+ASSERT_FAIL test=persistent_requester_bound width=4 seed=17 message=STARVATION: persistent requester missed bound of WIDTH accepted grants
+TEST_RESULT FAIL test=persistent_requester_bound width=4 seed=17 failures=1
+FATAL: tb/arbiter_tb.sv:154: verification failed
+       Time: 56000 Scope: arbiter_tb
+$ iverilog -g2012 -Wall -s rr_probe -o probe.vvp rtl/round_robin_arbiter.sv rr_probe.sv
+EXIT 0
+$ vvp probe.vvp
+STEP 0 req=010 accept=1 expected=010 got=010
+STEP 1 req=111 accept=0 expected=100 got=100
+STEP 2 req=011 accept=0 expected=001 got=001
+STEP 3 req=111 accept=1 expected=100 got=100
+STEP 4 req=111 accept=0 expected=001 got=001
+CHECK sparse PASS steps=5
+CHECK transitions PASS cases=48
+STEP 5 req=111 accept=1 expected=001 got=001
+STEP 6 req=110 accept=1 expected=010 got=010
+STEP 7 req=101 accept=1 expected=100 got=100
+CHECK progress PASS cycles=10 accepted=3 target=2
+EXIT 0
+PASS rr | 15 upstream configurations + 3 port checks = 18 tests | 0 failed

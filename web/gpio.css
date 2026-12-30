@@ -1,0 +1,49 @@
+#gpioLab{min-width:0;line-height:1.65}
+#gpioLab p{font-size:14px;line-height:1.72;margin:7px 0 11px}
+#gpioLab .titleline{flex-wrap:wrap;gap:3px 10px}
+#gpioLab .gpChart{display:grid;grid-template-columns:45px repeat(9,minmax(0,1fr));background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:4px 3px}
+#gpioLab .gpChart>*{display:grid;grid-template-rows:26px 35px 35px;grid-template-columns:100%;align-items:center;gap:0;place-content:stretch;text-align:center;font-size:13px}
+#gpioLab .gpChart button{font:600 14px/1 Consolas,monospace;border-left:1px solid var(--border);border-radius:0}
+#gpioLab .gpChart button:hover{background:var(--card)}
+#gpioLab .gpChart button[aria-pressed=true]{border-radius:6px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue)}
+#gpioLab .gpLabels b:nth-child(2),#gpioLab .gpWave{color:var(--green)}
+#gpioLab .gpLabels b:nth-child(3),#gpioLab .gpWave:nth-child(3){color:var(--bad)}
+#gpioLab .gpWave{height:18px;display:block;margin-left:-1px;pointer-events:none}
+#gpioLab .gpV0{border-bottom:2px solid}
+#gpioLab .gpV1{border-top:2px solid}
+#gpioLab .gpEdge{border-left:2px solid}
+#gpioLab .gpEnded{color:var(--muted);font-weight:400}
+#gpioLab .gpNav{margin:10px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:3px}
+#gpioLab button.sub{min-height:38px}
+#gpioLab button:disabled{cursor:default}
+#gpioLab [data-gpio-first],#gpioLab [data-gpio-reset],#gpioLab summary{font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
+#gpioLab [data-gpio-first],#gpioLab [data-gpio-reset]{min-height:34px}
+#gpioLab .gpCurrent>.titleline span,#gpioLab .gpPair span{color:var(--body);font-size:13px}
+#gpioLab .gpPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+#gpioLab .gpPair>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;background:var(--soft);border-radius:8px;padding:8px 12px}
+#gpioLab .gpPair>div>*:last-child{grid-column:1/-1}
+#gpioLab .gpPair b{font-size:15px}
+#gpioLab .gpPair .gpBad{background:var(--rose);color:var(--bad)}
+#gpioLab .gpPair .gpBad span{color:inherit}
+#gpioLab details{padding:1px 0 10px}
+#gpioLab .gpEvidence>div{background:var(--soft);border-radius:8px;padding:7px 10px;margin:6px 0}
+#gpioLab code{font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block;color:inherit;background:none;padding:0}
+#gpioLab mark{background:var(--warm);color:var(--amber);font-weight:bold}
+#gpioLab .gpModel{margin-top:4px;padding-top:10px;border-top:1px solid var(--border)}
+#gpioLab .gpModel p:last-child{margin-bottom:0}
+#gpioLab .gpBits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#gpioLab .gpBits button{font-size:13px;flex-wrap:wrap;gap:2px 8px;padding:5px 3px}
+#gpioLab .gpBits b{font:600 16px/1.4 Consolas,monospace}
+@media(max-width:640px){
+ #gpioLab .gpPair>div{grid-template-columns:1fr;gap:1px;padding:7px;text-align:center}
+ #gpioLab .gpPair code{font-size:11px}
+ #gpioLab .gpChart{grid-template-columns:34px repeat(9,minmax(0,1fr))}
+ #gpioLab .gpNav .sub{padding:4px 6px;gap:2px;font-size:13px}
+ #gpioLab .gpBits button{flex-direction:column}
+ #gpioLab .gpPair{gap:5px}
+ #gpioLab .gpLabels,#gpioLab [data-gpio-first]{font-size:12px}
+}
+@media(max-width:380px){
+ #gpioLab .gpNav .ic{display:none}
+ #gpioLab .gpBits button,#gpioLab .gpPair span{font-size:12px}
+}

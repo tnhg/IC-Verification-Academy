@@ -1,0 +1,9 @@
+Started 2026-12-30T04:14:13+08:00
+uartvote PASS 19.3 s
+uartvote DETECTED 1.6 s
+uvm-alu PASS 43.8 s
+uvm-alu DETECTED 38.4 s
+fac-type PASS 43.1 s
+fac-path PASS 45.1 s
+fac-order PASS 44.1 s
+All selected checks passed 2026-12-30T04:18:08+08:00

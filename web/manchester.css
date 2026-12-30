@@ -1,0 +1,89 @@
+#manchesterLab {
+  --mcMono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;
+  gap:10px;margin:20px 0;padding:clamp(12px,1.4vw,18px);overflow-wrap:anywhere;
+  color:var(--body);font-size:14px;background:var(--card);border:1px solid var(--border);border-radius:14px
+}
+#manchesterLab [hidden],#manchesterLab #manchesterCompare:empty {display:none!important}
+#manchesterLab h3,#manchesterLab h4,#manchesterLab b {color:var(--text);margin:0}
+#manchesterLab h4 {font-size:16px}
+#manchesterLab p {font-size:14px;line-height:1.65;white-space:normal;margin:0}
+#manchesterLab .mcHeader,#manchesterLab h3,#manchesterLab .mcNav,#manchesterLab .mcStops,
+#manchesterLab #manchesterOutput,#manchesterLab #manchesterLookup,#manchesterLab #manchesterCompare>div {
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap
+}
+#manchesterLab .mcHeader,#manchesterLab .mcNav,#manchesterLab #manchesterOutput,
+#manchesterLab #manchesterCompare>div,#manchesterLab #manchesterLookup {justify-content:space-between}
+#manchesterLab .mcHeader span,#manchesterLab details p,#manchesterLab #manchesterMatrix p {font-size:13px}
+#manchesterLab button,#manchesterLab select {
+  font-size:14px;min-height:38px;padding:4px 7px;border-radius:8px;
+  font-weight:550;gap:4px;color:var(--body);background:var(--card);border:1px solid var(--border)
+}
+#manchesterLab select {cursor:pointer}
+#manchesterLab button:not(:disabled):hover,#manchesterLab [aria-pressed=true],#manchesterLab [aria-current=step] {
+  background:var(--tint);color:var(--blue);border-color:var(--blue)
+}
+#manchesterLab button:disabled {opacity:.5;cursor:default}
+#manchesterLab .ic,#manchesterLab summary,#manchesterLab #manchesterReset {color:var(--blue)}
+#manchesterLab #manchesterReset {padding:2px;border:0;font-size:13px}
+#manchesterLab #manchesterRange {
+  accent-color:var(--blue);width:100%;min-width:0;height:24px;cursor:pointer;padding:0;
+  margin:-5px 0;border:none;box-shadow:none
+}
+#manchesterLab .mcStops {gap:4px}
+#manchesterLab .mcStops button {flex:1 1 auto;padding:3px;font-size:13px;min-height:35px}
+#manchesterLab .mcModes,#manchesterLab .mcPipe,#manchesterLab #manchesterCompare,
+#manchesterLab .mcPick,#manchesterLab #manchesterTapes {
+  display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+#manchesterLab .mcModes,#manchesterLab .mcPick {grid-template-columns:repeat(4,minmax(0,1fr))}
+#manchesterLab .mcPipe {grid-template-columns:repeat(3,minmax(0,1fr))}
+#manchesterLab .mcPipe>div,#manchesterLab #manchesterTapes>div {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:4px;text-align:center;
+  padding:8px 3px;background:var(--soft);border-radius:10px;font-size:13px
+}
+#manchesterLab .mcPipe b {display:flex;justify-content:center;gap:4px;font:600 24px/34px var(--mcMono)}
+#manchesterLab .mcPipe i {background:var(--card);font-style:normal;border-radius:6px;width:30px}
+#manchesterLab .mcPipe [data-filled=true] {color:var(--blue);background:var(--tint)}
+#manchesterLab .mcPipe small {font-size:13px}
+#manchesterLab #manchesterOutput,#manchesterLab #manchesterLookup {
+  font-size:13px;padding:9px 12px;border-radius:9px;background:var(--tint)
+}
+#manchesterLab #manchesterCompare>div {font-size:13px;border-left:3px solid var(--blue);padding:0 7px}
+#manchesterLab #manchesterCompare>div+div {border-left-color:var(--bad)}
+#manchesterLab #manchesterFault[aria-pressed=true],#manchesterLab #manchesterHalt {
+  color:var(--bad);background:var(--rose);border-color:var(--bad)
+}
+#manchesterLab [data-error=true],#manchesterLab [data-error="1"] {color:var(--bad);font-weight:600}
+#manchesterLab summary {font-weight:600;font-size:13px;cursor:pointer}
+#manchesterLab details {margin:0}
+#manchesterLab details[open] summary {margin-bottom:6px}
+#manchesterLab details code,#manchesterLab #manchesterHalt {
+  display:block;font:13px/1.6 var(--mcMono);white-space:pre-wrap;word-break:break-word;
+  padding:6px 9px;border-radius:8px
+}
+#manchesterLab details code {margin:5px 0;color:var(--text);background:var(--soft)}
+#manchesterLab .mcRaw b {display:block;font-size:13px;margin-top:8px}
+#manchesterLab #manchesterMatrix {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-top:8px;border-top:1px solid var(--border)
+}
+#manchesterLab .mcPick label {display:flex;gap:5px;align-items:center;font-size:13px}
+#manchesterLab .mcPick select {flex:1;min-width:42px}
+#manchesterLab #manchesterTapes>div {grid-template-columns:auto minmax(0,1fr) auto;padding:6px 10px}
+#manchesterLab #manchesterTapes svg {width:100%;height:40px;color:var(--blue)}
+#manchesterLab #manchesterTapes b {font:600 18px var(--mcMono);letter-spacing:1px}
+@container (max-width:540px) {
+  #manchesterLab .mcModes,#manchesterLab .mcPick {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #manchesterLab #manchesterCompare {grid-template-columns:minmax(0,1fr)}
+  #manchesterLab .mcStops button {flex-basis:20%}
+}
+@container (max-width:365px) {
+  #manchesterLab .mcPipe span,#manchesterLab .mcPipe small {font-size:12px}
+  #manchesterLab .mcPipe {gap:3px}
+  #manchesterLab .mcPipe i {width:22px}
+  #manchesterLab #manchesterTapes {grid-template-columns:minmax(0,1fr)}
+  #manchesterLab #manchesterTapes>div {padding:2px 12px}
+  #manchesterLab .mcNav button {font-size:13px;padding:3px;gap:0}
+  #manchesterLab .mcPick label {gap:4px;font-size:12px}
+  #manchesterLab .mcPick select {padding:3px}
+}

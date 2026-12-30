@@ -1,0 +1,1156 @@
+[
+  {
+    "repo": "https://github.com/aalind45/PS2-Keyboard",
+    "commit": "4b3b7b261899eb04cfc23505da5281e3501b3c52",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/abhictrl/protocol-emulator-asic",
+    "commit": "5dfb79cf63e8609d6f2893019aa161dabe997bec",
+    "files": 95,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "Makefile",
+      "sw/test_i2c.py",
+      "sw/test_pio_model.py"
+    ],
+    "omitted_asset_paths": [
+      "docs/img/frame.svg",
+      "docs/img/gds.png",
+      "docs/img/gds_d7de6f3_8x4_full.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Abhishek-Garg25/can2.0b_sbff",
+    "commit": "4692a76ceebe63dd385e9dfb204a34a12c628c4f",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "can2b_sbff/tb/tb_can_top.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/afifmoh6923/can-asic",
+    "commit": "61d1d456c9d9e226aad4d44e424fc7ccbb2419a3",
+    "files": 48,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/can_model.py"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Ahmed-Saeed-X/PS2_KEYBOAED",
+    "commit": "5fc2f6415c0a17fd8441a6cc7220118dc676afc3",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "sim_tb/ps2_rx_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Ahmed0100/ps2_keyboard_interface_verilog",
+    "commit": "a43a1fbeb77cd1173fbc6b2d538ac5dba86429d5",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "ps2_keyboard/keyboard_interface_test.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/allenblade-commits/Hexadecimal-Keypad-Scanner-using-Verilog-Public",
+    "commit": "8464c0bc1ba7c6ef7c3d9a5d100e722ffccb11ca",
+    "files": 6,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "test_Hex_Keypad.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/amithsh/CAN_controller",
+    "commit": "9c6fbaf8d6f8f103f9964f26d08badf16fd56c67",
+    "files": 8,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "makefile"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/andrekandore/--ttihp25b--tt_um_andrekandore_CAN_CTRL",
+    "commit": "6490871aa0ba666549a049c5418f1b45307eac65",
+    "files": 18,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/wokwi_test.yaml",
+      "test/Makefile",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/andrekandore/ttihp25b--tt_um_andrekandore_CAN_CTRL",
+    "commit": "b6812bdefee4207c60514f7af6233c615461d823",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/andresdasugo/Encoder-IP",
+    "commit": "56355b222ceec47d65ae1adaf50f07b2aaa26b08",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/annazdalton/CAN-Controller-ECE337",
+    "commit": "9dd322b8c1f7703348ec1e1c5837c4c08982c54d",
+    "files": 71,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "testbench/tb_CAN_error_counters.sv",
+      "testbench/tb_CAN_fsm.sv",
+      "testbench/tb_CAN_top.sv",
+      "testbench/tb_CRC_check.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/anshu986796-tech/Optical-Rotary-Encoder-Interface",
+    "commit": "12383149e68640b8b35647f13c17fa36ecc57450",
+    "files": 4,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "testbench.sv"
+    ],
+    "omitted_asset_paths": [
+      "Waveform.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/arsa00/VLSI-PS2-Keyboard-controller",
+    "commit": "d7bab39ebc3952bb3fcd22aeda3fb9daf3b49964",
+    "files": 143,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "src/simulation/testbench.sv",
+      "tooling/makefile",
+      "tooling/xpack/distro-info/scripts/helper/templates/body-github-pre-releases-test.md",
+      "tooling/xpack/distro-info/scripts/helper/templates/test-docker-linux-arm-liquid.yml"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Ashrit8982/nec-ir-remote-decoder",
+    "commit": "bec898d959f4beb935b6740572cd21959dee2e3e",
+    "files": 7,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb/ir_decoder_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/avijays/Quadrature_verilog",
+    "commit": "f112de37c3664423a8e4a70f289dbddada2c586e",
+    "files": 6,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb_quad.v",
+      "tb_quad.vcd"
+    ],
+    "omitted_asset_paths": [
+      "tb_quad.vcd",
+      "timing.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/avinashkollu-git/can-controller-rtl",
+    "commit": "27640f64876fa15b8129acde4b9e202b53f4b76e",
+    "files": 33,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "sim/can_sys.sv",
+      "sim/drv_main.cpp",
+      "sim/drv_test.c"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/avishekchoudhary/Hex_keypad",
+    "commit": "a824aa514038f24b424a8066d4f9428157a6b83f",
+    "files": 7,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "testbench.sv"
+    ],
+    "omitted_asset_paths": [
+      "dump.vcd",
+      "ouput_waveform.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/BalajiS61/PS2-Keyboard-Interface-Verification",
+    "commit": "bf4b0c49b6b4ecf228d35e8356f85fe0db4ed107",
+    "files": 1,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/baremetal-systems/can",
+    "commit": "470f0e7ab174dfef01a05f5d5ad01f28f6f4dc17",
+    "files": 31,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "bench/verilog/can_testbench.v",
+      "bench/verilog/can_testbench_defines.v",
+      "bench/verilog/timescale.v",
+      "sim/rtl_sim/bin/INCA_libs/worklib/dir_keeper"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/benpayne/ps2-controller-lib",
+    "commit": "b7dded284cbbd638df09754ee580b06ab07bd156",
+    "files": 35,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "test/Makefile",
+      "test/Makefile.femtorv",
+      "test/Makefile.uart",
+      "test/README.md"
+    ],
+    "omitted_asset_paths": [
+      "test/tb_core.vcd"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/benpayne/tt07_ps2_decoder",
+    "commit": "b55a541d8773bd300bf9255ef50cc2235942f1c9",
+    "files": 19,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/benpayne/tt08-ps2-68k",
+    "commit": "a1691c78f5e5c58e79b57d67b1867b62f78c7867",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Boris-Anyu/KeyPad_Scanner",
+    "commit": "2b072ce4849f4cd0e0689da357a382082dea1620",
+    "files": 17,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [
+      "KeyPad_Scanner-Boris Anyu.pdf"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/bristol-silicon/periph-rotary",
+    "commit": "10d4ab97966e4f0161d539253a81e17eeb0884f5",
+    "files": 36,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "src/test_harness/falling_edge_detector.sv",
+      "src/test_harness/reclocking.sv",
+      "src/test_harness/rising_edge_detector.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Bzz-max/PS2_data",
+    "commit": "fe6cd7dac58036e0ec097dae45558238c797af4a",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/dagrende/tacho_fpga",
+    "commit": "9a6770895cc1d6a8800f80b641b8d5f0d7d31990",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/DavidPaulHill/de10lite-quadrature-encoder",
+    "commit": "9b4d03c223215f98d14f4a695bfb8a0a3bd4f8a2",
+    "files": 6,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "bench_setup_1.jpg"
+    ],
+    "omitted_asset_paths": [
+      "bench_setup_1.jpg",
+      "file_00000000830871f4a681601d157659a7.jpg"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/depaya2000/PS2-Keyboard-Interface-FPGA",
+    "commit": "2d2e86ac067d8a800499d18c583e07a53271396b",
+    "files": 148,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "src/simulation/testbench_uvm.sv",
+      "tooling/makefile",
+      "tooling/xpack/distro-info/scripts/helper/templates/body-github-pre-releases-test.md",
+      "tooling/xpack/distro-info/scripts/helper/templates/test-docker-linux-arm-liquid.yml"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/dg3vw/tt_rotary_encoder",
+    "commit": "63ff8d652cde55775ff2391e7579a01106e47164",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/DouglasWWolf/nexys_keyboard",
+    "commit": "7b5448ae330bc7e2e88717a01b4d9e74ed2e69b5",
+    "files": 45,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [
+      "image/design.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/dpiegdon/verilog-can",
+    "commit": "0744cb837db7a55c21d9d546fde1f30fc26de00f",
+    "files": 26,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "can_top_tb.v",
+      "testbench/canbus.v",
+      "testbench/fixture.inc"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/faramire/TT08-rotary-encoder-WS2812B",
+    "commit": "2c862dda73a8edf372cdf47c51cf926e36af8848",
+    "files": 20,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/FarwaNaqvi/CAN-Protocol-FYP",
+    "commit": "aabac98bb24d6762a980b204959cdb61d6a192f4",
+    "files": 30,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "TBs/tb_arbitration_stuff_exception_scope.sv",
+      "TBs/tb_auto_retransmit.sv",
+      "TBs/tb_bit_timing_resync.sv",
+      "TBs/tb_bus_off_recovery.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/freecores/can",
+    "commit": "470f0e7ab174dfef01a05f5d5ad01f28f6f4dc17",
+    "files": 31,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "bench/verilog/can_testbench.v",
+      "bench/verilog/can_testbench_defines.v",
+      "bench/verilog/timescale.v",
+      "sim/rtl_sim/bin/INCA_libs/worklib/dir_keeper"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/freecores/quad_decoder",
+    "commit": "2287d94e2332d57a6f23cfde6d4c21ff54e7a88e",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Gagandeep-25/Keyboard_UART",
+    "commit": "4f3553fb1cbcc0a487271dfef96a5064627a8098",
+    "files": 7,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/hafsaansari02/PS2_Keyboard_de1Soc",
+    "commit": "8a1b7d4f6eae1bc3849f9230d9221e4247dfb268",
+    "files": 8,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Hann0707/ps2-keyboard",
+    "commit": "7b7c94399e90f28fff4a806209abb9c2db536ce4",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/itvchi/PS2_KEYBOARD_READ",
+    "commit": "2e50c29259f91d4cbd49b1d67f71fe32e0063100",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/jbajwa18/CAN-node-controller",
+    "commit": "ef7cf283cd8595fb0189ffc1ee82b4ab2da24222",
+    "files": 30,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "runfiles/vsim.wlf",
+      "tb/tb_can_tx_engine.sv",
+      "tb/timing_tb.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/kitune-san/KFPS2IRKB",
+    "commit": "5812164f5eb1112488ab4d4632fdec78f176af56",
+    "files": 9,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "TESTBENCH/KFPS2IRKB_tb.sv",
+      "TESTBENCH/KFPS2KB_tb.sv",
+      "TESTBENCH/Test_KFPS2IRKB.sh",
+      "TESTBENCH/Test_KFPS2KB.sh"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Krupal-27/CAN",
+    "commit": "ae448289520ffd0e3a7ff4671503c7310e90310f",
+    "files": 7,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "can_tb.v",
+      "can_tb_behav.wcfg"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/kurumim/keypad4x4",
+    "commit": "abe31fef604b47565b6f9383f71f9f15a1361246",
+    "files": 5,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [
+      "DS-16038.pdf"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/kuzmaFPGA/FPGA_Matrix_Keypad_Verilog",
+    "commit": "2becf74213affa7b70a4992117eab2b5a1bb7db0",
+    "files": 3,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/ManojR2707/QEM-01",
+    "commit": "59cb8ff0f0ad3e7a366cf065f0180a12c3815870",
+    "files": 30,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb/tb_encoder_core.v",
+      "tb/tb_encoder_frontend.v",
+      "tb/tb_input_synchronizer.v",
+      "tb/tb_position_counter.v"
+    ],
+    "omitted_asset_paths": [
+      "images/Layout.png",
+      "images/Layout_met.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/marcos-albuquerque/ir_receiver_display_controller",
+    "commit": "ef94fbe78cbfbf58360f3dd1969fa803e634cccd",
+    "files": 17,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "testbench/bin2bcd_tb.v",
+      "testbench/control_unit_tb.v",
+      "testbench/display_driver_tb.v",
+      "testbench/encoder_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/marekgottwald/fpga-ps2-keyboard-7seg",
+    "commit": "846035f7d58d1c4f1e378dbe844d1bc7c8de8391",
+    "files": 9,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/matthewpoh-ops/ttgf-ir-remote",
+    "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/mavamo135/qei-vhdl",
+    "commit": "b054ff677c58e6caab326cbaa520b9636bea4dc2",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Digital_Filter_Testbench.vhd",
+      "QEI_Testbench.vhd",
+      "QuadratureDecoder_1X_Testbench.vhd",
+      "QuadratureDecoder_2X_Testbench.vhd"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Mazan-ka/ps2_mouse_interface",
+    "commit": "3bb2260dde0056bbbf088e1193f3d2b39dff865b",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/MbedTinkerer/quad_decoder",
+    "commit": "2287d94e2332d57a6f23cfde6d4c21ff54e7a88e",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/milanzecevic/fpga-ps2-keyboard-protocol",
+    "commit": "d9bdd862627669c253a2e9686c8e5e9d702ed843",
+    "files": 145,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "Projekat/src/simulation/testbench.sv",
+      "Projekat/tooling/makefile",
+      "Projekat/tooling/xpack/distro-info/scripts/helper/templates/body-github-pre-releases-test.md",
+      "Projekat/tooling/xpack/distro-info/scripts/helper/templates/test-docker-linux-arm-liquid.yml"
+    ],
+    "omitted_asset_paths": [
+      "docs/PS2_Controller_Specification.pdf"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Namrathasaraf/hex-keypad-controller-verilog",
+    "commit": "6f0040a652289c5da2bd7963346e05add52fddb8",
+    "files": 7,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "Hex_Keypad_tb.v"
+    ],
+    "omitted_asset_paths": [
+      "HEX_KEYPAD _behavioral simulation.png",
+      "HEX_KEYPAD_elaborated design.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/nandland/keypad-state-machine-demo",
+    "commit": "3ba410a75adbf777a14bfe3d016749bd4218bdd2",
+    "files": 11,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/nemethjandras/ps2_kb_interface",
+    "commit": "e2e85bbb667d73bb8e8c7cb6e197a54d45c6f9ca",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "PS2 testing/FZJOJX5IFLC2XZD.v",
+      "PS2 testing/Keyboard.v",
+      "PS2 testing/pinout.xdc",
+      "PS2 testing/timing.xdc"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/OpenMicrochips/TT08_P455-rotary-encoder-WS2812B",
+    "commit": "2c862dda73a8edf372cdf47c51cf926e36af8848",
+    "files": 20,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/ORAONADITYA/CAN_Controller",
+    "commit": "443bff99d23f1af9ae0afbfb5d78ca8e77687d6f",
+    "files": 11,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "can_tb.v",
+      "test_vectors.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Paszkal/LogTerv_PS2keyboard",
+    "commit": "dacc1e7cdd0a49d249b2a0f099c12c529fade41a",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "PS2 testing/Keyboard.v",
+      "PS2 testing/testmodule.v",
+      "PS2 testing/topmodule.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/peplxx/keyboard-driver-vhdl",
+    "commit": "d70dc5c9a81f0d65c124754a6a573d78368232c1",
+    "files": 3,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/peramalaperamalageetha-dev/CAN-Controller",
+    "commit": "60e5d2f15a89beb32621fe969a46c8c320eaad2c",
+    "files": 5,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "geethu.12/can_controller_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Poofjunior/SynchronousQuadratureEncoder",
+    "commit": "cee4fb09e3155dc5a2c73fbd431d9bac91a60861",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Pradeep05-m/can-fd-controller-fpga",
+    "commit": "89079cf07220da3187a66956b9c440f53e45b862",
+    "files": 16,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb_can_fd_wrapper_many_cases.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/pratikshaa-07/can_protcol_controller_verification",
+    "commit": "e7c85519e11226fd8744611188ab484f57f6d59c",
+    "files": 41,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "src/test.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/riberagaldon-sys/FPGA-PS2-Keyboard-Mouse",
+    "commit": "bc859f0b129b0cd46a79b79a366de400cdbfe451",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "CHAPT5_200T.srcs/sim_1/imports/Desktop/tb_chapter6_all.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Samyak-Shah34/Matrix-Keypad-Controller-Verilog",
+    "commit": "332e7ddb83c6e07fc7d0ac9a667f6e3665c5bf8e",
+    "files": 13,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Matrix_Keypad_Controller.srcs/sim_1/new/tb_Matrix_Keypad_Controller.v"
+    ],
+    "omitted_asset_paths": [
+      "docs/RTL_Detailed.png",
+      "docs/Synthesised_Image.png",
+      "docs/rtl_schematic.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/SChamarthy1/NCAN-PROTOCOL",
+    "commit": "c782b7f4cae4a09b2651a23fd38dbed591e3e2c2",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "ecu_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/scottnortman/quad_decoder",
+    "commit": "6f535b6b905ed4d0f302e68144a3edccf9c7f661",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/shivangi-maurya12/ps2_keyboard",
+    "commit": "658dfd2b9467360ffa69ff21e5c7e2f4b73137ce",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/shubhamjoshim/ps2-keyboard",
+    "commit": "dc80ec097b217111632a684a9bd291ed9cf759c5",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "testbench/clock_tb.v",
+      "testbench/ps2_receiver_tb.v",
+      "testbench/shift_reg_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/skyroger2/PS2",
+    "commit": "1aebdf14701c04e6ef96801109c78ed7dcb70d7e",
+    "files": 8,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/snevindsouza/FPGA_Matrix_Keypad_Verilog",
+    "commit": "2becf74213affa7b70a4992117eab2b5a1bb7db0",
+    "files": 3,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Soubhagya4089/Design-and-Implementation-of-CAN-FD-Controller-IC-",
+    "commit": "f85dab6b7e4715b73bf1a58c4c7345186ec86fdc",
+    "files": 29,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/spark2k06/KFPS2IRKB",
+    "commit": "d47ddd5d774c6a6fc9206428d4d599b79de8da57",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "TESTBENCH/KFPS2IRKB_tb.sv",
+      "TESTBENCH/Test_KFPS2IRKB.sh"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/StephenLikesToWork/PS2_Verilog_Modules",
+    "commit": "751e5a3b228c25ab2af355d170ced31bdd647d78",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/suhasr1991/CAN-Bus-controller-Design",
+    "commit": "cb283004fe80bb47f23fc1eb417e68e880e63838",
+    "files": 30,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/swaathir0105/quadrature-encoder-fpga",
+    "commit": "32b0827f81817f3bf17b70298458707ec8e1c7cd",
+    "files": 37,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/tb_axi_quad_encoder.v",
+      "sim/tb_encoder_emulator.v",
+      "sim/tb_quad_encoder.v",
+      "sim/tb_speed_engine.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/teaap/PS-2-protocol",
+    "commit": "bb14a3fc0630f69cf2960a8f3acb42d2d35d924a",
+    "files": 146,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "src/simulation/testbench.sv",
+      "tooling/makefile"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/texane/can_controller",
+    "commit": "e19911235e64cf021d780dee7e05b2c57e15b5e9",
+    "files": 48,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "firmware/hdl/bench/verilog/can_testbench.v",
+      "firmware/hdl/bench/verilog/can_testbench_defines.v",
+      "firmware/hdl/bench/verilog/timescale.v",
+      "firmware/hdl/sim/isim/build.sh"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Thisissandy07/ps2-keyboard",
+    "commit": "dc80ec097b217111632a684a9bd291ed9cf759c5",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "testbench/clock_tb.v",
+      "testbench/ps2_receiver_tb.v",
+      "testbench/shift_reg_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/vinamarora8/FPGA-PS2-Interface",
+    "commit": "47001d50fc6a0904244e6a27b9188989fe457760",
+    "files": 2,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Willmac16/fpga-can",
+    "commit": "980ee22493d569dddaffefeffee1812bc47263fa",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Yash-Gawner/PS2_KEYBORD_INTERFACE-VERILOG-",
+    "commit": "9b3d947034d99273f446fac110c4dbd38a72d927",
+    "files": 4,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "PS2_receiver_tb.v"
+    ],
+    "omitted_asset_paths": [
+      "PS2_KEYBORD_WAVE.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/zarkobabic/PS2-keyboard-protocol-implementation-in-SystemVerilog",
+    "commit": "45f7d5f7be32b89945ed55ec83d3b0bd52a29fa1",
+    "files": 165,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "src/simulation/testbench_uvm.sv",
+      "tooling/makefile",
+      "tooling/xpack/distro-info/scripts/helper/templates/body-github-pre-releases-test.md",
+      "tooling/xpack/distro-info/scripts/helper/templates/test-docker-linux-arm-liquid.yml"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/zjarci/keypad-state-machine-demo",
+    "commit": "3ba410a75adbf777a14bfe3d016749bd4218bdd2",
+    "files": 11,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  }
+]

@@ -1,0 +1,41 @@
+#rrView{line-height:1.65;min-width:0}
+#rrView .rrIntro,#rrView .rrExplain{font-size:14px;line-height:1.7;margin:8px 0 12px}
+#rrView .rrTrack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#rrView .rrTrack button{flex-direction:column;gap:2px;padding:7px 0;border-radius:8px;border:1px solid var(--border);background:var(--card)}
+#rrView .rrTrack button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#rrView .rrTrack button[aria-pressed=true] small{color:inherit}
+#rrView .rrTrack button:hover{border-color:var(--blue)}
+#rrView .rrTrack small{font-size:11px}
+#rrView .rrTrack b,#rrView .rrCompare b{font:600 16px/1.5 Consolas,monospace;letter-spacing:1px}
+#rrView .rrState,#rrView .rrNav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#rrView .rrState{margin:15px 0 8px;font-size:13px}
+#rrView .rrState span{color:var(--body)}
+#rrView .rrOrder{display:grid;grid-template-columns:1fr 15px 1fr 15px 1fr;align-items:center;gap:5px}
+#rrView .rrOrder .ic{color:var(--muted)}
+#rrView .rrLane{text-align:center;background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:9px 3px;display:grid;gap:2px}
+#rrView .rrLane b{font-size:16px}
+#rrView .rrLane span,#rrView .rrCompare span,#rrView .rrLine span{font-size:13px;color:var(--body)}
+#rrView .rrLane.rrWinner{border-color:var(--green);background:var(--mint);color:var(--green)}
+#rrView .rrWinner span{font-weight:600;color:inherit}
+#rrView .rrCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#rrView .rrCompare>div{background:var(--soft);padding:7px 10px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:3px 8px;flex-wrap:wrap}
+#rrView .rrCompare .rrMismatch,#rrView .rrLine.rrMismatch{background:var(--rose);color:var(--bad)}
+#rrView details{padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:13px}
+#rrView summary{cursor:pointer;color:var(--blue);font-weight:550;font-size:13px}
+#rrView .rrLine{padding:8px 10px;margin:7px 0;display:grid;gap:2px;border-radius:7px;background:var(--soft)}
+#rrView .rrLine code{padding:0;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;background:none}
+#rrView .rrAnswers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#rrView .rrAnswers .sub,#rrView .rrNav .sub{min-height:38px}
+#rrView .rrHint{padding:9px 12px;border-radius:8px;background:var(--soft);color:var(--body);font-size:13px}
+#rrView .rrHint.right{background:var(--mint);color:var(--green)}
+#rrView .rrHint.bad{background:var(--rose);color:var(--bad)}
+#rrView .rrNav{margin-top:12px}
+#rrView .rrNav button:disabled{cursor:default}
+@media(max-width:620px){
+ #rrView .rrTrack{gap:3px}
+ #rrView .rrTrack small{font:11px/1.5 Consolas,monospace;letter-spacing:-.3px}
+ #rrView .rrOrder{gap:2px}
+ #rrView .rrLane{padding:6px 3px}
+ #rrView .rrCompare>div{flex-direction:column;align-items:center;padding:5px 1px}
+ #rrView .rrNav .sub{font-size:13px;padding:4px 7px;gap:3px}
+}

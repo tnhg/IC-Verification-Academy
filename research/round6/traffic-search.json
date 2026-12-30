@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository search via connector. Up to 30 hits per query. Hits are discovery data, not verified licenses, forks or test results.",
+  "queries": [
+    {
+      "query": "debouncer language:Verilog license:mit",
+      "names": [
+        "COMPUBRODY/fpga_debouncer",
+        "tawfeek202/FSM-Based-Switch-Debouncer",
+        "chibikovalera/verilog-common-modules",
+        "egehuriel/OpenLane-Project"
+      ]
+    },
+    {
+      "query": "debounce language:SystemVerilog license:mit",
+      "names": [
+        "paulkia/1-fpga-blinky-debounced-button",
+        "aryavhbalia/4-Way-Intersection-with-Priority-for-Emergency-Vehicles"
+      ]
+    },
+    {
+      "query": "traffic light language:Verilog license:mit testbench",
+      "names": [
+        "Shivaaaydv/Traffic-light-controller",
+        "vohoangnguyennnn/traffic-light-controller",
+        "mukulsarswat/Traffic_Light_Controller",
+        "shreyasharma091874-cloud/Traffic-Light-Controller-Verilog",
+        "nguyenvohoang-1248/verilog-Traffic-light-controller",
+        "VismayaHarish/Traffic-Light-Controller-FSM",
+        "Harsh-infinity27/Traffic_light_controller_Iverilog",
+        "MatheenShaik269/Smart_4Way_Traffic_Light_Controller",
+        "isha-girdhar/Traffic-Light-Controller-Verilog",
+        "saiv9/Traffic-Light-Controller-Verilog",
+        "Chaitanya-Mucherla/Traffic-Light-Controller",
+        "Vutukuri-Harshini/Traffic-light-controller",
+        "upadhyepratiiksha-dot/verilog-traffic-signal-controller",
+        "silvy47/Traffic-jam-fsm"
+      ]
+    },
+    {
+      "query": "traffic light language:SystemVerilog license:mit",
+      "names": [
+        "alizbeeb5/Traffic-Light-Controller-FSM",
+        "V1c704/TRAFFIC-LIGHT-",
+        "frhnbadar/traffic_light_fsm",
+        "NishDananjaya/Traffic-Light-Controller",
+        "DavidS1mi/Traffic-Light-System",
+        "vansh260506/Traffic-Light-FSM",
+        "itsmanali/Verilog-Traffic-Light-Controller",
+        "codesofsheam/traffic_light_control_unit",
+        "Atm06/Project_Traffic-lights-Simlator",
+        "iglesias-daniel/sv-traffic-light-fsm",
+        "armaanpatelofficial/Verilog-Traffic-Light-Controller",
+        "HJBhullar/FPGA__TRAFFIC_LIGHT_CONTROLLER",
+        "dwayneburton/Traffic-FSM",
+        "aryavhbalia/4-Way-Intersection-with-Priority-for-Emergency-Vehicles",
+        "MIKassem/Digital-Design-Projects",
+        "ijsukhmani13-star/carpark-occupancy-fpga"
+      ]
+    },
+    {
+      "query": "button debounce language:VHDL license:mit",
+      "names": [
+        "Southpaw52/VHDL_RTL_DEBOUNCED_BUTTON_FSM"
+      ]
+    },
+    {
+      "query": "pulse synchronizer language:Verilog license:mit",
+      "names": []
+    },
+    {
+      "query": "PISO language:Verilog license:mit",
+      "names": [
+        "snehulmistry/PISO",
+        "johnathan-convertino-afrl/piso",
+        "sparkletron/piso",
+        "PooravK/ShiftRegisters",
+        "danilolimadev/npu_verilog",
+        "AkashaaW/verilog-digital-pattern-detector",
+        "AvNcoder/universal-shift-register",
+        "levyashvin/verilog_codes",
+        "Sn9490/PCIe-Gen-2-SerDes-Design-Verification",
+        "laiskemilly/npu_verilog",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-"
+      ]
+    },
+    {
+      "query": "SIPO language:Verilog license:mit",
+      "names": [
+        "michael-swan/NES-Controller-SIPO",
+        "PokeyMystery/SerDes-Design-UVM-and-Physical-Design",
+        "johnathan-convertino-afrl/sipo",
+        "snehulmistry/SIPO",
+        "adityasingh6256/iiitb_sipo",
+        "sparkletron/sipo",
+        "PooravK/ShiftRegisters",
+        "yasemin232/SerialtoParallelConverter",
+        "Akshay1000101/iiitb_sipo",
+        "soshimozi/NES-Controller-SIPO",
+        "gkaur-sys/Verilog-FPGA-Lab-Experiments",
+        "AvNcoder/universal-shift-register",
+        "Sn9490/PCIe-Gen-2-SerDes-Design-Verification",
+        "levyashvin/verilog_codes",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-"
+      ]
+    },
+    {
+      "query": "traffic light cocotb license:mit",
+      "names": []
+    },
+    {
+      "query": "debounce cocotb",
+      "names": []
+    },
+    {
+      "query": "debounce language:Verilog license:apache-2.0",
+      "names": [
+        "Astr0K/tt_squarefunctiongenerator",
+        "jersonquintero-netizen/tt_um_tone_gen_spi"
+      ]
+    },
+    {
+      "query": "debounce language:Verilog license:bsd-3-clause",
+      "names": [
+        "ellisgl/addressable-debouncer-verilog",
+        "SuperMB/Debounce_ArcticFoxBlog",
+        "SuperMB/ArcticFox_Debounce_Tutorial"
+      ]
+    },
+    {
+      "query": "traffic light self-checking language:Verilog",
+      "names": [
+        "zhakimi/traffic-light-controller-verilog",
+        "prithvi081103/traffic-light-controller",
+        "nirajdevtech/traffic-fsm-self-checking-verification",
+        "aryanvarma712/traffic-light-controller-verilog",
+        "hukang1005-bit/fpga-traffic-light-controller",
+        "malekzeghari/Smart-Traffic-Light-Controller",
+        "DinaOtor/smart-traffic-light-controller",
+        "harshit-0017/-verilog-traffic-light-controller",
+        "sondoshammad2006-ops/Smart-Traffic-Light-Controller-Verilog-FSM-Design-Verification-",
+        "vinayak-b-h/traffic-controller",
+        "nirajdevtech/Traffic-Light-Controller-FSM",
+        "LaraDaifallah/Verilog-Traffic-Light-Controller",
+        "labalasashank/traffic-light-controller-verilog",
+        "Anees-Hammoudeh/FSM-traffic-light-controller-verilog",
+        "Richytail/Verilog-traffic-light-fsm",
+        "WaterCompass/Traffic-Light-fpga",
+        "diveshreddy-ece/traffic-light-controller-verilog",
+        "hasinipaleti/Traffic-Light-Controller-FSM",
+        "Alpha369-space/traffic-light-controller-asic",
+        "Mounesh003/Traffic-Light-Controller",
+        "saicharan250/Smart-Traffic-Light-Controller",
+        "elayyanhala81-creator/Verilog-traffic-light-controller",
+        "Diya927/FGPA-Traffic-Light-Controller",
+        "mithunnitheeshrogan/Traffic-Light-Controller",
+        "RihamAladam/traffic-light-fsm",
+        "Siddardhapoldasu/Four-Way-Traffic-Controller",
+        "rroshan-cell/Traffic-Light-Controller",
+        "Smira111/fpga-traffic-light-controller",
+        "Hala-Sarsour/Smart-Traffic-Light-Controller-with-Pedestrian-Request",
+        "saiv9/Traffic-Light-Controller-Verilog"
+      ]
+    },
+    {
+      "query": "pulse synchronizer testbench language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "shift register cocotb license:mit",
+      "names": []
+    }
+  ]
+}

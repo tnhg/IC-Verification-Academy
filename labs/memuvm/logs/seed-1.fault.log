@@ -1,0 +1,37 @@
+UVM_INFO /tmp/memuvm-15bhd1q0/chip/src/base/uvm_root.svh(457) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.2
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test mem_test...
+UVM_ERROR /tmp/memuvm-15bhd1q0/p/tb/mem_pkg.sv(144) @ 2785001: uvm_test_top.env.sb [RDATA] addr=0 expected=58 got=a7
+UVM_ERROR /tmp/memuvm-15bhd1q0/p/tb/mem_pkg.sv(128) @ 2795001: uvm_test_top.env.sb [HOLD] read data changed without read: expected=58 got=a7
+UVM_INFO /tmp/memuvm-15bhd1q0/chip/src/base/uvm_report_server.svh(1009) @ 2820000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    2
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[HOLD]     1
+[RDATA]     1
+[RNTST]     1
+[UVM/RELNOTES]     1
+
+- /tmp/memuvm-15bhd1q0/chip/src/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 3us; walltime 0.043 s; speed 65.178 us/s
+- Verilator: cpu 0.046 s on 1 threads; allocated 23 MB

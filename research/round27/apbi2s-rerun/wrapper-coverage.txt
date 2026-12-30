@@ -1,0 +1,4 @@
+BEGIN 2026-12-30T08:54:37.6341827+08:00
+$ python -B -X utf8 extended.py coverage
+PASS apbi2s Verilator 301 pass, 24 not applicable, 26 waiver entries verified
+END 2026-12-30T09:14:58.3104881+08:00 exit=0 seconds=1220.676

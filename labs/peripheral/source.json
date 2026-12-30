@@ -1,0 +1,15 @@
+{
+  "repo": "https://github.com/Galeon12/Dual-Port-RAM-Controller",
+  "commit": "d5a1ee7f30d06dfbb910a0aea5444253d8471245",
+  "archive_sha256": "924d1ad6f90f48832cfc0551503de18fe60fdfd3548eb409ee43249f5ccd54eb",
+  "files": {
+    ".github/workflows/simulate.yml": "c36fb3779ac556cb2cc16953a3d643af497a41438b40eab752ce6e7584a42756",
+    ".gitignore": "8ccae7e57c0401bc4c8e2d16fcab12e88c03dc01436cb4a42efbf06266de8bb2",
+    "LICENSE": "fbc5895c725d6f57fd0399971c4cf61b2733cca17f3c567b9d03169104f399e2",
+    "README.md": "2176ee3b31e46fd7232223426f88833f25ba9c9f4b7d8c17ba9a3fb37e4070c4",
+    "rtl/simple_dual_port_ram.sv": "782356e75f0ec6aa3ef43ec052f0a7868310ecc6fbd78e41c652f434247ae2c1",
+    "scripts/run_sim.ps1": "3f8f2c54f9a622373930d249079f002cf2e9d5e07ee156124726c1704d5a1570",
+    "scripts/run_sim.sh": "a49ddcb914dfd51a8a2aae0320fa025e70312eb5c84f47adfe96779a1682465f",
+    "tb/tb_simple_dual_port_ram.sv": "64ca431e30c904aa1e17115d7c26dbef3a38734009900c6b68b210da4327e81e"
+  }
+}

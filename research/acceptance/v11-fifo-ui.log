@@ -1,0 +1,5 @@
+1440 PASS 19 normal + 10 fault samples and predictions integrated
+768 PASS 19 normal + 10 fault samples and predictions integrated
+390 PASS 19 normal + 10 fault samples and predictions integrated
+320 PASS 19 normal + 10 fault samples and predictions integrated
+Malformed, swapped or missing log pairs rejected: 32

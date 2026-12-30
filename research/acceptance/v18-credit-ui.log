@@ -1,0 +1,8 @@
+python -B -u -X utf8 .work\v18-learner\credit_ui.py --shots .work\v18-learner\shots
+PASS exact three artifacts, both credit models, reset queue and debug anchors
+PASS 320px project + 2 lessons, 20 normal + 10 fault edges, seed 710 at 7 timestamps including 275 ps
+PASS 390px project + 2 lessons, 20 normal + 10 fault edges, seed 710 at 7 timestamps including 275 ps
+PASS 1440px project + 2 lessons, 20 normal + 10 fault edges, seed 710 at 7 timestamps including 275 ps
+PASS earliest mismatch after tick 8, failure before tick 9 completion
+PASS stale request isolation, CRLF, 23 rejected corrupt inputs and recovery
+EXIT 0

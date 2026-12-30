@@ -1,0 +1,41 @@
+#spiByte{margin:16px 0 24px;container-type:inline-size;color:var(--body);line-height:1.6;font-variant-numeric:tabular-nums;font-size:14px}
+#spiByte,#spiByte *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#spiByte [hidden]{display:none}
+#spiByte h3{margin:0;color:var(--text)}
+#spiByte p{font-size:14px;margin:10px 0 14px;line-height:1.7}
+#spiByte button,#spiByte select,#sbGuess{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;min-height:38px;padding:6px 10px}
+#spiByte button,#spiByte select,#spiByte summary{cursor:pointer}
+#spiByte button[aria-pressed=true],#spiByte button:hover{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#spiByte :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#spiByte .sbBar,#spiByte .sbTools,#sbForm{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#spiByte .sbBar{justify-content:space-between}
+#spiByte .sbBar span{font-size:12px}
+#spiByte .sbTools button{font-size:13px;min-height:36px}
+#sbMode{width:auto;max-width:100%;padding-right:22px}
+#spiByte .sbEight{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:10px 0}
+#spiByte .sbEight button{display:grid;padding:6px 0;text-align:center;line-height:1.4}
+#spiByte .sbEight b{font:600 19px/1.5 Consolas,monospace;color:inherit}
+#spiByte .sbEight small{font-size:12px}
+#sbEdges span{display:flex;gap:2px;justify-content:center;margin:4px 0}
+#sbEdges i{font:normal 12px/1.45 Consolas,monospace;padding:1px 3px}
+#sbEdges i[data-take=true]{background:var(--blue);color:var(--card);border-radius:4px;text-decoration:underline}
+#sbForm{margin:14px 0 8px}
+#sbGuess{width:72px;text-transform:uppercase;font:600 16px/1.4 Consolas,monospace}
+#spiByte #sbCheck{font-weight:600;border-color:var(--blue);color:var(--card);background:var(--blue)}
+#spiByte #sbHint{font-size:13px;margin:5px 0}
+#sbSample,#sbResult:not(:empty){background:var(--tint);padding:10px 12px;border-radius:9px;margin:12px 0;color:var(--text)}
+#sbResult[data-ok=false]:not(:empty){background:var(--rose);color:var(--bad)}
+#spiByte details{border-top:1px solid var(--border);margin:14px 0 8px;padding-top:10px}
+#spiByte summary{font-size:14px;font-weight:600;color:var(--blue)}
+#spiByte pre{padding:11px;border-radius:8px;white-space:pre-wrap;color:var(--text);background:var(--tint);line-height:1.6;word-break:break-word;font-size:13px}
+#sbCode{max-height:330px}
+@container (max-width:440px){
+ #spiByte .sbEight{gap:3px}
+ #spiByte .sbEight button{border-radius:6px}
+ #spiByte #sbEdges{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #spiByte #sbTx small{font-size:11px}
+ #spiByte .sbTools button{padding:5px 8px;min-height:39px}
+ #spiByte #sbForm{gap:5px}
+ #spiByte #sbForm label{font-size:13px}
+ #sbGuess{width:61px;padding:6px 7px}
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-tap-route",
+    "title": "端口还在发，为什么记分板的 FIFO 收不到",
+    "subtitle": "用最终连接表、回调计数和直接采样分辨哪条路有证据",
+    "minutes": 22,
+    "file": "core/src/base/uvm_port_base.svh",
+    "line": 837,
+    "end": 897,
+    "body": [
+      {
+        "title": "先画四条线",
+        "text": "打开信用桥的 tb/uvm/tests/cb_env_and_tests.sv 第 26–30 行。输入监视器的 ap 分给记分板的 input_fifo 和覆盖收集器，输出监视器的 ap 分给记分板的 output_fifo 和响应器的 observed_fifo。一条连接漏接时，其余分支仍可能正常。"
+      },
+      {
+        "title": "从 connect 追到最终接收端",
+        "text": "在 Accellera 2020.3.1，uvm_port_base.svh 第 865–881 行递归解析连接。如果已经到了实现端口，就把自身放入 m_imp_list。否则先解析下一级，再调用 m_add_list。第 841–845 行按最终实现端口的完整名称去重。两条路径汇到同一个实现端时，不能凭 connect 的行数推断有两个接收者。"
+      },
+      {
+        "title": "在合适的时刻读 size()",
+        "text": "同文件第 443–452 行说明 size() 返回实现端口表中的项数。连接解析在进入 end_of_elaboration 前完成。请在该阶段或之后核对数量，过早在 build_phase 看数字会误判。第 886–896 行按端口的上下限检查连接。analysis_port 的最小值是 0，库本身不知道你的方案要求保留哪两条路。"
+      },
+      {
+        "title": "先看结构，再追一笔数据",
+        "text": "XSim UVM 1.2 课堂 tap-route 中，输入和输出端口各接一个计数回调和一个不读取的 FIFO。故障组只漏掉输出 FIFO。TAP_BEGIN 显示 out_links=1。15 ns 输出第一笔时，TAP_CALL 有 port=O，TAP_FIFO 的 out_seen 已为 1，out_fifo 却为 0。25 ns 时直接采样已配对两笔，漏接仍然存在。"
+      },
+      {
+        "title": "回到真实项目，谁消费了哪条消息",
+        "text": "cb_credit_agent.sv 第 79 行从响应器自己的 observed_fifo 取数据。cb_coverage.sv 第 53 行的 write 是空函数，第 54–94 行在上升沿独立读信号并调用 sample。cb_scoreboard.sv 第 27–57 行也直接读信号。由此可知，覆盖率命中或数据比对成功都无法独自证明记分板的分析 FIFO 已收到事务。"
+      }
+    ],
+    "pitfall": "size() 等于计划中的数量也可能接错对象。再核对终点名称或给每个关键终点加入接收计数。若 FIFO 有并发读者，used() 为 0 也可能表示已经被取走。",
+    "exercise": "在 tap-route 两组日志各抄第 2 拍的 out_seen 和 out_fifo。再回到信用桥，写出输出监视器的两个终点及谁调用了 get。给其中一条连到错误对象的情况设计一个能识别它的检查。",
+    "quiz": {
+      "q": "某分析端口通过两个中间端口最终都指向同一个实现端口。连接解析完成后，如果没有其他接收者，size() 会是多少？",
+      "options": [
+        "0，存在中间端口就不再计数",
+        "1，按最终实现端口的完整名称只保留一项",
+        "2，每次 connect 都保留一项"
+      ],
+      "answer": 1,
+      "why": "m_add_list 查看最终实现端口名是否已经存在，size() 再统计去重后的实现端口。"
+    },
+    "project": "credit",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_port_base.svh#L837-L897"
+  },
+  {
+    "id": "uvm-tap-order",
+    "title": "同拍两个 write，谁先执行会改变结论吗",
+    "subtitle": "从带后缀的分析实现端口追到空队列上的非法直通",
+    "minutes": 24,
+    "file": "core/src/macros/uvm_tlm_defines.svh",
+    "line": 526,
+    "end": 535,
+    "body": [
+      {
+        "title": "先认清两种顺序",
+        "text": "时钟沿给出了同一拍的输入和输出，日志中的两次函数调用仍有前后。信用桥 rtl/credit_bridge.sv 第 55–62 行用现有 fifo_count 和 credit_count 生成 m_link_valid。原队列为空时，本拍的新输入不能立刻成为同拍的合法输出。先确认这条时序约束，再谈谁先比较。"
+      },
+      {
+        "title": "把宏后缀换成具体名字",
+        "text": "在 Accellera 2020.3.1 的 uvm_tlm_defines.svh 第 527–535 行，把 SFX 换成 _axis。第 528 行得到 uvm_analysis_imp_axis。第 531 行入口仍叫 write，第 532 行把调用转给所属对象的 write_axis。换成 _link 就会转给 write_link。这两个入口帮同一个检查器辨认消息来自哪一端。"
+      },
+      {
+        "title": "后缀只分流，不定义跨端口先后",
+        "text": "课堂 fixture.sv 第 5–6 行声明两个后缀。tap-order.sv 第 3–11 行的 publish 才规定哪一侧先发。第 13–33 行的两个回调直接修改同一个队列。两组都在同一上升沿调用，没有人为加时间延迟，也没有依赖进程抢先调度来复现故障。"
+      },
+      {
+        "title": "第 2 拍和第 4 拍的区别",
+        "text": "第 2 拍开始时，旧队首是 A0000000。新输入 A0000001 与旧响应 A0000000 同时出现，两种调用顺序都能匹配旧值。第 4 拍开始前队列已空，课堂故意给出相同的输入和输出 B0000001。输出先到会记一次多余，再保留一笔待回。输入先到却会立刻把新请求配给不该出现的输出。两边都没有数据位错误。"
+      },
+      {
+        "title": "原项目为什么单独采样",
+        "text": "cb_scoreboard.sv 第 27–31 行明确在一个进程中读取两侧。第 46 行先入队，第 52 行打印时还没有执行第 56 行的出队。原版 logs/uvm-reset.log 第 21–22 行显示 t=35 两条记录的 q 都是 2，实际配完余 1。这个合法输入不涉及空队列。课堂单独加入非法直通，并用先查旧输出的比较器作参照，不能把该反例称为原 RTL 已发生的故障。"
+      }
+    ],
+    "pitfall": "同一个端口广播给多个接收者，与两个独立端口在同一拍分别发布，是两件事。更换 connect 书写顺序不能给两个发布进程建立可靠的跨端口顺序。",
+    "exercise": "在 tap-order 第 4 拍将 TAP_CALL 的 I、O 顺序分别写在纸上。每调用一次就更新待回、比较和多余三列。找出哪组无法和 TAP_RAW 对齐。若协议真的允许零延迟直通，先改写哪条判定规则？",
+    "quiz": {
+      "q": "某桥不允许空队列直通。旧队列为空，本拍输入和输出同时出现且值相同。怎样的检查能抓住这次违规？",
+      "options": [
+        "把新输入加入队列，直接比较队首与输出的数据",
+        "只在两个数据不同时上报",
+        "先确认输出是否有旧请求可对应，再登记新输入"
+      ],
+      "answer": 2,
+      "why": "输出必须能由采样沿之前的请求解释。两值相同不能消除时序错误。"
+    },
+    "project": "credit",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/macros/uvm_tlm_defines.svh#L526-L535"
+  },
+  {
+    "id": "uvm-tap-reset",
+    "title": "flush 之后，复位前的请求可能还在哪里",
+    "subtitle": "跟踪 get 已取走的一笔，识别同值数据跨复位错配",
+    "minutes": 23,
+    "file": "core/src/tlm1/uvm_tlm_fifos.svh",
+    "line": 215,
+    "end": 239,
+    "body": [
+      {
+        "title": "先按存放地点画三个框",
+        "text": "课堂 tap-reset 画出输入分析 FIFO、消费者的预取槽 saved 和输出分析 FIFO。每笔附加一个课堂代号 epoch，记录它属于哪一次复位之后。第 1 拍的 A 已被 get 拿走，held=1 表示预取槽有效。第 2 拍的 B 仍在输入 FIFO，两个位置各有一笔。"
+      },
+      {
+        "title": "第 132–142 行，物品何时离开 FIFO",
+        "text": "同文件的 get 任务先登记调用进程，第 140 行从内部 mailbox 取出事务，再取消登记并向 get_ap 发布。get 返回后，消费者有自己的变量保存这一笔。本课使用打包数值。即使用类句柄，清空 FIFO 也无法撤销已经交给外部的句柄。"
+      },
+      {
+        "title": "第 220–235 行，flush 能碰到哪些状态",
+        "text": "Accellera 2020.3.1 在第 224 行清理失效的进程登记。第 226–229 行检查邮箱有数据且还存在阻塞取数进程的情形，此时会报错并返回。其余情况下，循环调用内部 m.try_get，直到取不到下一项。循环没有消费者的 saved 或 held。课堂刻意不安排阻塞读者，实跑 XSim UVM 1.2 只验证已取走的数据与队内数据的边界。"
+      },
+      {
+        "title": "第 3 拍的分叉，第 5 拍的后果",
+        "text": "25 ns 复位，参考路径取消两笔。两组都 flush 掉队中的 B。正常组还把 held 清零，故障组仍持有第 0 代的 A。35 ns 收到同值的第 1 代 A。45 ns 回来的是新响应，故障组却用旧 A 核对，bad=0 而 cross=1。随后预取槽又装入真正的新 A，两条 FIFO 深度全为 0，held 仍为 1。"
+      },
+      {
+        "title": "用信用桥原始日志计算取消量",
+        "text": "原版 cb_scoreboard.sv 第 34 行删除 expected_q，第 38 行循环取走 input_fifo 中的项。原版没有课堂的预取槽。logs/uvm-reset.log 第 20–24 行先收三笔，发两笔，A0000002 尚未返回。第 25–27 行复位使这一笔失效。第 46 行汇总收 11、发 10、待回 0。由此推算取消 1 笔，不能用三次复位打印替代取消笔数。"
+      }
+    ],
+    "pitfall": "FIFO 深度、消费者暂存和业务上的未完成请求需要分别记账。清掉有效标志后，变量里可能仍留旧位值，后续是否会再把它当成有效事务才是检查重点。",
+    "exercise": "在 tap-reset 两组分别填写第 2、3、4、5 拍的 in_fifo、held、held_epoch 和 cross。用一句话说明哪里出现第一处差异。再为下一次复位补一项检查，保证预取槽不会跨代配对。",
+    "quiz": {
+      "q": "复位已完成，两个 FIFO 都为空，消费者仍保存着一笔有效的旧请求。新响应与它数值完全相同。什么证据能直接暴露跨复位错配？",
+      "options": [
+        "在实际配对时比较两笔的复位代号，并检查预取槽在复位时失效",
+        "只比较 32 位数据",
+        "再调用一次输出 FIFO 的 used()"
+      ],
+      "answer": 0,
+      "why": "数据值可以重复。只有把请求、响应和复位边界关联，才能确认两者属于同一代。"
+    },
+    "project": "credit",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_tlm_fifos.svh#L215-L239"
+  }
+]

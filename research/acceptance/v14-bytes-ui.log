@@ -1,0 +1,10 @@
+PASS 320 byt-mask rows=7+8 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 320 byt-field rows=15+16 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 320 byt-repeat rows=7+10 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 390 byt-mask rows=7+8 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 390 byt-field rows=15+16 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 390 byt-repeat rows=7+10 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 1360 byt-mask rows=7+8 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 1360 byt-field rows=15+16 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS 1360 byt-repeat rows=7+10 fixture, jumps, timeline, 4 masks per beat, predictions and course links
+PASS source topic, job links and four independent evidence corruptions

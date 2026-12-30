@@ -1,0 +1,412 @@
+{
+  "round": "round29",
+  "date": "2026-12-30",
+  "scope": "First page of public search. Fixed GitHub archives were checked against recursive trees. Additional commits without full trees are not snapshots.",
+  "github": [
+    {
+      "repo": "https://github.com/adamchristiansen/axi5-ema-filter",
+      "id": "975116542",
+      "commit": "987e8a989d436ff8ab8d990522a94642f022594d",
+      "tree": "8c94e50c2d1ca90b37e62292a1ead6750ab2c67b",
+      "files": 9,
+      "archive_sha256": "6a4b93d26f8b152b4c654d499835cde65752948f799435c31f29f26138629dbe",
+      "license": "MIT",
+      "fork": false
+    },
+    {
+      "repo": "https://github.com/Albin-cleatus/fixed-point-fir-rtl",
+      "id": "1495906235",
+      "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+      "tree": "a72a0613e38af84856c07bf37cda28dbae57d061",
+      "files": 64,
+      "archive_sha256": "fa211025e2eab4a2fb60d466a76dcae609f762c2e0fc5ff15b23aabdbc580c4e",
+      "license": "MIT",
+      "fork": false
+    },
+    {
+      "repo": "https://github.com/dbids/fir_uvm",
+      "id": "490512484",
+      "commit": "b02c2068a6e7b09ddbbaeaac80427d6af7005d7c",
+      "tree": "b9a93b467255e01023bb47b709004a7cd574b9e5",
+      "files": 10,
+      "archive_sha256": "367ce4b73c0495a9d832cb0d8cbdf20d612c0c805ee50a4eaad17cab88d7b78d",
+      "license": "MIT",
+      "fork": false
+    },
+    {
+      "repo": "https://github.com/Karthiswaran-R/Configurable-16-bit-FIR-Filter-with-DMA--Style-Stream-Interface",
+      "id": "1220738506",
+      "commit": "7bc307ab5b097345091f154a83acfdb13bb89b99",
+      "tree": "6d59e0d671530bb802a1de1f5ecebe88a1e5de21",
+      "files": 16,
+      "archive_sha256": "0dce84ad25d54eb9eadecabf4bf50756aec83e510e4f681d647c7a46199f3a6a",
+      "license": "Apache-2.0",
+      "fork": false
+    },
+    {
+      "repo": "https://github.com/Kartik-1108/Parameterized-Pipelined-FIR-DSP-Accelerator",
+      "id": "1362743817",
+      "commit": "ff3bdc448c03eea8dd60e3ed2d209de3ee05995e",
+      "tree": "ee0a746c13133e83d9d66ad7df4e729367498c53",
+      "files": 16,
+      "archive_sha256": "dd0293de963c921f9caacebd33de4d48fa37e43f5c0de9e8c94c5bee9547bee6",
+      "license": "MIT",
+      "fork": false
+    }
+  ],
+  "github_incomplete": [
+    {
+      "name": "gregszn/fpga-data-acquisition-system",
+      "stage": "HEAD",
+      "curl": 56,
+      "http": "000"
+    },
+    {
+      "name": "agg23/sdram-controller",
+      "stage": "tree",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "XcentricCoder/SDRAM_controller",
+      "stage": "tree",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "kitune-san/KFSDRAM",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "aliyusufay/DDR1-SDRAM-Controller-Functional-Design",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "tednological/sdram_controller_DE2-115",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "psuggate/axi-ddr3-lite",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "IraTiwari05/SDRAM_Controller",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "aliyusufay/DDR1-Memory-Subsystem-Functional-Design",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "SM-Abbas/sdram-controller",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "nand2mario/sdram-tang-nano-20k",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "Divya-Sree02/Synchronous-Dynamic-Random-Access-Memory-Controller",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "toms74209200/MOVING_AVE",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "Hayder-IRAQ/fpga-signal-filter",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "ghz-ws/fpga_dsm",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "gregszn/fpga-data-acquisition-system",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "serhaturtis/DD-LTC2311-16",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "charkster/adc_data_out_using_spi_or_qspi",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "omid2021n/ads7039-fpga-uart-reader",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "Madesh-006/pynq-video-exposure-correction",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    },
+    {
+      "name": "vigatron/vhlibvrdrop",
+      "stage": "HEAD",
+      "curl": 22,
+      "http": "403"
+    }
+  ],
+  "github_commit_only": [
+    {
+      "name": "agg23/sdram-controller",
+      "id": "639563169",
+      "commit": "eb2afab0f54aa2f08399defe4e74d3c685efb3b2",
+      "date": "2023-06-25T22:48:58Z"
+    },
+    {
+      "name": "XcentricCoder/SDRAM_controller",
+      "id": "1088852529",
+      "commit": "84bec126d76f2d23645198d9775f2482f43d01d9",
+      "date": "2026-09-07T03:58:28Z"
+    },
+    {
+      "name": "kitune-san/KFSDRAM",
+      "id": "413090642",
+      "commit": "2ae387ee424f07cacc95255cbe21e3c6e242aede",
+      "date": "2021-10-05T05:48:55Z"
+    },
+    {
+      "name": "tednological/sdram_controller_DE2-115",
+      "id": "1014082037",
+      "commit": "9c45835c86691962a88e381b35a83e176a726d5f",
+      "date": "2025-07-05T03:18:01Z"
+    },
+    {
+      "name": "aliyusufay/DDR1-SDRAM-Controller-Functional-Design",
+      "id": "985781720",
+      "commit": "85d992deebb16a6bbd33e647027c4545792aecdc",
+      "date": "2025-06-23T00:13:05Z"
+    },
+    {
+      "name": "aliyusufay/DDR1-Memory-Subsystem-Functional-Design",
+      "id": "1003665660",
+      "commit": "9b2bdb158eb262116eedaa2b64a6ce861c9521be",
+      "date": "2025-07-16T06:28:06Z"
+    },
+    {
+      "name": "psuggate/axi-ddr3-lite",
+      "id": "703834185",
+      "commit": "1952d91976bb5ec6912a0f1a99de8148fbab9e1f",
+      "date": "2025-04-08T22:36:17Z"
+    },
+    {
+      "name": "IraTiwari05/SDRAM_Controller",
+      "id": "1101247972",
+      "commit": "b5407509cb7a89af3165ee3ef4e74909b945b74c",
+      "date": "2025-11-21T12:02:24Z"
+    },
+    {
+      "name": "SM-Abbas/sdram-controller",
+      "id": "1482555368",
+      "commit": "d9d2d67f4a0cbc4ea2f98a92e450869e96cb2804948c74d1f99c8a4487474925",
+      "date": "2026-12-03T18:54:40Z"
+    },
+    {
+      "name": "nand2mario/sdram-tang-nano-20k",
+      "id": "666654881",
+      "commit": "918ae4143eed676d29b706df6ec7ebcb61e257c1",
+      "date": "2024-10-19T03:59:10Z"
+    },
+    {
+      "name": "Divya-Sree02/Synchronous-Dynamic-Random-Access-Memory-Controller",
+      "id": "1147414610",
+      "commit": "20bb47f288e88f3bdc72a93670f5c6a43b87fd1a",
+      "date": "2026-02-03T16:10:11Z"
+    },
+    {
+      "name": "toms74209200/MOVING_AVE",
+      "id": "636944760",
+      "commit": "a0e49793d6209b70ab8770f054ad60548796cf20",
+      "date": "2023-05-09T15:12:08Z"
+    },
+    {
+      "name": "Hayder-IRAQ/fpga-signal-filter",
+      "id": "1182335455",
+      "commit": "4dc0260d88693281e742ca393b0f1fbeb52f529c",
+      "date": "2026-03-15T11:39:28Z"
+    },
+    {
+      "name": "gregszn/fpga-data-acquisition-system",
+      "id": "1412529183",
+      "commit": "8e03c5a3f86ecd9ba955e52160f25837a577278e",
+      "date": "2026-11-04T07:37:12Z"
+    },
+    {
+      "name": "ghz-ws/fpga_dsm",
+      "id": "782865146",
+      "commit": "6db29c039e52edb63c38c37723236bfa65be04cc",
+      "date": "2024-11-30T02:19:01Z"
+    },
+    {
+      "name": "serhaturtis/DD-LTC2311-16",
+      "id": "652768539",
+      "commit": "b33d2d62ae44a9d67dffeb5b8306e85ba2a24a05",
+      "date": "2024-01-23T18:12:19Z"
+    },
+    {
+      "name": "charkster/adc_data_out_using_spi_or_qspi",
+      "id": "1286482291",
+      "commit": "244f8d95b9d935cffc99ca004f34599ff9c55a1e",
+      "date": "2026-10-24T03:09:27Z"
+    },
+    {
+      "name": "omid2021n/ads7039-fpga-uart-reader",
+      "id": "1370439617",
+      "commit": "0280c25c2f11d9d86109366d2de46195a764b7a7",
+      "date": "2026-09-14T19:22:34Z"
+    },
+    {
+      "name": "vigatron/vhlibvrdrop",
+      "id": "1517291071",
+      "commit": "300a3413f9e637046dc80b6b57d5db39bc6e88d1",
+      "date": "2026-12-29T22:54:16Z"
+    }
+  ],
+  "other_queries": [
+    {
+      "platform": "GitLab",
+      "query": "histogram verilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "histogram FPGA",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "FIR cocotb",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "FIR filter verilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "FIR filter SystemVerilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "CIC filter FPGA",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "moving average FPGA",
+      "status": "HTTP 200",
+      "names": [
+        "JelenaBanjac/AverageBlock"
+      ]
+    },
+    {
+      "platform": "GitLab",
+      "query": "SDRAM controller SystemVerilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "SDRAM controller Verilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "ADC cocotb",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "GitLab",
+      "query": "ADC SystemVerilog",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "Codeberg",
+      "query": "FIR filter verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Gitee",
+      "query": "FIR滤波器",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "Gitee",
+      "query": "直方图",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "Gitee",
+      "query": "SDRAM控制器",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "Gitee",
+      "query": "FIR filter",
+      "status": "HTTP 200",
+      "names": []
+    },
+    {
+      "platform": "Gitee",
+      "query": "SDRAM controller",
+      "status": "HTTP 200",
+      "names": []
+    }
+  ],
+  "gitlab": {
+    "repo": "https://gitlab.com/JelenaBanjac/AverageBlock",
+    "commit": "fc54091b1196758e891fcfd9c99fb76fd6c38ec6",
+    "license": null,
+    "tree_page1": 100
+  }
+}

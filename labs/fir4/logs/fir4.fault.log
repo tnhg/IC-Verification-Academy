@@ -1,0 +1,48 @@
+https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+UTC 2026-12-30T02:03:51.933939+00:00
+MUTANT history_while_blocked rtl/fir4_pipeline.v 3f154e9923500b9e62ba391d4dba35802b868f0ade7e6bbbe66d1104fb70ca85
+INPUT 15 c4159578551b50e2bb4901888951d1b82cd668acaa006058f2467a8078a426e3
+$ iverilog -g2012 -s probe -o probe.vvp probe.sv rtl/fir4_pipeline.v
+EXIT 0
+$ vvp probe.vvp +rows=15 +show=15
+TRACE tick=0 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=0 z1=0 z2=0 z3=0 v1=0 v2=0
+TRACE tick=1 rst=0 iv=1 x=8 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=1 z1=8 z2=0 z3=0 v1=1 v2=0
+TRACE tick=2 rst=0 iv=1 x=-4 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=2 z1=-4 z2=8 z3=0 v1=1 v2=1
+TRACE tick=3 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=3 z1=16 z2=-4 z3=8 v1=1 v2=1
+TRACE tick=4 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=4 z1=16 z2=16 z3=-4 v1=1 v2=1
+TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=5 z1=16 z2=16 z3=16 v1=1 v2=1
+TRACE tick=6 rst=0 iv=1 x=0 ir=1 push=1 ov=1 ordy=1 pop=1 raw=81920 y=2 exp_w=20 exp_y=2
+AFTER tick=6 z1=0 z2=16 z3=16 v1=1 v2=1
+TRACE tick=7 rst=0 iv=0 x=0 ir=0 push=0 ov=1 ordy=0 pop=0 raw=442368 y=13 exp_w=28 exp_y=3
+MISMATCH tick=7 pop=0 raw=442368 expected_raw=114688 y=13 expected_y=3
+AFTER tick=7 z1=0 z2=16 z3=16 v1=1 v2=1
+TRACE tick=8 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=442368 y=13 exp_w=28 exp_y=3
+MISMATCH tick=8 pop=1 raw=442368 expected_raw=114688 y=13 expected_y=3
+AFTER tick=8 z1=0 z2=16 z3=16 v1=0 v2=1
+TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=458752 y=14 exp_w=44 exp_y=5
+MISMATCH tick=9 pop=1 raw=458752 expected_raw=180224 y=14 expected_y=5
+AFTER tick=9 z1=0 z2=16 z3=16 v1=0 v2=0
+TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=458752 y=14 exp_w=0 exp_y=0
+AFTER tick=10 z1=0 z2=0 z3=0 v1=0 v2=0
+TRACE tick=11 rst=0 iv=1 x=-1 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=11 z1=-1 z2=0 z3=0 v1=1 v2=0
+TRACE tick=12 rst=0 iv=0 x=0 ir=1 push=0 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=12 z1=-1 z2=0 z3=0 v1=0 v2=1
+TRACE tick=13 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=-4096 y=-1 exp_w=-1 exp_y=-1
+AFTER tick=13 z1=-1 z2=0 z3=0 v1=0 v2=0
+TRACE tick=14 rst=0 iv=0 x=0 ir=1 push=0 ov=0 ordy=1 pop=0 raw=-4096 y=-1 exp_w=0 exp_y=0
+AFTER tick=14 z1=-1 z2=0 z3=0 v1=0 v2=0
+PROBE rows=15 accepted=5 retired=5 blocked=2 stalled=3 mismatches=3 first=7
+FATAL: probe.sv:54: Unexpected payload first=7 mismatches=3
+       Time: 156000  Scope: probe
+EXIT 1
+DETECTED fir4 history_while_blocked | first_history=3 first_bad_valid=7 first_bad_pop=8 bad_cycles=3 bad_transfers=2

@@ -1,0 +1,20 @@
+PASS 320px first visit starts with the edge lesson | #/lesson/edge
+PASS 320px chapter 1 opens before advanced coverage | edge y=377, advanced y=3084
+PASS 320px unanswered detour retains beginner entry | #/lesson/edge
+PASS 390px first visit starts with the edge lesson | #/lesson/edge
+PASS 390px chapter 1 opens before advanced coverage | edge y=354, advanced y=2686
+PASS 390px unanswered detour retains beginner entry | #/lesson/edge
+PASS 1440px first visit starts with the edge lesson | #/lesson/edge
+PASS 1440px chapter 1 opens before advanced coverage | edge y=353, advanced y=2585
+PASS 1440px unanswered detour retains beginner entry | #/lesson/edge
+PASS 320px return to portfolio 1, step 1 | first post-quiz link should be #/core/1/1, found ['#/core/1/1', '#/path/1', '#/lesson/binary']
+PASS 390px return to portfolio 1, step 1 | first post-quiz link should be #/core/1/1, found ['#/core/1/1', '#/path/1', '#/lesson/binary']
+PASS 320px read-only 15 min returns to daily plan | first post-quiz link should be #/study, found ['#/study', '#/path/1', '#/lesson/binary']
+PASS 320px completed read-only 15 min goes to plan | #/study
+PASS 320px read-only 30 min returns to daily plan | first post-quiz link should be #/study, found ['#/study', '#/path/1', '#/lesson/binary']
+PASS 320px completed read-only 30 min goes to plan | #/study
+PASS 390px read-only 15 min returns to daily plan | first post-quiz link should be #/study, found ['#/study', '#/path/1', '#/lesson/binary']
+PASS 390px completed read-only 15 min goes to plan | #/study
+PASS 390px read-only 30 min returns to daily plan | first post-quiz link should be #/study, found ['#/study', '#/path/1', '#/lesson/binary']
+PASS 390px completed read-only 30 min goes to plan | #/study
+PASS fresh mobile and desktop, task origins and daily plan completion without simulations

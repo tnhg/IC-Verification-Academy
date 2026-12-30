@@ -1,0 +1,12 @@
+Started 2026-12-30T01:20:07+08:00
+spi-master PASS 54.7 s
+spi-master DETECTED 16.0 s
+uvm-alu PASS 44.1 s
+uvm-alu DETECTED 44.2 s
+uvm-bridge PASS 55.0 s
+uvm-bridge DETECTED 48.3 s
+uvm-async PASS 67.7 s
+uvm-async DETECTED 44.3 s
+uvm-spi PASS 67.9 s
+uvm-spi DETECTED 48.9 s
+All selected checks passed 2026-12-30T01:28:19+08:00

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "drn-path",
+    "title": "空闲组件也设置了等待，能替发送方争取时间吗",
+    "lesson": "uvm-drain-path",
+    "file": "src/drn-path.sv",
+    "log": "logs/drn-path.log",
+    "faultLog": "logs/drn-path-fault.log",
+    "question": "只有 A 发请求，4 ns 时释放唯一的 objection。故障组把 8 ns 等待设给从未申请过的兄弟 B，原计划在 10 ns 观察响应。故障组进入 check_phase 时发生了什么？",
+    "options": [
+      "12 ns，已完成 1 次比较",
+      "4 ns，仍有 1 笔未比较",
+      "10 ns，观察线程会自动保活到响应返回"
+    ],
+    "answer": 1,
+    "why": "B 没有产生降到零的过程，A 的释放不会经过 B。故障组 4 ns 就收尾，观察线程来不及执行。正常组在 A 上等待，10 ns 完成比较，12 ns 收尾。",
+    "result": "RESULT sent=1 compared=1 pending=0 wrong=0 end_ns=12",
+    "faultResult": "RESULT sent=1 compared=0 pending=1 wrong=0 end_ns=4"
+  },
+  {
+    "id": "drn-overlap",
+    "title": "两路同时排空，八加四为什么算不对",
+    "lesson": "uvm-drain-overlap",
+    "file": "src/drn-overlap.sv",
+    "log": "logs/drn-overlap.log",
+    "faultLog": "logs/drn-overlap-fault.log",
+    "question": "A 在 4 ns 释放并等待 8 ns，B 在 7 ns 释放并等待 4 ns。只有正常组在测试父组件再设置 4 ns 等待。两次观察安排在 9 和 14 ns。正常组与故障组分别在何时检查收尾？",
+    "options": [
+      "19 ns 和 15 ns",
+      "14 ns 和 10 ns",
+      "16 ns 和 12 ns"
+    ],
+    "answer": 2,
+    "why": "两路分别到 12 和 11 ns，等待区间有重叠。12 ns 父层才收齐两路释放。正常组继续等到 16 ns，能观察第二笔。故障组在 12 ns 收尾，错过了 14 ns 的比较。",
+    "result": "RESULT sent=2 compared=2 pending=0 wrong=0 end_ns=16",
+    "faultResult": "RESULT sent=2 compared=1 pending=1 wrong=0 end_ns=12"
+  },
+  {
+    "id": "drn-rearm",
+    "title": "同样再申请一次，哪一层的等待会重启",
+    "lesson": "uvm-drain-rearm",
+    "file": "src/drn-rearm.sv",
+    "log": "logs/drn-rearm.log",
+    "faultLog": "logs/drn-rearm-fault.log",
+    "question": "A 在 4 ns 释放后进入 8 ns 的等待。第二笔在 9 ns 申请，10 ns 释放，17 ns 才观察。正常组仍用 A 的身份，故障组改用测试父组件。哪一组能等到第二次比较？",
+    "options": [
+      "只有正常组，18 ns 收尾",
+      "两组都能，重提位置没有影响",
+      "都不能，4 ns 启动的等待无法撤销"
+    ],
+    "answer": 0,
+    "why": "正常组在 A 等待期间重新申请，取消旧等待。A 在 10 ns 再次释放，要到 18 ns 才向父层传递。故障组短暂增加了父组件自己的计数，A 的等待仍在 12 ns 到期。",
+    "result": "RESULT sent=2 compared=2 pending=0 wrong=0 end_ns=18",
+    "faultResult": "RESULT sent=2 compared=1 pending=1 wrong=0 end_ns=12"
+  }
+]

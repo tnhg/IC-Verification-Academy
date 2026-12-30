@@ -1,0 +1,43 @@
+#scrubLab{margin:20px 0;color:var(--body);font-size:14px;container-type:inline-size}
+#scrubLab,#scrubLab *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#scrubLab [hidden]{display:none}
+#scrubLab h3{margin:0;color:var(--text)}
+#scrubLab p{margin:9px 0 13px;line-height:1.7;font-size:14px}
+#scrubLab button,#scrubLab select{font:inherit;font-size:13px;font-weight:550;color:var(--body);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;min-height:36px}
+#scrubLab button:hover:not(:disabled){border-color:var(--blue)}
+#scrubLab button:disabled{opacity:.5;cursor:default}
+#scrubLab button[aria-pressed=true]{color:var(--bad);background:var(--rose);border-color:currentColor}
+#scrubLab #scrubNormal[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+#scrubLab .sbLine{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}
+#scrubLab .sbLine[hidden]{display:none}
+#scrubLab .sbNav{justify-content:space-between;margin-top:12px}
+#scrubNow{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+#scrubLab #scrubRange{display:block;width:100%;accent-color:var(--blue);margin:10px 0}
+#scrubLab #scrubInput{font-size:13px;color:var(--text);font-weight:550}
+#scrubTable{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:4px}
+#scrubLab[data-mode=normal] #scrubTable{grid-template-columns:1fr 1.8fr}
+#scrubTable>*{padding:8px 4px;font-size:13px;text-align:center;background:var(--soft);border-radius:6px;display:flex;align-items:center;justify-content:center}
+#scrubTable b{font:600 14px/1.4 ui-monospace,Consolas,monospace;color:var(--text)}
+#scrubLab #scrubExpected{font-size:13px;font-variant-numeric:tabular-nums}
+#scrubLab #scrubExplain{background:var(--tint);padding:10px 12px;border-radius:9px}
+#scrubLab #scrubExplain.sbDiff,#scrubLab .sbDiff{color:var(--bad);background:var(--rose)}
+#scrubHalt,#scrubLab [role=alert]{color:var(--bad)}
+#scrubLab details{margin:10px 0;font-size:13px}
+#scrubLab summary{cursor:pointer;color:var(--blue)}
+#scrubLab label{display:block;margin:12px 0}
+#scrubLab pre{white-space:pre-wrap;color:var(--text);background:var(--soft);font:12px/1.7 ui-monospace,Consolas,monospace;border-radius:8px;padding:10px}
+#scrubLab #scrubSource{max-height:350px;overflow:auto;overscroll-behavior:contain}
+@container (max-width:410px){
+ #scrubLab #scrubChoices,#scrubLab #scrubGoodJumps:not([hidden]){display:grid;grid-template-columns:1fr 1fr}
+ #scrubLab .sbLine{gap:4px}
+ #scrubLab button{font-size:12px;padding:6px}
+ #scrubNow{font-size:12px;flex:1}
+ #scrubTable{gap:2px;grid-template-columns:1fr 1.35fr 1.35fr}
+ #scrubTable>*{font-size:12px;padding:7px 2px}
+ #scrubTable b{font-size:12px}
+ #scrubLab #scrubBadJumps button{flex:1;padding:5px 2px}
+}
+@container (max-width:261px){
+ #scrubTable b{font-size:11px}
+ #scrubLab #scrubBadJumps button{font-size:11px}
+}

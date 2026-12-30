@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository search via connector, at most 30 repositories per query. Search hits only.",
+  "results": [
+    {
+      "query": "cocotb i2s license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb ps2 license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb mdio license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb ws2812 license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb APB timer license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb AXI stream license:mit",
+      "names": [
+        "sean-galloway/RTLDesignSherpa-DV",
+        "Mahdi-Qanbari/vhdl-axis-fifo-cocotb",
+        "CJHtutou/axis_cdc_bridge",
+        "ZZAAHID/image-pipeline-axi-stream",
+        "angelinemalarvizhi/dlrm-embedding-bag-accelerator",
+        "Tomer-Harari/claude-fpga-skills",
+        "AbhijeetJ-512/axis-fir-accel",
+        "ayoub-ac/axi-from-the-first-handshake-up",
+        "islam-8/ddc-sdr"
+      ]
+    },
+    {
+      "query": "i2s language:Verilog license:mit",
+      "names": [
+        "drhl/I2S_to_TDA1540",
+        "abdelazeem201/APB-I2S",
+        "Erikovsky/dac82002",
+        "diegofa2004/i2s-modules",
+        "iitzex/i2s_spdif",
+        "saper6569/Verilog-I2S-Transmitter",
+        "beckdac/synthX",
+        "niektb/I2S-SPDIF_Transmitter",
+        "leisure-Y101/fpga-hx4s20",
+        "mukullokhande99/APB-I2S",
+        "schmido1/APB-I2S",
+        "Erikovsky/I2S_to_TDA1540",
+        "xinghuaman/dac82002",
+        "OpenhimerLab/I2S_to_TDA1540",
+        "xinghuaman/Pmod-I2S2",
+        "OpenhimerLab/dac82002",
+        "mebner86/icesugar-pro_sound2fft",
+        "tien2805/FPGA-Audio-Frequency-Shifter",
+        "ppy2/gowin-dsd-pcm-bridge",
+        "Halfairy702/TP20K_MusicPlayer",
+        "kun370821-cpu/-",
+        "aleev/gowin-digital-filter",
+        "flyingyuya/Sonic-Speed-Parallelism",
+        "Muzhou-exe/FPGA-Based-Guitar-Digital-Multi-effect-pedal",
+        "sharmatanu2092/FPGA-Real-Time-Audio-Engine-using-Artix-7"
+      ]
+    },
+    {
+      "query": "mdio language:Verilog license:mit",
+      "names": [
+        "TahaGemici/verilog-mdio"
+      ]
+    },
+    {
+      "query": "ps2 language:Verilog license:mit",
+      "names": [
+        "smartfoxdata/ps2_ascii",
+        "priverse001/ps2",
+        "Fangzzxx/ICHIP-PS2",
+        "jovan-vukic/ps2-keyboard-interface",
+        "jcardoso13/Calculator-PS2-Interface",
+        "joseljim/FPGA_PS2-VGA_Interface",
+        "XiaobuLv0626/ps2_ascii",
+        "Nico-Smartfox/ps2_ascii",
+        "Piveline/rv-rtos8",
+        "NikhilGante/MusicStudio"
+      ]
+    },
+    {
+      "query": "ws2812 cocotb",
+      "names": []
+    },
+    {
+      "query": "cocotb APB language:Verilog license:mit",
+      "names": [
+        "yash-agrawal20/gls-scan-atpg",
+        "avidds/mini-tpu",
+        "islam-8/ddc-sdr"
+      ]
+    },
+    {
+      "query": "cocotb axis language:Verilog license:mit",
+      "names": [
+        "NiranjankumarKatragadda/axis-skid-arbiter-cocotb-vip"
+      ]
+    },
+    {
+      "query": "cocotb HDMI language:Verilog",
+      "names": []
+    },
+    {
+      "query": "verilog cocotb ethernet license:mit",
+      "names": [
+        "hjsanjana/fpga-pcie-ethernet-bringup",
+        "yyane0308/fpga-itch-orderbook"
+      ]
+    },
+    {
+      "query": "cocotb APB language:SystemVerilog license:mit",
+      "names": []
+    },
+    {
+      "query": "cocotb AXI language:SystemVerilog license:mit",
+      "names": [
+        "akerlund/vip_axi4_agent"
+      ]
+    },
+    {
+      "query": "cocotb CDC language:SystemVerilog license:mit",
+      "names": [
+        "Tomer-Harari/cdc-verification-lib",
+        "zhaoshengteh/FPGA-CDC-Verification"
+      ]
+    },
+    {
+      "query": "I2S language:SystemVerilog license:mit",
+      "names": [
+        "mbits-mirafra/i2s_avip",
+        "rubinsteina13/SV_I2S_RX_CORE",
+        "MasterPlayer/axis_i2s_interface",
+        "sledward-dot-com/I2S2Test",
+        "xinghuaman/SV_I2S_RX_CORE",
+        "farxial-forks-collection/SV_I2S_RX_CORE",
+        "AbderrahmaneErraqabi/TangDeck"
+      ]
+    },
+    {
+      "query": "cocotb Verilog protocol UART SPI I2C",
+      "names": [
+        "Wahid-y06/fpga-serial-protocol-analyzer",
+        "blackhawk005/reprogrammable-protocol-engine",
+        "rajesh963/loom-protocol-emulator",
+        "LOVE4KIMCHAEWON/pinscript-asic",
+        "Mohammed-Taher6705/tt-protocol-emulator",
+        "Nukebyt/sangam",
+        "panda-aditya/duet",
+        "toshalkumbhar8979-design/Proteus"
+      ]
+    },
+    {
+      "query": "verilog self-checking protocol license:mit",
+      "names": [
+        "YashRaghuvanshi/Communication_Protocols",
+        "manutyagi/apb-protocol-verilog",
+        "vohoangnguyennnn/spi-protocol",
+        "smit-1301/axi4-lite-slave-peripheral",
+        "kik1211/Protocol-Monitor-IP",
+        "asj108/I2C-Protocol",
+        "INIYA-1010/AXI_PC",
+        "Nexatiron/AXI4-Lite-Peripheral-Testbench",
+        "VaradaGovind/uart-16bit-verilog",
+        "devext924-ui/AHB-protocol",
+        "spunkycurative/axi-lite-design-verification",
+        "frhnbadar/spi_protocol",
+        "saksham-vlsi/AXI4-Lite-Slave-Peripheral-Verilog-HDL",
+        "3more102/axi-interconnect-verif",
+        "user-raghav/AMBA-APB-Master-Slave-RTL-Design-Verification"
+      ]
+    }
+  ],
+  "unique": 83
+}

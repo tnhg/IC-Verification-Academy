@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/avkcode/verilator-k8s",
+  "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+  "license": "Apache-2.0",
+  "archive": "https://codeload.github.com/avkcode/verilator-k8s/zip/cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+  "archive_sha256": "406dfeb9e0b01453fcb5a30df1f2861267856cf776d3eaf471c62514dd6d6d4a",
+  "files": {
+    ".dockerignore": "6902b0da00dd3fc183048a2f1f6fc842baf9e2fc240285cddced42000a1e420c",
+    ".gitignore": "5d6b5b1122dafd75660fc7e76f60daee2a01576ce880ce7f790f6ada50019054",
+    "Dockerfile": "4c35da85c5861ca3270de96a6ee404fc6ded8800b24daad4804ec2842817f220",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "c4bbe448340a03f731d6bdb3f514c4b81533adabf2b09067ea768249e0134584",
+    "deployment.yaml": "0f962cbe081c62634dc970c31f6323b962968b3a4ade0ac045e400a36f151204",
+    "nfpm.yaml": "2bfadf011dc823dcba88dbf44b9613dbb992113ee483cdde3c5b3b4bbd2afed2",
+    "scripts/run-k8s.sh": "c43146457f3623a22e2573f430d2ab18443d851bb32ae1fd2f07a560a2ee5a08",
+    "sim/Makefile": "0fd8dfa3aad39eff40d69fd5fe1b40fe0541754663e11b8a6cca6d4631dfab39",
+    "sim/packet_router.sv": "2af642e385df154462e928a1dae9e00ff5dd275b02eb1b86b9ac93c06b8398ba",
+    "sim/sim_main.cpp": "f684e07d7cb7300e2273b4b8d8b2a9c55771ac4a6fd2c6569187abe1a2dfbe86",
+    "verilatorK8S.pdf": "a9b700ec65ac0a5618b4371c0f25787a3833bc9e9b0f19c0998089f5a8b402ec"
+  }
+}

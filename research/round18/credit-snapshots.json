@@ -1,0 +1,782 @@
+{
+  "round": "round18",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/ahmed-inam/AXI4",
+      "commit": "c0eb2d5122884b46bbb28026550197ab95fc56dc",
+      "files": 45,
+      "archive_sha256": "e7afc0db445bcadfee7ad77053fdbe95a7c1beba58600430514b0d3f746bc2b0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ajayyyyyyyyyyy/axi-stream-bridge-uvm-verification",
+      "commit": "462195211b71b55f1c74ec49bd2e4a7cbf2bd047",
+      "files": 15,
+      "archive_sha256": "fad255b2f89b6bda6fc9afbf557ebfa15d65bbe08614cb983e93678f92366dda",
+      "license": "unknown"
+    },
+    {
+      "repo": "https://github.com/AlanGabriel-CS/Network-on-Chip",
+      "commit": "2c0073d2dae3fee84caaab2fad38b8045bd92143",
+      "files": 39,
+      "archive_sha256": "af0b406edd677c256f186a9b3d06449c2f019e1cf6837187339feceba09832d2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Aneesh495/quasar",
+      "commit": "5a8fbdd546fce97f5c8b19458fed38d400485dd8",
+      "files": 74,
+      "archive_sha256": "60474b5418986473ba8a2e73821f69a66d056b3fa41442334b7fbbd1c21e22bb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ankur-ver/ARME",
+      "commit": "7b0b7ce32cc7e2b75f8e67ab0234a5328b935d23",
+      "files": 53,
+      "archive_sha256": "abf3e7eb3294e5e255571d8131e1ff74104fe3f1794f2c03c86791fb55d31e48",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Annapurna-2005/alu-systemverilog-verification",
+      "commit": "959d324b49dc8cbb2a0d23b0e048a36b06b02161",
+      "files": 4,
+      "archive_sha256": "35c4d0b1b48f4cdde08b5567864175200012407915b44442fd03891c36251959",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Ashish-Memane/AXI5_Verification_IP",
+      "commit": "f61fabc8e71659c20bad4e47b71748f9b4e07d72",
+      "files": 18,
+      "archive_sha256": "7d112b435c6cb8186c5b02442a29254e66ca34a171bcaf466fc26d1f5de96f6e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/14-days-of-rtl",
+      "commit": "f7bf5c0055b7dd22f9ddfc99f22e233a46848342",
+      "files": 82,
+      "archive_sha256": "e4b2e668ab076abf51e906c2a856c021e70749a0db948eb5b2cde8ba66eb2d7e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/axi4-lite-uvm-verification",
+      "commit": "5610933bda3880383b16992668fff0dc13f0ef58",
+      "files": 15,
+      "archive_sha256": "acba69ba9e5b36f6df19e7976aac550ad49270dc145edf067f8a55f8ae8ef6e5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ATMEGA328P-RV32I/Superscalar-OoO-RV32I-Processor",
+      "commit": "d8212488214aa3de24cdfac4de92dc85b33dea6e",
+      "files": 28,
+      "archive_sha256": "cf5392d3ff67ba6b3e5894c3722efc78dc8fea0dc6bf713219dbf6b1187d158a",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/avinashkollu-git/rv32-emu-verif",
+      "commit": "683919df5423bc6cfb4d8b760e75fa8fafb739b9",
+      "files": 35,
+      "archive_sha256": "638cd30150488428fa4d8b4d8e7b297fc7bbc389bcf3ac69524a478026f2906f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/badrinadh3855/AXI3-VIP-Verification-Intellectual-Property-",
+      "commit": "e4d152ec6477777e7fce8096ab33013842d84e26",
+      "files": 60,
+      "archive_sha256": "cf4d6e41e4f7a76e56a8a88a126b215b188443d7b36963d1150a09bf1a4e9282",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/blackskyi/ooo-cpu-verification",
+      "commit": "cd4de98f222cc32fdc79063a120203334df09999",
+      "files": 4,
+      "archive_sha256": "d66aaf7cfa0084e97386d09dfa9e9643cff39e3ff971d3fe7516271511b3ba71",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/chipc2svlsilab/LZ77_AXI-Stream_Decompressor",
+      "commit": "1c7469ff99056e2be35eced6df03ab7b3186f439",
+      "files": 18,
+      "archive_sha256": "66ce47666d7e96854df6fe1d1a103a0567aa00aa40f74531c00942bb3bf52aad",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification",
+      "commit": "703030cb8f02347a1f494876ea36381ce71a73c4",
+      "files": 21,
+      "archive_sha256": "887db7c565b0b5403ba58b85ff8045764ee594fae2a7c3bcabbef6dddee0526c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CircuitSage25/SystemVerilog-OOP-Lab",
+      "commit": "ea9ab677f0e3959361d1a8bf0fff01f88b81e4d3",
+      "files": 20,
+      "archive_sha256": "44fdae52c4edcc5594c0cb1a92e6d59be0548264e97d815f75a1ad70f5156508",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CircuitSage25/UVM-Verification-Lab",
+      "commit": "8d13a7641ad549756a4323df74dc815592eac326",
+      "files": 24,
+      "archive_sha256": "fa2b7e2b5d8d53a823760ac768ee10b3146db58d6622e5eb727bb071a1f405d5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/cwu766485-ctrl/PrismRV32",
+      "commit": "6303df81517632e2ca5a710e59e0faf1b3794659",
+      "files": 556,
+      "archive_sha256": "6cfb3a88fa8b2567b6310b6b2b08d77d72b404d5d1945c6a229e9c94f9b1d3d1",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/deep16-02/tomasulo-rv32i-OoO",
+      "commit": "972aa0c9aad739786e81cb62e0d16448b4ce998b",
+      "files": 12,
+      "archive_sha256": "79cc7ec94e029fb39a7ad64156452f37c76f952deb1c21107730609b2c80cf36",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/divya0303v/APB-Slave-MemoryModel",
+      "commit": "041d067f0e59662eca4396e9145c9be9ec25b20d",
+      "files": 26,
+      "archive_sha256": "f72bdcab35553fb826589060d519f2715699a06f4fdb8234cff06a24684dd2b0",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Divyansh12-86/display-sink-rtl",
+      "commit": "a777d0cbfb72e9ff7f752b045589aebc3456c742",
+      "files": 81,
+      "archive_sha256": "54624daf5909534b6e6c49d9fcfed2510ac850146087f377eede7f7bb732b658",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ed766/AXI4-QoS-Fabric-DV",
+      "commit": "ee45f7f1c2471a6f297b4f0c4de68df0518a3c4c",
+      "files": 98,
+      "archive_sha256": "9619e6d6cefba0aed38d4d4fa1a53176fa6e068cd9288eee6045d8c4260d66e3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/gowthamaruthi/axi-stream-cdc-subsystem",
+      "commit": "f5fa1e8c2eeca4013d92a210061f8c2b9bfc496e",
+      "files": 30,
+      "archive_sha256": "8d8753bc8bb62b1159ed393065fd63a66ac800599554ed6e214198a1e88caf94",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/GravityID21/order-book-engine",
+      "commit": "f3e8291fbc87de2b97178fbbae7025d48629da4f",
+      "files": 67,
+      "archive_sha256": "28e7a9c8e5e3244f7dafc2813a1a86c336a1b41525b3331c49f462f9b18afcd6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/HIMANSHUMOURYADTU/verisoc",
+      "commit": "a057262d9ecb3cc451c032c7bf0bf7f78186dd9d",
+      "files": 31,
+      "archive_sha256": "afe296b535fd2f1d96f16e0f0b8bbafb1d81f5d20349bbb036881336f126a153",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/gpu-warp-scheduler-sva",
+      "commit": "0cc258b6a7b9c5d87631b84e035d0107a190d4a8",
+      "files": 22,
+      "archive_sha256": "458af9720ca8c87379b3f66ecc32e98f4f1a8faf88299a669cc54c3b7e42b668",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/mesi-coherency-uvm",
+      "commit": "ad284b6a36f5f761722fa53f3cf6de7cd94e358d",
+      "files": 21,
+      "archive_sha256": "f5894e04034e0e09f5f5d467eccb379f294db9cf66f5890e3fee2c8c31084eee",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/pcie-tlp-uvm-verif",
+      "commit": "50cd84cd92ed6c205dd249cff10185105e93cd7a",
+      "files": 19,
+      "archive_sha256": "e1c5405487ece116efcde494d6dabded22658bb3a9ad9eabf0f8750350ff2f4c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/humin111/armv8-soc-uvm",
+      "commit": "4743b9d7a4c8490bbff6d46993c2040031ec5cf4",
+      "files": 31,
+      "archive_sha256": "f99c1e39056a824aaa561c286a211570f64af470b98d6604dd920c8e4c3345a4",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/irsyadinexus/i2c-smbus-3.0-controller",
+      "commit": "82ae08b5c32df7e38fa0a9831689dad4317ec95e",
+      "files": 42,
+      "archive_sha256": "160dd7a6e4eaf0a5d9e73a6cc9d47733250444f2724d2482679ec129dcab72df",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JaiminKadiwal/verified-rtl-blocks",
+      "commit": "f09d7da3c6868e1d0081e883b85b4120589739a9",
+      "files": 23,
+      "archive_sha256": "eb882e1dd1922e7d3d1446a0d37396406be7627b29dec234a9b322f3f140a948",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jimjiang2/spec_to_rtl_agent_benchmark",
+      "commit": "0ddf8db43b0e991cb4015b01e6a4a96ac1f08583",
+      "files": 392,
+      "archive_sha256": "ee6b09f533af060e1109bd12e747a12adefd8eec435163ba0e6827128bbf0086",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Jimmy-Xi/forgedsp",
+      "commit": "3db0ab3836a369c427ec89f71b3db1975ca7b316",
+      "files": 33,
+      "archive_sha256": "285858edfb75ab2c3122f51d96438057ef17228905ed542d07aabc5f23fd0db9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Jobanpreet-Brar/LZ77_AXI-Stream_Decompressor",
+      "commit": "1c7469ff99056e2be35eced6df03ab7b3186f439",
+      "files": 18,
+      "archive_sha256": "66ce47666d7e96854df6fe1d1a103a0567aa00aa40f74531c00942bb3bf52aad",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Joshisubhash/AXI4_PROTOCOL",
+      "commit": "1095b5e12ea01f42fce08e040531ee4749a9fe27",
+      "files": 20,
+      "archive_sha256": "b0830d64c4f77dfc0b1eb5123002fc094ad403a2b5240f7338916be58a2d3a60",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/jrobin217/L1Cache-Design-in-AMD-VIvado",
+      "commit": "899fec45d142933131eafdb40f99674d696c23e3",
+      "files": 2,
+      "archive_sha256": "4f4ca706979a73d27ad615561b8a08ad94e03ce4c63680fc5f343c599187c1e6",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/jtrejoss/axis-fcs-uvm",
+      "commit": "69b5977b1b0a804724947e4215ee8bb40d63b205",
+      "files": 35,
+      "archive_sha256": "071e7a8f77bfcb210c42d1bb7ce438a171cd20d0b749413cc7aa7dd6ea4eae47",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/karolamgadsedrak-arch/group-3-backend",
+      "commit": "67779cc6908671acca67f77989279957e2e1ae2a",
+      "files": 35,
+      "archive_sha256": "3a051c5188b136dde5a94cb80fe7403f60c1a6f3440264b71eb7ff5ba1a8e82c",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/KartikVerma07/Verification-of-AXI4-Slave-using-UVM",
+      "commit": "190a72ebbbc604040a50b31c561b60e2ab016c07",
+      "files": 19,
+      "archive_sha256": "277185cab2f6679c03480d61b3b5319d82f0bd23c898728242674e7bb80d005b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kaushikvelapareddy-vlsi/axi2apb_vip",
+      "commit": "10d6c733859cf68a12728caae0e873329d9a1b64",
+      "files": 30,
+      "archive_sha256": "56d9ca7789f5b09d739480f48146cf2e1a08a46aea07a58fc690b3a093298d46",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ken-LuWeiRu-AI/pcie6-flit-uvm",
+      "commit": "8162fbe835069f2a991655e9e23c6d4f3829a372",
+      "files": 4,
+      "archive_sha256": "e1c0bdf258bfcca143c6f86c6d64177ebbb045370e02e8cdabc0aa0af2a082d5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kwe777/axi-matrix-uvm-windows",
+      "commit": "bf71f184e05f91c536c12b056a1dc788fa2af5d4",
+      "files": 48,
+      "archive_sha256": "cf1fd514be191c77dacb920cb01ddf0079ec998dd853d92444f0a504c3223f6e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Love-Tolstoy/verilator_test",
+      "commit": "9bcca899659dad6ac8dff08cb8381ca62a44f203",
+      "files": 21,
+      "archive_sha256": "4b985354709d241385e5145116b60f3cd8dcfee5d5122b6cf0dc8929ccb1bfe0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MaduDayal/4x4-Packet-Router-Verification",
+      "commit": "d314b7e6900724344e899d019f30d81baafab3a9",
+      "files": 22,
+      "archive_sha256": "eb23721872783084685290068eb1da61efe5aaad8c52527efb2f3ad4c6a96e8f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Mahendr99ar/pkt-switch-uvm",
+      "commit": "1926ec6d5063670a9f9b1bb564d6c15cb06fa4c7",
+      "files": 29,
+      "archive_sha256": "4bc78285ffb261d8eb4b1da70efa27727ebdc0167957fb7b5415d5f3c1bc6a1d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mani-deep-reddy/AXIVer",
+      "commit": "d9a7f0220f3f1a207f6f38d75f5a41f2d594a18e",
+      "files": 43,
+      "archive_sha256": "ebd2e652fe09d6ed5b077908e7aa4e2307d95645e49fad37b3f55b2147f38b92",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Manoj-kumar-45/cache-memory-design-and-verification",
+      "commit": "afa9c8b74c64fb7e4822f6e0694fd4796bc58ff9",
+      "files": 3,
+      "archive_sha256": "de6558e0c83d8e58c0c051376192cc5289351eb891c441c9c9e9f993f96be3e8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/markshinyounglee/ECE189ProcessorProject",
+      "commit": "a88bf551034e90291af497461bb7e17cf4bfac05",
+      "files": 17,
+      "archive_sha256": "bc665c0d237e4ecfa06963240245ac70a87c154e551cb9887f6aadb2bc71f53a",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/meetbhadra701-cloud/creditbridge-dv",
+      "commit": "c619dc283a9b6e49dae6d36e19552d06afe3a28b",
+      "files": 54,
+      "archive_sha256": "de6757d4ab80bdd33c9b08eff3cf032584bd96c4aed89a3cf96a168373c86916",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/mfatgg/same-firmware-renode-systemc-verilator",
+      "commit": "863c4de36a9c137f38ce161afbaa7a12372d5000",
+      "files": 46,
+      "archive_sha256": "e2d43a1501fb05a08bf6960c1134a9e40fc57eaae71902169df4d7298903d9a3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nilaymastaadmi/axi-cdc-uvm",
+      "commit": "f438506052079529e6016e5ce0e9a0de75740fd3",
+      "files": 19,
+      "archive_sha256": "f2b4400a8b444819e6b9637368b20d296fc82db3daee6b34226eb45d50481cf6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nithishkanna843/axi-protocol-uvm-tb",
+      "commit": "53dc504aa4b9ff416904ca5e41008a86594e46cd",
+      "files": 22,
+      "archive_sha256": "e058684525a55c28b4352a606ca8fc61476e44b5fa7856181430b79398293f93",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP",
+      "commit": "a8aa1bff6eabf33abe7c9a1bc2f97472cf8974b7",
+      "files": 22,
+      "archive_sha256": "25f35fdcc270191df0eb405d59de2c145ba10b59cc6de3262359bd8bd76f64a4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+      "commit": "1796d2b9fa573109841f16db7107477d987db118",
+      "files": 36,
+      "archive_sha256": "a16dac80e84983c5390ef77ed571fd95b20969cacd8a17094970c616524c0621",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller",
+      "commit": "7b3defcaa8de4ef2446fcb59abc769657a6b63a8",
+      "files": 14,
+      "archive_sha256": "cc4c7d8d6932c509c025ebb5ed31274f86c9ca8284aff51f6f250948d97e29ad",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ofrank-design/network_switch_uvm",
+      "commit": "f8f05719f5cbebdd62871355b84c46aa1d089c1a",
+      "files": 50,
+      "archive_sha256": "438f5bc861028c04eec76dda45a23ad82b2c8bf444c99c8a78beeee6da58d53d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/OnMason/RV32I-Pipelined-Processor",
+      "commit": "be949db869b6ff3230378132730f9e9eb3dde7e3",
+      "files": 106,
+      "archive_sha256": "ea41e526b636c6d74db4c12efeaab4a584fe22d8f967543fd3b595188aaf480f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/pav-kum-07/Dual-Core-MESI-L1-Cache-Controller",
+      "commit": "210d8eacb0bc03d0c22ce811e9033b12473bb72e",
+      "files": 14,
+      "archive_sha256": "16efa7f365d790fd85b5de5751a2fc66a29d4c6b438f1de5b814e6607a61143c",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/rahul-6266/axi4-verification-platform",
+      "commit": "f3e73e77732d431dbbd28a557c40ac5580c43354",
+      "files": 20,
+      "archive_sha256": "8d80e3e16922c371823d041209e1c328adab3f36dc8d506e6abd2abe4fe5f8a7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Raveem13/axi4-mem-vip",
+      "commit": "1a7e5cca9c532bb5bcd6267397c080851242c80a",
+      "files": 23,
+      "archive_sha256": "8b6b84f753384f2499180be4842b726b65c9dec84634dc96408d56873f36401d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/reyan1144/credit-mesh-noc",
+      "commit": "d10d5009bc992c80221765caf046af7a5b4a8128",
+      "files": 26,
+      "archive_sha256": "a561c293a269bee711d5cc2df3096e8d3504510b310f5a711ea77e73b214e22d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/RivoryxaTechnologies/uvm-alu-testbench",
+      "commit": "af8e788528020a1a64e52afb7c738436b8532433",
+      "files": 7,
+      "archive_sha256": "7483821f8bd9954a0482e7df1b3ba4a66c6af106110c8b3679c931593ac4510c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/robbiewei0618/fp32-axi4lite-uvm",
+      "commit": "6f1b96104166eec45c1c3c09a9ee40a4e18bab72",
+      "files": 43,
+      "archive_sha256": "5c96b76fa3ca2739b4a729b30e3da9220dc12ef7b4b1bbddd8df314a46eb5995",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/s1nn01/apexGPU",
+      "commit": "1c28e717e189f4666b575aa9095276a98f93a2d0",
+      "files": 31,
+      "archive_sha256": "448f583852c5695b37ac25b08f42b2b426a4f1a45c8d13e5e2876fa63ee06e18",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/samlin-2025/rv32i-pipeline",
+      "commit": "96243809f0a472c666ae57e9d327767f559896bb",
+      "files": 48,
+      "archive_sha256": "213754fd608f2a8debf7f549f04b6c343344e1ffe443b460bc8598663cbf251d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sanchronyx/digital-design",
+      "commit": "9133bb7155047f761b9da12cf2996c803ee22e40",
+      "files": 8,
+      "archive_sha256": "8140863dec47b9dc9e0c0dca3a4cd7853b72cbd2b95e334c5c2628afdaeb0cd9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SandeepGorrepati/axi4lite-uvm-verification",
+      "commit": "e92b576d47229f68b12416a24beb6783c9c97b18",
+      "files": 41,
+      "archive_sha256": "e3829deb1c04ac5f2bb0b4ea6b4c1456d126ffcf62b57a6be5bf8926d83a27f4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SarangKudtarkar/axi4lite-uvm-verification",
+      "commit": "e98fdd104db83d9e0c2d99bb2fdc9d3873b35460",
+      "files": 43,
+      "archive_sha256": "f706de151a05cda74042174a81b3aa87ec8ed0109c7a3fc090b634624dd01fce",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sarthak-varshney-dv/axi4-pipelined-uvm-vip",
+      "commit": "85ef813bc9fdbeddde367bc4268956400f5de987",
+      "files": 18,
+      "archive_sha256": "2c34225b4e94a541b44f56941ce50a4b502433ce80020939d700735f40b1d52b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/shivam10700/axi4-uvm-verification",
+      "commit": "829da750e3aaaceae584895865cc80b44a031ddd",
+      "files": 16,
+      "archive_sha256": "df8544d6412eb5fab24bed63493d271e698fa38d00557a9c4373fc84f1f1fa90",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/AXI4-Lite-UVM-Verification",
+      "commit": "21ecd04d6430c0dff8ff4810eae4e696c5ea810c",
+      "files": 59,
+      "archive_sha256": "728c12cdd134ee9935cdd7a3699f96d57d5eac11fa17372ee21f2719ba162420",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/axis-qos-router",
+      "commit": "d161d93c976a7d897598f5e42b7d952d8a3e9a83",
+      "files": 54,
+      "archive_sha256": "eec98ad6a76473fbd138bc787d83794a0d0558240abf15c4f706428dbc568a18",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/dv-regression-framework",
+      "commit": "41a696a3beeb853850d736493bb1e63cc2480681",
+      "files": 84,
+      "archive_sha256": "b91a5848c0a9f3217d870183c3cd82f498e8ea61e7734103cda600555572473e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor",
+      "commit": "ea7f55845119450a722cda9f3f121739ef232a05",
+      "files": 132,
+      "archive_sha256": "2bf8fd44c308145613722382df63ca241942f75c805c18a07380eb05dcdb6c8c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sujeeth2003/rtl-digital-design",
+      "commit": "407ebf4b0b29a0537fb6b5b3229e0fd80b0ee62c",
+      "files": 64,
+      "archive_sha256": "d9bb65edd3cde76c55b34e6df33ac448c6381267a350139c8805a62389f2662d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tcheol/cache-controller",
+      "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+      "files": 11,
+      "archive_sha256": "a078c5fbdf0ead6d9051b7eef5b74d22884ffced23c643c6c37b353def6267b2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tejas-gkt/sdram-reorder-controller",
+      "commit": "4232389c1ddd7086798b1086e0fa3598d47bed1c",
+      "files": 22,
+      "archive_sha256": "b2b41791876ab46a9f6daae952767bd75c86f1bec2f698e7a1aed4ed16d5f636",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/through-iris/through-iris-labs",
+      "commit": "8374db4e46be64cbf7a2366855c012cf8f36ea2c",
+      "files": 78,
+      "archive_sha256": "7bc5a5b1ba93d084d0e41cd6342f41b422d34cd17f104a89015ce7af9edf6b90",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/UILPX/rv32im-ooo-cpu",
+      "commit": "df192c5d6ee6bd44868f2daf947ace56e57fba28",
+      "files": 50,
+      "archive_sha256": "0985c3a56031be8ab0a3aa60ab4210734f9bcf80652c7e2cc463d897945805f6",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/verification-explorer/out_of_order_comparator",
+      "commit": "62e81c640df40b863b1b7a792590200a37f94b3b",
+      "files": 14,
+      "archive_sha256": "ad3ade7107b58f78d6890be7f9df052352549db3394e36d2d7b083d13371ac09",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/vinayakvision/Out-of-Order-Execution-Engine-Verification-",
+      "commit": "01ecd9da31bdaf1f0cee40bafc4d144140d5453d",
+      "files": 14,
+      "archive_sha256": "c76d6a3b8cf89f03caa5e4b7c32cd91526ce4e77591e5a38f543164ad3a03138",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/voR789/uvm-tcs-verification",
+      "commit": "f03ba06f637eed344191f1c6e1eca771012459f6",
+      "files": 23,
+      "archive_sha256": "d6908b6e59d8cfd5f016739a527f15027c839ec8bd273c7e2fccd5c2f83d7569",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/vrctsssundaram/axi4-stream-protocol-monitor",
+      "commit": "7f9c63f21ae68629e72d49a653e13bc778794df8",
+      "files": 12,
+      "archive_sha256": "fbecdff47e4912573d7f54b58aa175795b3880d9bed75a92a82ee6beedd9f4f2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Wafer0/axi4-interconnect-verification",
+      "commit": "1102ef26d2246fb0e7ff4c01fcde1a3417c06519",
+      "files": 44,
+      "archive_sha256": "ce495c54d0b8b1b643a9d7a62c57dc42a7dc8c10ee730adc105e48412168235a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/xiaoweish/armv8-soc-uvm",
+      "commit": "4743b9d7a4c8490bbff6d46993c2040031ec5cf4",
+      "files": 31,
+      "archive_sha256": "f99c1e39056a824aaa561c286a211570f64af470b98d6604dd920c8e4c3345a4",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/yash-agrawal20/axi4lite-apb3-bridge-dv",
+      "commit": "4de099a2a6721a93857d0b1a2e13a2efc53a8dee",
+      "files": 150,
+      "archive_sha256": "60ac9f6e324a1efb682a18cf6c449b6cb37254dea86b6497f77f8ebe35786de2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Yibo2810/Arctyma",
+      "commit": "e275edc54a98af4c98b808b0bcc1a5816710eb35",
+      "files": 105,
+      "archive_sha256": "8345a9e401d13744c0e6a1760be44a7e7ff429b277af8207f3c9be85d2fe0dfe",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "out of order verilog",
+      "names": [
+        "ohwr/project/libre-fdatool",
+        "mjkalasky2/a2o",
+        "LoesterFranco/a2o",
+        "openpowerfoundation/a2o"
+      ]
+    },
+    {
+      "query": "reorder buffer",
+      "names": []
+    },
+    {
+      "query": "scoreboard",
+      "names": [
+        "Swera2121/live-football",
+        "saurabh193/class9-practice-arena",
+        "naidrahiqa/ScoreWave-deletion_scheduled-90306036",
+        "david.halmagyi/world-cup-scoreboard",
+        "cs2-server-plugins/cs2-avatarmanager",
+        "ryzen.advanced/zcode-free-route",
+        "aidancoit11/cito-cs2-api",
+        "aidancoit11/cs2-live-scoreboard-discord-bot",
+        "DaveyD347/self-hosted-ctf-platform",
+        "michal3085/worldcupscoreboard",
+        "nelande/adplatf-scoreboard-frontend",
+        "andyhausmann/flip7-scoreboard",
+        "livetennisapi/script.livetennisscores",
+        "livetennisapi/obsidian-live-tennis",
+        "livetennisapi/inkypi-live-tennis",
+        "tunnelers-abyss/panel_lib",
+        "aidancoit90/cs2-obs-overlay",
+        "aidancoit90/cs2-api",
+        "moongetsu/hextags-lite",
+        "cool.it.development/scoreboard",
+        "Ishannaik/mumbai-rain",
+        "gpineda-dev-labs/httpd/httpd-scoreboard-exploration",
+        "ImperaZim/LibHud",
+        "jnet-telecommunications/data-services/warrior-scoreboard",
+        "Roboman1723/ti4-scoreboard",
+        "cs2-server-plugins/cs2-team-identity",
+        "karola3vax/k4-system",
+        "fch1965/kniffel_scoreboard",
+        "cs2-server-plugins/cs2-scoreboardtext",
+        "rishi102/arena-blank",
+        "Unai.Gonzalo/mahjong_scoreboard",
+        "muhammadaddien019/ProjekScoreboard",
+        "muhammadaddien019/projekpweb-scoreboard",
+        "e2662020/scoreboard-overhaul-Molympic",
+        "justalex7473/scoreboard-overhaul",
+        "ScrimbaProjects/solo-project-basketball-scoreboard",
+        "Antonio-RF/codeforces-scoreboard",
+        "Millenniar/chat-wrapped",
+        "reinado.juninho/jiu-jitsu-scoreboard",
+        "krios2146/tennis_scoreboard",
+        "tasks4772816/football-scoreboard",
+        "daemo00/beeware-cirullapp",
+        "vasiliev.evgenij/scoreboard",
+        "linokubemba/scoreboard",
+        "manickbhan/devbot-scoreboard-image",
+        "obs5214216/test-plugin-scoreboard",
+        "Aphisit2546/badminton-scoreboard",
+        "alifeee-git-mirror/summon2scale-scoreboard",
+        "ihernandezgoo/hoopscoreboard",
+        "sportradar-wromaciej/scoreboard"
+      ]
+    },
+    {
+      "query": "NoC verification",
+      "names": []
+    },
+    {
+      "query": "AXI verification",
+      "names": [
+        "cdenneen/axis-ce",
+        "Alfpl/agent-verifier",
+        "himavanth-projects/uvm-axi-4-lite-verification"
+      ]
+    },
+    {
+      "query": "pipeline verification",
+      "names": [
+        "huntersnod/chatlimitless-farm",
+        "lorenzodarioben/jenkins-cicd-pipeline",
+        "DaveyD347/supply-chain-signing-pipeline",
+        "banfiagm/oauth-lean-spec",
+        "Takahiro.Nakaba/lifebit-gitlab-verify-nf-public",
+        "ai-village-agents/village/ci-cd-verification-tool",
+        "ai-village-agents/village/verification-protocol-2026-09",
+        "maintainer-autopilot/maintainer-autopilot",
+        "5h1Vm/Secure-Pipe",
+        "flatcar-bot/refpolicy-phase8",
+        "Roxanne_Ardary/vaultcore-os",
+        "Ben-Saxion/guard-graduation",
+        "Zetetic-Dhruv/zetesis-puremath-verification",
+        "g104440210/Fringe",
+        "wenkokke/pelican",
+        "anushka-reddy/MegamartSoftwareQualityAndTesting",
+        "ska-telescope/aiv/ska-low-itf",
+        "onehealth-bioinformatik/wgs-testdata",
+        "ska-telescope/ska-mid"
+      ]
+    },
+    {
+      "query": "router uvm",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/himavanth-projects/uvm-axi-4-lite-verification",
+      "license": null,
+      "commit": "0db5116a23f7ca4457fe78a2fc758f94a8c1977a",
+      "entries": 23,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/openpowerfoundation/a2o",
+      "license": "apache-2.0",
+      "commit": "d8d9fb6a9967ee51398db03f10dea8f6fbd662be",
+      "entries": 100,
+      "limit_reached": true
+    }
+  ],
+  "gitee": [
+    {
+      "query": "乱序验证",
+      "names": []
+    },
+    {
+      "query": "流水线验证",
+      "names": []
+    },
+    {
+      "query": "AXI UVM",
+      "names": []
+    },
+    {
+      "query": "包路由验证",
+      "names": []
+    },
+    {
+      "query": "SystemVerilog 流控",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "GitLab",
+      "query": "reorder buffer",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "tagged SystemVerilog",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/meetbhadra701-cloud/creditbridge-dv",
+    "commit": "c619dc283a9b6e49dae6d36e19552d06afe3a28b",
+    "license": "Apache-2.0",
+    "archive_sha256": "31e02881ad04a628a454a9abdaa59224fd68fda383a42552a87c7560bc23bf7c"
+  }
+}

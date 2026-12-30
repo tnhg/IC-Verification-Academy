@@ -1,0 +1,75 @@
+https://github.com/avanikumar/apb-uvm-verification @ 912776f10e228f856ac2572d1f51f7df73307798
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ iverilog -g2012 -o sim/apb_tb.vvp rtl/apb_regs.sv rtl/apb_top.sv rtl/sram_ctrl.sv tb/apb_tb.sv
+
+EXIT 0
+$ vvp sim/apb_tb.vvp
+1163 checks, 0 errors
+ALL TESTS PASSED
+tb/apb_tb.sv:290: $finish called at 23906000 (1ps)
+EXIT 0
+$ iverilog -g2012 -o sim/apb_rand_tb.vvp rtl/apb_regs.sv rtl/apb_top.sv rtl/sram_ctrl.sv tb/apb_rand_tb.sv
+
+EXIT 0
+$ vvp sim/apb_rand_tb.vvp +seed=1 +n=3000
+EVENTS ops=420 start_ok=424 start_err_en=301 start_err_busy=30 ignored_busy=146 setclr_done=6 reset_busy=4 pslverr=287 rdata_reads=41
+RESULT: PASS seed=1 checks=17109
+tb/apb_rand_tb.sv:316: $finish called at 82236000 (1ps)
+EXIT 0
+$ iverilog -g2012 -o sim/probe.vvp rtl/apb_regs.sv rtl/apb_top.sv rtl/sram_ctrl.sv probe.sv
+
+EXIT 0
+$ vvp sim/probe.vvp
+SRAM tick=0 phase=RESET wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=1 phase=SETUP wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=2 phase=ACCESS wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=1 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=3 phase=SETUP wr=0 addr=04 wdata=00000000 prdata=00000004 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=1 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=4 phase=ACCESS wr=0 addr=04 wdata=00000000 prdata=00000004 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=1 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=5 phase=SETUP wr=1 addr=04 wdata=00000004 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=1 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=6 phase=ACCESS wr=1 addr=04 wdata=00000004 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=7 phase=SETUP wr=1 addr=08 wdata=00000009 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=8 phase=ACCESS wr=1 addr=08 wdata=00000009 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=9 phase=SETUP wr=1 addr=0c wdata=12345678 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=00000000 rdata=00000000 cell=xxxxxxxx
+SRAM tick=10 phase=ACCESS wr=1 addr=0c wdata=12345678 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=12345678 rdata=00000000 cell=xxxxxxxx
+SRAM tick=11 phase=SETUP wr=1 addr=00 wdata=00000007 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=12345678 rdata=00000000 cell=xxxxxxxx
+SRAM tick=12 phase=ACCESS wr=1 addr=00 wdata=00000007 prdata=00000000 ready=1 err=0 start=1 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=xxxxxxxx
+SRAM tick=13 phase=SETUP wr=1 addr=0c wdata=feedabcd prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=xxxxxxxx
+SRAM tick=14 phase=ACCESS wr=1 addr=0c wdata=feedabcd prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=xxxxxxxx
+SRAM tick=15 phase=IDLE wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=1 busy=0 done=1 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=12345678
+SRAM tick=16 phase=SETUP wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=12345678
+SRAM tick=17 phase=ACCESS wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=12345678
+SRAM tick=18 phase=SETUP wr=1 addr=0c wdata=deadc0de prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=1 word=009 held=12345678 rdata=00000000 cell=12345678
+SRAM tick=19 phase=ACCESS wr=1 addr=0c wdata=deadc0de prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=1 word=009 held=deadc0de rdata=00000000 cell=12345678
+SRAM tick=20 phase=SETUP wr=1 addr=00 wdata=00000007 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=1 word=009 held=deadc0de rdata=00000000 cell=12345678
+SRAM tick=21 phase=ACCESS wr=1 addr=00 wdata=00000007 prdata=00000000 ready=1 err=0 start=1 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=1 word=009 held=deadc0de rdata=00000000 cell=12345678
+SRAM tick=22 phase=IDLE wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=1 word=009 held=deadc0de rdata=00000000 cell=12345678
+SRAM tick=23 phase=RESET wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=24 phase=SETUP wr=0 addr=04 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=25 phase=ACCESS wr=0 addr=04 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=26 phase=SETUP wr=1 addr=00 wdata=00000001 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=0 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=27 phase=ACCESS wr=1 addr=00 wdata=00000001 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=28 phase=SETUP wr=1 addr=08 wdata=00000009 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=000 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=29 phase=ACCESS wr=1 addr=08 wdata=00000009 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=30 phase=SETUP wr=1 addr=0c wdata=deadbeef prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=00000000 rdata=00000000 cell=12345678
+SRAM tick=31 phase=ACCESS wr=1 addr=0c wdata=deadbeef prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678
+SRAM tick=32 phase=SETUP wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678
+SRAM tick=33 phase=ACCESS wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=1 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678
+SRAM tick=34 phase=IDLE wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678
+SRAM tick=35 phase=SETUP wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678
+SRAM tick=36 phase=ACCESS wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=1 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=37 phase=SETUP wr=0 addr=10 wdata=00000000 prdata=12345678 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=38 phase=ACCESS wr=0 addr=10 wdata=00000000 prdata=12345678 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=39 phase=SETUP wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=40 phase=ACCESS wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=41 phase=SETUP wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=0 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=42 phase=ACCESS wr=1 addr=00 wdata=00000003 prdata=00000000 ready=1 err=0 start=1 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=43 phase=SETUP wr=0 addr=04 wdata=00000000 prdata=00000001 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=44 phase=ACCESS wr=0 addr=04 wdata=00000000 prdata=00000001 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=45 phase=IDLE wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=1 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=46 phase=SETUP wr=0 addr=10 wdata=00000000 prdata=12345678 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM tick=47 phase=ACCESS wr=0 addr=10 wdata=00000000 prdata=12345678 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=12345678
+SRAM_END clocks=48 apb=21 starts=4 completions=3 rdata_checks=2
+probe.sv:74: $finish called at 481000 (1ps)
+EXIT 0
+PASS apbsram | upstream=2 | directed=1163 seed1=17109 | probe=48 clocks 21 APB starts=4 completed=3 aborted=1

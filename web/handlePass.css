@@ -1,0 +1,17 @@
+#handlePass{margin:18px 0;border:1px solid var(--border);padding:18px;border-radius:14px;overflow-wrap:anywhere;background:var(--card);min-width:0}
+#handlePass h3{font-size:18px;margin:0 0 10px}
+#handlePass p,#handlePass summary,#handlePass button,#hpRows{font-size:14px;line-height:1.65}
+#handlePass p{margin:10px 0}
+#handlePass summary{cursor:pointer;min-height:40px;display:list-item;padding:8px 0;color:var(--blue)}
+#handlePass pre,.hpFile{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Consolas,monospace;padding:12px;background:var(--tint);color:var(--text);border-radius:10px;margin:8px 0}
+.hpBtns{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#handlePass button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 12px;min-height:42px;white-space:normal;border-radius:9px}
+#handlePass button:hover,#handlePass button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+#hpRows>div{display:grid;grid-template-columns:minmax(115px,1.5fr) 1fr 1fr;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)}
+#hpRows b{display:block;font-variant-numeric:tabular-nums}
+#hpRows .hpNew b{color:var(--blue)}
+#hpLink{margin-top:8px}
+@media(max-width:580px){#handlePass{padding:12px}#hpRows>div{grid-template-columns:1fr 1fr;gap:4px}#hpRows strong{grid-column:1/-1}#handlePass pre{font-size:11.5px;padding:8px 6px}#handlePass button{flex:1 1 114px;padding:8px}}
+
+#hpFeedback pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 8px;font-size:13px;line-height:1.6}
+#hpFeedback{margin-top:10px;min-width:0}

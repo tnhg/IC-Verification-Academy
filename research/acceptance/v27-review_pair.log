@@ -1,0 +1,15 @@
+✔ original first, second miss persists until its own correction (2.4186ms)
+✔ transfer first, second miss persists until its own correction (0.3768ms)
+✔ only the matching branch changes on a new miss or a correction on a later day (0.4016ms)
+✔ single review slot, no extra daily allowance consumed and no change in planned minutes (0.4827ms)
+✔ old backups: active transfer survives direct original answer and original miss/repair (0.6794ms)
+✔ old fixed, missing legacy option and date, malformed nested entries (0.9654ms)
+✔ all 4,096 six-answer histories round-trip without crossing corrections or adding minutes (174.0654ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.2555

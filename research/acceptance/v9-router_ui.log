@@ -1,0 +1,5 @@
+Course schema, source references and first-error excerpts PASS
+1440 PASS project, both lessons, debug, all port states, counts and line numbers
+360 PASS project, both lessons, debug, all port states, counts and line numbers
+320 PASS project, both lessons, debug, all port states, counts and line numbers
+Malformed, swapped or missing log pairs rejected: 42

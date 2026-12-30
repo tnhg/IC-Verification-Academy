@@ -1,0 +1,8 @@
+PASS seq-arb 1360 timeline, archive, source, keyboard, collapse
+PASS seq-done 1360 timeline, archive, source, keyboard, collapse
+PASS seq-id 1360 timeline, archive, source, keyboard, collapse
+PASS seq-arb 351 timeline, archive, source, keyboard, collapse
+PASS seq-done 351 timeline, archive, source, keyboard, collapse
+PASS seq-id 351 timeline, archive, source, keyboard, collapse
+PASS interrupted trace retrieval recovered on retry
+PASS damaged evidence rejected and fresh reload recovered

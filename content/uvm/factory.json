@@ -1,0 +1,125 @@
+[
+  {
+    "id": "uvm-fac-type",
+    "title": "同一行类型声明，三路为什么做了两种运算",
+    "subtitle": "从 type_id 追到返回句柄，分清登记、创建和调用",
+    "minutes": 21,
+    "file": "core/src/base/uvm_registry.svh",
+    "line": 589,
+    "end": 612,
+    "body": [
+      {
+        "title": "先看声明能告诉你什么",
+        "text": "fac-type 的 ctrl、left、right 都声明成 and_tester 句柄。and_tester.apply_op 做按位与，派生类 add_tester 重写这个虚方法来做加法。句柄声明规定了能调用哪些接口。真正执行哪个实现，还要看句柄指向的对象。用 6 和 3 很容易核验，二进制 0110 与 0011 按位与得到 0010，也就是 2。相加得到 9。"
+      },
+      {
+        "title": "第 607–612 行，登记规则并不创建对象",
+        "text": "先读课堂 fixture.sv 第 69–72 行。and_tester::type_id 代表原始类型的注册代理，add_tester::get_type() 提供替换类型的代理。回到源码，第 609 行取得工厂，第 611 行调用 set_type_override_by_type。这里传的是两个类型代理和 replace 标记，没有拿到已经创建的 ctrl，更不会回头改写它。"
+      },
+      {
+        "title": "第 589–605 行，查找之后还要检查类型",
+        "text": "组件的 type_id::create 入口在本文件第 120–122 行。它转到这里，第 596 行把请求交给创建逻辑。返回值先存到 uvm_object，再用 $cast 检查能否交给调用者期待的句柄。add_tester 派生自 and_tester，因此转换成功。若实际类型不兼容，第 603 行会报告 FCTTYP。"
+      },
+      {
+        "title": "把创建证据和调用证据配成对",
+        "text": "fac-type 的 ctrl 在登记前已创建，两组在 5 ns 都算出 2。故障组的 left 直接 new，跳过了工厂的选择，在 10 ns 也算出 2。right 走工厂，在 15 ns 算出 9。框架本身也会调用 new，本文件第 70–74 行就是例子。关键是执行构造前有没有先让工厂选定类型。"
+      }
+    ],
+    "pitfall": "把 build_phase 中所有 0 ns 记录当成同时发生。这里由单个函数顺序执行。应先看日志行序，再看 FAC_CREATE 的 actual 和之后同一路的 FAC_CALL。",
+    "exercise": "打开 fac-type 的两份记录，分别圈出 ctrl 的创建、类型规则登记、left 的创建和 10 ns 的运算。假设把登记移到三个组件都创建完之后，再调用相同的虚方法。写下三个结果，并解释是否需要改动句柄声明。",
+    "quiz": {
+      "q": "一个 and_tester 句柄经工厂指向 add_tester，另一个句柄直接 new 出 and_tester。两者调用同一虚方法处理 6 和 3，结果依次是什么？",
+      "options": [
+        "2、2，声明类型相同",
+        "9、2，执行各自实际类型的虚方法",
+        "9、9，规则已经登记"
+      ],
+      "answer": 1,
+      "why": "第一个对象实际是派生类，执行加法。第二个直接构造基类，按位与得到 2。"
+    },
+    "project": "uvm-alu",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_registry.svh#L589-L612"
+  },
+  {
+    "id": "uvm-fac-path",
+    "title": "路径少了两个字符，为什么工厂没有报错",
+    "subtitle": "从相对路径、父实例和创建上下文定位一次静默回退",
+    "minutes": 22,
+    "file": "core/src/base/uvm_registry.svh",
+    "line": 614,
+    "end": 633,
+    "body": [
+      {
+        "title": "同一个变量可以持有不同名字的组件",
+        "text": "打开 ALU 项目的 alu/tb/alu_classes。add_test.svh 第 13 行创建环境时把名字写作 \"env_h\"，random_test.svh 第 12 行传的是 \"env\"。两处接收返回值的变量都叫 env_h。再看 env.svh 第 20 行，下一级名字都是 \"tester_h\"。当测试顶层为 uvm_test_top 时，完整路径会分别包含 .env_h. 和 .env.。"
+      },
+      {
+        "title": "第 620–629 行，先手算登记的目标",
+        "text": "fac-path 的 by_path 在测试类中调用 set_inst_override(target, rel, this)。这里的 this 指测试组件，完整名为 uvm_test_top。rel 非空，执行第 628 行的字符串拼接。正常组登记的是 uvm_test_top.env_h.left，故障组登记的是 uvm_test_top.env.left。第 632 行把拼好的字符串交给工厂。"
+      },
+      {
+        "title": "创建时再从另一头算一遍",
+        "text": "fixture.sv 第 80–87 行请求 left 和 right 时传入的父组件是 env_h。创建环境那行实际传入的名字是 \"env_h\"。本文件第 591–596 行说明，没有另外给出 contxt 时，创建逻辑会取父组件的完整名。把名字 \"left\" 接上，得到 uvm_test_top.env_h.left。这里没有传自定义的工厂查找上下文。"
+      },
+      {
+        "title": "为什么仍然有可用的组件",
+        "text": "故障组里乘法的实例规则没有匹配，工厂还能找到 and_tester 到 add_tester 的类型规则。FAC_CREATE 记录左路实际类型 add_tester，10 ns 得到 9。正常组左路的实例规则匹配，10 ns 得到 18。两组的 ctrl 和 right 都保留加法。检查右路有助于排除误改了所有通道的情况。"
+      }
+    ],
+    "pitfall": "已经传 this，又把完整的 uvm_test_top.env_h.left 当相对路径交给该接口。第 628 行会再添加一次父路径。还要区分第 623 行的空相对路径和全路径通配。",
+    "exercise": "把 fac-path 的父参数依次改写为 this、env_h、null，分别写出能命中同一个 left 的相对或完整路径。再从 ALU 两个测试的日志中各找一条带 scoreboard_h 的完整路径，核对上一级的实际名字。",
+    "quiz": {
+      "q": "调用 set_inst_override 时 parent 的完整名为 uvm_test_top.env_h，目标是它的直接子组件 left。inst_path 应填什么？",
+      "options": [
+        "left",
+        "env_h.left",
+        "uvm_test_top.env_h.left"
+      ],
+      "answer": 0,
+      "why": "接口会把非空父路径和相对路径用点连接。补上 left 即可。"
+    },
+    "project": "uvm-alu",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_registry.svh#L614-L633"
+  },
+  {
+    "id": "uvm-fac-order",
+    "title": "精确规则写得更具体，为什么还会失效",
+    "subtitle": "逐项走查工厂的实例搜索，验证先后顺序和类型回退",
+    "minutes": 24,
+    "file": "core/src/base/uvm_factory.svh",
+    "line": 1807,
+    "end": 1847,
+    "body": [
+      {
+        "title": "先给三个组件写清验收条件",
+        "text": "fac-order 仍然请求 and_tester。ctrl 位于 uvm_test_top 直属层，要求做加法。env_h 下的 left 要乘法，right 要异或。对输入 6 和 3，三路依次应为 9、18、5。其中异或把 0110 和 0011 的不同位标成 1，得到 0101。两组登记相同的三条规则，只有两条实例规则的登记顺序不同。"
+      },
+      {
+        "title": "第 1807–1823 行，按登记顺序找第一条",
+        "text": "先回看本文件第 1350–1356 行，按类型登记实例替换时，新规则被追加到 m_inst_overrides。普通创建时，第 1809 行按顺序遍历。第 1810–1813 行核对原始请求类型和完整路径，匹配后第 1816 行记下当前规则。非调试流程随即在第 1818 行停止这次遍历，没有比较哪条路径更长。"
+      },
+      {
+        "title": "两条都能命中左路时怎么走",
+        "text": "第 2295–2304 行对普通字符串作相等判断，对含通配符的路径使用匹配逻辑。env_h.left 和 env_h.* 加上父路径后都能命中左路。正常组先登记精确规则，left 成为 mul_tester。故障组先登记通配规则，left 和 right 都成为 xor_tester。10 ns 的左路输出由 18 变为 5，15 ns 的右路仍是 5。"
+      },
+      {
+        "title": "第 1825–1847 行，什么时候轮到类型规则",
+        "text": "ctrl 路径不在 env_h 下，两条实例规则都未命中。普通创建流程在 lindex 为空时继续查找类型规则，因此 ctrl 仍由 add_tester 实现。第 1835–1843 行的 replace 参与类型规则选择，不能让一条晚登记的精确实例规则超越更早命中的通配实例规则。若替换目标本身仍有替换，后面还可能继续解析。本题没有这类链式规则。"
+      }
+    ],
+    "pitfall": "把工厂实例规则套用成“最具体的匹配一定赢”，或把较早的类型规则当成所有实例规则的拦截条件。先分清规则类别，再按该类别的查找方式判断。",
+    "exercise": "先只看两组 FAC_RULE，给 ctrl、left、right 各写一行，标出第一条匹配的实例规则。没有时填类型规则。再对照 FAC_CREATE 与 FAC_CALL。最后设想把通配范围扩大到 uvm_test_top.* 并最早登记，哪一路原本靠类型回退的结果也会改变？",
+    "quiz": {
+      "q": "同一个请求类型先登记 env_h.* 为异或，再登记 env_h.left 为乘法，两条规则都在同一测试组件下登记。为什么 left 最终执行异或？",
+      "options": [
+        "因为异或的运算时间更短",
+        "因为类型规则总是优先于实例规则",
+        "因为普通搜索先遇到匹配的通配实例规则"
+      ],
+      "answer": 2,
+      "why": "实例规则按登记顺序检查。第一条已经匹配 left，正常查找会结束本轮实例遍历。"
+    },
+    "project": "uvm-alu",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_factory.svh#L1807-L1847"
+  }
+]

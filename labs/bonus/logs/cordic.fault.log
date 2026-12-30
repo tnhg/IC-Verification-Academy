@@ -1,0 +1,33 @@
+https://github.com/Tomer-Harari/cordic-core @ ec4f2e3bffd3a69d5e84494df92bf07abb839df9
+2026-12-29T15:16:21.628382+00:00
+Scratch copy only: tblib.py: '10, unit="ns"' => '10, units="ns"'
+Scratch copy only: cordic.sv: 'assign x_out   = xp[ITER];' => "assign x_out   = xp[ITER] ^ 18'd1;"
+
+$ /mnt/d/codex_project/20261229-IC/labs/bonus/.runtime/usr/bin/iverilog -B /mnt/d/codex_project/20261229-IC/labs/bonus/.runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -s cordic -o cordic.vvp rtl/cordic.sv
+
+MODULE=lab_checks TB_SEED=0
+
+$ /mnt/d/codex_project/20261229-IC/labs/bonus/.runtime/usr/bin/vvp -M /mnt/d/codex_project/20261229-IC/labs/bonus/.runtime/usr/lib/x86_64-linux-gnu/ivl -M /mnt/d/codex_project/20261229-IC/labs/rtl/.venv/lib/python3.8/site-packages/cocotb/libs -m libcocotbvpi_icarus cordic.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /mnt/d/codex_project/20261229-IC/labs/rtl/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /mnt/d/codex_project/20261229-IC/labs/rtl/.venv/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 0
+     0.00ns INFO     cocotb.regression                  Found test lab_checks.fold_and_stall
+     0.00ns INFO     cocotb.regression                  running fold_and_stall (1/1)
+                                                          Check the exact valid pipeline, boundary angles and a forced 8-cycle stall.
+   255.00ns INFO     cocotb.regression                  fold_and_stall failed
+                                                        Traceback (most recent call last):
+                                                          File "/mnt/d/codex_project/20261229-IC/labs/bonus/.runs/sim-eo5af4t8/tb/lab_checks.py", line 76, in fold_and_stall
+                                                            assert got == want, f"POSITION_MISMATCH id={received} got={got} expected={want}"
+                                                        AssertionError: POSITION_MISMATCH id=0 got=(-16387, 0, -1) expected=(-16388, 0, -1)
+                                                        assert (-16387, 0, -1) == (-16388, 0, -1)
+   255.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** lab_checks.fold_and_stall      FAIL         255.00           0.00      62495.72  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                255.00           0.16       1596.47  **
+                                                        **************************************************************************************
+                                                        
+DETECTED cordic | POSITION_MISMATCH id=0 got=(-16387, 0, -1) expected=(-16388, 0, -1)

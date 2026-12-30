@@ -1,0 +1,5 @@
+PASS spislave three routes, early write, stored data, first bad read, trailer, keyboard
+PASS spislave 1690 measured samples, all 158 valid command/data selections and 10 frame decodes
+PASS spislave widths 1280/768/390/320 and expanded raw evidence
+PASS spislave missing, swapped, truncated or edited evidence is refused and recovers
+PASS spislave lesson bookmarks and note restoration at fault tick=270

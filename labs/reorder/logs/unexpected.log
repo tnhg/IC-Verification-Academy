@@ -1,0 +1,53 @@
+CASE unexpected
+SHA256 9d93cbf1f08ac4c2d018f7e8c2ba81d1fce68ad923056f3d982ff331f2c8a140 scoreboard.sv
+SHA256 9e4cdb8946b176eaf125c73d02d07d6873a1b69d448309e0e2a8186d2a6614dd events.svh
+
+$ xvlog -sv scoreboard.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/reorder/.build/unexpected-qgqmm5fp/scoreboard.sv" into library work
+INFO: [VRFC 10-311] analyzing module reorder_demo
+
+
+$ xelab -timescale 1ns/1ps -mt off reorder_demo -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off reorder_demo -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.reorder_demo
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+EVENT 1 req id=1 data=13
+BYID 1 PUSH
+FIFO 1 PUSH
+EVENT 2 rsp id=3 data=13
+BYID 2 UNEXPECTED
+FIFO 2 WRONG_ID expected=1
+EVENT 3 rsp id=1 data=13
+BYID 3 MATCH
+FIFO 3 UNEXPECTED
+DRAIN 4 by_id_pending=0 fifo_pending=0
+RESULT by_id_first=2 fifo_first=2
+$finish called at time : 3 ns : File "D:/codex_project/20261229-IC/labs/reorder/.build/unexpected-qgqmm5fp/scoreboard.sv" Line 87
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:34:32 2026...
+

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-30",
+  "scope": "Repository names found via GitHub connector. Up to 30 results per query. Search hits only.",
+  "results": [
+    {
+      "query": "\"packet router\" license:mit language:Verilog size:<500",
+      "names": [
+        "YoussefElzainy/Multi-Port-Packet-Router"
+      ]
+    },
+    {
+      "query": "\"packet router\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "Therockstar2001/Packet-Router-Qos-Scheduler",
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "sinjinigupta01/axis-qos-router",
+        "sinjinigupta01/dv-regression-framework"
+      ]
+    },
+    {
+      "query": "\"packet\" \"router\" \"cocotb\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet\" \"router\" \"iverilog\" size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet\" \"router\" \"verilator\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet\" \"switch\" \"iverilog\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet router\" license:apache-2.0 size:<500",
+      "names": [
+        "avkcode/verilator-k8s",
+        "aspnxdd/svm-xdp-packet-router",
+        "meowy-turbin3/xdp-packet-router",
+        "finalLy134/packet-router-sim",
+        "SergZen/xdp-packet-router",
+        "helium/helium-packet-router-ingest",
+        "akz4ol/fifo-packet-routing-poa",
+        "Allen-Saji/pshred-xdp-router",
+        "dlotterman/packet-router",
+        "enkelprifti98/packet-router",
+        "claudiutraistaru-cluttered/packet-router",
+        "dsieczko/packet-router",
+        "liuyuan10/packet-router",
+        "msrenan/prey",
+        "0xGoerliMainnet/helium-packet-router-ingest",
+        "oderindeisaiah/network-traffic-sniffer"
+      ]
+    },
+    {
+      "query": "\"packet\" \"switch\" \"cocotb\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet\" \"AXI\" \"stream\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "sthornington/gemmm2s",
+        "rayyanrashid02/axi-packet-mover",
+        "MasterPlayer/axi_memory_writer_pkt_intr",
+        "sinjinigupta01/axis-qos-router",
+        "RaghavS06/hft_fpga_engine",
+        "mfkiwl/gemmm2s"
+      ]
+    },
+    {
+      "query": "\"packet\" \"AXI\" \"stream\" license:mit language:Verilog size:<500",
+      "names": [
+        "Roiasr/SmartNIC_Packet_Filter"
+      ]
+    },
+    {
+      "query": "\"frame\" \"cocotb\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "Tomer-Harari/lora-telemetry-link"
+      ]
+    },
+    {
+      "query": "\"packet\" \"cocotb\" license:mit language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"packet\" \"cocotb\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "Tomer-Harari/vita49.2-core"
+      ]
+    },
+    {
+      "query": "\"router\" \"iverilog\" language:Verilog size:<500",
+      "names": [
+        "yasnakateb/NoCRouter"
+      ]
+    },
+    {
+      "query": "\"packet\" \"backpressure\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "Therockstar2001/Packet-Router-Qos-Scheduler",
+        "vrctsssundaram/run-length-trace-compressor"
+      ]
+    },
+    {
+      "query": "\"packet\" \"DMA\" license:mit language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"DMA\" \"cocotb\" language:Verilog license:mit size:<500",
+      "names": []
+    }
+  ],
+  "unique": 31
+}

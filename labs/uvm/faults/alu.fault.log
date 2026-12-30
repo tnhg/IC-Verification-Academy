@@ -1,0 +1,102 @@
+project=alu commit=b64fdf16bda2dfb3ab7eff975551c45f1d624c5c
+NEGATIVE CONTROL rtl/alu.sv: bus.cmd.a + bus.cmd.b -> bus.cmd.a - bus.cmd.b
+11f34e55ab82ee0671b5f108cad4bd0b5a4eaa656ff35f69f71e0fafd5b38e7a lab_probe.sv
+461fa995735b0d1b30872c9cdf905fd9c4cc21a87ff2d05615db0c39a7645718 rtl/alu.sv
+751ba35384e80b19b722e363c7beaad050dc1aea542fdc3d4b698b2ae587568c tb/alu_classes/add_test.svh
+3065bbe328b66cf993c19dbc1ab3c324b3718140e4c7a41fc7462223ab264672 tb/alu_classes/add_tester.svh
+a6612616bf5b7ad084cf4b23cc0b5c0ea5c88658b62887dec00d01448299866f tb/alu_classes/base_tester.svh
+d91f23ea2968f2f166ae93a245002b693946ed060ee1d52e60c6d0a0bbc1f912 tb/alu_classes/command_monitor.svh
+c94f817f283fc23d62c7b01985c92ae7f7b541c49a6f3cd85c735277f73b65a6 tb/alu_classes/coverage.svh
+f657c8b63d979687f812d65a33b1404d32262573dc214e152365e35b5924b354 tb/alu_classes/driver.svh
+3b5cc26b7c82b569b471ba7ed307349de17ec05d13a4d31f6590297061616eef tb/alu_classes/env.svh
+258e46445690f58590a187600bd4e6736c9a4a6612eedb9ce8dc8a5c348193d4 tb/alu_classes/random_test.svh
+9586c7f895ff09ac1a0657659ba01aca90b2996bad8038338f93188065687d84 tb/alu_classes/random_tester.svh
+60d17e37ec384a383289c669b96e114177e9b5e673500823c2b9b3009169d6a1 tb/alu_classes/result_monitor.svh
+3a4a2536878ad38a2a1be3b33e5af679ca099c1e819bb8d341726fb70ccdf962 tb/alu_classes/scoreboard.svh
+3e280572def41cd6245cb4615f2ac1cbfedf275facd7565118f10d2ce1de96be tb/alu_if.sv
+d670f90b524afe405e6832bd3a31d4d24137d76df85c8f1d93ec851dc8ab03df tb/alu_pkg.svh
+53e8e4e158adcfd208c8956e0953fa880668c351bb2b2766db8d8055772dc34d tb/alu_tb_top.sv
+
+$ xvlog -sv -L uvm -i tb tb/alu_pkg.svh rtl/alu.sv tb/alu_if.sv tb/alu_tb_top.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/tb/alu_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/rtl/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/tb/alu_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/tb/alu_tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu_tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -L uvm alu_tb_top lab_probe -s uvm_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -L uvm alu_tb_top lab_probe -s uvm_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.alu_pkg
+Compiling module work.cb
+Compiling module work.alu_if
+Compiling module work.alu
+Compiling module work.alu_tb_top
+Compiling module work.lab_probe
+Built simulation snapshot uvm_lab
+
+
+plus.args
+-testplusarg UVM_TESTNAME=add_test
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=add_test -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test add_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+Fatal: PROBE_FAIL expected 0194 got 0008
+Time: 55 ns  Iteration: 0  Process: /lab_probe/Always12_313  Scope: lab_probe  File: D:/codex_project/20261229-IC/labs/uvm/.build/alu-0504aeko/lab_probe.sv Line: 33
+$finish called at time : 55 ns
+exit
+ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:10:45 2026...
+
+DETECTED intentional fault | PROBE_FAIL expected

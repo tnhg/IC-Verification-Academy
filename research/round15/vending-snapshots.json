@@ -1,0 +1,524 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/adonayreynoso3-dot/ttgf-robotics-motion-coprocessor",
+      "commit": "bf3e9f38c113a7c02a67c8b7c9f0ff8cfb2f6a92",
+      "files": 25,
+      "archive_sha256": "04e8cc0a0d4fc886960930d1d606a1957da091a375ed2a2fdd2fd1c13a9633fe",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Adrofier/Vending-Machine-Controller-using-Verilog",
+      "commit": "ccc669a249e0b5c0be0d662c830a068c1cdef23c",
+      "files": 6,
+      "archive_sha256": "b6be6b7cb3a140fa9448817d35c5df61b4beb3ca4d738e0eb706316cef4c2f1b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Aisaah21/Vending_Machine",
+      "commit": "5c305179f1e031f4541ec74a3c9688a1626ab258",
+      "files": 23,
+      "archive_sha256": "1a04fd96656f6b0830beaff64a38173caeb5466c5f2e7b64971293c0f7c95239",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/AkshitIIT-Ropar/Vending-Machine-FSM",
+      "commit": "c0eace252fc6ce3788323acb8df2e36a372dfe3a",
+      "files": 7,
+      "archive_sha256": "8bbf6b0329e1b2f2d7f7f4f8fe1e76654472192ea25c5900243752ed4a36c44c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/allenblade-commits/N-bit-Multiplier-with-Binary-to-BCD-Converter",
+      "commit": "36a23cf4f7ad617419e34dc564cb2db2c59519a3",
+      "files": 3,
+      "archive_sha256": "2e0cae4dda4e4753b20bc76dde8dfb3b8484c9bf14d8554add310972209d736e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ananyav-26/4-bit-Binary-to-BCD",
+      "commit": "1336e72341021d4fa1627e75df09dd6519db1dce",
+      "files": 6,
+      "archive_sha256": "b7a862202ccf8de735e4111976118fa6fc282efe5f9e470a1946a5537b0a7ecc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ananyav-26/8-bit-binary-to-bcd",
+      "commit": "e6d43c47320e2435fe7a09f5da2427a00b8b49aa",
+      "files": 6,
+      "archive_sha256": "478fe7ee0b9dc7df961955fb7e3aa90c3a796de18253365937ab6d44cfda66ae",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ani171/Vending_Machine_FSM",
+      "commit": "ed116227cc9b68c77a0ab5d3f49c1bfe3b32851d",
+      "files": 5,
+      "archive_sha256": "22923cde5183e346334e24dfda702c5d26575235fac20f92bc8da85137a8e0d9",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/ARADHYA200/Verilog-Vending-Machine-FSM",
+      "commit": "9c4c4bea9f89bb05b1b10c650ff9188228a9bbb7",
+      "files": 5,
+      "archive_sha256": "7b23679402d1029a8a63c6cca8d8a2503ee68dae885a00f9aedb11b38d6a9d44",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/asmith-sathya-niranjan/bcd-adder-vlsi-testing",
+      "commit": "9b3a270037b71492d911ccc940463f50664575e2",
+      "files": 34,
+      "archive_sha256": "6d754336c78e1659ee530b69708bbee1747eb1fcf57dab422c8bc2d213b8989b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Atm06/Project_Vending-Machine_verilog",
+      "commit": "7aff7ff9241298632169123c7a591fe8603de36e",
+      "files": 4,
+      "archive_sha256": "391cc22427328ae4f718f018da62f21d2bf735fb664aed0650ea5450f7ff887a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aveliz1384/tt_um_aveliz_VendingMachine_V2",
+      "commit": "418ff44d78d3cecab76957615128d5079618f729",
+      "files": 24,
+      "archive_sha256": "c7c3363b6f814908a53fa9ef913fff0ec06053b99ea23a52989556ec1784991d",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Ayubi77-ops/Tiny-Tapeout-Vending-Machine-VLSI-Project",
+      "commit": "0460ebc4fa87b912aa019a22943e7b8f626d9c37",
+      "files": 26,
+      "archive_sha256": "2b97071a48f05cfc84a08840d128c92736fe6b7666318052089285f269cda364",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Bhavika612/Vending_Machine",
+      "commit": "491be9e9eeca0994d805b44d55a6067deb7491a3",
+      "files": 6,
+      "archive_sha256": "ad37a29ff9a8e616e8719319792ad572a8f70aa6819b85c20633961bda1840a0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/BlackDragonF/DigitalCircultCurriculumDesign",
+      "commit": "7c998542a36cd0c4cb8f231f3993716deabfc472",
+      "files": 5,
+      "archive_sha256": "2451fb5cba5129a76c10d1f9e9b52709d8fd487c5bd2c680be83e5687d791809",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Boris-Anyu/fpga-calculator",
+      "commit": "1b6afdbd8105566b04501cb96199d0745ce21d6b",
+      "files": 15,
+      "archive_sha256": "a6c1f414d32c6858429286be5a5dabbf599311376bc29c350ea08e8c7d005d72",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CircuitSage25/FSM-Design-Collection",
+      "commit": "d33bc9e4381f413041cc487adf9e1097c140fbab",
+      "files": 25,
+      "archive_sha256": "a4f69f3e14932afc0433c4ff571ce224c27c4a414713ee38d0583794ff4773fd",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/DhruvMN/functional-verification-of-a-coffee-vending-machine-controller-using-system-verilog",
+      "commit": "2d2cbf27a0cb27559cc76d55bd346cc02875d632",
+      "files": 16,
+      "archive_sha256": "f1a400496e058b3f995a9f65f46eb5dacb7944bc855d69d5eaa2059bb8849229",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/enzosidibe02-CPE/fpga-rotary-encoder",
+      "commit": "401e057b1a0a5bbdef66b44d9aa8bf860334ab07",
+      "files": 10,
+      "archive_sha256": "5e3637b0b4348315b9c5b1267b31829262f1d762e94db902d9ab3f05b3c2c7c6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/esthermichelle/vhdl-elevator-controller",
+      "commit": "001b8f320f243d2c4879cee4b33e08a0dba41e51",
+      "files": 11,
+      "archive_sha256": "3cd3ebf67005fa708a4046d64c379c411ebdd2024d0ab8aff84b8c8af2fcdb41",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hshamlooh6/fpga-stopwatch-vhdl",
+      "commit": "3920f91d03e26a164acdb6050b143114dbd1daa7",
+      "files": 12,
+      "archive_sha256": "48f17451a1561b8c6eda0524ab6ab5751a9e2fc19558edc086fe565419b41939",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/husnainjatoi/vending-machine-fsm",
+      "commit": "92dbd505e425decec631d4a806182ef97f0e88a2",
+      "files": 6,
+      "archive_sha256": "97ce9a1886ad525f9e8b8e52be1ab1d15290fff91a2656b9f9d63435fec62b10",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/huynhtrungkien1803/Vending_machine_controller",
+      "commit": "7c8575b491b3de5385a8d6341143d39c885b0d95",
+      "files": 3,
+      "archive_sha256": "68df0166d484701e6072ead313bb2469b66704c547c64f131485b74e4833f712",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JARVIS-28/Iverilog-Vending-Machine-Project",
+      "commit": "a9eadd617d4f2fe70bea3714ce5cd9da6a23c154",
+      "files": 4,
+      "archive_sha256": "4846a32015d561c0f26455e896cf126db70b74dd50a6041d5caa047e6482dabc",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Jeet-2001/vending-machine-fsm-",
+      "commit": "d72ca1417f6b378413735cc37874d5b66693d146",
+      "files": 23,
+      "archive_sha256": "82c1e0c2e9bf8a4e36ab4e8372283927d0c7a09883384fd532fc70b5b8e0d4b3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Jeet-2001/Vending-machine",
+      "commit": "2cc8d26a2ed180719f6aa53a9c9a08dadb76a93c",
+      "files": 22,
+      "archive_sha256": "142d2d0837ebeb45df7a66847d5453a86ab151cc1c7de01c6a42a114b083d417",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/johnkouk469/transmitter-receiver-system-uart",
+      "commit": "8e18bcb63152d2fe55f703533258737a186d2d9d",
+      "files": 29,
+      "archive_sha256": "c0ae552848798828f6ea46c95bcc93ce87f17acdfd299aee71ef57b2cd340e14",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jonn26/rp-pulse",
+      "commit": "fa7f1c5ee995ff36afeaabc69012689be70c0e25",
+      "files": 32,
+      "archive_sha256": "302a4267226fc2b5c73e1e95e4683f77ede6c616f6ec370e2b305da1fa61ee75",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kashishgargk123-star/Enhanced-FSM-Vending-Machine-Verilog",
+      "commit": "8cb885403a674b6ec4e00e9f7e2dc7c13b58bfe4",
+      "files": 7,
+      "archive_sha256": "5bdfcdd73cfca90c48328d649959ce3523a7f3f18bdd362ffec48bcb8a043289",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/KAZIcodes/Vending-Machine-using-Verilog",
+      "commit": "25594281e76081cb3a6212e448e81c337a61db1d",
+      "files": 8,
+      "archive_sha256": "fb24d7bde358520acce17c74506613f214847cc50366b62fd8e97ff65040c4b0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/KDCastilloR/FSMVENDING",
+      "commit": "5bba3b9ee71a8151a96655d5164f4336957bb140",
+      "files": 27,
+      "archive_sha256": "844f7672ebb26383eb1fb70f3842d0c6b112415c84f22ebd6038f07f6beb574d",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Kunal88591/vending-machine-verilog",
+      "commit": "54d68932a7499ae7e9ec982a14e5be5aab7de19d",
+      "files": 19,
+      "archive_sha256": "7f1c3a57f6e0a60d3cabb2501c0fd66851a8ae267b6e4ad6453af7e6b7be3b8d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mandalaganesh633-ai/tt-vending1",
+      "commit": "2d77db4a8002d3cc57ed4d2f59d370dd9d3b7312",
+      "files": 22,
+      "archive_sha256": "928a5ba1cbc29670a28f415d54f5737004ac1bb8f343a5203fe8447aaa0a909a",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/MatheenShaik269/Smart_Bevarage_Vending_Machine_FSM",
+      "commit": "15fb833956fdf26f168d957e1507660e2d461c01",
+      "files": 6,
+      "archive_sha256": "b6e10502041f8ead7747e2851ab2e51b169bc1058b33325ace2d7fc843ffcfdd",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/minghust/VendingMachine",
+      "commit": "178a32237bc93c137b4443e1ab3b6191e994744d",
+      "files": 5,
+      "archive_sha256": "88a6b4c3d732564e66c8c5114ee917b46b98c9d7f147239b71603181fcd8006e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mohamedAziz-bousbih/fpga-ip-cores-vhdl",
+      "commit": "b4a628deb8033496ad0071e49cef8a7a4e7c0d58",
+      "files": 50,
+      "archive_sha256": "303825571de5bee2e637275144a6f003a282efbabbbb920cd5cdbf9317fa16e7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Muddapu-SriLatha/Vending-Machine-Controller",
+      "commit": "743bd576a774b94a443a0faf04bcfb0a695c397f",
+      "files": 8,
+      "archive_sha256": "8583346b4db2e405a2b1e623c38c617e668553fb497099f81280a4bb46e2c301",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Mukil-22BEC0480/Vending-Machine-SystemVerilog",
+      "commit": "a80a779455951df5f81a798d40668ea9523896c1",
+      "files": 5,
+      "archive_sha256": "552cc2d480c19e76238834b7ceb0984060defc43651f478e5fd913ac1dc01f9d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ParsaFathii/sevenSegment-decoder",
+      "commit": "7972e7c4483c36e4dbcf86a449a341df10041dba",
+      "files": 5,
+      "archive_sha256": "ece5b01a44aa183a3f1a6fb8f13bfb0fd3199bdc3ee936c71499f3a0aa0f92a7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/r800360/fsm-design-sv",
+      "commit": "462e3ef9978bd721b1bca6a3f7ca63d02dfebbba",
+      "files": 44,
+      "archive_sha256": "177fedb78f14dea53910acc8f6ec2a2388e47cb7dd574bfc58b153626b4b2d99",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rafiabhipraya5-arch/tt_fsm_vending_machine",
+      "commit": "069b141571ec363d5a6ea085a555372ffe88f759",
+      "files": 23,
+      "archive_sha256": "81c3de669c9935ec030e63bd4e4bbd3da310efc89f10a0569225db41386fba38",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/rahul20092002/Vending-Mechine",
+      "commit": "13b73ebd252155ba49b3447cbed1c6ce57ee9680",
+      "files": 4,
+      "archive_sha256": "bdf816a085c43f79f66bb5dba8ddc25b7224f0494e92bebbf3461a2c2a3c9eeb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sailajathappeta2011/vending-machine",
+      "commit": "3cd5587ec61ea1832a990960239ff95876d622dc",
+      "files": 6,
+      "archive_sha256": "955266eb08ff1120c063417e3e33532af25ff0e011d91f07c2c74567b504e740",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sanjugouda/Vending-machine",
+      "commit": "9b075cf7eb398d8a1462fafb9bfcc162ff38ab1f",
+      "files": 4,
+      "archive_sha256": "d67e7217da77a31359835366a8990681d5acf2e2a9f7ef75f66bb009009cfb28",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sasikalavemula8-commits/vending-machine",
+      "commit": "d69496a600e05952a5126ea483a19c35afbd4491",
+      "files": 6,
+      "archive_sha256": "6382126c8d2db8f726ad9962beb8b2f613b43a550da4ac85219cc667f9630c00",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/senhaolai/VendingMachine",
+      "commit": "178a32237bc93c137b4443e1ab3b6191e994744d",
+      "files": 5,
+      "archive_sha256": "88a6b4c3d732564e66c8c5114ee917b46b98c9d7f147239b71603181fcd8006e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SHRESTHAGRAJ05/vending_machine",
+      "commit": "93e07cd5d4005d0a0ba2efbe535175dfebebc362",
+      "files": 9,
+      "archive_sha256": "5e1d98423ef5ef25c2b6232315013afa711d384e99f35719e071382a79af3370",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/SiliconSprintX/Verilog_Vending_Machine",
+      "commit": "d8474ad293d10620e59a8a3ffaea35060bef9d8e",
+      "files": 4,
+      "archive_sha256": "a353e6517350ebfba94012f3212aeb1a9881f49490ea9e5a13be655d7ce35f10",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/singhDnaveen45/Vending_Machine",
+      "commit": "52a978cd89a530011ca6aeef808663429ec74630",
+      "files": 9,
+      "archive_sha256": "06cd8c66db9f78bc1dd926cfea6d9dc967334e4d92849675d6d881dfc0ea2a1c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/swaathir0105/quadrature-encoder-fpga",
+      "commit": "32b0827f81817f3bf17b70298458707ec8e1c7cd",
+      "files": 37,
+      "archive_sha256": "a70bb9a37ebecccff42ebb052a4b525db5ae4fb070cd16f9aacd4f529cd6cd80",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/umarcis/VendingMachine",
+      "commit": "5a74a05bb783c392daccb799ac9889b0cee81c6f",
+      "files": 3,
+      "archive_sha256": "fea74144ab80aeb3e4f5fee06b46f8a248bc26c480410c75bf5c8c6b0a7c0445",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/unsoph15ticated/vending-machine_verilog",
+      "commit": "ac4921dcc3aeb10b9be68397d48a29b43974eac7",
+      "files": 3,
+      "archive_sha256": "5df0184f24897bd6eeddc56e2de9757209b9fa0664e3b198b9049d0c1760364f",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/verification-explorer/py_news",
+      "commit": "5d9cd65cab7829e687204239581a3deae9c3cf16",
+      "files": 8,
+      "archive_sha256": "92cae87b5f52b0661f07cf982e56adec6ce8bb7074556e7d13832c1806235841",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/vermakrish2304-ops/Vending-Machine-FSM",
+      "commit": "53f382fbfecfc5573f49228ec9e406def1a66584",
+      "files": 5,
+      "archive_sha256": "013816f47faf8bfbbc3d1fa462a2d56bf58836d716c6ce32d8b9098cc0ccae7a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VisVegetal/Vending-Machine",
+      "commit": "42d8df2d908f43f61eb25f438023372c5e2834cf",
+      "files": 12,
+      "archive_sha256": "68b6e808f7f416294f18ac0e0737673bf351851a19a9d0786b30d665c4b6ed0e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Viswanath1729/Vending-Machine",
+      "commit": "081c76fb6227100aca6dc07d85e1d8e2229e6393",
+      "files": 4,
+      "archive_sha256": "68cc030678481a121d6cb4899053e9def13a9b30cb19d947a03f88a48c0ae4db",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yeseo01/Vending-Machine",
+      "commit": "3785efb45dc3f6d4199bbcabb8942eb6c0dc86ba",
+      "files": 7,
+      "archive_sha256": "9d40cc4d195113b211185e0f82ce8bf5f1983cd6011a4c66f66d134f32ff2b85",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/yuru0320/Ticket-Vending-Machine",
+      "commit": "787355a3fa5b87c2324478b640d7735ed5293bfa",
+      "files": 4,
+      "archive_sha256": "d5dc6037bf94d6ca85a7be99c1ee82cb5f125bbfd7e1ebdd1426ec4278622ece",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "vending machine verilog",
+      "names": [
+        "k-dot-space/hdl/complex-vending-machine-verilog",
+        "SainaDaneshmandjahromi/VendingMachine"
+      ]
+    },
+    {
+      "query": "vending machine fpga",
+      "names": [
+        "alaattinyilmaz/vending-machine"
+      ]
+    },
+    {
+      "query": "vending machine systemverilog",
+      "names": []
+    },
+    {
+      "query": "quadrature encoder",
+      "names": [
+        "icam-mechatronics/pico2w/03_pio_quadrature_encoder",
+        "conalhsmith/Helicopter-Project",
+        "sendie61/dual_encoder"
+      ]
+    },
+    {
+      "query": "double dabble",
+      "names": [
+        "AlcarKerlomesy/vhdl-multiplier-and-double-dabble"
+      ]
+    },
+    {
+      "query": "bcd verilog",
+      "names": [
+        "ROHITDH/bcd_7_seg_verilog_ISE",
+        "b12mihai1/bcd_adder"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/alaattinyilmaz/vending-machine",
+      "license": null,
+      "commit": "704d28499e58af263cbbb67b0d84bd8b86d8fadf",
+      "entries": 8,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/k-dot-space/hdl/complex-vending-machine-verilog",
+      "license": null,
+      "commit": "1f813a254c667ead824299a5cfeca5624b17990b",
+      "entries": 8,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/SainaDaneshmandjahromi/VendingMachine",
+      "license": null,
+      "commit": "0f6a8e0a3fca5fb861785629e1d91938ccefdb41",
+      "entries": 92,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/AlcarKerlomesy/vhdl-multiplier-and-double-dabble",
+      "license": "mpl-2.0",
+      "commit": "e0d2915dfb96c63ff455a828e58fc1298d124f80",
+      "entries": 11,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/sendie61/dual_encoder",
+      "license": null,
+      "commit": "203e25fd8b5d0377379df56327ca3b006111d5c5",
+      "entries": 100,
+      "limit_reached": true
+    }
+  ],
+  "gitee": [
+    {
+      "query": "自动售货机 Verilog",
+      "names": []
+    },
+    {
+      "query": "自动售货机 FPGA",
+      "names": []
+    },
+    {
+      "query": "二进制BCD",
+      "names": []
+    },
+    {
+      "query": "旋转编码器 Verilog",
+      "names": []
+    },
+    {
+      "query": "七段码 Verilog",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "vending machine verilog",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/VisVegetal/Vending-Machine",
+    "commit": "42d8df2d908f43f61eb25f438023372c5e2834cf",
+    "license": "MIT",
+    "archive_sha256": "1257dc0194aaa24495b2b9d22ecea4784f31ac1e2a4c87a2f313c78c563124fa"
+  }
+}

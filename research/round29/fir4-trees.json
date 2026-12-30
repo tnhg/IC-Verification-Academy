@@ -1,0 +1,399 @@
+[
+  {
+    "repo": "https://github.com/adamchristiansen/axi5-ema-filter",
+    "commit": "987e8a989d436ff8ab8d990522a94642f022594d",
+    "tree": "8c94e50c2d1ca90b37e62292a1ead6750ab2c67b",
+    "files": 9,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 4,
+    "id": "975116542",
+    "examples": [
+      ".github/workflows/ci.yml",
+      "Makefile",
+      "ema_filter_tb.tcl",
+      "ema_filter_tb.vhd"
+    ],
+    "status": "different_contract",
+    "reason": "文档明确下游未就绪时允许丢失数据，与本次停顿保留数据的目标不同。"
+  },
+  {
+    "repo": "https://github.com/Aditya-ADII/axi_dsp_filter",
+    "commit": "8dc36fc4ae4020db84791b25db980309e031a76a",
+    "tree": "3c554a6c94fb054552ab7ecceb8ccb985c46092e",
+    "files": 5,
+    "license": [],
+    "hdl": 2,
+    "test_paths": 3,
+    "id": "1152773951",
+    "examples": [
+      "results/simulation_pass.png",
+      "run.py",
+      "tb.sv"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/Albin-cleatus/fixed-point-fir-rtl",
+    "commit": "fd5a9d164efe89226ded684aa08eb67d785291bf",
+    "tree": "a72a0613e38af84856c07bf37cda28dbae57d061",
+    "files": 64,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 18,
+    "test_paths": 25,
+    "id": "1495906235",
+    "examples": [
+      ".github/workflows/de2-review.yml",
+      ".github/workflows/formal.yml",
+      ".github/workflows/rtl.yml",
+      "Makefile",
+      "Makefile.de2",
+      "evidence/verification-scaleup.md"
+    ],
+    "status": "selected",
+    "reason": "完整两套 Makefile、三份 CI 对应验证目标、定点卷积、弹性流水线、自检与故障对照。"
+  },
+  {
+    "repo": "https://github.com/Alifizz01/fpga-fir-decimator",
+    "commit": "dbab4cefa468e22d9ff99d682c90809880d990a6",
+    "tree": "8d4be39f99c1b79573252df8d87703ea12458b2f",
+    "files": 20,
+    "license": [],
+    "hdl": 5,
+    "test_paths": 6,
+    "id": "1420458211",
+    "examples": [
+      ".github/workflows/ci.yml",
+      "model/golden.py",
+      "regmap.py",
+      "syn/synth.sh",
+      "tb/run.py",
+      "tb/test_axi_fir.py"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/ChidumamAmadi-Obi/FIR-Filter-Accelerator",
+    "commit": "8f11710fffa44a08cc637b6124471c99702f63ca",
+    "tree": "39f59583a78bfab4094a11ae1166d51e13325d21",
+    "files": 24,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 12,
+    "test_paths": 8,
+    "id": "1138901679",
+    "examples": [
+      "driver/Makefile",
+      "fir_accelerator_gen.sh",
+      "plot_data_output.py",
+      "tb/helpers.svh",
+      "tb/mac_tb.sv",
+      "tb/shiftreg_tb.sv"
+    ],
+    "status": "tree",
+    "reason": "仅核实目录，未完成许可、文档与全量复跑审查。"
+  },
+  {
+    "repo": "https://github.com/crgrace/sc_cic",
+    "commit": "a32f47f6109edac8be9245236565144eb98d890d",
+    "tree": "70ba9703fd804d3400468a17d9885ac3b6f57de0",
+    "files": 37,
+    "license": [],
+    "hdl": 12,
+    "test_paths": 24,
+    "id": "935720849",
+    "examples": [
+      ".github/workflows/tests.yml",
+      "modelsim/cic3_tb.do",
+      "modelsim/cic_tb.do",
+      "modelsim/run_vsim.sh",
+      "modelsim/sdm_cic3_accumulators_tb.do",
+      "modelsim/sdm_cic3_tb.do"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/dbids/fir_uvm",
+    "commit": "b02c2068a6e7b09ddbbaeaac80427d6af7005d7c",
+    "tree": "b9a93b467255e01023bb47b709004a7cd574b9e5",
+    "files": 10,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 7,
+    "test_paths": 3,
+    "id": "490512484",
+    "examples": [
+      "fir/rtl/fir_filter_autocheck_tb.v",
+      "fir/rtl/fir_filter_tb.v",
+      "fir/sim/Makefile"
+    ],
+    "status": "missing_tool",
+    "reason": "原生验证脚本需 VCS 和 URG，本环境不具备。"
+  },
+  {
+    "repo": "https://github.com/ganesh-127/fir_uvm_verification",
+    "commit": "986cec4282f83870253fe452578d9157be7798f5",
+    "tree": "d58904198999fa379371fd6f3ab786cede5ff3c1",
+    "files": 8,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 2,
+    "id": "1284923910",
+    "examples": [
+      "fir_uvm_tb.sv",
+      "test_passes.png"
+    ],
+    "status": "tree",
+    "reason": "仅核实目录，未完成许可、文档与全量复跑审查。"
+  },
+  {
+    "repo": "https://github.com/JamesRev3/SDRAM-Controller",
+    "commit": "e36c40cbb1db5de493ecbf46865868437c79a2d7",
+    "tree": "9fcc0273a7d6f1e009e0f8e1cd8093fed7db27c5",
+    "files": 2,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 1,
+    "test_paths": 0,
+    "id": "853887552",
+    "examples": [],
+    "status": "no_rtl",
+    "reason": "仅有两份文件，未定位 RTL。"
+  },
+  {
+    "repo": "https://github.com/KarthikPanyam/fir-filter",
+    "commit": "49b66e2f02e7321bfbd09baadd834be225396e83",
+    "tree": "de6b7bb696aea3fa930af61a6b183d981438e9ce",
+    "files": 11,
+    "license": [],
+    "hdl": 4,
+    "test_paths": 1,
+    "id": "1454717656",
+    "examples": [
+      "tb/fir_tb.v"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/Karthiswaran-R/Configurable-16-bit-FIR-Filter-with-DMA--Style-Stream-Interface",
+    "commit": "7bc307ab5b097345091f154a83acfdb13bb89b99",
+    "tree": "6d59e0d671530bb802a1de1f5ecebe88a1e5de21",
+    "files": 16,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 14,
+    "test_paths": 5,
+    "id": "1220738506",
+    "examples": [
+      "FIR/rtl/fir_tb.sv",
+      "FIR/verif/Makefile.txt",
+      "rtl/input_interface/tb_input_interface.sv",
+      "rtl/output_interface/tb_output_interface.sv",
+      "rtl/shift_register/tb_shift_register.v"
+    ],
+    "status": "missing_entry",
+    "reason": "FIR/verif/Makefile.txt 为零字节。未发现完整的命令与自检说明。"
+  },
+  {
+    "repo": "https://github.com/Kartik-1108/Parameterized-Pipelined-FIR-DSP-Accelerator",
+    "commit": "ff3bdc448c03eea8dd60e3ed2d209de3ee05995e",
+    "tree": "ee0a746c13133e83d9d66ad7df4e729367498c53",
+    "files": 16,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 5,
+    "id": "1362743817",
+    "examples": [
+      "docs/verification.md",
+      "model/fir_golden_model.py",
+      "scripts/sweep.sh",
+      "sim/run_sim.sh",
+      "tb/fir_filter_tb.sv"
+    ],
+    "status": "partial_run",
+    "reason": "默认仿真通过 500 次样本比对。参数扫描与时序约束未验收，保留。"
+  },
+  {
+    "repo": "https://github.com/laura-regan/basys-fir",
+    "commit": "959b2b039074bf313f8e0e5fc1c5dcf096ab5234",
+    "tree": "748de473d264b33f5a798f00aa667f7fc48c56f6",
+    "files": 10,
+    "license": [],
+    "hdl": 5,
+    "test_paths": 1,
+    "id": "306320805",
+    "examples": [
+      "rtl/testbench.vhd"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/manal-a7med/LFSR_Histogram_Binning",
+    "commit": "b490fb46489a99b610f46a7ab42214e6daad8707",
+    "tree": "6a41d38085274ca981e9dcfd06ca42f2c8176be8",
+    "files": 14,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 7,
+    "test_paths": 5,
+    "id": "1029462356",
+    "examples": [
+      "TBs/s_axil_tb.v",
+      "TBs/tb_TopModule.v",
+      "TBs/tb_axi_ram.v",
+      "TBs/tb_s_m_hist.v",
+      "sim/waveform.vcd"
+    ],
+    "status": "tree",
+    "reason": "仅核实目录，未完成许可、文档与全量复跑审查。"
+  },
+  {
+    "repo": "https://github.com/metehankocaman/fpga-moving-average-verification-bram",
+    "commit": "ed6be8021c63a9c7a4227eb31cb6687d7b55c2b6",
+    "tree": "661681edf730bbdd61bb2f92a0b7e6089869f652",
+    "files": 61,
+    "license": [],
+    "hdl": 15,
+    "test_paths": 7,
+    "id": "1121954777",
+    "examples": [
+      "cpp_model/Makefile",
+      "cpp_model/rtl_check/compare.py",
+      "cpp_model/rtl_check/run.sh",
+      "cpp_model/rtl_check/tb_trace.sv",
+      "cpp_model/src/simulate.hpp",
+      "listings/moving_avg_TB.sv"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/PincerBeetle/fir",
+    "commit": "23bb79b61925bcfc1ae69d47062424faa32f6d58",
+    "tree": "231acf4163805d0c436c420cdce70d96d576c6a8",
+    "files": 6,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 4,
+    "test_paths": 2,
+    "id": "613332594",
+    "examples": [
+      "tb_fir_7dsp48.sv",
+      "testcoef.txt"
+    ],
+    "status": "tree",
+    "reason": "仅核实目录，未完成许可、文档与全量复跑审查。"
+  },
+  {
+    "repo": "https://github.com/Satjpatel/FIR-Filter-Design-in-SystemVerilog",
+    "commit": "03410f1a7bca92b573c46b9c6b1a8e2401cd314d",
+    "tree": "6ebdaf356553be8a13d59da7a29a29e327dd7992",
+    "files": 27,
+    "license": [],
+    "hdl": 3,
+    "test_paths": 15,
+    "id": "714351465",
+    "examples": [
+      "__pycache__/tb_fir_filter.cpython-310-pytest-7.4.2.pyc",
+      "__pycache__/test_fir_filter.cpython-310-pytest-7.4.2.pyc",
+      "fir_filter.py",
+      "sim/tb_dflopie.sv",
+      "sim/tb_fir_filter.py",
+      "sim/test_fir_filter.py"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/smartestjamie-art/fir-filter-sv",
+    "commit": "afb07d2c4373143e9f2be0e5c68baf3144472eeb",
+    "tree": "c89a5758188ccd57165e9396b92385d1e1482ea7",
+    "files": 13,
+    "license": [],
+    "hdl": 1,
+    "test_paths": 7,
+    "id": "1491828098",
+    "examples": [
+      ".github/workflows/ci.yml",
+      "Makefile",
+      "model/fir_model.py",
+      "scripts/design_filter.py",
+      "scripts/plot_results.py",
+      "tests/test_fir.py"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/Wybo-T/fpga-butterfly-fir",
+    "commit": "d7dada38157e79d689fa0ecce5b9e74aa40ed43a",
+    "tree": "dfa69b2392137399c38c52f628213e576d28533c",
+    "files": 5,
+    "license": [],
+    "hdl": 2,
+    "test_paths": 1,
+    "id": "1487523338",
+    "examples": [
+      "tb_butterfly.sv"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  },
+  {
+    "repo": "https://github.com/yifeng-ethz/histogram_statistics",
+    "commit": "2b55e7eeae04e961d2d55767ee1238b1ca5e3b0b",
+    "tree": "75d2fa694238803cfca03d2afd1e455a030a4e7e",
+    "files": 310,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 116,
+    "test_paths": 175,
+    "id": "846045543",
+    "examples": [
+      "VERIFICATION_SIGNOFF.md",
+      "model/rtl_sim/tb_coalescing_queue_depth_matrix.vhd",
+      "model/rtl_sim/tb_coalescing_queue_parallel.vhd",
+      "model/rtl_sim/tb_coalescing_queue_trace.vhd",
+      "model/rtl_sim/tb_histogram_csr_bounds.vhd",
+      "model/rtl_sim/tb_pingpong_read_interlock.vhd"
+    ],
+    "status": "deferred",
+    "reason": "多层直方图、CSR 和整合测试范围较大，仅审目录。"
+  },
+  {
+    "repo": "https://github.com/ztenenbaum/Streaming_Histogram",
+    "commit": "d3e3ea282325d0cd0464a2bd2121e544ec53fea9",
+    "tree": "3a04fe5941530ad550e7fda5a9ff04b396e3ac24",
+    "files": 4,
+    "license": [],
+    "hdl": 2,
+    "test_paths": 2,
+    "id": "1200987013",
+    "examples": [
+      "Makefile",
+      "tb_StreamingHistogram.v"
+    ],
+    "status": "license_unconfirmed",
+    "reason": "根目录未定位 LICENSE 或 COPYING，未确认许可，不收录。"
+  }
+]

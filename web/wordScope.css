@@ -1,0 +1,36 @@
+.bwLab{min-width:0;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--border);padding:18px;border-radius:14px;margin:20px 0;color:var(--text);font-size:14px;line-height:1.65}
+.bwLab p{font-size:14px;line-height:1.75;margin:10px 0}
+.bwLab h3{font-size:18px;margin:0}
+.bwControls,.bwWords,.bwSlider{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.bwLab button{background:var(--card);min-width:0;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);line-height:1.5;font-size:14px;min-height:42px;white-space:normal}
+.bwLab button[aria-pressed=true],.bwLab button:enabled:hover{border-color:var(--blue);background:var(--tint);color:var(--blue)}
+.bwLab button:disabled{opacity:.55;cursor:default}
+.bwLab button:focus-visible,.bwLab input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.bwLab summary{cursor:pointer;padding:10px 0;color:var(--blue);min-height:42px}
+.bwLab pre{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);color:var(--text);border-radius:10px;font:13px/1.75 Consolas,monospace;margin:0 0 10px}
+.bwWords{display:grid;grid-template-columns:repeat(6,1fr)}
+.bwWords button{padding-inline:2px;font-variant-numeric:tabular-nums}
+.bwScope{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;margin:18px 0 6px;font-size:13px}
+.bwScope b{color:var(--body);font-size:12px}
+.bwTen{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));font:15px/1.9 Consolas,monospace;text-align:center}
+.bwTen .bwOn{background:var(--tint);color:var(--blue);font-weight:700}
+.bwTen .bwNow{color:var(--card);background:var(--blue)}
+.bwAxis{display:grid;grid-template-rows:repeat(3,1fr);height:100%;align-items:center}
+#bwAnchor{font-size:13px;color:var(--body);line-height:1.65}
+#bwPlot svg{display:block;overflow:visible;width:100%;height:116px}
+.bwSlider{flex-wrap:nowrap}
+.bwSlider button{min-width:42px;font-size:16px}
+.bwLab input{min-width:0;width:100%;height:38px;accent-color:var(--blue);margin:0}
+#bwNote,#bwCastNotice{color:var(--body);margin:6px 0 12px}
+.bwVerdict{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bwVerdict>div{border:1px solid var(--border);padding:10px;border-radius:10px;text-align:center}
+.bwVerdict span,.bwVerdict b{display:block}
+.bwVerdict b{font:700 22px/1.4 Consolas,monospace;letter-spacing:.04em}
+.bwVerdict p{grid-column:1/-1;margin:0}
+.bwVerdict code,#bwCastRows code{color:var(--text);padding:0;background:none;white-space:pre-wrap;font:14px/1.6 Consolas,monospace}
+#bwCastLabel{font-weight:650;display:block;margin-top:14px}
+#bwCurrent{font:15px/1.5 Consolas,monospace;margin-left:6px}
+#bwCastRows>div{display:grid;align-items:center;gap:6px 14px;grid-template-columns:minmax(0,1fr) auto 78px;border-top:1px solid var(--border);padding:10px 0}
+#bwCastRows span{font:18px/1.6 Consolas,monospace;letter-spacing:.05em}
+#bwCastRows strong{color:var(--blue);background:var(--tint);padding:2px}
+@media(max-width:600px){.bwLab{padding:12px}.bwWords{grid-template-columns:repeat(3,1fr)}.bwLab button{font-size:13px;padding:7px 5px;flex:1 1 auto}.bwControls,.bwWords{gap:5px}.bwScope{grid-template-columns:37px minmax(0,1fr)}.bwScope b{font-size:11px}.bwTen{font-size:13px}.bwVerdict>div{padding:7px 2px}.bwVerdict code{font-size:12px}#bwCastRows>div{grid-template-columns:minmax(0,1fr) auto}#bwCastRows code{grid-column:1/-1;font-size:13px}#bwCastRows span{font-size:16px}#bwCurrent{margin:0;font-size:13px}}

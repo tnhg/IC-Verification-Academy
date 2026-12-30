@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-30",
+  "scope": "First 30 public repositories per GitHub query. Discovery only.",
+  "results": [
+    {
+      "query": "\"run-length\" language:SystemVerilog license:mit",
+      "names": [
+        "vrctsssundaram/run-length-trace-compressor",
+        "riaagarwal21/EFDR"
+      ]
+    },
+    {
+      "query": "\"run-length\" language:Verilog license:mit",
+      "names": [
+        "geraked/verilog-rle",
+        "5ky9uy/verilog-rle",
+        "lilili-lilili01/verilog-rle",
+        "vehar/verilog-rle",
+        "IngenicC/verilog-rle"
+      ]
+    },
+    {
+      "query": "\"RLE\" \"compressor\" language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "\"RLE\" \"compressor\" language:Verilog",
+      "names": [
+        "pavan2415001/FPGA-RLE-Image-Compressor"
+      ]
+    },
+    {
+      "query": "\"trace\" \"compressor\" language:SystemVerilog",
+      "names": [
+        "vrctsssundaram/run-length-trace-compressor"
+      ]
+    },
+    {
+      "query": "\"run length\" \"encoder\" \"testbench\" language:Verilog",
+      "names": []
+    },
+    {
+      "query": "\"RLE\" \"decompressor\" language:Verilog",
+      "names": [
+        "Harmony142/RLE-DE1_SoC",
+        "TACO-compressionHardware/RLE_decompression",
+        "kgr-17/KV-Cache-Optimization-Accelerator"
+      ]
+    },
+    {
+      "query": "\"RLE\" \"decompressor\" language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "\"run-length-trace-compressor\"",
+      "names": [
+        "vrctsssundaram/run-length-trace-compressor"
+      ]
+    }
+  ],
+  "unique": 11
+}

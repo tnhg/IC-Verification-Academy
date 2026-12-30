@@ -1,0 +1,2 @@
+PASS bank_mapper RESULT locations=2560 distinct=2560 aliases=0
+DETECTED BUG_MAP_ALIAS RESULT locations=2560 distinct=2048 aliases=512

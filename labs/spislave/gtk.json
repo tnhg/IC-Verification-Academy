@@ -1,0 +1,62 @@
+{
+  "gtkwave": {
+    "sha256": "cfe1157add445d8f061090ce3ac939aabcc882304a00d3517e07fb0b8d2039a2",
+    "size": 2366232,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/g/gtkwave/gtkwave_3.3.103-1build1_amd64.deb",
+    "version": "3.3.103-1build1"
+  },
+  "libgtk2.0-0": {
+    "sha256": "9b788ef7acea935bed996639d3cc188ffa5eb7c8641c5bf38228e1ab363e019c",
+    "size": 1789452,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gtk+2.0/libgtk2.0-0_2.24.32-4ubuntu4.1_amd64.deb",
+    "version": "2.24.32-4ubuntu4.1"
+  },
+  "libjudydebian1": {
+    "sha256": "61e9dab03540bdb146674914d4c56ec247b8fd21996fb01b13648e1d89dd228e",
+    "size": 94552,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/j/judy/libjudydebian1_1.0.5-5_amd64.deb",
+    "version": "1.0.5-5"
+  },
+  "libtcl8.6": {
+    "sha256": "390780dbbccaad89676577ebe681e588ee170637a6f272e6f74fcb041f90785f",
+    "size": 902372,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/t/tcl8.6/libtcl8.6_8.6.10+dfsg-1_amd64.deb",
+    "version": "8.6.10+dfsg-1"
+  },
+  "libtk8.6": {
+    "sha256": "086c346e6c2b55798e40ebb46519bfdf1de98a651c8730802769445735d66c9a",
+    "size": 713528,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/t/tk8.6/libtk8.6_8.6.10-1_amd64.deb",
+    "version": "8.6.10-1"
+  },
+  "libunwind8": {
+    "sha256": "269f62bfb9fc6d7e5bbfb600b8f688e2d94099ff9dc0fddc28351330915212d1",
+    "size": 47680,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libu/libunwind/libunwind8_1.2.1-9ubuntu0.1_amd64.deb",
+    "version": "1.2.1-9ubuntu0.1"
+  },
+  "libxdo3": {
+    "sha256": "69432493950855718836e1aadc4c490c103f35b0c5dacc0e28a0f55fc21d2613",
+    "size": 20952,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xdotool/libxdo3_3.20160805.1-4_amd64.deb",
+    "version": "1:3.20160805.1-4"
+  },
+  "libxfont2": {
+    "sha256": "44656df2a1bc6aae0bec9fac1c8dacd29c9808c9383af59aa93bcc3fe5869a4c",
+    "size": 91692,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libx/libxfont/libxfont2_2.0.3-1_amd64.deb",
+    "version": "1:2.0.3-1"
+  },
+  "xdotool": {
+    "sha256": "93198ce669e04f9b9d79f5e5e2d0fcd89fe411e7a7ebc948e9f4cbb563f62967",
+    "size": 41452,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xdotool/xdotool_3.20160805.1-4_amd64.deb",
+    "version": "1:3.20160805.1-4"
+  },
+  "xvfb": {
+    "sha256": "b671759ad2b8280723b0b55361368dc69c12cb301ea9a6a5e443e4f8d2745a2d",
+    "size": 780884,
+    "url": "https://archive.ubuntu.com/ubuntu/pool/universe/x/xorg-server/xvfb_1.20.13-1ubuntu1~20.04.20_amd64.deb",
+    "version": "2:1.20.13-1ubuntu1~20.04.20"
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "uart",
+    "title": "UART 串口收发自检",
+    "subtitle": "从一个字节开始，验证并行数据与串行波形能否正确互转。",
+    "level": "入门",
+    "tags": [
+      "UART",
+      "cocotb",
+      "计分板"
+    ],
+    "minutes": 50,
+    "repo": "https://github.com/alexforencich/verilog-uart",
+    "commit": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+    "license": "MIT",
+    "tool": "Icarus 10.3 · MyHDL 0.11.51 · cocotb 1.9.2",
+    "command": "python labs/rtl/run.py uart",
+    "log": "logs/uart.log",
+    "passed": 6,
+    "summary": "两个 MyHDL 测试和四个 cocotb 用例全部通过。接收和发送各使用递增、伪随机两种载荷。平台额外逐字节比对了 64 组数据，共 992 字节。实测覆盖正常收发，帧错误与溢出属于延伸练习。",
+    "files": [
+      {
+        "path": "vendor/uart/tb/uart_rx/test_uart_rx.py",
+        "note": "第 40–87 行连接串口发送模型、待测接收器与 AXI Stream 接收模型。第 103–121 行生成长度和数据。"
+      },
+      {
+        "path": "vendor/uart/rtl/uart_rx.v",
+        "note": "按 bit_cnt 搜索采样过程，再找 frame_error_reg 和 overrun_error_reg，确认状态输出的置位条件。"
+      },
+      {
+        "path": "vendor/uart/rtl/uart_tx.v",
+        "note": "查看置低起始位、右移数据和置高停止位的三个分支。"
+      },
+      {
+        "path": "run.py",
+        "note": "verify_uart 对收发两侧的日志重新生成期望字节，补充上游 cocotb 对队列是否排空的检查。"
+      },
+      {
+        "path": "mutation.py",
+        "note": "额外的故障注入实验。脚本只改写临时副本中的输出位，验证计分板能否拦截首个错误。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先画一个字节",
+        "text": "练习采用 8 位数据、无奇偶校验、1 位停止位。串口空闲为高，发送时先拉低一个起始位。取 0x41，从最低位开始依次发送 1、0、0、0、0、0、1、0，最后回到高电平。画出十格波形，标注每一位。"
+      },
+      {
+        "title": "沿信号找到验证环境",
+        "text": "运行复跑命令。接收用例中 UartSource 驱动 rxd，待测模块把串行位拼成字节。AxiStreamSink 在时钟上升沿按 valid 与 ready 共同有效的条件接收。发送用例把方向交换，用 UartSink 读取 txd。"
+      },
+      {
+        "title": "核对采样间隔",
+        "text": "测试时钟周期为 8 ns，目标波特率为 3 Mbaud。prescale 取整数 5，RTL 用左移三位得到 40 拍，即约 320 ns 每位。理想值约 333 ns。思考为什么测试不能只看数据总长度，还应覆盖波特率偏差。"
+      },
+      {
+        "title": "补一道数据检查",
+        "text": "找到两份 cocotb 用例里的 sink.empty()。如果一个字节从 0x41 变成 0x40，队列仍会排空。复跑脚本的 verify_uart 读取 Read data 并逐组核对。长度 1 到 15 加上 128 共 248 字节，两种模式、两个方向共 992 字节。在日志末尾寻找 PASS UART scoreboard。"
+      },
+      {
+        "title": "亲手验证计分板的价值",
+        "text": "在项目根目录运行 python labs/rtl/mutation.py。脚本在临时副本中翻转接收结果的最低位。打开 labs/rtl/.runs/mutation.log，先看上游四个 cocotb 用例的结果，再找末行 DETECTED。首个字节从 00 变成 01，但队列长度不变。解释为什么两套判定会给出不同结论。"
+      }
+    ],
+    "challenge": "画出停止位被拉低的接收波形。查 uart_rx.v，给出 frame_error 的预期值和有效时长，以及这次接收能否产生新的有效输出。再写一句计分板应如何处理该帧。",
+    "quiz": {
+      "q": "发送 0x41，接收 0x40，接收队列也已排空。哪项检查能可靠报错？",
+      "options": [
+        "只检查队列为空",
+        "只比较收发字节总数",
+        "把每个接收字节与对应的发送字节比较"
+      ],
+      "answer": 2,
+      "why": "长度和队列状态无法区分内容不同的等长数据。计分板要记录每个发送字节，按顺序消费并比较，还要在结束时检查是否有剩余。"
+    }
+  },
+  {
+    "id": "wishbone",
+    "title": "Wishbone 总线位宽转换",
+    "subtitle": "把一笔 32 位写请求拆成字节，抓出越界写入。",
+    "level": "进阶",
+    "tags": [
+      "Wishbone",
+      "MyHDL",
+      "字节使能"
+    ],
+    "minutes": 70,
+    "repo": "https://github.com/alexforencich/verilog-wishbone",
+    "commit": "d1fa24a0e5634160536c199eab42f1af720d14ff",
+    "license": "MIT",
+    "tool": "Icarus 10.3 · MyHDL 0.11.51",
+    "command": "python labs/rtl/run.py wishbone",
+    "log": "logs/wishbone.log",
+    "passed": 19,
+    "summary": "19 个 MyHDL 测试入口全部通过，包含 3 个纯模型测试和 16 个 RTL 联合仿真。86 组场景覆盖仲裁、位宽转换、双口 RAM、寄存器、总线复用与 AXI Stream 桥接。平台在复用器测试的临时副本中给两个 RAM 写入不同数据，并检查非目标 RAM 保持不变。",
+    "files": [
+      {
+        "path": "vendor/wishbone/tb/test_wb_adapter_32_8.py",
+        "note": "第 44–105 行连接主设备和 RAM。第 194–228 行遍历长度及偏移，校验数据与相邻字节。"
+      },
+      {
+        "path": "vendor/wishbone/rtl/wb_adapter.v",
+        "note": "第 198–267 行根据字节选择信号拆分事务。在 STATE_WAIT_ACK 检查下游应答和剩余字节。"
+      },
+      {
+        "path": "vendor/wishbone/tb/wb.py",
+        "note": "定位 WBMaster 的 init_write、wait 和 WBRam 的 read_mem，区分总线读与直接检查模型内存。"
+      },
+      {
+        "path": "vendor/wishbone/tb/test_wb_arbiter_2.py",
+        "note": "进一步观察两个主设备同时请求时的仲裁场景。"
+      },
+      {
+        "path": "vendor/wishbone/tb/test_wb_mux_2.py",
+        "note": "上游第 211–270 行两次都写入 11 22 33 44。试想读数据选错来源时，这两组相同的值能否暴露错误。"
+      },
+      {
+        "path": "run.py",
+        "note": "strengthen_wishbone_mux 在临时副本中把第二组数据改为 A5 5A C3 3C，并在两次写操作后检查另一块 RAM。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "画出主从接口",
+        "text": "主设备发出请求，适配器负责拆分，RAM 保存字节。CYC 标出总线周期，STB 表示有请求，ACK 表示本次传输完成。上游有 4 个 SEL 字节使能位，下游只有 1 个。画一张表，每行记录一次下游 ACK 时的地址和数据。"
+      },
+      {
+        "title": "手算一笔跨界写入",
+        "text": "找到 test 3 的 length 与 offset 双循环。取 length=3、offset=7，基址为 256 × (16 × 7 + 3) = 0x7300。起点 0x7307 是一个 32 位对齐字的最后一字节，数据 11、22、33 应分别落在 0x7307、0x7308、0x7309。先把预测写下来。"
+      },
+      {
+        "title": "用日志做独立检查",
+        "text": "执行复跑命令，在 test_wb_adapter_32_8 段搜索 00007307。对照主设备的整笔写与 RAM 的逐字节记录，再找紧随其后的内存打印。确认 0x7306 和 0x730A 保持预填的 AA。脚本还检查读回地址与原始字节顺序。"
+      },
+      {
+        "title": "迁移到 UVM 计分板",
+        "text": "为每个有效字节维护一条“地址 → 期望值”记录。上游监视器送入写事务，下游监视器只在成功应答时更新实际值。用地址关联两端，最后检查未完成条目。这样两端传输次数不同也能比较。"
+      },
+      {
+        "title": "验证复用器有没有选错 RAM",
+        "text": "在 test_wb_mux_2 段搜索 00010004。两个地址 0x00000004 和 0x00010004 在各自 RAM 中偏移都为 4。先给 RAM0 写 11 22 33 44，确认 RAM1 仍为全零。再给 RAM1 写 A5 5A C3 3C，确认 RAM0 未变。有了不同的数据，读通路错误地返回 RAM0 的旧值也能被检测。"
+      }
+    ],
+    "challenge": "提交一张 7 种长度 × 4 种偏移的覆盖表。以 length=7、offset=7 为例，标出触及的三个对齐字及两侧哨兵地址，再解释只比较目标字节会漏掉什么故障。",
+    "quiz": {
+      "q": "写入的数据正确读回了，还要检查前后两个 0xAA 的原因是什么？",
+      "options": [
+        "确认主频稳定",
+        "捕获字节使能错误造成的邻接覆写",
+        "测量从设备延迟"
+      ],
+      "answer": 1,
+      "why": "错误的 SEL 可能同时改写目标旁边的字节。目标区读回依然正确，检查预先写入的哨兵才能发现多写。"
+    }
+  },
+  {
+    "id": "i2c",
+    "title": "I²C 主从通信与异常应答",
+    "subtitle": "沿着一次重复起始读，分清正常结束与地址未响应。",
+    "level": "进阶",
+    "tags": [
+      "I²C",
+      "MyHDL",
+      "异常注入"
+    ],
+    "minutes": 85,
+    "repo": "https://github.com/alexforencich/verilog-i2c",
+    "commit": "a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+    "license": "MIT",
+    "tool": "Icarus 10.3 · MyHDL 0.11.51",
+    "command": "python labs/rtl/run.py i2c",
+    "log": "logs/i2c.log",
+    "passed": 9,
+    "summary": "9 个 MyHDL 入口全部通过，含 1 个纯模型和 8 个 RTL 联合仿真，共 41 组场景。覆盖主从收发、延时、初始化、AXI Lite 与 Wishbone 桥。上游原版测试通过后，复跑脚本仅在临时副本中标明未使用的 FIFO 端口零常量位宽，消除 Icarus 截断告警。",
+    "files": [
+      {
+        "path": "vendor/i2c/tb/test_i2c_master.py",
+        "note": "第 145–173 行配置两个从设备，第 224–231 行模拟线与。场景 3 写从设备 2，但第 349 行打印的是设备 1 的内存。判断结果应看第 353 行对设备 2 的断言和场景 4 的读回。"
+      },
+      {
+        "path": "vendor/i2c/rtl/i2c_master.v",
+        "note": "第 321 行将 missed_ack_next 默认清零，第 506 和 550 行分别处理地址、写数据的应答。"
+      },
+      {
+        "path": "vendor/i2c/tb/i2c.py",
+        "note": "查看 I2CMem 对起始、重复起始、地址命中和读写的建模。"
+      },
+      {
+        "path": "run.py",
+        "note": "size_disabled_inputs 只标注未使用的 FIFO 旁带常量位宽，原始文件通过哈希核验后复制。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "识别连线和地址",
+        "text": "SCL 是时钟线，SDA 是数据线。这个模型用逻辑与连接各设备的输出，任意一方拉低，所有参与者都读到低。两个存储器的七位地址是 0x50 与 0x51，模型延时分别为 0 与 1000 个仿真时间单位。"
+      },
+      {
+        "title": "追踪一次重复起始读",
+        "text": "在 test_i2c_master.py 找到 test 4。先向 0x51 写入地址指针 00 04，保持总线，再用读方向发出重复起始。从设备应送回之前写入的 44 33 22 11。按顺序在日志中圈出地址匹配、设地址、重复起始、四字节数据与停止。"
+      },
+      {
+        "title": "解释两种 NACK",
+        "text": "接收方在第九个时钟拉低 SDA 表示 ACK。读最后一个字节时，主设备可以用 NACK 告知从设备传输结束。test 5 则故意访问未挂接的 0x52，地址阶段缺少从设备应答，应当报告 missed_ack。把发起者、阶段和期望结果一起记入验证计划。"
+      },
+      {
+        "title": "观察脉冲是否被漏采",
+        "text": "测试在连续 1000 个时钟沿附近累积 missed_ack。检查 RTL 默认清零与应答采样的两处赋值，解释只在事务末尾读一次为何可能丢失事件。迁移到 SV 时可让 monitor 锁存事件，结束时与预期比较并清除记录。"
+      }
+    ],
+    "challenge": "写三条验证计划，分别覆盖有效地址、延迟响应和空地址。每条给出激励、应答发起方、合格条件和超时上限。再为正常读末尾的 NACK 写一条防误报检查。",
+    "quiz": {
+      "q": "访问不存在的 0x52 时，为什么要在多个时钟周期内累积 missed_ack？",
+      "options": [
+        "未响应标志可能只出现一拍",
+        "每次写入都要等 1000 拍才生效",
+        "0x52 是广播地址"
+      ],
+      "answer": 0,
+      "why": "该 RTL 每周期默认清除下一拍的 missed_ack，只有处理应答时才重新赋值。持续采集并累积可避免漏掉短脉冲。"
+    }
+  },
+  {
+    "id": "lfsr",
+    "title": "CRC 校验与单比特故障注入",
+    "subtitle": "用独立参考模型验证两种位宽，再检查主动注入的错误。",
+    "level": "挑战",
+    "tags": [
+      "CRC",
+      "cocotb",
+      "故障注入"
+    ],
+    "minutes": 95,
+    "repo": "https://github.com/alexforencich/verilog-lfsr",
+    "commit": "c1f86d036745935f3812ec6ddc7821c70ef4c9de",
+    "license": "MIT",
+    "tool": "Icarus 10.3 · MyHDL 0.11.51 · cocotb 1.9.2",
+    "command": "python labs/rtl/run.py lfsr",
+    "log": "logs/lfsr.log",
+    "passed": 63,
+    "summary": "15 个 MyHDL 测试入口和 48 个 cocotb 参数化用例全部通过，覆盖并行移位寄存器、CRC、伪随机序列发生与检查、扰码及解扰。课堂重点是 CRC 数据顺序、位宽一致性和对照实验。",
+    "files": [
+      {
+        "path": "vendor/lfsr/tb/lfsr_crc/test_lfsr_crc.py",
+        "note": "第 65–124 行定义两种参考模型、单字和长数据块检查。第 148–155 行列出参数矩阵。"
+      },
+      {
+        "path": "vendor/lfsr/rtl/lfsr_crc.v",
+        "note": "第 179–212 行追踪状态寄存器、结果寄存器以及 data_in_valid 对更新的控制。"
+      },
+      {
+        "path": "vendor/lfsr/tb/lfsr_prbs_check/test_lfsr_prbs_check.py",
+        "note": "第 105–160 行对照无错误输入与单比特错误输入，检查错误掩码中置位的总数。"
+      },
+      {
+        "path": "vendor/lfsr/tb/lfsr/test_lfsr.py",
+        "note": "第 165–206 行查看如何根据多项式选择参考函数，并给仿真传入多组参数。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "分开期望值和实测值",
+        "text": "CRC 是用来检查传输差错的校验码。测试用字节串生成参考结果，同时把同一批字节驱动给 RTL。普通 CRC-32 调用 zlib.crc32，CRC-32C 使用另一段逐位计算。先确认所选参考函数和 DUT 的配置一致。"
+      },
+      {
+        "title": "用位宽交叉检查",
+        "text": "1024 字节的测试块是 00 到 FF 重复四遍。8 位输入每拍传 1 字节，需要 1024 个有效拍。64 位输入只需 128 个有效拍，打包用小端序。查日志中 0xb70b4c26 与 0x2cdf6e8f，分别是本组长数据的 CRC-32 和 CRC-32C 结果。相同算法换位宽，结果应一致。"
+      },
+      {
+        "title": "辨别空拍与新数据",
+        "text": "阅读 lfsr_crc.v 中 if (data_in_valid) 的分支。将一次有效传输画成一行，写下输入字节、复位、有效标志和期望状态。未复位且 valid 为 0 时，输入总线即使变化也不应让状态前进。"
+      },
+      {
+        "title": "确认检查器会报错",
+        "text": "PRBS 是伪随机二进制序列。上游先运行 512 次正常输入，随后复位，在第二轮 i=32 时翻转一个输入位。搜索 Single error test。当前配置按输出掩码的置位总数统计，先得到 0，注入后得到 3。数字 3 来自该检查器配置，不代表翻转了 3 个输入位。"
+      }
+    ],
+    "challenge": "设计一组带空拍的 64 位 CRC 测试。列出应送入软件参考模型的字节、应忽略的拍以及采样结果的时机。加入一组反转字节顺序的负例，说明预期在哪里出现首个偏差。",
+    "quiz": {
+      "q": "同一串 1024 字节数据在 8 位和 64 位接口上得到不同的 CRC，优先检查什么？",
+      "options": [
+        "仿真日志大小",
+        "字节打包顺序、有效拍与复位配置",
+        "测试文件名是否相同"
+      ],
+      "answer": 1,
+      "why": "先保证参考模型和 DUT 消费了相同顺序、相同长度的字节并且起始状态一致，再定位具体算法实现。"
+    }
+  }
+]

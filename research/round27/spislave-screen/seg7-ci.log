@@ -1,0 +1,82 @@
+2026-12-30T01:08:23.990241+00:00 seg7 7572e2a10ebea0da58ede673c64cee3ec6c97181
+$ tar --no-same-owner -xzf /mnt/d/codex_project/20261229-IC/labs/newrtl/.cache/py311.tar.gz
+EXIT 0
+$ python -B -m pip install --no-index --require-hashes --no-compile --find-links /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt
+Looking in links: /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/find_libpython-0.5.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 1))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/iniconfig-2.1.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 2))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/packaging-25.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 3))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/pluggy-1.6.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 4))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/pytest-8.4.2-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 5))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/pygments-2.19.2-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 6))
+Processing /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/wheels/cocotb-2.0.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v27-peripheral/seg7.txt (line 7))
+Installing collected packages: pygments, pluggy, packaging, iniconfig, find-libpython, pytest, cocotb
+Successfully installed cocotb-2.0.1 find-libpython-0.5.0 iniconfig-2.1.0 packaging-25.0 pluggy-1.6.0 pygments-2.19.2 pytest-8.4.2
+EXIT 0
+$ python -B -c import sys,pytest,cocotb;print(sys.version,pytest.__version__,cocotb.__version__)
+3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ] 8.4.2 2.0.1
+EXIT 0
+$ sh -c iverilog -V | sed -n 1p
+Icarus Verilog version 12.0 (stable) ()
+EXIT 0
+$ make clean
+EXIT 0
+$ make
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/tmp/seg7v27-0trovz0f/src/test'
+mkdir -p sim_build/rtl
+/tmp/seg7v27-0trovz0f/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/tmp/seg7v27-0trovz0f/src/test/../src -f sim_build/rtl/cmds.f  /tmp/seg7v27-0trovz0f/src/test/../src/tt_um_kouskos56_seg7.v /tmp/seg7v27-0trovz0f/src/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /tmp/seg7v27-0trovz0f/bin/vvp -M /tmp/seg7v27-0trovz0f/python/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /tmp/seg7v27-0trovz0f/python/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 27
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /tmp/seg7v27-0trovz0f/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_reset_shows_zero (1/8)
+                                                            After reset the display shows 0 and the dp is off.
+    80.00ns INFO     cocotb.regression                  test.test_reset_shows_zero passed
+    80.00ns INFO     cocotb.regression                  running test.test_count_up (2/8)
+                                                            Every tick increments: 0 -> 1 -> 2 -> 3.
+15729300.00ns INFO     cocotb.regression                  test.test_count_up passed
+15729300.00ns INFO     cocotb.regression                  running test.test_count_down_wrap (3/8)
+                                                              Down counting wraps 0 -> 9 -> 8 ... -> 0, then up resumes at 1.
+73402840.00ns INFO     cocotb.regression                  test.test_count_down_wrap passed
+73402840.00ns INFO     cocotb.regression                  running test.test_pause_holds_and_dp (4/8)
+                                                              Pause freezes the count and lights dp; resumes on release.
+99617660.00ns INFO     cocotb.regression                  test.test_pause_holds_and_dp passed
+99617660.00ns INFO     cocotb.regression                  running test.test_ena_gates_counting (5/8)
+                                                              With ena=0 nothing counts, even at fastest speed.
+115346400.00ns INFO     cocotb.regression                  test.test_ena_gates_counting passed
+115346400.00ns INFO     cocotb.regression                  running test.test_slowest_speed_no_early_tick (6/8)
+                                                               Speed 00 (div 2^24) must not tick within several fastest-speed periods.
+125832260.00ns INFO     cocotb.regression                  test.test_slowest_speed_no_early_tick passed
+125832260.00ns INFO     cocotb.regression                  running test.test_uio_pins_contention_free (7/8)
+                                                               uio stays inputs (oe=0, out=0): flags never loop back into inputs.
+131075400.01ns INFO     cocotb.regression                  test.test_uio_pins_contention_free passed
+131075400.01ns INFO     cocotb.regression                  running test.test_speed_increase_not_skipped (8/8)
+                                                               Jumping slowest -> fastest must advance the digit, not freeze it.
+152047060.01ns INFO     cocotb.regression                  test.test_speed_increase_not_skipped passed
+152047060.01ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                           ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                           ***********************************************************************************************
+                                                           ** test.test_reset_shows_zero              PASS          80.00           0.00      51010.08  **
+                                                           ** test.test_count_up                      PASS    15729220.00          30.83     510230.79  **
+                                                           ** test.test_count_down_wrap               PASS    57673540.00         115.29     500235.86  **
+                                                           ** test.test_pause_holds_and_dp            PASS    26214820.00          53.00     494590.86  **
+                                                           ** test.test_ena_gates_counting            PASS    15728740.00          30.44     516769.52  **
+                                                           ** test.test_slowest_speed_no_early_tick   PASS    10485860.00          18.01     582355.35  **
+                                                           ** test.test_uio_pins_contention_free      PASS     5243140.00          11.58     452957.06  **
+                                                           ** test.test_speed_increase_not_skipped    PASS    20971660.00          39.47     531363.12  **
+                                                           ***********************************************************************************************
+                                                           ** TESTS=8 PASS=8 FAIL=0 SKIP=0                   152047060.01         298.62     509157.93  **
+                                                           ***********************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make[1]: Leaving directory '/tmp/seg7v27-0trovz0f/src/test'
+EXIT 0
+$ sh -c ! grep failure results.xml
+EXIT 0
+tb.fst 13726712 fc47dbe7f7250e7c6f09cb096e6e5374587c8f9e0fd84ad1a170173f965b66aa b'\x00\x00\x00\x00\x00\x00\x00\x01I\x00'

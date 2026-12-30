@@ -1,0 +1,123 @@
+ALU revision b64fdf16bda2dfb3ab7eff975551c45f1d624c5c
+SHA256 f02e3a88f2aaa927c98430764ff5bdd1b9dc81fa57016d67613db36c53e4d901 review.sv
+SHA256 46205f79612458cef464b71ac49231e2f1cbdfcd5aaa776d8ee008bfa280506c rtl/alu.sv
+SHA256 751ba35384e80b19b722e363c7beaad050dc1aea542fdc3d4b698b2ae587568c tb/alu_classes/add_test.svh
+SHA256 3065bbe328b66cf993c19dbc1ab3c324b3718140e4c7a41fc7462223ab264672 tb/alu_classes/add_tester.svh
+SHA256 a6612616bf5b7ad084cf4b23cc0b5c0ea5c88658b62887dec00d01448299866f tb/alu_classes/base_tester.svh
+SHA256 d91f23ea2968f2f166ae93a245002b693946ed060ee1d52e60c6d0a0bbc1f912 tb/alu_classes/command_monitor.svh
+SHA256 c94f817f283fc23d62c7b01985c92ae7f7b541c49a6f3cd85c735277f73b65a6 tb/alu_classes/coverage.svh
+SHA256 f657c8b63d979687f812d65a33b1404d32262573dc214e152365e35b5924b354 tb/alu_classes/driver.svh
+SHA256 3b5cc26b7c82b569b471ba7ed307349de17ec05d13a4d31f6590297061616eef tb/alu_classes/env.svh
+SHA256 258e46445690f58590a187600bd4e6736c9a4a6612eedb9ce8dc8a5c348193d4 tb/alu_classes/random_test.svh
+SHA256 9586c7f895ff09ac1a0657659ba01aca90b2996bad8038338f93188065687d84 tb/alu_classes/random_tester.svh
+SHA256 60d17e37ec384a383289c669b96e114177e9b5e673500823c2b9b3009169d6a1 tb/alu_classes/result_monitor.svh
+SHA256 3a4a2536878ad38a2a1be3b33e5af679ca099c1e819bb8d341726fb70ccdf962 tb/alu_classes/scoreboard.svh
+SHA256 3e280572def41cd6245cb4615f2ac1cbfedf275facd7565118f10d2ce1de96be tb/alu_if.sv
+SHA256 d670f90b524afe405e6832bd3a31d4d24137d76df85c8f1d93ec851dc8ab03df tb/alu_pkg.svh
+$ xvlog -sv -L uvm -i tb tb/alu_pkg.svh rtl/alu.sv tb/alu_if.sv review.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./tb/alu_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./rtl/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./tb/alu_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "./review.sv" into library work
+INFO: [VRFC 10-311] analyzing module review
+
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt 4 -L uvm review -s signoff
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt 4 -L uvm review -s signoff 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.alu_pkg
+Compiling module work.cb
+Compiling module work.alu_if
+Compiling module work.alu
+Compiling module work.review
+Built simulation snapshot signoff
+
+EXIT 0
+plan-2.args
+-testplusarg PLAN=2
+$ xsim signoff -sv_seed 1 -runall -f plan-2.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/signoff/xsim_script.tcl
+# xsim {signoff} -testplusarg PLAN=2 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test release_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+PLAN run=2 target=8 operations=4
+OBS ns=50 id=1 op=0 a=e7 b=14 pin=00fb mask=0001 coverage=25.0
+COMPARE index=1 id=1 expected=00fb actual=00fb
+OBS ns=70 id=2 op=1 a=e8 b=17 pin=0000 mask=0011 coverage=50.0
+COMPARE index=2 id=2 expected=0000 actual=0000
+OBS ns=90 id=3 op=2 a=e9 b=1a pin=00f3 mask=0111 coverage=75.0
+COMPARE index=3 id=3 expected=00f3 actual=00f3
+OBS ns=130 id=4 op=3 a=ea b=1d pin=1a82 mask=1111 coverage=100.0
+COMPARE index=4 id=4 expected=1a82 actual=1a82
+OBS ns=150 id=5 op=0 a=eb b=20 pin=010b mask=1111 coverage=100.0
+COMPARE index=5 id=5 expected=010b actual=010b
+OBS ns=170 id=6 op=1 a=ec b=23 pin=0020 mask=1111 coverage=100.0
+COMPARE index=6 id=6 expected=0020 actual=0020
+OBS ns=190 id=7 op=2 a=ed b=26 pin=00cb mask=1111 coverage=100.0
+COMPARE index=7 id=7 expected=00cb actual=00cb
+OBS ns=230 id=8 op=3 a=ee b=29 pin=261e mask=1111 coverage=100.0
+COMPARE index=8 id=8 expected=261e actual=261e
+CLOSE received=8 checked=8 mismatches=0 pending=0
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 230000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 230000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 230 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 01:48:25 2026...
+
+EXIT 0

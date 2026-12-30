@@ -1,0 +1,14 @@
+repo kilpelaj/tt26c_spdif_to_i2s_kilpelaj cfd1fe5ef3ba7724622b557289dc63d68e461dfd
+source 10 pinned files verified
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+$ cd test && make -B
+iverilog -g2012 -o sim.vvp -s spdif_to_i2s_tb -I<WORK>/test/../src  <WORK>/test/../src/project.v <WORK>/test/../src/spdif_rx.sv <WORK>/test/../src/i2s_tx.sv <WORK>/test/../src/mute_detect.sv <WORK>/test/../src/pwm_audio.sv <WORK>/test/../src/spdif_to_i2s.sv <WORK>/test/spdif_to_i2s_tb.sv
+<WORK>/test/spdif_to_i2s_tb.sv:49: error: Unknown module type: tt_um_kilpelaj_spdif2i2s
+2 error(s) during elaboration.
+*** These modules were missing:
+        tt_um_kilpelaj_spdif2i2s referenced 1 times.
+***
+make: *** [Makefile:39: sim.vvp] Error 2
+EXIT 2 TIME 0.166

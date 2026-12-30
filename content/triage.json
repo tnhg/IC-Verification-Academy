@@ -1,0 +1,401 @@
+{
+  "actions": [
+    {
+      "id": "build",
+      "label": "先修编译",
+      "hint": "构建阶段就停止了。保留第一条具体诊断及源码位置，修正后重新构建。"
+    },
+    {
+      "id": "hold",
+      "label": "暂缓，补证据",
+      "hint": "还不能核对约定的全部结果。指出缺少哪项证据，补齐后再判。"
+    },
+    {
+      "id": "issue",
+      "label": "新建异常单",
+      "hint": "本次出现计划外的偏差，还没有能证明同根的旧单。附上出现条件、实际与预期。"
+    },
+    {
+      "id": "merge",
+      "label": "并入已有异常",
+      "hint": "已找到能解释本次偏差的同一处原因。关联原单，保留新增的触发步骤，复测要覆盖两者。"
+    },
+    {
+      "id": "detect",
+      "label": "确认预期检出",
+      "hint": "本轮刻意注错，命中了事先规定的故障现象。只接受这一项检出结果。"
+    },
+    {
+      "id": "pass",
+      "label": "接受本例",
+      "hint": "正常任务检完了规定的输入、结果和数量。只在此次范围内记为通过。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "gate-build",
+      "title": "编译器送回两条错误",
+      "minutes": 4,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "logic",
+        "job-regression"
+      ],
+      "goal": "这次提交要验证握手表达式。选出最早给出具体语法位置和诊断的错误行，再判断这一轮能交付什么。",
+      "spec": "accepted 应在 valid 与 ready 都为 1 时成立。编译、建立仿真快照和运行按顺序执行。当前任务需提供四组二值输入的测试结果。",
+      "command": "python labs/triage/run.py gate-build",
+      "log": {
+        "path": "labs/triage/logs/gate-build.log",
+        "start": 1,
+        "end": 7,
+        "line": 5,
+        "digest": "2526bbb2199945e9f420da853f27f23cbf6da0440992410a373f0c8197331b5c"
+      },
+      "code": {
+        "path": "labs/triage/src/compile_attempt.sv",
+        "start": 1,
+        "end": 7,
+        "line": 6,
+        "digest": "b9baa048a08b2af617c102d03a5b710bfe5349a7cf68ae8c9e484e305a8ed4a7"
+      },
+      "action": "build",
+      "group": null,
+      "number": {
+        "label": "首先需要检查源文件的第几行",
+        "answer": "6",
+        "unit": "源文件行号",
+        "why": "日志第 5 行末尾的 compile_attempt.sv:6 指源文件第 6 行。后续提到模块声明所在的第 2 行，是前面错误的结果。"
+      },
+      "why": "第 5 行的分号前缺少 && 的右操作数。第 6 行报告模块被忽略，这轮在 xvlog 阶段就结束。没有运行仿真的机会，也没有握手结果可以判错。",
+      "next": "把右操作数补为 ready，重编并检查四种输入组合。独立的 gate-fixed 只在临时副本做这处修改，得到四组结果。原任务仍需保留构建失败记录。",
+      "example": "构建阻塞。gate-build.log L5 指向 compile_attempt.sv 第 6 行。先补全表达式，再跑 00、01、10、11，预期依次为 0、0、0、1。",
+      "controls": [
+        {
+          "label": "临时补入 ready，逐一试完四组二值输入",
+          "path": "labs/triage/logs/gate-fixed.log",
+          "start": 38,
+          "end": 42,
+          "line": 42,
+          "digest": "52bf408451cf04558db825b6065a8567eb6bf852226b07cc3e2252ae86683dcc"
+        }
+      ]
+    },
+    {
+      "id": "count-a",
+      "title": "计数 A · 五次检查有几次成交",
+      "minutes": 5,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "handshake",
+        "nba",
+        "job-regression"
+      ],
+      "goal": "先自己数成交次数，再查逐拍输出。选出第一条能确认执行了几次比较、失败了几次的汇总行。",
+      "spec": "计数任务按正常验收处理。第 0 拍复位。其余 5 拍都要比较，上升沿 valid 和 ready 同为 1 才加一。TRACE 中 expected 为手算累计值，dut 是电路计数，monitor 是监视器记下的笔数，均在沿后 1 ns 对照。本例要求 5 拍全部比较且没有偏差。每拍都要检查，包括应当保持计数的拍。",
+      "command": "python labs/triage/run.py count-a",
+      "log": {
+        "path": "labs/triage/logs/count-a.log",
+        "start": 39,
+        "end": 51,
+        "line": 47,
+        "digest": "07c0b56df3b55283af4a4bfe5204f89cf39399995bb7b2f8362b5f41a0083641"
+      },
+      "code": {
+        "path": "labs/triage/src/count.sv",
+        "start": 35,
+        "end": 53,
+        "line": 46,
+        "digest": "d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94"
+      },
+      "action": "pass",
+      "group": null,
+      "number": {
+        "label": "五拍中真正成交了几笔",
+        "answer": "2",
+        "unit": "笔",
+        "why": "第 1、4 拍成交。第 2、3 拍接收端未就绪，第 5 拍发送端无有效请求。五次比较不等于五笔成交。"
+      },
+      "why": "第 47 行写明计划 5、实查 5、错误 0。沿后两列都符合 1、1、1、2、2。仅有最后的 EXIT 0 无从知道比较次数。",
+      "next": "只接受输入表 A。保留第 2、3 拍的连续暂停作为回归场景，计数器回绕和传输中复位尚未涉及。",
+      "example": "A 组按计划比较 5 次，2 笔成交，暂停时保持 1。count-a.log L47 汇总为 5/5、零偏差。本结论限该组输入。",
+      "controls": [
+        {
+          "label": "换一张输入表，五次比较也可以只成交三笔",
+          "path": "labs/triage/logs/fix-counter-c.log",
+          "start": 40,
+          "end": 47,
+          "line": 46,
+          "digest": "d8138df21335b27f871b7dbe814947e9aabf0861e696d85f4b4dacdab743ada5"
+        }
+      ]
+    },
+    {
+      "id": "count-b",
+      "title": "计数 B · 两拍等待后的输出",
+      "minutes": 6,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "handshake",
+        "nba",
+        "job-triage"
+      ],
+      "goal": "同样的输入交给 B，再看一次。选首个同时呈现输入条件和实际偏差的 TRACE 行，不能只靠后续 CHECK_FAIL。这批计数任务尚无已登记的异常。",
+      "spec": "计数任务按正常验收处理。第 0 拍复位。其余 5 拍都要比较，上升沿 valid 和 ready 同为 1 才加一。TRACE 中 expected 为手算累计值，dut 是电路计数，monitor 是监视器记下的笔数，均在沿后 1 ns 对照。错误数按比较失配的拍数统计，连锁偏差可能来自同一处原因。",
+      "command": "python labs/triage/run.py count-b",
+      "log": {
+        "path": "labs/triage/logs/count-b.log",
+        "start": 39,
+        "end": 55,
+        "line": 43,
+        "digest": "c70a2083e08a6aec63b87116eb3b9834b24f11b502927ab2d528e1ecc392ed83"
+      },
+      "code": {
+        "path": "labs/triage/src/count.sv",
+        "start": 3,
+        "end": 33,
+        "line": 9,
+        "digest": "d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94"
+      },
+      "action": "issue",
+      "group": "count-b",
+      "number": {
+        "label": "这一轮有几拍比较失败",
+        "answer": "4",
+        "unit": "拍",
+        "why": "从第 2 拍到第 5 拍都有差异。只有第 2、3 拍是在暂停时多加，第 4、5 拍仍带着此前累计的偏差。"
+      },
+      "why": "第 43 行 ready=0，计数应保持 1。电路已经是 2，监视器仍是 1。第 44 行才有 CHECK_FAIL。trial 2 在源码第 32 行选中了第 9 行只看 valid 的分支，暂停期也会加一。",
+      "next": "给电路计数路径建一单，保留两拍连续暂停。修正第 9 行后应重跑 A 与 B，逐拍核对两个计数值。B 的四条报警不需要拆成四张单。",
+      "example": "计数器在暂停时增加。count-b.log L43，tick=2 的 valid/ready 为 1/0，预期 1，电路 2，监视器 1。共影响四拍。重查电路的更新条件。",
+      "controls": [
+        {
+          "label": "只修计数器，重放 B 的连续暂停",
+          "path": "labs/triage/logs/fix-counter-b.log",
+          "start": 40,
+          "end": 47,
+          "line": 47,
+          "digest": "20491044bc2806a682acb36ebda8c7d47aebdba08be7f3da8780e4ef91dbef57"
+        }
+      ]
+    },
+    {
+      "id": "count-c",
+      "title": "计数 C · 暂停移到了后面",
+      "minutes": 6,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "handshake",
+        "job-triage",
+        "job-ticket"
+      ],
+      "goal": "这组请求从空闲开始。选首个同时呈现输入条件和实际偏差的 TRACE 行，不能只靠后续 CHECK_FAIL。参考 B 的症状和代码，决定如何登记。",
+      "spec": "计数任务按正常验收处理。第 0 拍复位。其余 5 拍都要比较，上升沿 valid 和 ready 同为 1 才加一。TRACE 中 expected 为手算累计值，dut 是电路计数，monitor 是监视器记下的笔数，均在沿后 1 ns 对照。B 的问题发生在暂停时，计数器多加一，监视器正确。合并前要验证相同故障位置能够解释两轮。",
+      "command": "python labs/triage/run.py count-c",
+      "log": {
+        "path": "labs/triage/logs/count-c.log",
+        "start": 39,
+        "end": 53,
+        "line": 45,
+        "digest": "ad35059d19400029bc013cd724bac764e9888cbf723b2f323d630ea817eeb147"
+      },
+      "code": {
+        "path": "labs/triage/src/count.sv",
+        "start": 3,
+        "end": 33,
+        "line": 32,
+        "digest": "d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94"
+      },
+      "action": "merge",
+      "group": "count-b",
+      "number": {
+        "label": "第一次偏离时计数本应保持多少",
+        "answer": "2",
+        "unit": "笔",
+        "why": "第 1 拍空闲，第 2、3 拍各成交一次。第 4 拍 valid=1、ready=0，应停在 2。"
+      },
+      "why": "第 45 行实际为 dut=3、monitor=2。虽然时刻和数字与 B 不同，两轮都在电路端把暂停误当成交。第 32 行显示 trial 2 和 3 选用同一分支。只修计数器的独立对照中，B 和 C 都恢复为五次比较、零错误。",
+      "next": "并入计数 B，保留 C 的单拍暂停作为第二条复现路径。复测时检查两个输入表，不能因合单而删掉其中一轮。",
+      "example": "归入计数 B。count-c.log L45 在连续两笔成交后暂停，电路从 2 错增到 3。与 B 共用 count.sv 第 9 行。新增“连续成交后暂停一拍”作为回归条件。",
+      "controls": [
+        {
+          "label": "只修计数器，重放 C 的单拍暂停",
+          "path": "labs/triage/logs/fix-counter-c.log",
+          "start": 40,
+          "end": 47,
+          "line": 47,
+          "digest": "d8138df21335b27f871b7dbe814947e9aabf0861e696d85f4b4dacdab743ada5"
+        },
+        {
+          "label": "只修计数器，重放 B 的连续暂停",
+          "path": "labs/triage/logs/fix-counter-b.log",
+          "start": 40,
+          "end": 47,
+          "line": 47,
+          "digest": "20491044bc2806a682acb36ebda8c7d47aebdba08be7f3da8780e4ef91dbef57"
+        }
+      ]
+    },
+    {
+      "id": "count-d",
+      "title": "计数 D · 同一拍，还是 1 和 2",
+      "minutes": 6,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "handshake",
+        "job-review",
+        "job-ticket"
+      ],
+      "goal": "如果只抄 CHECK_FAIL 的数字，它和 B 的第一条几乎相同。选首个同时呈现输入条件和实际偏差的 TRACE 行，不能只靠后续 CHECK_FAIL。比较两端，决定是否可以复用 B 的单据。",
+      "spec": "计数任务按正常验收处理。第 0 拍复位。其余 5 拍都要比较，上升沿 valid 和 ready 同为 1 才加一。TRACE 中 expected 为手算累计值，dut 是电路计数，monitor 是监视器记下的笔数，均在沿后 1 ns 对照。B 的第一处偏差是电路报 2、监视器报 1。故障位置和修复条件都相同才考虑并单。",
+      "command": "python labs/triage/run.py count-d",
+      "log": {
+        "path": "labs/triage/logs/count-d.log",
+        "start": 39,
+        "end": 55,
+        "line": 43,
+        "digest": "1595d5c78c5e7b3095a9eea6614c80d7d1e22e68dc43a3fc539908751d9f0b9c"
+      },
+      "code": {
+        "path": "labs/triage/src/count.sv",
+        "start": 3,
+        "end": 33,
+        "line": 20,
+        "digest": "d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94"
+      },
+      "action": "issue",
+      "group": "count-d",
+      "number": {
+        "label": "出现第一处偏差时，电路本身报了几笔",
+        "answer": "1",
+        "unit": "笔",
+        "why": "看第 2 拍的 dut 列，不能用 got=2 代替。这里 got 取自出错的监视器。"
+      },
+      "why": "第 43 行 dut=1 与期望一致，monitor=2。第 44 行的 path=mon 也指向监视器。trial 4 选择了第 20 行只看 valid 的路径。独立复测仅修计数器时仍错四拍，改监视器后才恢复。",
+      "next": "单独给监视器发布条件建单。保留电路值、观察值和期望三列。重测暂停、恢复成交和无 valid 的保持拍。",
+      "example": "计数 D 与 B 分开处理。count-d.log L43 在暂停时电路维持 1，监视器却报 2。优先修复监视器的成交条件，不能以改电路代替。",
+      "controls": [
+        {
+          "label": "只修计数器，监视器偏差仍在",
+          "path": "labs/triage/logs/fix-counter-d.log",
+          "start": 40,
+          "end": 51,
+          "line": 43,
+          "digest": "2010cc4b4c97ee892dce1ef24f034dbe669610a270a46df37cb62f8038d35217"
+        },
+        {
+          "label": "改为只修监视器，重放同一输入",
+          "path": "labs/triage/logs/fix-monitor-d.log",
+          "start": 40,
+          "end": 47,
+          "line": 47,
+          "digest": "4501a6339c18f14286f49595d5f04e9f2cc2d366c26dd85076388707a7030180"
+        }
+      ]
+    },
+    {
+      "id": "count-e",
+      "title": "计数 E · 最后一行写着 EXIT 0",
+      "minutes": 5,
+      "project": null,
+      "fixture": "独立 SV 教学夹具。用于练习回归分诊，不计入开源项目。",
+      "lessonIds": [
+        "handshake",
+        "job-verdict",
+        "job-regression"
+      ],
+      "goal": "逐行看完再判断。选出首次能同时确认计划比较数与实际比较数的汇总行。",
+      "spec": "计数任务按正常验收处理。第 0 拍复位。其余 5 拍都要比较，上升沿 valid 和 ready 同为 1 才加一。TRACE 中 expected 为手算累计值，dut 是电路计数，monitor 是监视器记下的笔数，均在沿后 1 ns 对照。要求自动比较 5 次，打印数据不能代替自动检查。缺少比较记录时，先补齐证据，再判断能否接受。",
+      "command": "python labs/triage/run.py count-e",
+      "log": {
+        "path": "labs/triage/logs/count-e.log",
+        "start": 39,
+        "end": 51,
+        "line": 47,
+        "digest": "08899961c3421b8cc9811e13fd422d732391b249933f00c10d9d3c89e54cb1ba"
+      },
+      "code": {
+        "path": "labs/triage/src/count.sv",
+        "start": 35,
+        "end": 53,
+        "line": 44,
+        "digest": "d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94"
+      },
+      "action": "hold",
+      "group": null,
+      "number": {
+        "label": "距离计划还缺几次自动比较",
+        "answer": "5",
+        "unit": "次",
+        "why": "planned=5，checks=0，还缺 5 次。TRACE 共六行，含一次复位，打印语句在比较条件之外。"
+      },
+      "why": "第 47 行的 errors=0 和 checks=0 同时出现。trial 5 被第 44 行的条件排除，所有正常拍只打印数据。EXIT 0 表明工具结束，不能证明实际执行了五次检查。",
+      "next": "暂缓接受这份报告。恢复自动比较后重跑，要求 checks=5 且 errors=0。独立对照 fix-enable-e 恢复了这次漏掉的检查，原始 E 仍应保留为证据不足。",
+      "example": "count-e.log L47 计划 5 次比较，实际 0 次。请恢复检查使能，并提交全部五拍的自动比较记录。当前没有证据把问题归给计数器。",
+      "controls": [
+        {
+          "label": "只恢复自动比较，重放五个非复位拍",
+          "path": "labs/triage/logs/fix-enable-e.log",
+          "start": 40,
+          "end": 47,
+          "line": 47,
+          "digest": "a983d1859d841e9a2bcead8ceb8ac26001e664202ac8873675c8e700f15e0c90"
+        }
+      ]
+    },
+    {
+      "id": "spi-mode",
+      "title": "SPI · 805 ns 结束",
+      "minutes": 5,
+      "project": "spi-master",
+      "lessonIds": [
+        "binary",
+        "job-runbook",
+        "job-ticket"
+      ],
+      "goal": "本轮专门反转检查器读位的顺序。模式 0 先发 00，再发 01。找出能首次确认预定症状的原文。",
+      "spec": "线上的字节从最高位开始发。教学检查器却从最低位开始取期望。只有在模式 0 发送 01 时，首个采样位置就报告位序不符，才算本轮目标达成。采样序号从 0 起。",
+      "command": "python labs/sv/check.py spi --fault",
+      "log": {
+        "path": "labs/sv/spi/fault.log",
+        "start": 37,
+        "end": 47,
+        "line": 41,
+        "digest": "c3d2bfc6e130899075ffc633e0950bbc95abcd747963c9975a999b7e8f09a97c"
+      },
+      "code": {
+        "path": "labs/sv/check.py",
+        "start": 125,
+        "end": 134,
+        "line": 128,
+        "digest": "36149784ff9c2cc10170581d1781d68aec782da9ab1635d2c7c6e7a1115a1a02"
+      },
+      "action": "detect",
+      "group": null,
+      "number": {
+        "label": "首次不符的采样序号",
+        "answer": "0",
+        "unit": "从 0 开始",
+        "why": "01 最高位是 0，最低位是 1。采第一位就能暴露顺序错误。"
+      },
+      "why": "第 41 行同时给出模式、采样序号和发送字节。00 正反读都一样。805 ns 是结束时刻，仅看结束信息无法判定命中了哪种故障。这里有比较器报告，没有逐位引脚记录。",
+      "next": "单列报告本次检出。恢复正确的取位规则后，另查正常组四种模式的 1024 组组合，不把负例当作正常通过。",
+      "example": "教学位序反转已检出。模式 0 发送 01 时，首个采样位置报错，见故障日志 L41。记录只支持这一项检出，正常回环另查基线。",
+      "controls": [
+        {
+          "label": "正常检查器独立运行，各模式各 256 个字节",
+          "path": "labs/sv/spi/run.log",
+          "start": 121,
+          "end": 125,
+          "line": 125,
+          "digest": "1d1c382d9140b88cd7f67d91490b5753fdbafa2c5e13e0cf03a36dc8c2aecb66"
+        }
+      ],
+      "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34"
+    }
+  ]
+}

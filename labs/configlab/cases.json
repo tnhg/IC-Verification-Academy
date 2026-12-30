@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cfg-route",
+    "title": "两个驱动器都说自己拿到了接口",
+    "lesson": "uvm-config-route",
+    "file": "src/cfg-route.sv",
+    "log": "logs/cfg-route.log",
+    "faultLog": "logs/cfg-route-fault.log",
+    "question": "正常组先给 drv0 指定 0 号通道，再给 drv1 指定 1 号通道。drv0 在 1 ns 发 A5，drv1 在 11 ns 发 3C。通道在 5 ns、15 ns 的上升沿采样。最终两边各收到什么？",
+    "options": [
+      "两笔都到 1 号通道",
+      "0 号收到 A5，1 号收到 3C",
+      "两个通道都只收到 3C"
+    ],
+    "answer": 1,
+    "why": "两处设置的相对目标不同，正常组各收到一笔。负例把第二处目标改成星号，两个驱动器都能找到接口，但在同一写入层级上，后写的通配配置也命中了 drv0。1 号通道先后采到 A5 和 3C，0 号没有接收。只看最后一个数据会漏掉第一笔错路由。",
+    "result": "RESULT hits0=1 hits1=1 last0=a5 last1=3c",
+    "faultResult": "RESULT hits0=0 hits1=2 last0=00 last1=3c"
+  },
+  {
+    "id": "cfg-type",
+    "title": "读取失败，为什么手上还有旧接口",
+    "lesson": "uvm-config-type",
+    "file": "src/cfg-type.sv",
+    "log": "logs/cfg-type.log",
+    "faultLog": "logs/cfg-type-fault.log",
+    "question": "drv0 的本地句柄已经指向 0 号接口。这次需要取得指向 1 号接口的虚接口，才能发送 3C。若故障组只向同一路径的 vif 键写入整数 1，按虚接口类型读取后会怎样？",
+    "options": [
+      "读取成功，直接切到 1 号",
+      "读取失败，旧句柄自动清空",
+      "读取失败，句柄仍指向 0 号，驱动器禁止发送"
+    ],
+    "answer": 2,
+    "why": "整数 1 不会自动转为接口句柄。按 int 查询存在，按虚接口类型查询不存在。这里 get 失败时没有改写传入变量，故障日志出现 ok=0 cached=0，随后 CFG_BLOCK 阻止了错误发送。正常组写的是真实句柄，1 号端口收到 3C。",
+    "result": "RESULT hits0=0 hits1=1 last0=00 last1=3c",
+    "faultResult": "RESULT hits0=0 hits1=0 last0=00 last1=00"
+  },
+  {
+    "id": "cfg-handle",
+    "title": "记住一个对象和记住一个字节",
+    "lesson": "uvm-config-handle",
+    "file": "src/cfg-handle.sv",
+    "log": "logs/cfg-handle.log",
+    "faultLog": "logs/cfg-handle-fault.log",
+    "question": "拿到 profile 对象时 token 为 31，另把这个字节抄进 saved。正常组在原对象上把 token 改成 72，随后用先前拿到的对象发数据。saved、旧句柄看到的 token 和端口数据分别是什么？数值按十六进制读。",
+    "options": [
+      "31、72、72",
+      "31、31、31",
+      "72、72、72"
+    ],
+    "answer": 0,
+    "why": "saved 保存了当时的字节，旧句柄仍指着同一个对象。正常组原地改字段，旧句柄也读到 72。负例发布了另一个对象，新查询读到 72，旧句柄仍读到 31，于是 0 号端口实际收到 31。",
+    "result": "RESULT hits0=1 hits1=0 last0=72 last1=00",
+    "faultResult": "RESULT hits0=1 hits1=0 last0=31 last1=00"
+  },
+  {
+    "id": "cfg-refresh",
+    "title": "收到了改线通知，下一笔往哪里走",
+    "lesson": "uvm-config-refresh",
+    "file": "src/cfg-refresh.sv",
+    "log": "logs/cfg-refresh.log",
+    "faultLog": "logs/cfg-refresh-fault.log",
+    "question": "第一笔 A5 已由 0 号接口接收。drv0 在 10 ns 开始等待，12 ns 时测试把 vif 改为 1 号接口。正常组在唤醒后重新 get。刚唤醒时的本地句柄和 15 ns 采到 3C 的通道分别是什么？",
+    "options": [
+      "刚唤醒是 1 号，采到数据也是 1 号",
+      "刚唤醒是 0 号，采到数据是 1 号",
+      "刚唤醒是 0 号，采到数据也是 0 号"
+    ],
+    "answer": 1,
+    "why": "wait_modified 只负责等待配置写入的通知。12 ns 的 wake 行仍显示 cached=0。正常组再 get 得到 1 号，15 ns 在该通道采到 3C。负例也收到了通知，却直接沿用旧句柄，0 号通道共收到两笔。",
+    "result": "RESULT hits0=1 hits1=1 last0=a5 last1=3c",
+    "faultResult": "RESULT hits0=2 hits1=0 last0=3c last1=00"
+  }
+]

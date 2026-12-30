@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"scoreboard\" \"iverilog\" language:SystemVerilog license:mit size:<700",
+      "names": []
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" language:SystemVerilog license:mit size:<700",
+      "names": [
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "manasa-ashwathappa/apb4-regbank-verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "iamavolk/UVM_3.1_Testbench",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"functional coverage\" language:SystemVerilog license:mit size:<350",
+      "names": [
+        "7antal/Asynchronous-FIFO-uvm-tb",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM",
+        "aditya-arunmenon/uvm-fifo-verification",
+        "ethanacharyaa/asynchronous-fifo",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "aditya-arunmenon/i2c-master-slave-uvm-verification",
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "Kiran1249/sv-verification-fifo",
+        "lsotochaves/RISCV_Functional_Verification",
+        "Harshads-ingh/async-fifo",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "msanthoshkumar28/axi4-uvm-verification-env",
+        "mbkhh/Multi-Cycle-ALU-Verification",
+        "NitinRajvanshi/Parameterized_sync_fifo_verification_Electronics",
+        "RivoryxaTechnologies/uvm-alu-testbench",
+        "archanal156/APB_Slave_Verification_UVM",
+        "playersplat/axi4-lite-subordinate-uvm",
+        "Akash-Gojuru/AXI4-RTL-UVM-Verification",
+        "CraftedByDavid/uart16550-uvm-verification",
+        "Raushan-kumar0/apb-uvm-verification",
+        "frhnbadar/vending_machine",
+        "jtrejoss/axis-fcs-uvm",
+        "ashiqur-akash/-Structured_Testbench",
+        "saravanan1-s/AXI4-Lite-UVM-Verification",
+        "Kiran-Gorajanal07/UART_UVM_Based_verifiction",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "SarahLakzit/uvm-verification-lab",
+        "Eng-AbdallahSabah/ALSU-RTL-and-UVM-Verification"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"coverage\" language:SystemVerilog license:apache-2.0 size:<600",
+      "names": [
+        "khg1/AsyncFIFO",
+        "laibarehmann/UVM_BASE_VERIFICATION_OF_RV32I_5_STAGE_PIPELINE_CORE-",
+        "uzair-77/UVM_BASE_VERIFICATION_OF_RV32I_5_STAGE_PIPELINE_CORE-",
+        "krishnaardhapurkar17/mips32-apb-soc-rtl-design-verification"
+      ]
+    },
+    {
+      "query": "\"verification\" \"functional coverage\" \"xsim\" language:SystemVerilog size:<600",
+      "names": [
+        "SwarnimaTomar/APB-Slave-UVM-Verification",
+        "efedemi/axi4-lite-uvm",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "Himanish-30/Sync-FIFO-UVM",
+        "ansh07verma/AXI4-Lite-Protocol-Checker",
+        "pav-kum-07/Dual-Core-MESI-L1-Cache-Controller",
+        "Tvasei/3d-spatial-prefetcher",
+        "Ayaz17S/uart_uvm",
+        "Joydeb123-Bharat/AMBA-Protocols"
+      ]
+    },
+    {
+      "query": "\"coverage\" \"Verilator\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "afernandezLuc/HSI_ACCEL",
+        "manasa-ashwathappa/apb4-regbank-verification",
+        "tarang727/uvm-async-fifo",
+        "iamavolk/UVM_3.1_Testbench",
+        "ashishkommineni/14-days-of-rtl",
+        "AlanGabriel-CS/Network-on-Chip",
+        "hjsanjana/riscv-uvm-pipeline",
+        "JaishyamReddivari/systolic_array_dv",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "G1974/nmea0183-fpga"
+      ]
+    },
+    {
+      "query": "\"assertions\" \"scoreboard\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "Nitishkumar-eng/Round-Robin-Arbiter-SVA",
+        "Nitishkumar-eng/AXI4-UVM-Verification-IP",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "Nikhilpjinan/fifo_uvm_verification",
+        "shrisha-katti/axi4-lite-layered-verification",
+        "utoparuto/systemverilog-4to1-mux-verification",
+        "spunkycurative/fifo_design_verification_sv",
+        "vi535/AHB---to---APB---Bridge---Verification",
+        "saicharan24052/AXI-VIP",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "Akash-Gojuru/AXI4-RTL-UVM-Verification",
+        "ayushc2506/UVM-Asynchronous-FIFO-project",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM",
+        "spunkycurative/APB-Slave-Verification-SystemVerilog",
+        "frhnbadar/vending_machine",
+        "VisheshG1/APB-Protocol-Verification-using-UVM",
+        "saravanan1-s/AXI4-Lite-UVM-Verification",
+        "shakeramon/system-Verilog-verification-labs",
+        "rushiwade/FIFO-verification-using-assertion-",
+        "saravana-kumar-T-J-A/APB-AHB-Bus-Protocol-Checker",
+        "VenkatGowrish/APB-Peripheral-Verification",
+        "Hrithik-cmd/Synchronous_FIFO_Verification_SystemVerilog",
+        "RamnarayanBalai/AXI4-Design-Verification",
+        "frhnbadar/spi_protocol",
+        "anubhav666/UART-UVM-Verification",
+        "nithishkanna637/i2c-uvm-verification",
+        "szilard2356/uart-formal-verification"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"monitor\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "mathew-mundaden/sv-class-based-fifo-tb",
+        "ShyamalraoChinni/spi_systemverilog_testbench",
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "CircuitSage25/UVM-Verification-Lab",
+        "CircuitSage25/SystemVerilog-OOP-Lab",
+        "Kiran1249/sv-verification-fifo",
+        "athish55125/full-adder-sv-testbench",
+        "vineeth-goud/APB-UART-Functional-Verification",
+        "Eng-AbdallahSabah/FIFO_UVM_Verification",
+        "umutcanaykut/sync-fifo-verification",
+        "utoparuto/systemverilog-4to1-mux-verification",
+        "RivoryxaTechnologies/uvm-alu-testbench",
+        "iamavolk/UVM_3.1_Testbench",
+        "saicharan24052/AXI-VIP",
+        "saravana-kumar-T-J-A/APB-AHB-Bus-Protocol-Checker",
+        "smgali123/Simple-8-bit-synchronous-adder-DUT",
+        "Wamiq-Irfan/UART-Layered-Testbench",
+        "ashiqur-akash/-Structured_Testbench",
+        "Rithikrkm/UVM-1.2-Verification-Environment-for-a-Parameterized-Synchronous-FIFO",
+        "yzecharia/alu-uvm-testbench",
+        "shakeramon/system-Verilog-verification-labs",
+        "SarahLakzit/uvm-verification-lab",
+        "VenkatGowrish/APB-Peripheral-Verification",
+        "Shubham-Mahajan-14/AHB-Memory-Verification",
+        "ShreyasRTL2RALx/APB_S_DandV_SV",
+        "mani-deep-reddy/AXIVer",
+        "manasa-ashwathappa/D-Flip-Flop-Basic-Operation-Verification",
+        "nithishkanna637/i2c-uvm-verification",
+        "Kotesh000/Sync_FIFO",
+        "KartikVerma07/Design-and-Verification-of-an-LC-3-Microcontroller-Using-SV-Testbench-and-Bubble-Sort-Execution"
+      ]
+    },
+    {
+      "query": "\"layered\" \"testbench\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "ks-vandana/Layered-Testbench-For-JK-FlipFlop",
+        "kevalpattani/layered-testbench",
+        "yagnavivek/Layered_Testbench_DFF",
+        "Wamiq-Irfan/UART-Layered-Testbench",
+        "dishak14/Layered-Testbench-for-ALU",
+        "dishak14/Layered-TB-for-SPC",
+        "RohithNagesh/Layered_testbench_for_D-Flipflop",
+        "mahathivinayak/d-flip-flop-layered-testbench",
+        "AnandDS-25/Layered-Testbench-For-Sequence-Detector---Sequence-11",
+        "Itachi3627/sv-layered-priority-encoder",
+        "headhunter-11/counter_stars",
+        "amogh-source/System-Verilog-Testbench-for-JTAG-TAP-Controller",
+        "Kiran1249/sv-verification-fifo",
+        "utoparuto/systemverilog-4to1-mux-verification",
+        "asmith-sathya-niranjan/Mesi-Cache-Coherence",
+        "GONTINA789/AXI4-Lite-Design-and-Verification-using-System-Verilog",
+        "Dhruva25052006/ahb-to-apb-bridge-verification",
+        "adilrchanna/systemverilog-multiplier-design",
+        "nilaymastaadmi/axi-cdc-uvm",
+        "Itachi3627/systemverilog-comparator-verification"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"arbiter\" language:SystemVerilog size:<500",
+      "names": [
+        "Nitishkumar-eng/Round-Robin-Arbiter-SVA",
+        "agams5660/round_robin_arbiter",
+        "yeswanthigandham/fixed-priority-arbiter-uvm",
+        "pranav-asur1/rr-arbiter-uvm-verification",
+        "rajathkrishna10/Priority-Arbiter-with-Assertion-Based-Verification",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"memory\" language:SystemVerilog license:mit size:<350",
+      "names": [
+        "sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor",
+        "Shubham-Mahajan-14/AHB-Memory-Verification",
+        "aditya-arunmenon/i2c-master-slave-uvm-verification",
+        "KartikVerma07/Verification-of-AXI4-Slave-using-UVM",
+        "RamnarayanBalai/AXI4-Design-Verification",
+        "KartikVerma07/Design-and-Verification-of-an-LC-3-Microcontroller-Using-SV-Testbench-and-Bubble-Sort-Execution",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"packet\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "MaduDayal/4x4-Packet-Router-Verification"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"bridge\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "vi535/AHB---to---APB---Bridge---Verification",
+        "NguyenDinhNhatNguyen/uvm-bus-bridges",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "vineeth-goud/APB-UART-Functional-Verification",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "kaushikvelapareddy-vlsi/axi2apb_vip"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"AXI\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "SandeepGorrepati/axi4lite-uvm-verification",
+        "Baalekshan/axi-protocol",
+        "saicharan24052/AXI-VIP",
+        "Nitishkumar-eng/AXI4-UVM-Verification-IP",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "msanthoshkumar28/axi4-uvm-verification-env",
+        "shrisha-katti/axi4-lite-layered-verification",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "playersplat/axi4-lite-subordinate-uvm",
+        "Akash-Gojuru/AXI4-RTL-UVM-Verification",
+        "spunkycurative/axi-lite-design-verification",
+        "saravanan1-s/AXI4-Lite-UVM-Verification",
+        "Soumya-git17/AXI4-Lite-Slave-RTL-and-UVM",
+        "frhnbadar/axi4_lite",
+        "kaushikvelapareddy-vlsi/axi2apb_vip",
+        "RamnarayanBalai/AXI4-Design-Verification",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "mani-deep-reddy/AXIVer",
+        "KartikVerma07/Verification-of-AXI4-Slave-using-UVM",
+        "jtrejoss/axis-fcs-uvm"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"coverage\" \"cocotb\" license:mit size:<500",
+      "names": [
+        "ali-abdl/uart-verilog-cocotb",
+        "gerardrecinto/dsp-verification"
+      ]
+    },
+    {
+      "query": "\"functional coverage\" \"cocotb\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "amosjebastin-j/systolic-array-dv"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"cocotb\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"scoreboard\" \"iverilog\" language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"scoreboard\" \"iverilog\" language:SystemVerilog size:<500",
+      "names": [
+        "Krnroyy/axi4-stream-fifo"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" language:SystemVerilog size:<500",
+      "names": [
+        "RakshithSuresh2001/apb-uvm-vip",
+        "Divabhattacharya/synchronous-fifo",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "manasa-ashwathappa/apb4-regbank-verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "meetbhadra701-cloud/creditbridge-dv",
+        "iamavolk/UVM_3.1_Testbench",
+        "avinashkollu-git/uvm-fifo-verification",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "Kaivalya-Nibandhe/2x2-int8-systolic-array",
+        "deekshithajaladi/uart-verification-environment",
+        "tnnitishkumar/axi4lite-slave-verification-uvm",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"xsim\" language:SystemVerilog size:<500",
+      "names": [
+        "efedemi/axi4-lite-uvm",
+        "Himanish-30/Sync-FIFO-UVM",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "Ayaz17S/uart_uvm",
+        "Joydeb123-Bharat/AMBA-Protocols",
+        "ansh07verma/AXI4-Lite-Protocol-Checker",
+        "Joydeb123-Bharat/async-fifo-cdc"
+      ]
+    },
+    {
+      "query": "\"coverage\" \"xsim\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Mahendr99ar/async-fifo-uvm",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification"
+      ]
+    },
+    {
+      "query": "\"xsim\" \"verification\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "seemabayoub/rv32i-rtl-verification",
+        "RudrakshaVidehi/RV32-Pipe",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "botirkhan/riscv-pipelined-cpu",
+        "Krishna-Gorai/async-fifo-cdc"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"pipeline\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Tanishh34/Pipelined_RISC-V_with_Systolic_Array_and_Hazard_Unit",
+        "RivoryxaTechnologies/uvm-alu-testbench"
+      ]
+    },
+    {
+      "query": "\"assertions\" \"self-checking\" \"verilator\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    }
+  ]
+}

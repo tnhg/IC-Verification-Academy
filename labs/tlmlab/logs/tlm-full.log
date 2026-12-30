@@ -1,0 +1,90 @@
+SOURCE src/fixture.sv SHA256 5aba6dfc65135d7a3377d939745aa92403a8d4c278c35a999621009272229a57
+SOURCE src/tlm-peek.sv SHA256 c0c3073560aefbc558e34148a19c667d3b63e348e17b2b3f2a77dc68b4ff7476
+SOURCE src/tlm-snapshot.sv SHA256 ac475d49fc8c8abf3739e5cababf78aae6ea0bba54f99bb97e766d5466368392
+SOURCE src/tlm-full.sv SHA256 afb3c83627f1ce9c251f753a8531915844b5f8d26d3d48f7877edd8a990fb71e
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s tlm_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s tlm_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.fixture
+Built simulation snapshot tlm_lab
+EXIT 0
+test.args
+-testplusarg CASE=tlm-full
+$ xsim tlm_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tlm_lab/xsim_script.tcl
+# xsim {tlm_lab} -testplusarg CASE=tlm-full -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test tlm_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+TLM_BEGIN ns=0 case=tlm-full fault=0
+TLM_QUEUE ns=0 size=1 used=0
+TLM_OFFER ns=5 api=try_put data=a5 ok=1 used=1
+TLM_OFFER ns=15 api=try_put data=3c ok=0 used=1
+TLM_READ ns=20 api=get ok=1 data=a5 used=0 same=0
+TLM_RETRY ns=21 api=try_put data=3c ok=1 used=1
+TLM_READ ns=22 api=try_get ok=1 data=3c used=0 same=0
+RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=23
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 23000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 23000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 23 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:38:54 2026...
+EXIT 0

@@ -1,0 +1,260 @@
+{
+  "round": "round24",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files selected after tree checks. Root-license labels are preliminary only. GitLab and Gitee return up to 50 names per term.",
+  "github": [
+    {
+      "repo": "https://github.com/AccurateRTL/lio_qspi_axil",
+      "commit": "f8c5c91d0663648611d9c45d4279971e9cf619ec",
+      "files": 13,
+      "archive_sha256": "c053e67573f859bbd075e5e55b5730241e31ca0c6a0a19456a24b7acbeeea496",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ayoub-ac/crc-fpga-core",
+      "commit": "5d491c50cf756a7c5f84f906237e6374f34f4c2d",
+      "files": 22,
+      "archive_sha256": "acec677924c47568a32b2ec78b4ed7ef4fd8f1015b9d32cbc0db56ac424fbc09",
+      "license": "unknown"
+    },
+    {
+      "repo": "https://github.com/bard0-design/crcZero",
+      "commit": "98c55152fa9724990eac47aa8a0107557c7396ef",
+      "files": 76,
+      "archive_sha256": "b75d6519897074a8f55c8bf6e5ff79c666abff50207daebc49e67c748fcd563d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/black20441/qspi-bridge",
+      "commit": "c521244d8914784c9aade35c348e165e531968d1",
+      "files": 20,
+      "archive_sha256": "c2b99b7d268eff78d90a8afd508168ba89e35cf4a2a3da646dbc0a9d7228b26a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/DhruvTathicherla/tt_secded_ecc",
+      "commit": "2a3675895ac759e83e4b16d8b0ed25e67bbf49ea",
+      "files": 25,
+      "archive_sha256": "19cd9843c742f6bb8b85b0eaf6fe78d2a0f3db8f0b8e2c133b2a0d79fd7f991a",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Finnetrib/axis_crc_checker",
+      "commit": "b5ffd72e4248e8cb323cfad57171dbc52fcbf677",
+      "files": 23,
+      "archive_sha256": "47190be5c5213bbd456a698c52a067a6c994a847b1f5ed4a763bb69b48916876",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/RVCE-ECE/tt_secded_ecc",
+      "commit": "0084e5ed0fc90d7c01540b1201259c1901a7d58d",
+      "files": 25,
+      "archive_sha256": "1869c26c628aa23e7f49ec71f71adfbc79a063e4f6b64f3f364d46d289b6f80c",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/shalan/MS_QSPI_XIP_CACHE",
+      "commit": "c45f6278daa07c4aa36e8683e2650d4aa851863b",
+      "files": 12,
+      "archive_sha256": "2a019f4f0075469d9ca5d7079c66bd530b5a4fd04db1728f61a04854298a3e66",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/shalan/QSPI_XIP_CTRL_DMC",
+      "commit": "0f210dd155731e8ea26b2f64482617f50bf5adf6",
+      "files": 7,
+      "archive_sha256": "15c65a4c54571b28f155fdb009156bde4331f56c58da76c86384efe459549aa3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ThomasPham04/CRC32",
+      "commit": "09f64e183e4cb509375fb6dfc9e75d6003115bbd",
+      "files": 53,
+      "archive_sha256": "079b8c007bc70583265ff594abe6d57b24a515208c61c856d813779b99fce54f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vrctsssundaram/32-bit-secded-memory",
+      "commit": "50b25152d3637c457724ac10c448110c8304478a",
+      "files": 12,
+      "archive_sha256": "4b1280e0a70eb6d83357094552a7d4bc02f50ea7d77a3d7bf7e3fe9d6e72d5dd",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "SPI flash controller",
+      "names": [
+        "mustafasultan/qspi-flash-controller",
+        "srikantpatnaik/8051-programmer"
+      ]
+    },
+    {
+      "query": "quad spi controller",
+      "names": []
+    },
+    {
+      "query": "qspi verilog",
+      "names": []
+    },
+    {
+      "query": "qspi vhdl",
+      "names": []
+    },
+    {
+      "query": "flash cocotb",
+      "names": []
+    },
+    {
+      "query": "SPI flash fpga",
+      "names": []
+    },
+    {
+      "query": "CRC Verilog",
+      "names": [
+        "_michal_/crc16_vhdl_verilog"
+      ]
+    },
+    {
+      "query": "CRC VHDL",
+      "names": [
+        "giulsiano/DSD-CRC-VHDL",
+        "_michal_/crc16_vhdl_verilog"
+      ]
+    },
+    {
+      "query": "CRC SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "CAN cocotb",
+      "names": []
+    },
+    {
+      "query": "CAN bus verilog",
+      "names": []
+    },
+    {
+      "query": "I2S testbench",
+      "names": []
+    },
+    {
+      "query": "I2S controller",
+      "names": [
+        "MasterxQ/esp32-i2s-display-controller-ssd1289"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/_michal_/crc16_vhdl_verilog",
+      "license": null,
+      "commit": "ccaa1302cd38680f459561f9ca566da604622822",
+      "entries": 8,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/giulsiano/DSD-CRC-VHDL",
+      "license": null,
+      "commit": "84d69cc4ea93cffabcb945d17822e8a2dd497fc4",
+      "entries": 68,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/mustafasultan/qspi-flash-controller",
+      "license": null,
+      "commit": "3c780ff4eb57352bcf90914afd23341eef25ae38",
+      "entries": 5,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "spi flash verilog",
+      "names": []
+    },
+    {
+      "query": "crc verilog",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "qspi verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitHub",
+      "query": "sld0ut/qspi_top tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "AthurLe298/QSPI-Wishbone tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "AccurateRTL/lio_qspi_axil tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "varunposimsetty/QSPI tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "NhatThai123/qspi_tb tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "NguyenPhamTheHao/QSPI_Controller-UVM-Verification tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "thang43/SFDP-SPI tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "youheng7185/axi_qspi_nor tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "brianhz1/qspi_axi4l tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "Thodorhs/QSPI_PMOD_controller tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    },
+    {
+      "platform": "GitHub",
+      "query": "BhoomikaPalani/AHB_LITE_QSPI_FLASH_CONTROLLER tree lookup",
+      "status": "HTTP 403",
+      "followup": "Tree retrieved with git ls-tree -r HEAD"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/vrctsssundaram/32-bit-secded-memory",
+    "commit": "50b25152d3637c457724ac10c448110c8304478a",
+    "license": "MIT",
+    "archive_sha256": "cfba505b52fb36d6c450ce659ec4f4b00e1334904f1891322fc6625e044c4e12"
+  }
+}

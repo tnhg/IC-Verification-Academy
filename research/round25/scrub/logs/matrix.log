@@ -1,0 +1,42 @@
+https://github.com/vrctsssundaram/32-bit-secded-memory @ 50b25152d3637c457724ac10c448110c8304478a
+2026-12-30T00:30:12.096454+00:00
+RTL sha256=46f0a06885514d6dc0c63d753f2114df410830f7a29bdc9b932c3753baa702d7
+CASE matrix BUG=0
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ iverilog -g2012 -Wall -s matrix -o sim.vvp secded_sram.sv controller.sv matrix.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: secded_sram.sv:1
+EXIT 0
+$ vvp -N sim.vvp
+BIN phase=0 bit=0 cancel=16 other=240
+BIN phase=0 bit=32 cancel=16 other=240
+BIN phase=0 bit=38 cancel=16 other=240
+BIN phase=1 bit=0 cancel=16 other=240
+BIN phase=1 bit=32 cancel=16 other=240
+BIN phase=1 bit=38 cancel=16 other=240
+BIN phase=2 bit=0 cancel=16 other=240
+BIN phase=2 bit=32 cancel=16 other=240
+BIN phase=2 bit=38 cancel=16 other=240
+DOUBLE address=0 cumulative=741
+DOUBLE address=1 cumulative=1482
+DOUBLE address=2 cumulative=2223
+DOUBLE address=3 cumulative=2964
+DOUBLE address=4 cumulative=3705
+DOUBLE address=5 cumulative=4446
+DOUBLE address=6 cumulative=5187
+DOUBLE address=7 cumulative=5928
+DOUBLE address=8 cumulative=6669
+DOUBLE address=9 cumulative=7410
+DOUBLE address=10 cumulative=8151
+DOUBLE address=11 cumulative=8892
+DOUBLE address=12 cumulative=9633
+DOUBLE address=13 cumulative=10374
+DOUBLE address=14 cumulative=11115
+DOUBLE address=15 cumulative=11856
+PASS collisions=2304 writes=2160 retries=720 double_blocked=11856
+matrix.sv:110: $finish called at 918746000 (1ps)
+EXIT 0
+CHECKED matrix | 2304 collisions, 144 cancelled, 2160 repairs, 11856 doubles blocked

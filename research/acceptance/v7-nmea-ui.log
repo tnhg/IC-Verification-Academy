@@ -1,0 +1,4 @@
+PASS NMEA at 1380 px: reset, hold assertion, simultaneous write/abort, 19 reports and 1 coverage rejection
+PASS NMEA at 360 px: reset, hold assertion, simultaneous write/abort, 19 reports and 1 coverage rejection
+PASS NMEA at 320 px: reset, hold assertion, simultaneous write/abort, 19 reports and 1 coverage rejection
+PASS NMEA first error and all eight seed comparisons

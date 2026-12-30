@@ -1,0 +1,8 @@
+{
+  "logs/vsq-ready.log": "516c072035b0ea8a84022ee9f6c62fb0795e1bf33bd1445e174791d168ba411d",
+  "logs/vsq-ready-fault.log": "3fcb3aff27d08e141f44de6289a2866aeef5a2b3a7239c28597f94713e89ed71",
+  "logs/vsq-join.log": "2cc5188fb911c6c7bc8aadabd04a5a5d2b46b087a9f1a2c1176cb2dda6dffbd4",
+  "logs/vsq-join-fault.log": "64da557c5ef7be2bdab54f269335320a796f248c047f110dffdcce89b24ea4c3",
+  "logs/vsq-stop.log": "9a8fc3e7e29618b9df8057cde9d755c49df15021ef4fc1d4d11499fd0cc55504",
+  "logs/vsq-stop-fault.log": "e01a0ffcef55bec9a705ea3360ddd3b4405959ca798e18293153495520a73990"
+}

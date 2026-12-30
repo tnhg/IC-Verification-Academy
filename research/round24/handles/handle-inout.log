@@ -1,0 +1,17 @@
+SHA256 814cb6addce9cc7f8c17c75c8da762840caca137515105151ac14f62462ef74e handle-inout.sv
+$ verilator --version
+Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+EXIT 0
+$ verilator --binary --timing -j 4 --top-module experiment --timescale 1ns/1ps --Mdir handle-inout exercise.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 0.030 MB sources in 4 modules, into 0.040 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 1.848 s (elab=0.001, cvt=0.005, bld=1.837); cpu 0.013 s on 4 threads; allocated 22.125 MB
+EXIT 0
+$ ./handle-inout/Vexperiment
+DURING a=8 b=12
+RESULT a=12 b=12 saved_a=8 saved_b=8
+- exercise.sv:34: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 2ns; walltime 0.000 s; speed 46.231 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 3 MB
+EXIT 0

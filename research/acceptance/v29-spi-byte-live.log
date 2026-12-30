@@ -1,0 +1,12 @@
+Simulation completed all
+Simulation completed original
+Simulation completed label
+original.vcd
+FRAME 1 accept=86 tx=c1 samples=122,154,186,218,250,282,314,346 bits=11000001 dv=346 rx=c1
+FRAME 2 accept=354 tx=be samples=390,422,454,486,518,550,582,614 bits=10111110 dv=614 rx=be
+FRAME 3 accept=622 tx=ef samples=658,690,722,754,786,818,850,882 bits=11101111 dv=882 rx=ef
+label.vcd
+FRAME 1 accept=86 tx=41 samples=122,154,186,218,250,282,314,346 bits=01000001 dv=346 rx=41
+FRAME 2 accept=354 tx=be samples=390,422,454,486,518,550,582,614 bits=10111110 dv=614 rx=be
+FRAME 3 accept=622 tx=ef samples=658,690,722,754,786,818,850,882 bits=11101111 dv=882 rx=ef
+PASS 1024 frames, 16384 serial edges, 8192 samples, 6 mode-3 VCD frames, 1 stale label

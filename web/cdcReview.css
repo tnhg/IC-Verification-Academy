@@ -1,0 +1,27 @@
+#cdcReview{margin:20px 0;padding:20px;border-radius:14px;border:1px solid var(--border);background:var(--card);min-width:0;overflow-wrap:anywhere}
+#cdcReview p,.cxLegend{margin:9px 0 14px;font-size:14px;line-height:1.8;color:var(--body)}
+#cdcReview small{display:block;font-size:12px;line-height:1.7;color:var(--muted)}
+.cxTotals,#cxData{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cxTotals span{font-size:13px;color:var(--muted);background:var(--tint);border-radius:10px;padding:12px 15px}
+.cxTotals b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--blue);margin:3px 0;display:block}
+.cxGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cxGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:0;white-space:nowrap;padding:10px 4px;background:var(--soft);border:2px solid transparent;border-radius:9px;position:relative;font-size:13px;color:var(--body)}
+.cxGrid button[aria-pressed=true]{border-color:var(--blue);background:var(--tint)}
+.cxGrid button:hover{border-color:var(--blue)}
+.cxGrid button.cxSaved:before{position:absolute;right:6px;top:4px;content:"✓";color:var(--green);font-weight:800}
+.cxGrid span{display:block;margin-top:5px;font-variant-numeric:tabular-nums;color:var(--amber)}
+.cxGrid .cxCaught{color:var(--green)}
+.cxView{background:var(--soft);padding:14px;margin:14px 0 22px;border-radius:12px}
+.cxView label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--body);font-size:13px}
+#cxTrial{min-width:54px;width:auto;color:var(--body);background:var(--card);padding:6px 8px;border-radius:7px;border:1px solid var(--border)}
+#cxData{margin:12px 0}
+#cxData section{padding:14px;border:1px solid var(--border);border-radius:9px;background:var(--card);min-width:0}
+#cxData p{font-size:13px}
+#cxData summary{font-size:13px;cursor:pointer;color:var(--blue);font-weight:600;line-height:2.5}
+#cxData pre{color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;background:var(--soft);padding:10px;border-radius:6px}
+.cxChosen{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;color:var(--muted);font-size:13px;margin:8px 0 12px}
+#cdcReview .more{min-height:40px}
+#cxVerdict{color:var(--blue);font-weight:600}
+#cdcReview small:last-child{margin-top:14px}
+@media (max-width:760px){#cxData{grid-template-columns:1fr}#cdcReview{padding:12px}.cxGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.cxView{padding:10px}.cxTotals span{padding:10px}}
+@media (max-width:425px){.cxGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.cxGrid button.cxSaved:before{right:2px;top:1px}.cxTotals b{font-size:18px}}

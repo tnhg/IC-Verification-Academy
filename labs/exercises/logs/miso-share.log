@@ -1,0 +1,60 @@
+SHA256 4a2bf9dcfd63e40125a92a86c35fec96d6d68e569a554f58653318ca86bf0cf3 src/miso-share.sv
+DUT https://github.com/XhovaniM8/spi-register-slave @ 3f3cad908f17d679aca7bd360ec0430fa99fe560
+RTL 27d047f512c961504b740c22735c369ed63e6ccf7ab8ff3c464ae5b93a20bc7f rtl/spi_slave.v
+RTL 1785001721366f7a983217fd3eb5b68704ea9198d50e9be66336379298a5a21a rtl/spi_regs.v
+RTL 994a18ea4f644d49384a9059da9573b45b67eb169950b31c27af92a52d37ef8f rtl/baby_spi_top.v
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v28-lessons/.build/miso-share-_y6wmo45/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module spi_slave
+INFO: [VRFC 10-311] analyzing module spi_regs
+INFO: [VRFC 10-311] analyzing module baby_spi_top
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.spi_slave_default
+Compiling module work.spi_regs
+Compiling module work.baby_spi_top
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BIT ns=761 pos=7 pin=1 peer=z bus=1 bit=1
+BIT ns=841 pos=6 pin=0 peer=0 bus=0 bit=0
+BIT ns=921 pos=5 pin=1 peer=0 bus=x bit=0
+BIT ns=1001 pos=4 pin=1 peer=1 bus=1 bit=1
+BIT ns=1081 pos=3 pin=0 peer=1 bus=x bit=0
+BIT ns=1161 pos=2 pin=1 peer=z bus=1 bit=1
+BIT ns=1241 pos=1 pin=0 peer=z bus=0 bit=0
+BIT ns=1321 pos=0 pin=1 peer=z bus=1 bit=1
+HANDOFF ns=1411 pin=z peer=1 bus=1
+RESULT overlap=4 wrong=2 binary=1
+$finish called at time : 1411 ns : File "D:/codex_project/20261229-IC/.work/v28-lessons/.build/miso-share-_y6wmo45/exercise.sv" Line 50
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:39:38 2026...
+

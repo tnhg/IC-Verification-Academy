@@ -1,0 +1,27 @@
+BASELINE full upstream + sweep + synthesis + both timelines verified
+REJECT wrong-language | Unexpected transcript line 15
+REJECT unexpected-warning | Unexpected transcript line 16
+REJECT upstream-failure | Unexpected transcript line 21
+REJECT missing-row-count | Unexpected transcript line 40
+REJECT disabled-control-count | Unexpected transcript line 40
+REJECT reverse-read-count | Unexpected transcript line 40
+REJECT wrong-sample-time | Unexpected transcript line 64
+REJECT premature-writeback | Unexpected transcript line 54
+REJECT missing-reset | Unexpected transcript line 66
+REJECT wrong-operation | Unexpected transcript line 57
+REJECT upstream-status | Unexpected transcript line 14
+REJECT swallowed-make-error | Unexpected transcript line 17
+REJECT false-flag-defect | Unexpected transcript line 39
+REJECT swallowed-vvp-error | Unexpected transcript line 41
+REJECT unearned-continuation | Extra or missing transcript lines
+REJECT wrong-storage | Sweep line 2384
+REJECT lost-correction | Sweep line 3
+REJECT double-as-single | Sweep line 42
+REJECT repeated-mask | Sweep line 4
+REJECT no-header | Sweep size
+REJECT changed-warning | Unexpected synthesis warning
+REJECT failed-check | Synthesis checks
+REJECT wrong-cell-count | Cell count
+REJECT wrong-register-count | Cell distribution
+REJECT wrong-pass | Unexpected Yosys report
+PASS secded gate 25 deliberate defects rejected below manifest layer

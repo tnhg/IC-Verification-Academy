@@ -1,0 +1,242 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/source/SPI_Master.v" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/sim/SPI_Master_TB.sv" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master_TB
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -s snapshot SPI_Master_TB 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.SPI_Master(SPI_MODE=3,CLKS_PER_H...
+Compiling module work.SPI_Master_TB
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Sent out 0xC1, Received 0xc1
+Sent out 0xBE, Received 0xbe
+Sent out 0xEF, Received 0xef
+$finish called at time : 922 ns : File "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/sim/SPI_Master_TB.sv" Line 84
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:14 2026...
+
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/source/SPI_Master_With_Single_CS.v" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master_With_Single_CS
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/sim/SPI_Master_With_Single_CS_TB.sv" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master
+INFO: [VRFC 10-311] analyzing module SPI_Master_With_Single_CS_TB
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -s snapshot SPI_Master_With_Single_CS_TB -debug typical 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.SPI_Master(SPI_MODE=3,CLKS_PER_H...
+Compiling module work.SPI_Master_With_Single_CS(SPI_MO...
+Compiling module work.SPI_Master_With_Single_CS_TB
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Sent out 0xC1, Received 0xc1
+Sent out 0xC2, Received 0xc2
+$finish called at time : 1062 ns : File "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/sim/SPI_Master_With_Single_CS_TB.sv" Line 95
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:23 2026...
+
+CS_PROBE Verilog PASS mode=3 CS_n=1->0->1 low_ps=[86000,618000) SCLK_edges=32 MOSI=C1,C2 RX_DV=2x1clk RX=C1,C2 final_CS_n=1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/source/SPI_Master.v" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/mode_sweep.sv" into library work
+INFO: [VRFC 10-311] analyzing module spi_checker
+INFO: [VRFC 10-311] analyzing module mode_sweep
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -s snapshot mode_sweep 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.SPI_Master(CLKS_PER_HALF_BIT=4)
+Compiling module work.spi_checker_default
+Compiling module work.SPI_Master(SPI_MODE=1,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=1)
+Compiling module work.SPI_Master(SPI_MODE=2,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=2)
+Compiling module work.SPI_Master(SPI_MODE=3,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=3)
+Compiling module work.mode_sweep
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+MODE 0 PASS bytes=256
+MODE 1 PASS bytes=256
+MODE 2 PASS bytes=256
+MODE 3 PASS bytes=256
+SWEEP PASS 1024
+$finish called at time : 171601 ns : File "D:/codex_project/20261229-IC/labs/sv/spi/mode_sweep.sv" Line 65
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:38 2026...
+
+VHDL 2008 | adapted unconditional termination: SPI_Master_TB
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/spi/VHDL/source/SPI_Master.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/spi/VHDL/source/SPI_Master_With_Single_CS.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master_With_Single_CS'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-7f0edo45/SPI_Master_TB.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master_TB'
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -s snapshot SPI_Master_TB 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling architecture rtl of entity work.SPI_Master [\SPI_Master(spi_mode=3,clks_per_...]
+Compiling architecture tb of entity work.spi_master_tb
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: Sent out 0xC1, Received 0xC1
+Time: 466 ns  Iteration: 1  Process: /SPI_Master_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-7f0edo45/SPI_Master_TB.vhd
+Note: Sent out 0xBE, Received 0xBE
+Time: 734 ns  Iteration: 1  Process: /SPI_Master_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-7f0edo45/SPI_Master_TB.vhd
+Note: Sent out 0xEF, Received 0xEF
+Time: 1002 ns  Iteration: 1  Process: /SPI_Master_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-7f0edo45/SPI_Master_TB.vhd
+Note: Test Complete
+Time: 1052 ns  Iteration: 0  Process: /SPI_Master_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-7f0edo45/SPI_Master_TB.vhd
+$finish called at time : 1052 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:45 2026...
+
+VHDL 2008 | adapted unconditional termination: SPI_Master_With_Single_CS_TB
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/spi/VHDL/source/SPI_Master.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/spi/VHDL/source/SPI_Master_With_Single_CS.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master_With_Single_CS'
+INFO: [VRFC 10-163] Analyzing VHDL file "D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-_bdlhdx6/SPI_Master_With_Single_CS_TB.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'SPI_Master_With_Single_CS_TB'
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -s snapshot SPI_Master_With_Single_CS_TB -debug typical 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package std.env
+Compiling architecture rtl of entity work.SPI_Master [\SPI_Master(spi_mode=3,clks_per_...]
+Compiling architecture rtl of entity work.SPI_Master_With_Single_CS [\SPI_Master_With_Single_CS(spi_m...]
+Compiling architecture tb of entity work.spi_master_with_single_cs_tb
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -tclbatch {probe.tcl} -onfinish stop
+Time resolution is 1 ps
+source probe.tcl
+## open_vcd dump.vcd
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/r_Rst_L]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/r_Clk]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/w_SPI_Clk]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/w_SPI_CS_n]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/w_SPI_MOSI]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/w_Master_RX_DV]
+## log_vcd [get_objects /SPI_Master_With_Single_CS_TB/w_Master_RX_Byte]
+## run all
+Note: Sent out 0xC1, Received 0xC1
+Time: 530 ns  Iteration: 2  Process: /SPI_Master_With_Single_CS_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-_bdlhdx6/SPI_Master_With_Single_CS_TB.vhd
+Note: Sent out 0xC2, Received 0xC2
+Time: 910 ns  Iteration: 2  Process: /SPI_Master_With_Single_CS_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-_bdlhdx6/SPI_Master_With_Single_CS_TB.vhd
+Note: Test Complete
+Time: 1010 ns  Iteration: 0  Process: /SPI_Master_With_Single_CS_TB/Testing  File: D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-_bdlhdx6/SPI_Master_With_Single_CS_TB.vhd
+$finish called at time : 1010 ns : File "D:/codex_project/20261229-IC/labs/sv/.spi-vhdl-_bdlhdx6/SPI_Master_With_Single_CS_TB.vhd" Line 92
+## close_vcd
+## exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:52 2026...
+
+CS_PROBE VHDL PASS mode=3 CS_n=1->0->1 low_ps=[206000,866000) SCLK_edges=32 MOSI=C1,C2 RX_DV=2x1clk RX=C1,C2 final_CS_n=1
+PASS spi 5/5 suites (10 upstream bytes + 1024 additional frames)

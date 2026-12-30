@@ -1,0 +1,10 @@
+{
+  "bin-gate-starter.log": "a8dd01cdc3b0aa81111ff802b0ca32fc609d2f50c76ab14fca6fa0ad1ad9dc9b",
+  "bin-gate-reference.log": "025dcebf186c9ffdd9171b405a665f9c2a6bd4fcf2edd896b089db8aa9aa7172",
+  "bin-space-starter.log": "f42ecd14d6a663f7c7fbabdc020045cf4600b525ed2a8d65aa8afff8bdc6b02b",
+  "bin-space-reference.log": "ff8643e14138035147742511ab1748e39d1470e8914a56f87d9bfaeabe24839d",
+  "bin-twice-starter.log": "3755a6be3153df155b7c96f04aa42cdc9adf61a31edb384def801e1f14706eb9",
+  "bin-twice-reference.log": "fabccc40c08de4209df115a563a2789243ff4bc652aae71175578a2d22da00ff",
+  "bin-waits-starter.log": "a832495b1bc71fc78201851b596bd2bde637abd6fdf7351885d3646ba17bd7df",
+  "bin-waits-reference.log": "4837c8866139e9f0d7401e53a309576bc30343072d9814679e0db8462b26e7c1"
+}

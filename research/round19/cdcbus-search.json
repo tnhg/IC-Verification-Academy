@@ -1,0 +1,353 @@
+{
+  "round": "round19",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"pulse synchronizer\" language:SystemVerilog license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"handshake\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "NguyenDinhNhatNguyen/uvm-cdc-async",
+        "saibhanutejaswini/Design-and-verification-of-CDC",
+        "RivoryxaTechnologies/riscv-sva-library",
+        "srikarvela/ptp-timestamping-unit"
+      ]
+    },
+    {
+      "query": "\"toggle\" \"synchronizer\" language:SystemVerilog license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"event\" \"CDC\" language:SystemVerilog license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"multiple clock\" \"verification\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "Vigg07/Asynchronous-FIFO"
+      ]
+    },
+    {
+      "query": "\"clock domain crossing\" \"verification\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "Vraj1026/async-fifo-cdc",
+        "saibhanutejaswini/Design-and-verification-of-CDC",
+        "nilaymastaadmi/axi-cdc-uvm"
+      ]
+    },
+    {
+      "query": "\"clock domain crossing\" \"handshake\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "saibhanutejaswini/Design-and-verification-of-CDC"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"iverilog\" language:SystemVerilog license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"verilator\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "merteray/cdc-safe-async-fifo-sv",
+        "Luobao0318/Asynchronous-FIFO",
+        "tarang727/uvm-async-fifo",
+        "billdmar/fifo-verification-suite",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "ridoluc/jtag-memory-controller",
+        "r800360/rtl-reward-bench"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"pulse\" \"iverilog\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": [
+        "yibo-hou/fpga-components",
+        "Tomer-Harari/cdc-verification-lib",
+        "16chaurasiaprakhar-stack/async-fifo-systemverilog",
+        "moaz-kh/cdc_lib",
+        "irsyadinexus/spi_cl",
+        "wagahta/fpga-telemetry-trigger",
+        "vamsikrishnatheegela/Power-Manager",
+        "blafr103/fpga-library",
+        "Sean184344/power-manager",
+        "irsyadinexus/test-async-fifo",
+        "TigaLogic/async_FIFO",
+        "matinfirooz/EdgeGEMM-Systolic-Array"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"pulse\" \"verilator\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": [
+        "farhad-khodadady/systemverilog-coding-style",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "yibo-hou/fpga-components",
+        "irsyadinexus/spi_cl",
+        "huzaifaabrar/Verilog_Public",
+        "hjsanjana/cdc-async-fifo-verif",
+        "ashishkommineni/14-days-of-rtl",
+        "sinjinigupta01/axis-qos-router",
+        "irsyadinexus/test-async-fifo",
+        "ashishkommineni/riscv-edge-sensor-hub-soc",
+        "hackboxguy/test-pattern-rtl",
+        "matinfirooz/EdgeGEMM-Systolic-Array",
+        "TigaLogic/async_FIFO",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "irsyadinexus/dma_cl",
+        "hjsanjana/power-state-multiclock-verif"
+      ]
+    },
+    {
+      "query": "\"toggle synchronizer\" \"testbench\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"mailbox\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": [
+        "BrendanJamesLynskey/Interview_FPGA",
+        "harshwardhansingh21/Asyn_FIFO",
+        "armaansingla14/digital-verification-sv",
+        "ExtractStoat/async_fifo",
+        "birdybro/streaming-rtl",
+        "umutcanaykut/sync-fifo-verification",
+        "birdybro/rtl-data-structures",
+        "tonmoy197/sv-fifo-verification",
+        "Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM",
+        "Kyaw266102/fpga-chess-ai"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"pulse\" \"self-checking\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": [
+        "farhad-khodadady/systemverilog-coding-style",
+        "moaz-kh/cdc_lib",
+        "yibo-hou/fpga-components",
+        "VishalAyyappan/sv-axi4-lite-cdc-design",
+        "16chaurasiaprakhar-stack/async-fifo-systemverilog",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "ashishkommineni/14-days-of-rtl",
+        "wagahta/fpga-telemetry-trigger",
+        "ashishkommineni/riscv-edge-sensor-hub-soc",
+        "irsyadinexus/spi_cl",
+        "VishalAyyappan/apb-to-serial-bridge",
+        "vamsikrishnatheegela/Power-Manager",
+        "ShrinidhiAR/vga-pong-zedboard",
+        "Sean184344/power-manager",
+        "srikarvela/ptp-timestamping-unit",
+        "hackboxguy/test-pattern-rtl",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "irsyadinexus/test-async-fifo",
+        "matinfirooz/EdgeGEMM-Systolic-Array",
+        "irsyadinexus/dma_cl"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"verilator\" \"handshake\" in:readme language:SystemVerilog license:mit size:<600",
+      "names": [
+        "semify-eda/dynamic_cdc",
+        "BrendanJamesLynskey/Interview_FPGA",
+        "SarahLakzit/cdc-toolkit",
+        "RivoryxaTechnologies/riscv-sva-library",
+        "farhad-khodadady/systemverilog-coding-style",
+        "irsyadinexus/test-async-fifo",
+        "soneesh07/Axi4lite-CDC-Bridge",
+        "nilaymastaadmi/axi-cdc-uvm",
+        "gowthamaruthi/axi-stream-cdc-subsystem",
+        "hjsanjana/cdc-async-fifo-verif",
+        "naftalimason/FPGA_project",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "AlanGabriel-CS/Network-on-Chip",
+        "katepallewarprathmesh-sketch/Async-FIFO-verification",
+        "warrensmith-omega/spcu-verification",
+        "icnet55/dynamic_cdc",
+        "troyguo/dynamic_cdc",
+        "OnMason/Systolic-MAC-Accelerator",
+        "ashishkommineni/rv32i-core-from-scratch",
+        "HIMANSHUMOURYADTU/verisoc",
+        "Prajesh-47/Ethernet_MAC_L2_Switch",
+        "sujeeth2003/rtl-digital-design",
+        "ashishkommineni/riscv-edge-sensor-hub-soc",
+        "matinfirooz/EdgeGEMM-Systolic-Array",
+        "muditbhargava66/RISC-V-Processor-Verilog",
+        "irsyadinexus/dma_cl"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"pulse\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"handshake\" language:Verilog license:mit size:<500",
+      "names": [
+        "johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+        "PCChang-CSR/CDC-Safe-Ping-Pong-Buffer"
+      ]
+    },
+    {
+      "query": "\"pulse synchronizer\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"clock domain crossing\" \"testbench\" language:Verilog license:mit size:<500",
+      "names": [
+        "robocop-soup/uart-cdc-verilog",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-"
+      ]
+    },
+    {
+      "query": "\"toggle synchronizer\" in:readme language:Verilog license:mit size:<500",
+      "names": [
+        "Gaurav101111/dual-clock-asynchronous-fifo"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"self-checking\" \"pulse\" in:readme language:Verilog license:mit size:<500",
+      "names": [
+        "robocop-soup/uart-cdc-verilog",
+        "priverse001/Systolic-Array",
+        "naman777/uart-tx-rx-verilog",
+        "libfpga/libfpga",
+        "randomkind2727/fpga-dsss-secure-comms",
+        "ShahdSherif146/Low-Power-Configurable-Multi-Clock-Digital-System-RTL-to-GDS",
+        "vohoangnguyennnn/spi-protocol",
+        "Yuvaraj-Durai/vlsi-digital-design-projects",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-",
+        "atw96/three-axis_galvo_laser_controller_demo",
+        "vivekrai97709/SPI-SLAVE",
+        "tatsunori-ono/rtl-learning",
+        "kurlevivek1-prog/AXI4Lite_PCIe_Style_Link_Layer_Bridge",
+        "S4S1-K1R4N/arty-a7-ethernet-echo",
+        "navyasairigapu/spi-dual-port-ram-verilog",
+        "envui/sobel-edge-detection-fpga"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"mailbox\" in:readme language:Verilog license:mit size:<500",
+      "names": [
+        "Cyitron/RTL-project-repository"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"handshake\" language:SystemVerilog license:apache-2.0 size:<700",
+      "names": []
+    },
+    {
+      "query": "\"pulse synchronizer\" language:SystemVerilog license:apache-2.0 size:<700",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"self-checking\" \"pulse\" in:readme language:SystemVerilog license:apache-2.0 size:<700",
+      "names": [
+        "devecimehmetemin-alt/FPGA-Based-Trading-System",
+        "Ikarthikmb/rtl-cookbook",
+        "yagizbayrak/FPGA-Based-Trading-System",
+        "michael-lehn/herald-rt"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"verilator\" \"synchronizer\" in:readme language:SystemVerilog license:apache-2.0 size:<700",
+      "names": [
+        "hasu-ic-club/hasunosora-hdl-infra",
+        "arthm1608/SPI-NPU-SoC",
+        "Ikarthikmb/rtl-cookbook",
+        "adibis/cdc-rdc-tests",
+        "fpga-professional-association/dma"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"pulse synchronizer\" \"cocotb\" in:readme size:<600",
+      "names": [
+        "hasu-ic-club/hasunosora-hdl-infra",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "ankgoat/cdc-subsystem",
+        "dummani-saisathwik/syncbridge-cdc-uart-spi-ip",
+        "ymt1001816-cyber/async-fifo-cdc",
+        "XhovaniM8/fpga-showcase",
+        "rocco-pisto/pll-costas",
+        "pkittiphopwork-lab/Hardware-Engineering-Roadmap"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"toggle\" \"cocotb\" in:readme license:mit size:<300",
+      "names": [
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "zhaoshengteh/FPGA-Digital-Engineering-Portfolio",
+        "ArushDwivedi11/Asynchronous-FIFO-RTL-Verif",
+        "Tomer-Harari/cdc-verification-lib",
+        "Akash-r09/uart-regbridge-cocotb",
+        "jeffadickson/TinyTMR-Tapeout",
+        "CJHtutou/axis_cdc_bridge",
+        "warrensmith-omega/spcu-verification",
+        "useless-husband/spikeline",
+        "chad416/ihp-sg13g2-pwm",
+        "GravityID21/order-book-engine",
+        "RazMagal/ConFepo",
+        "patrickzx2026/edgewise"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"mailbox\" \"cocotb\" in:readme license:mit size:<600",
+      "names": []
+    },
+    {
+      "query": "\"CDC\" \"request\" \"acknowledge\" \"iverilog\" in:readme license:mit size:<300",
+      "names": [
+        "irsyadinexus/test-async-fifo",
+        "Gaurav101111/dual-clock-asynchronous-fifo",
+        "Badrinath007/fault_detection_and_recovery"
+      ]
+    },
+    {
+      "query": "\"CDC\" \"handshake\" \"self-checking\" in:readme language:SystemVerilog size:<200",
+      "names": [
+        "canbozaci/Cache",
+        "hevangel/cdc_primitives",
+        "moaz-kh/cdc_lib",
+        "7005-sudeep/Verilog---Portfolio",
+        "farhad-khodadady/systemverilog-coding-style",
+        "sahana-asic/cdc-clocking-lib",
+        "AmodGawade/RTL-projects",
+        "AsthaK9/tmds-video-pattern-generator",
+        "afraa786/timer64-rtl-cdc",
+        "AmberVats/dma-async-fifo-cdc",
+        "shantanu-paul/cdc_fifo_and_tb",
+        "dviraharoni33/AXI4-Lite-to-APB-Bridge",
+        "VishalAyyappan/sv-axi4-lite-cdc-design",
+        "dummani-saisathwik/syncbridge-cdc-uart-spi-ip",
+        "Phani-Kode/axi4_dma_uvm_vip",
+        "daleshpatle/spi-controller-ip",
+        "Joydeb123-Bharat/async-fifo-cdc",
+        "ashishkommineni/rv32i-core-from-scratch",
+        "gowthamaruthi/axi-stream-cdc-subsystem",
+        "jammy88/axi4-cdc-memory-slave",
+        "muntasir-mahdi/rtl-design-sprint",
+        "HankEEEN/ahb2apb-rtl-uvm-verification",
+        "ONNYbreh/cdc-handshake-uvm",
+        "anandramadhyani/AXI-AES-bridge",
+        "sushrutchhatkuli/AXI4-Lite-UART-Peripheral-FIFO-Buffer",
+        "Mayank-png-dev/sensor-subsystem",
+        "ashishkommineni/riscv-edge-sensor-hub-soc",
+        "nphylxs/fpga-guitar-pedal",
+        "zhaoshengteh/FPGA-CDC-Verification",
+        "HankEEEN/fifo-rtl-uvm-verification"
+      ]
+    },
+    {
+      "query": "\"pulse synchronizer\" \"self-checking\" in:readme language:Verilog size:<450",
+      "names": [
+        "snehanjali24/Clock-Domain-Crossing-CDC-Verification",
+        "Rehmanmohammed03/Clock-Domain-Crossing-Design-Verification",
+        "abdallahfaisal-ic-design/UART-IP-Core.",
+        "ranitgorai-hash/Asynchronous_FIFO",
+        "Ali-Haitham-Habib/Digital-IC-Design-ASIC-Flow",
+        "mvbhuva9-create/Serial-Led-Controller",
+        "atw96/three-axis_galvo_laser_controller_demo",
+        "Yaseen01225/DTMF-Generator-Implemented-in-FPGA",
+        "priverse001/Systolic-Array",
+        "grice35/Systolic-Array",
+        "VineetChadalavada/riscv-cdc-lowpower-soc"
+      ]
+    }
+  ]
+}

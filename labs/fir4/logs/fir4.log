@@ -1,0 +1,85 @@
+https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+UTC 2026-12-30T02:03:48.643156+00:00
+$ make test COUNT=300
+python3 model/reference.py --seed 42 --count 300
+PASS arithmetic: 102401 edge/random cases (Python only)
+seed=42 cycles=376 accepted=212 retired=208 reset_flushed=4 stalled=126
+mkdir -p build
+iverilog -g2012 -Wall -s fir4_tb -o build/fir4_tb rtl/fir4.sv tb/fir4_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module fir4 declared here: rtl/fir4.sv:22
+       :   -- module fir_math declared here: rtl/fir4.sv:2
+vvp build/fir4_tb +vectors=build/vectors.txt
+PASS: both RTL implementations match oracle for 376 cycles
+tb/fir4_tb.sv:43: $finish called at 3765000 (1ps)
+EXIT 0
+$ make -f Makefile.de2 example
+mkdir -p build
+iverilog -g2012 -Wall -s streaming_impulse_tb -o build/streaming_impulse_tb rtl/fir4_pipeline.v examples/streaming_impulse_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module fir4_pipeline declared here: rtl/fir4_pipeline.v:3
+vvp build/streaming_impulse_tb
+PASS streaming impulse example: five bit-exact outputs
+examples/streaming_impulse_tb.sv:55: $finish called at 120000 (1ps)
+EXIT 0
+$ make -f Makefile.de2 pipeline
+mkdir -p build
+iverilog -g2012 -Wall -s pipeline_tb -o build/pipeline_tb rtl/fir4_pipeline.v tb/pipeline_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module fir4_pipeline declared here: rtl/fir4_pipeline.v:3
+vvp build/pipeline_tb
+PASS pipeline round=0 samples=256 cycles=258
+PASS pipeline round=1 samples=256 cycles=475
+PASS pipeline round=2 samples=256 cycles=405
+PASS pipeline round=3 samples=256 cycles=374
+PASS pipeline round=4 samples=256 cycles=351
+PASS pipeline round=5 samples=256 cycles=382
+tb/pipeline_tb.sv:64: $finish called at 22835000 (1ps)
+EXIT 0
+INPUT 47719 66988b7d96e56ff97cb9d9572803ae72d6e1ea4ed0247ec9766077f00933e703
+$ iverilog -g2012 -s probe -o probe.vvp probe.sv rtl/fir4_pipeline.v
+EXIT 0
+$ vvp probe.vvp +rows=47719 +show=15
+TRACE tick=0 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=0 z1=0 z2=0 z3=0 v1=0 v2=0
+TRACE tick=1 rst=0 iv=1 x=8 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=1 z1=8 z2=0 z3=0 v1=1 v2=0
+TRACE tick=2 rst=0 iv=1 x=-4 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=2 z1=-4 z2=8 z3=0 v1=1 v2=1
+TRACE tick=3 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=3 z1=-4 z2=8 z3=0 v1=1 v2=1
+TRACE tick=4 rst=0 iv=1 x=16 ir=0 push=0 ov=1 ordy=0 pop=0 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=4 z1=-4 z2=8 z3=0 v1=1 v2=1
+TRACE tick=5 rst=0 iv=1 x=16 ir=1 push=1 ov=1 ordy=1 pop=1 raw=32768 y=1 exp_w=8 exp_y=1
+AFTER tick=5 z1=16 z2=-4 z3=8 v1=1 v2=1
+TRACE tick=6 rst=0 iv=1 x=0 ir=1 push=1 ov=1 ordy=1 pop=1 raw=81920 y=2 exp_w=20 exp_y=2
+AFTER tick=6 z1=0 z2=16 z3=-4 v1=1 v2=1
+TRACE tick=7 rst=0 iv=0 x=0 ir=0 push=0 ov=1 ordy=0 pop=0 raw=114688 y=3 exp_w=28 exp_y=3
+AFTER tick=7 z1=0 z2=16 z3=-4 v1=1 v2=1
+TRACE tick=8 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=114688 y=3 exp_w=28 exp_y=3
+AFTER tick=8 z1=0 z2=16 z3=-4 v1=0 v2=1
+TRACE tick=9 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=180224 y=5 exp_w=44 exp_y=5
+AFTER tick=9 z1=0 z2=16 z3=-4 v1=0 v2=0
+TRACE tick=10 rst=1 iv=0 x=0 ir=0 push=0 ov=0 ordy=1 pop=0 raw=180224 y=5 exp_w=0 exp_y=0
+AFTER tick=10 z1=0 z2=0 z3=0 v1=0 v2=0
+TRACE tick=11 rst=0 iv=1 x=-1 ir=1 push=1 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=11 z1=-1 z2=0 z3=0 v1=1 v2=0
+TRACE tick=12 rst=0 iv=0 x=0 ir=1 push=0 ov=0 ordy=1 pop=0 raw=0 y=0 exp_w=0 exp_y=0
+AFTER tick=12 z1=-1 z2=0 z3=0 v1=0 v2=1
+TRACE tick=13 rst=0 iv=0 x=0 ir=1 push=0 ov=1 ordy=1 pop=1 raw=-4096 y=-1 exp_w=-1 exp_y=-1
+AFTER tick=13 z1=-1 z2=0 z3=0 v1=0 v2=0
+TRACE tick=14 rst=0 iv=0 x=0 ir=1 push=0 ov=0 ordy=1 pop=0 raw=-4096 y=-1 exp_w=0 exp_y=0
+AFTER tick=14 z1=-1 z2=0 z3=0 v1=0 v2=0
+PROBE rows=47719 accepted=19067 retired=15247 blocked=955 stalled=2303 mismatches=0 first=-1
+probe.sv:55: $finish called at 477196000 (1ps)
+EXIT 0
+PASS fir4 | upstream=3 (376 cycles, 5 impulse samples, 1536 pipeline samples) | probe=47719 cycles accepted=19067 retired=15247 flushed=3820

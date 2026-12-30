@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # --------------------------------------------------------------------
+  # The real gate: run the full self-checking testbench in every
+  # supported cache organization, using open-source Icarus Verilog so
+  # this works without a ModelSim licence.
+  # --------------------------------------------------------------------
+  simulate:
+    name: Simulate ${{ matrix.ways }}-way
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ways: [1, 2, 4, 8]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          iverilog -V | head -1
+
+      - name: Compile
+        run: |
+          iverilog -g2012 -Wall \
+            -s tb_cache_controller \
+            -Ptb_cache_controller.NUM_WAYS=${{ matrix.ways }} \
+            -o cache_tb.vvp \
+            rtl/cache_controller.v \
+            tb/main_memory.sv \
+            tb/tb_cache_controller.sv
+
+      - name: Run testbench
+        run: |
+          vvp cache_tb.vvp | tee sim.log
+          # Do not rely on the exit code alone -- require the explicit
+          # PASS banner, so a truncated or crashed run cannot look green.
+          grep -q '\*\*\* PASS \*\*\*' sim.log
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-log-${{ matrix.ways }}way
+          path: sim.log
+
+  # --------------------------------------------------------------------
+  # Informational lint. Reports issues without failing the build, since
+  # Verilator's -Wall is stricter than Verilog-2001 style requires.
+  # --------------------------------------------------------------------
+  lint:
+    name: Lint (Verilator)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          verilator --version
+
+      - name: Lint RTL
+        run: |
+          verilator --lint-only -Wall -Wno-fatal \
+            --top-module cache_controller \
+            rtl/cache_controller.v
+
+  # --------------------------------------------------------------------
+  # Proves the RTL actually synthesizes and reports its area. Memories
+  # are left inferred (-nomap) rather than exploded into flip-flops, so
+  # the report reads as "logic cells + N bits of RAM".
+  # --------------------------------------------------------------------
+  synth:
+    name: Synthesize (Yosys)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yosys
+          yosys -V
+
+      - name: Elaborate and report area
+        run: |
+          yosys -p "
+            read_verilog rtl/cache_controller.v;
+            hierarchy -top cache_controller -check;
+            proc; opt -full;
+            memory -nomap; opt -full;
+            stat
+          " | tee synth.log
+
+      - name: Upload synthesis report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthesis-report
+          path: synth.log

@@ -1,0 +1,1010 @@
+[
+  {
+    "repo": "https://github.com/jrmoserbaltimore/wishbone-modules",
+    "commit": "0a010b8922bc4460a89911e51998acfcf784de72",
+    "tree": "aecda9c4ae7af729d0389a54c37ed0052cfbbc8a",
+    "files": 9,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 6,
+    "test_paths": 0,
+    "id": "287402121",
+    "examples": [],
+    "status": "no_named_bench",
+    "reason": "按文件路径关键词未定位独立 HDL 自检入口，暂不纳入。"
+  },
+  {
+    "repo": "https://github.com/jbvrrohith/RISC-V-ASIC-Wishbone-Interface",
+    "commit": "19f766a6a14d364320e8f42bb8e903e56627a64b",
+    "tree": "987c2d7422ad6e84e1ff793bb1c15634b1a821f3",
+    "files": 41,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 17,
+    "test_paths": 0,
+    "id": "1237548862",
+    "examples": [
+      "openroad_view.tcl",
+      "run_full.tcl",
+      "run_synthesis.tcl"
+    ],
+    "status": "scope",
+    "reason": "目录与名称指向较大的处理器/SoC 设计或流程，本批优先独立外设。"
+  },
+  {
+    "repo": "https://github.com/AbrarAhmed01/Verification-of-SPI-Core-with-Wishbone-Interface-IP",
+    "commit": "0dee7e5bc4309ead324819e9a9e2d191472579e2",
+    "tree": "6aa271e679436cefd10b7356c078952e6bb0b180",
+    "files": 346,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 28,
+    "test_paths": 9,
+    "id": "1051692982",
+    "examples": [
+      "spi/sv/spi_scoreboard.sv",
+      "spi/tb/router_tb.sv",
+      "spi/tb/tb_top.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/taneroksuz/rv-diios",
+    "commit": "ed55075bbbef4f26aae0774b6b20d93f3a177495",
+    "tree": "bb02d5021ceb8bbffdb218634f6df1d95d4295d6",
+    "files": 97,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 59,
+    "test_paths": 2,
+    "id": "499518333",
+    "examples": [
+      "Makefile",
+      "fpga/quartus/constraints/pins.tcl",
+      "fpga/quartus/synthesis.tcl",
+      "fpga/rtl_files.tcl",
+      "fpga/run.sh",
+      "fpga/upload.sh"
+    ],
+    "status": "scope",
+    "reason": "目录与名称指向较大的处理器/SoC 设计或流程，本批优先独立外设。"
+  },
+  {
+    "repo": "https://github.com/Shailendher07/WISHBONE_BUS_INTERFACE",
+    "commit": "417208c2c3a1e51f092e9ef85e3a1319b960ebc9",
+    "tree": "a6716a6940e02ae30b223d21b192b0a81bc43c23",
+    "files": 18,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 13,
+    "test_paths": 7,
+    "id": "1099267224",
+    "examples": [
+      "Single_Slave/tb/classic_read_write_tb.sv",
+      "Single_Slave/tb/uvm_tb.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/Esperarr/thinpad-pipelined-core",
+    "commit": "c4c234d9b95a428b65e22bbbbe57dbf0f183a38c",
+    "tree": "9ee2b749b9989e66dcd0688b5cb2b36f37c8794d",
+    "files": 65,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 26,
+    "test_paths": 1,
+    "id": "1435360538",
+    "examples": [
+      "thinpad_top.srcs/sim_1/new/tb.sv",
+      "thinpad_top.srcs/sim_1/new/testcase/Makefile"
+    ],
+    "status": "scope",
+    "reason": "目录与名称指向较大的处理器/SoC 设计或流程，本批优先独立外设。"
+  },
+  {
+    "repo": "https://github.com/johnathan-convertino-afrl/bus_uart_lite",
+    "commit": "08f359a92ad283a9149250401b8d395b14402980",
+    "tree": "88eb32a9bd7efe5ee9d116f5cbc17d56cbd9df19",
+    "files": 340,
+    "license": [
+      "LICENSE.md"
+    ],
+    "hdl": 6,
+    "test_paths": 3,
+    "id": "770442140",
+    "examples": [
+      ".github/scripts/run_fusesoc_lint.sh",
+      ".github/workflows/lint.yml",
+      ".github/workflows/manual.yml",
+      "docs/manual/makefile",
+      "tb/tb_cocotb_axi_lite.v",
+      "tb/tb_cocotb_up.v"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/xuhengyi/riscv-5stage-pipeline",
+    "commit": "d86c49ff802ef3d1fb02512ca4e6b9900f4fc781",
+    "tree": "157bdd0ca07f908938e6c28d3885786d0815ffd5",
+    "files": 65,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 43,
+    "test_paths": 6,
+    "id": "1123291211",
+    "examples": [
+      ".ci-scripts/bits.tcl",
+      ".gitlab-ci.yml",
+      "thinpad_top.srcs/sim_1/new/tb.sv",
+      "thinpad_top.srcs/sim_1/new/tb/lab2_tb.sv",
+      "thinpad_top.srcs/sim_1/new/tb/lab3_tb.sv",
+      "thinpad_top.srcs/sim_1/new/tb/lab4_tb.sv"
+    ],
+    "status": "scope",
+    "reason": "目录与名称指向较大的处理器/SoC 设计或流程，本批优先独立外设。"
+  },
+  {
+    "repo": "https://github.com/cronomantic/Gametrek_UART",
+    "commit": "8db827752fe2dac003bd49649a777ea68841d1b6",
+    "tree": "15bf3b11a55d98e09babba45f88b5ad78fe3c047",
+    "files": 9,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 1,
+    "id": "1176691492",
+    "examples": [
+      "Makefile",
+      "sim/icarus/Makefile",
+      "sim/icarus/tb_uart_wb.v",
+      "sim/verilator/Makefile"
+    ],
+    "status": "reserve",
+    "reason": "静态复核。原 Makefile 含 Icarus 与 Verilator 两种 UART 测试入口，未复跑。",
+    "fork": false,
+    "spdx": "MIT",
+    "retrieved": 9
+  },
+  {
+    "repo": "https://github.com/Mahendr99ar/apb-regs-uvm",
+    "commit": "30ef5bbd3fe3810c9da4642eed095239a77e5426",
+    "tree": "a0930934f8226caba6ad3c3aee5a85735ddcc585",
+    "files": 23,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 13,
+    "test_paths": 9,
+    "id": "1457270393",
+    "examples": [
+      ".github/workflows/ci.yml",
+      "Makefile",
+      "sim/create_vivado_project.tcl",
+      "sim/run_xsim.bat",
+      "sim/run_xsim.sh",
+      "tb/directed/tb_apb_directed.sv"
+    ],
+    "status": "windows_entry_failed",
+    "reason": "2023.2 用 settings64.bat 后原生批处理仍未进入仿真。原工程 Tcl 默认功能项、CI 和另加命令行适配的四项 UVM 可运行，单列证据。",
+    "fork": false,
+    "spdx": "MIT",
+    "retrieved": 21
+  },
+  {
+    "repo": "https://github.com/fredm150/apb-controlled-pwm",
+    "commit": "43bb2e962f43615cc1b73bb766e82d0fe3cb6411",
+    "tree": "9371ed046c60185c5e95b75f480ecf356d9af837",
+    "files": 7,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 3,
+    "test_paths": 0,
+    "id": "1507922251",
+    "examples": [],
+    "status": "no_named_bench",
+    "reason": "按文件路径关键词未定位独立 HDL 自检入口，暂不纳入。"
+  },
+  {
+    "repo": "https://github.com/Prema852/APB4-Peripheral-Controller",
+    "commit": "4c48419f8edb2de4dcd0839cddee1052c40bced3",
+    "tree": "b1f23131b78ab6a4c997a6efd609f31ef89c153e",
+    "files": 41,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 19,
+    "test_paths": 1,
+    "id": "1493693213",
+    "examples": [
+      "simulation/Makefile",
+      "simulation/wave.do",
+      "testbench/tb_apb_subsystem.sv"
+    ],
+    "status": "development",
+    "reason": "上游 README 标记开发中，未验证完整目标。"
+  },
+  {
+    "repo": "https://github.com/OpenCoreLabsX/apb-usart-core",
+    "commit": "25eef32291a1378c7d09730e25470c4cc21e4952",
+    "tree": "bb0af4725754ab85aa5f640dd8043817acb83945",
+    "files": 36,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 28,
+    "test_paths": 19,
+    "id": "1286336955",
+    "examples": [
+      "Makefile",
+      "docs/_config.yml",
+      "rtl_tb/apb_usart_iverilog_smoke_tb.sv",
+      "uvm/scoreboard/apb_usart_scoreboard.sv",
+      "uvm/tb/apb_usart_tb_top.sv"
+    ],
+    "status": "external_tools",
+    "reason": "上游 README 指向 ModelSim 或 QuestaSim 验证环境，保留待原工具链可用时复核。"
+  },
+  {
+    "repo": "https://github.com/gitfahadahmad/apb-verification",
+    "commit": "2beebb7f711d204532526b6e0fde0859d665aaaf",
+    "tree": "bb341bfe51e6fe278dfd399effcd35e6fe6aabb2",
+    "files": 35,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 27,
+    "test_paths": 27,
+    "id": "1403444106",
+    "examples": [
+      "01_layered_tb/scoreboard.sv",
+      "02_uvm_tb/scoreboard.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/marix88/alu_apb",
+    "commit": "54923300e8871d1cfa4a3e8f1c4b44826a0d9bf3",
+    "tree": "0c6030e752cc77c7212baedbe963254f8e6240e0",
+    "files": 37,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 34,
+    "test_paths": 28,
+    "id": "697355390",
+    "examples": [
+      "tb/AFVIP_TB/afvip_scoreboard.svh"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/EngRaff92/APB_SLAVE",
+    "commit": "addf7b3ed97450b09871deb16d02094824b810b9",
+    "tree": "f831993d391b47e25b0cdf5f7aef52b15e64380c",
+    "files": 149,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 31,
+    "test_paths": 7,
+    "id": "430211150",
+    "examples": [
+      "Apb_Reggen/Makefile",
+      "Makefile",
+      "Verification/Makefile",
+      "Verification/PURE_SV/apb_scoreboard.sv",
+      "Verification/PURE_SV/apb_tb_top.sv",
+      "Verification/PYUVM/Makefile"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/boku-engr0/apb-memory-sv-verif",
+    "commit": "df06930833c62c5356d8b5ead7165ed91c05cc1e",
+    "tree": "ec7e9b3147e205c8feb98625a948d772b312a346",
+    "files": 36,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 26,
+    "test_paths": 21,
+    "id": "1069036762",
+    "examples": [
+      "Makefile",
+      "tb/apb_scoreboard.sv",
+      "tb/apb_tb.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/avanikumar/apb-uvm-verification",
+    "commit": "912776f10e228f856ac2572d1f51f7df73307798",
+    "tree": "4e91b974582467bc7e9b7a3d8027c52e88b6a36a",
+    "files": 12,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 5,
+    "test_paths": 2,
+    "id": "1512820549",
+    "examples": [
+      ".github/workflows/sim.yml",
+      "scripts/break_apb.sh",
+      "tb/apb_rand_tb.sv",
+      "tb/apb_tb.sv"
+    ],
+    "status": "verified",
+    "reason": "APB3 + SRAM，原始 CI、200 个种子、定向和随机各 22 个逐项变体均已复核。按 SystemVerilog 收录候选。",
+    "fork": false,
+    "spdx": "MIT",
+    "retrieved": 12
+  },
+  {
+    "repo": "https://github.com/Sn9490/APB-UVM-Verification",
+    "commit": "c594285069b78417ca0e9d75ab78f424d614eec3",
+    "tree": "4b80939f679ebd13b9d93ba56169cf99b6d101f1",
+    "files": 34,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 27,
+    "test_paths": 21,
+    "id": "1253039626",
+    "examples": [],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/yogheee/APB-UVM-Verification",
+    "commit": "6bf7de8ebfdca84c7761493f57bf3040fb069a98",
+    "tree": "4e9a54a10cc9eecbced8f2b171337705825fe17e",
+    "files": 16,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 10,
+    "test_paths": 10,
+    "id": "1469103460",
+    "examples": [
+      "APB-UVM-Verification-main/apb_scoreboard.sv",
+      "APB-UVM-Verification-main/run.do",
+      "APB-UVM-Verification-main/testbench.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/adnsemicon/apb-uart",
+    "commit": "41af625da376b0b94a1d9f3d84ba9c5f62bfab5c",
+    "tree": "99ba051c6c80e8f52829010a4c2b19e825826914",
+    "files": 69,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 39,
+    "test_paths": 31,
+    "id": "1331128717",
+    "examples": [
+      ".github/regression.sh",
+      ".github/testbench.sv",
+      "Makefile",
+      "testbench/apb_uart_top_tb.sv",
+      "testbench/apb_uart_uvm_tb/apb_uart_top_uvm_tb.sv",
+      "update_subs.sh"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/MaheshwarReddy-21/APB_based_SPI_Project",
+    "commit": "003c7c5702c53b89f98d2db366f7a59a61a33ca3",
+    "tree": "19ed82701a69d7c0be509627e88308f6d8546dcd",
+    "files": 50,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 42,
+    "test_paths": 8,
+    "id": "1074800738",
+    "examples": [
+      "APB_based_SPI_Project/sim/Makefile",
+      "APB_based_SPI_Project/tb/scoreboard.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/POTNURURAMACHARAN/APB-Protocol-SV",
+    "commit": "0f36afea9f30dbd4f010d02b74aa37d237be04ae",
+    "tree": "7937323675dbc31cc143e3488c986475abfbac08",
+    "files": 5,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 1,
+    "id": "1268294909",
+    "examples": [
+      "testbench.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/AnMinh56423/APB3_Timer_IP",
+    "commit": "62882ad178c9a6005f9f8a9043a8789667a8dbd2",
+    "tree": "a41c3da7ec137d72bcff683ffcbc2b476d347217",
+    "files": 37,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 13,
+    "test_paths": 7,
+    "id": "1289361929",
+    "examples": [
+      "Makefile",
+      "env/setup.sh",
+      "scripts/check_tools.sh",
+      "sim/Makefile",
+      "sim/report.sh",
+      "sim/run_make.sh"
+    ],
+    "status": "external_tools",
+    "reason": "上游 README 指向 QuestaSim 或 ModelSim 和覆盖率流程，暂缓。"
+  },
+  {
+    "repo": "https://github.com/rajesh042005/APB-Peripheral-Wrappers---Verilog-RTL-Design",
+    "commit": "0722dced4ee77956d5d6b43caeac5aadc3bf19ae",
+    "tree": "347a370be652aada525a58cbebe840ce89f78a86",
+    "files": 7,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 5,
+    "test_paths": 0,
+    "id": "1222207431",
+    "examples": [],
+    "status": "no_named_bench",
+    "reason": "按文件路径关键词未定位独立 HDL 自检入口，暂不纳入。"
+  },
+  {
+    "repo": "https://github.com/Monita-Ciea/APB-Slave-Peripheral",
+    "commit": "92bba017be5ad1c6b3dad9dfa3906e16a723eb25",
+    "tree": "ddf4253fd1ae17598f060ef51c96f34bb579e062",
+    "files": 10,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 1,
+    "id": "1317010115",
+    "examples": [
+      "tb/apb_slave_tb.v"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/GauthamMK-0/GPIO-core",
+    "commit": "77b99de45b90180983c7dcc21fe90a969bb0c8a7",
+    "tree": "f5d0d6fafb69096ad05199e240e5749c1dcbe038",
+    "files": 10,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 6,
+    "test_paths": 1,
+    "id": "1018391634",
+    "examples": [
+      "sim/GPIO_tb.v"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/ANUBRATA708/APB-GPIO-IP-Core",
+    "commit": "df876ca47e07b74522b4401a8f22cd34c0351656",
+    "tree": "65bab093b4275fd9e54b2932554c265d05ea63c0",
+    "files": 22,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 6,
+    "test_paths": 1,
+    "id": "1340812616",
+    "examples": [
+      "tb_apb_gpio.v"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/vedantb23/APB-Based-Multi-Channel-Sensor-Monitoring",
+    "commit": "0f4267ea21d66983e6f3637df2b011a1827b5ea6",
+    "tree": "f81a5cdf35c3b05320207ee5570ac50d91140b3a",
+    "files": 14,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 5,
+    "test_paths": 2,
+    "id": "1401487349",
+    "examples": [
+      ".github/workflows/rtl.yml",
+      "tb/tb_sensor_monitor.v"
+    ],
+    "status": "reserve",
+    "reason": "静态复核。传感器监视器 CI 要求 Icarus 和 Yosys 自检及综合，未执行。",
+    "fork": false,
+    "spdx": "MIT",
+    "retrieved": 12
+  },
+  {
+    "repo": "https://github.com/UDAYAGIRILIKHITH/APB-Based-GPIO-Controller-Using-Verilog-HDL",
+    "commit": "154bfbaddfbb230e23980190e51afa9185f360ee",
+    "tree": "9bec79f59579c042ac8cbb57da9866e1efc7eb97",
+    "files": 6,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 2,
+    "test_paths": 1,
+    "id": "1292763886",
+    "examples": [
+      "apb_gpio_tb.v",
+      "run.do"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/zackkracky/efspi-uvm",
+    "commit": "5973aaf7f5acd7dafd4947d73bd31d25b6332c18",
+    "tree": "259cbb4288760dde06f0a5c60963239772341373",
+    "files": 151,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 65,
+    "test_paths": 59,
+    "id": "1475989402",
+    "examples": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/pages.yml",
+      ".github/workflows/repo-hygiene.yml",
+      "Makefile",
+      "scripts/gen_ral.sh",
+      "scripts/vendor.sh"
+    ],
+    "status": "expected_faults",
+    "reason": "上游 README 把已知缺陷作为预期结果，宜另作缺陷案例研究。"
+  },
+  {
+    "repo": "https://github.com/AndreLimaJordao/APB-and-AXI4-lite-Peripheral-Package",
+    "commit": "8d4293a236983e93deb1336c3d42ccf99d206699",
+    "tree": "3247a54bbb3bdac6f72f38158abd64ffa84d59e8",
+    "files": 12,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 9,
+    "test_paths": 1,
+    "id": "1192670744",
+    "examples": [
+      "Interfaces/UART/tb_UART.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/MAHANTHADEEKSHA-SB/apb_uvc_uvm_tlm_2",
+    "commit": "27308e1307f6a522555a644b17b96e4bd80a7068",
+    "tree": "a5773ce9d82b74a0a372f0b0de8713b119f69ed5",
+    "files": 28,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 25,
+    "test_paths": 5,
+    "id": "883401420",
+    "examples": [
+      "apb_scoreboard.sv",
+      "run.sh",
+      "testbench.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/zhqqzn/tsn-qbv-rtl",
+    "commit": "479dc31806d876446db8d5c3e5e94c7628b7c15e",
+    "tree": "f2d132975b814f9878742b4037be8abf206b1d6e",
+    "files": 69,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 38,
+    "test_paths": 16,
+    "id": "1446090183",
+    "examples": [
+      "Makefile",
+      "dv/reference_model/tests/test_configuration.py",
+      "dv/reference_model/tests/test_execution.py",
+      "dv/reference_model/tests/test_runtime.py",
+      "dv/reference_model/tests/test_time.py",
+      "dv/tb/tb.sv"
+    ],
+    "status": "scope",
+    "reason": "固定目录包含 TSN 配置、时间模型、断言与多层测试，暂不作首个外设入门项目。"
+  },
+  {
+    "repo": "https://github.com/ark-arthik/apb_uvm_verification",
+    "commit": "1c043ebe30665e02c2e052f93ba787c73d2a0346",
+    "tree": "c031261b2cdc9f03abab743a1fa9293171043cee",
+    "files": 72,
+    "license": [],
+    "hdl": 13,
+    "test_paths": 13,
+    "id": "1440111179",
+    "examples": [
+      "apb_uvm.srcs/sim_1/new/apb_scoreboard.sv",
+      "apb_uvm.srcs/sim_1/new/tb_top.sv",
+      "scripts/clean_generated.sh",
+      "scripts/collect_existing_reports.sh",
+      "scripts/gen_coverage_report.sh",
+      "scripts/run_existing_vivado_sim.sh"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/LUC-I-FER/apb-vs-axilite-uvm",
+    "commit": "5acea20a97737e52547b8d7eb62da253b4183f3e",
+    "tree": "e7a9355f49f6c61fcdc7cf5402d7572433715e70",
+    "files": 16,
+    "license": [],
+    "hdl": 9,
+    "test_paths": 5,
+    "id": "1383967730",
+    "examples": [
+      "Makefile",
+      "build_vivado.tcl",
+      "dv/tb_top/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/phanthanhdatjmg41-lang/uvm-apb-testbench",
+    "commit": "61d0f2156653ba86fbe679205d24c803a568ea18",
+    "tree": "2529d58643b843e58c41c6dcfdd5d56876ea5da5",
+    "files": 23,
+    "license": [],
+    "hdl": 14,
+    "test_paths": 13,
+    "id": "1508690695",
+    "examples": [
+      "tb/apb_scoreboard.sv",
+      "tb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/gargimrinal/apb-uart-uvm-verification",
+    "commit": "a1f00f730866540cc793beb1e88339a1647816c0",
+    "tree": "c05a7d5ff52ade0ddf994aa3e76b11e4e19dadf4",
+    "files": 57,
+    "license": [
+      "rtl/LICENSE"
+    ],
+    "hdl": 48,
+    "test_paths": 43,
+    "id": "1287248599",
+    "examples": [
+      "rtl/src_files.yml",
+      "testbench/tb_top.sv",
+      "uvm/agent/apb_scoreboard.sv",
+      "uvm/agent/uart_scoreboard.sv"
+    ],
+    "status": "license_scope",
+    "reason": "只有 rtl 子目录有 LICENSE，未确认完整测试台分发范围。"
+  },
+  {
+    "repo": "https://github.com/thanhnguyen05/apb-slave-rtl-verification",
+    "commit": "bf1dcbbc0fe920a950f27e2b4aafc969e023be1e",
+    "tree": "29b9261f3bfcc761e8c7a6b4316674b9d6316aec",
+    "files": 10,
+    "license": [],
+    "hdl": 5,
+    "test_paths": 4,
+    "id": "1307453589",
+    "examples": [
+      "tb/apb_quick_check_tb.v",
+      "tb/apb_tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/seddouki18/APB-SPI-Master-UVM",
+    "commit": "bef791574d76ce017da8eec59bd42a7b47d6f78f",
+    "tree": "e5e43983af4ab2563b4b86e4de3e787bd50d1f52",
+    "files": 18,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 8,
+    "test_paths": 1,
+    "id": "1468112826",
+    "examples": [
+      "bd/tb_zynq_smoke.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/Satyam137/APB4-slave-memory-verification",
+    "commit": "5e6fc7e2d67e6997ceb545da33f6328192d51ad1",
+    "tree": "d8908a8a26a49d1b3c72a960834a6d6f049fb756",
+    "files": 15,
+    "license": [],
+    "hdl": 13,
+    "test_paths": 12,
+    "id": "1499536373",
+    "examples": [
+      "tb/env/apb_scoreboard.sv",
+      "tb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/ashish-2000-byte/apb4-systemverilog-verification",
+    "commit": "f82550f3e1ef2b6a99b149b855097c0f985c972b",
+    "tree": "2578f40825674e32f629bb5f08d78055df51b258",
+    "files": 21,
+    "license": [],
+    "hdl": 14,
+    "test_paths": 10,
+    "id": "1501216296",
+    "examples": [
+      "tb/apb_scoreboard.sv",
+      "tb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/arkrg/sv-apb3-completer",
+    "commit": "51eaa972294f68ee15d3fc2eb096b4f461bca489",
+    "tree": "ac24e4d8c402eb66561746a9f1f65e776f890d21",
+    "files": 17,
+    "license": [],
+    "hdl": 6,
+    "test_paths": 3,
+    "id": "1460993526",
+    "examples": [
+      "Makefile",
+      "tb/tb_apb_completer.sv",
+      "tb/tb_tick_generator.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/sahil9325/apb3-uart-ip-core",
+    "commit": "fbed31fb2d8a2bd198967a4e000feb5a8f8486d0",
+    "tree": "d1ab0a9c5cf803405cc8d3009c2f7bbe1343eb5b",
+    "files": 25,
+    "license": [],
+    "hdl": 14,
+    "test_paths": 4,
+    "id": "1507267280",
+    "examples": [
+      "scripts/run_lint.sh",
+      "sim/scripts/run_xsim_directed.bat",
+      "sim/scripts/run_xsim_directed.sh",
+      "tb/tests/directed/tb_uart_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/bubblebang/apb4-timer-uvm",
+    "commit": "ccac615615f73bd29f9ac6a5cd1a7cf69d1b3288",
+    "tree": "0724ebff2e8b661bf35e0879e64e087532f4095d",
+    "files": 44,
+    "license": [],
+    "hdl": 40,
+    "test_paths": 39,
+    "id": "1437796184",
+    "examples": [
+      "tb/env/timer_scoreboard.sv",
+      "tb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/aashish-pandey/axi4lite-timer-uvm",
+    "commit": "509d0fdca6bd6b67d6755b0d0d1c3b25dbf5d144",
+    "tree": "a363f4df3f65c4070c457047d54bfb9f9b098a2f",
+    "files": 104,
+    "license": [],
+    "hdl": 16,
+    "test_paths": 12,
+    "id": "1098564133",
+    "examples": [
+      "tb/env/timer_scoreboard.sv",
+      "tb/tb_pkg.sv",
+      "tb/top_tb.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/mohitmdms-dev/APB-Timer-Verification",
+    "commit": "57865e73aa23934b3102ce4a9792f2399167fb40",
+    "tree": "832e8aa33d843f6ddfd188a1e4b2e6c307f0fe26",
+    "files": 31,
+    "license": [],
+    "hdl": 27,
+    "test_paths": 12,
+    "id": "1288542468",
+    "examples": [
+      "scoreboard/apb_scoreboard.sv",
+      "sim/makefile",
+      "tb/tb_simple.sv",
+      "tb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/odyshbayeh/VCS-UVM-Hardware-TimerModule",
+    "commit": "9533eb79475d14dc7ad4a7954ed38bfc06db1293",
+    "tree": "4566b082985c0f1e3081d174def20cdab09a19ff",
+    "files": 21,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 17,
+    "test_paths": 6,
+    "id": "1022792076",
+    "examples": [
+      "Verification/Timer_scoreboard.sv",
+      "top_testbench.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/ghazicc/UVM-Programmable-Timer",
+    "commit": "dbb93f4a829a3cf30891bd43f360d4790bd13b39",
+    "tree": "23d83e8406a96ff620780e51309678ed65839287",
+    "files": 17,
+    "license": [],
+    "hdl": 15,
+    "test_paths": 4,
+    "id": "997263726",
+    "examples": [
+      "Verification/scoreboard.sv",
+      "top_testbench.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/kamberasaf/Timer-Peripheral-Verification",
+    "commit": "e50117f4a43a00a2113cd6bb27174753fe575812",
+    "tree": "96140fd0268949db3e1954687fd12624a4c35f22",
+    "files": 19,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 11,
+    "test_paths": 1,
+    "id": "1116789922",
+    "examples": [
+      "run.do",
+      "src/timer_scoreboard.sv"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/alohaic/spi_sensor_ctrl",
+    "commit": "5c35c9b0e6e0f05cfdd2a0a0787cd79870dc5d85",
+    "tree": "b84ef102a709b8908c2e15a55c5081100d2db64b",
+    "files": 24,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 4,
+    "test_paths": 0,
+    "id": "1306030546",
+    "examples": [
+      ".github/workflows/ci.yml",
+      "Makefile",
+      "tb/Makefile",
+      "tb/test_f01_shift.py",
+      "tb/test_f02_clkdiv.py",
+      "tb/test_f05_regs.py"
+    ],
+    "status": "development",
+    "reason": "上游 README 注明开发中。已有 SPI shift、divider 与寄存器测试，可继续筛查。"
+  },
+  {
+    "repo": "https://github.com/Saikoushik1423/uvm-register-abstraction-layer",
+    "commit": "686f89f493ac28b73f1819bcc6c77d4995f35c9c",
+    "tree": "1a87c501d15bfe7e7b98df3711cec9da8a8d9850",
+    "files": 40,
+    "license": [],
+    "hdl": 12,
+    "test_paths": 9,
+    "id": "1347562913",
+    "examples": [
+      "Makefile",
+      "results/coverage.yml",
+      "results/coverage_waves.yml",
+      "run.sh",
+      "tb_cocotb/Makefile",
+      "tb_cocotb/tb_top.sv"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  },
+  {
+    "repo": "https://github.com/amrelbatarny/Python-based_Verification_Environment_for_APB_Slave",
+    "commit": "2dab785a1a003259bef500ca799fc9c37d7c7467",
+    "tree": "db83d7ec4cf2a7a0dbb730e77cc69d7b36d88452",
+    "files": 297,
+    "license": [
+      "LICENSE"
+    ],
+    "hdl": 9,
+    "test_paths": 5,
+    "id": "904457764",
+    "examples": [
+      "Coverage_Reports/Exported_by_cocotb-coverage/coverage_apb.yml",
+      "Testbench/Makefile",
+      "Testbench/setup.tcl"
+    ],
+    "status": "static_only",
+    "reason": "目录初筛候补，完整验证目标和分发条件未完成实机核验。"
+  },
+  {
+    "repo": "https://github.com/OleksiiB-Bit/dma-engine-systemverilog-cocotb",
+    "commit": "53ab865554674792df49f41ace5147cb61927168",
+    "tree": "e902c68ec9b12d3b2256f3ee221f01f45a8c9558",
+    "files": 5,
+    "license": [],
+    "hdl": 1,
+    "test_paths": 0,
+    "id": "1448758209",
+    "examples": [
+      "Makefile",
+      "test_dma.py"
+    ],
+    "status": "no_license_file",
+    "reason": "在固定目录树未见 LICENSE、LICENCE 或 COPYING 文件，暂不分发。"
+  }
+]

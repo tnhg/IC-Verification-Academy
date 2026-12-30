@@ -1,0 +1,56 @@
+[
+  {
+    "id": "vsq-ready",
+    "title": "写序列返回，第一笔读就能成交吗",
+    "lesson": "uvm-vseq-ready",
+    "file": "src/vsq-ready.sv",
+    "log": "logs/vsq-ready.log",
+    "faultLog": "logs/vsq-ready-fault.log",
+    "question": "两组都只写一笔 A1。故障组在写序列返回后不等读域看到非空就启动读。包含独立补读后，读监视器会报告什么？",
+    "options": [
+      "有效读 1 次，空读 0 次",
+      "有效读 1 次，空读 1 次",
+      "有效读 0 次，空读 1 次"
+    ],
+    "answer": 1,
+    "why": "45 ns 写序列已返回，55 ns 才接受写。故障读在 88 ns 采到空，第一次尝试失效。补读在 152 ns 成功。最终匹配 1 次不能抹去早先的空读。",
+    "result": "RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250",
+    "faultResult": "RESULT write=1 read=1 ignored=1 matched=1 pending=0 bad=1 end_ns=250"
+  },
+  {
+    "id": "vsq-join",
+    "title": "两个有限子序列，谁先返回",
+    "lesson": "uvm-vseq-join",
+    "file": "src/vsq-join.sv",
+    "log": "logs/vsq-join.log",
+    "faultLog": "logs/vsq-join-fault.log",
+    "question": "两条子序列从 31 ns 开始。写序列先结束，读序列还在等待非空。若用 join_any 一返回就宣告两条都完成，VSQ_RULE 记录什么？",
+    "options": [
+      "写已完成，读未完成，宣告过早",
+      "两条都完成，读口数据已经被取走",
+      "剩余读分支自动取消，状态为 STOPPED"
+    ],
+    "answer": 0,
+    "why": "故障组 45 ns 因写分支先结束而继续。join_any 不会自动取消其他分支。读子序列 136 ns 结束，FIFO 152 ns 才接受读。这三次观察回答不同问题。",
+    "result": "RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250",
+    "faultResult": "RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=1 end_ns=250"
+  },
+  {
+    "id": "vsq-stop",
+    "title": "等到终态，原读序列完成了吗",
+    "lesson": "uvm-vseq-stop",
+    "file": "src/vsq-stop.sv",
+    "log": "logs/vsq-stop.log",
+    "faultLog": "logs/vsq-stop-fault.log",
+    "question": "读序列在发出请求前被 kill。等待 UVM_FINISHED | UVM_STOPPED 返回后，原读序列状态与后续数据由谁接收？",
+    "options": [
+      "原读已正常结束，它在取消前取了数据",
+      "原读还在运行，恢复序列与它争用同一笔数据",
+      "原读已停止，恢复序列随后另发读请求"
+    ],
+    "answer": 2,
+    "why": "62 ns 取消时还没执行 start_item。63 ns 观察到 r_stopped=1、r_finished=0。等待任一终态只能说明命中了掩码。真正的读取来自另一个新序列。",
+    "result": "RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250",
+    "faultResult": "RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=1 end_ns=250"
+  }
+]

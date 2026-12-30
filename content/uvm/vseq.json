@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-vseq-ready",
+    "title": "一条虚拟序列，怎样同时管到写口和读口",
+    "subtitle": "从 start(null) 追到两个真实 sequencer，再区分写完成与读可见",
+    "minutes": 25,
+    "file": "core/src/seq/uvm_sequence_item.svh",
+    "line": 127,
+    "end": 144,
+    "body": [
+      {
+        "title": "先画两条路径",
+        "text": "打开异步 FIFO 的 fifo_env.svh。写侧 wagt 和读侧 ragt 各有一个 sequencer，分别把 wr_item 和 rd_item 交给对应驱动器。监视器再把实际接受的数据交给同一个计分板。现在要求只写一笔 A1，第一次读尝试就要成功。需要有人决定先启动哪条序列、什么条件下再启动另一条。"
+      },
+      {
+        "title": "虚拟序列负责调度",
+        "text": "课堂 fixture.sv 第 79–101 行的 coordinator 是一条可实例化的普通序列。它保存两个 sequencer 的句柄和两个子序列对象。第 130–134 行由测试把两个句柄填好，然后调用 plan.start(null)。这条父序列自己不发 item，实际发请求的是两个子序列。这种用法称为虚拟序列，无需另建一个虚拟 sequencer 组件。"
+      },
+      {
+        "title": "第 127–144 行，子序列从哪里得到目标",
+        "text": "精读版 uvm_sequence_base.svh 第 307 行调用 set_item_context。回到本页，第 130–132 行先保存非空父序列。没有显式传 sequencer 且已有父序列时，第 134–136 行才尝试向父序列取默认句柄。随后设置 sequencer 和层级深度。这里父序列以 null 启动，所以实际发 item 的子序列要明确写 w.start(writes,this) 与 r.start(reads,this)。第二个参数 this 指当前协调序列。"
+      },
+      {
+        "title": "第一笔写何时对读侧可见",
+        "text": "XSim UVM 1.2 的课堂记录中，写驱动 45 ns 发出 item_done，fifo_if.sv 第 16 行的 output #1 让写使能在沿后 1 ns 更新。55 ns 上升沿接受写入。sync_2ff.sv 第 25–26 行在 56、72 ns 先后传递写指针。async_fifo.sv 第 90–94 行的读空标志到 88 ns 上升沿才更新。时钟块在沿前取样，首次采到非空是 104 ns。"
+      },
+      {
+        "title": "把等待条件改成可验证的事件",
+        "text": "正常组的读者从读时钟块采到非空后，延后 1 ns 再申请读，152 ns 读走 A1。故障组在写序列返回后就申请，88 ns 读空，89 ns 被课堂检查器记录。另起恢复序列后，152 ns 也读到了 A1。两份日志末尾都匹配一笔，区别在第一次尝试。"
+      }
+    ],
+    "pitfall": "把 null 传给自己发 item 的序列，未必能找到需要的 sequencer。即使路由正确，写驱动完成通知也不能保证另一个时钟域已经看见数据。",
+    "exercise": "打开 vsq-ready，分别记录写序列结束、写成交、读侧看到非空与首次读尝试的时刻。解释为何故障组读侧覆盖达到 100%，仍不满足本题要求。",
+    "quiz": {
+      "q": "协调序列用 start(null) 启动，自己没有默认 sequencer。子序列要发送 wr_item，哪种写法可明确绑定到写侧并记录父序列？",
+      "options": [
+        "w.start(null,this)",
+        "w.start(writes,this)",
+        "w.start(reads,this)"
+      ],
+      "answer": 1,
+      "why": "显式给出写侧句柄，第二个参数建立父子关系。传 null 只能尝试继承父序列的默认句柄，此处父序列没有该句柄。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_item.svh#L127-L144"
+  },
+  {
+    "id": "uvm-vseq-join",
+    "title": "两个子序列都启动了，何时才能宣布完成",
+    "subtitle": "辨认单个 start 的等待范围，区分 join、join_any 和永不结束的读者",
+    "minutes": 22,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 401,
+    "end": 420,
+    "body": [
+      {
+        "title": "先定义本次要等什么",
+        "text": "本题只问两条有限子序列是否都正常结束。它们可以并发启动。读者自己等待读域看到非空，写者独立发送 A1。宣布两条序列结束之后，还要另查读口成交、监视器计数和最终比对。"
+      },
+      {
+        "title": "第 401–420 行，这个 join 属于谁",
+        "text": "精读版第 404、409 行依次涉及有条件执行的 post_body 和正常路径的 post_start。第 416 行置 UVM_FINISHED。第 420 行 join 与本次 start 在第 364 行创建的 fork 配对。这个内部等待属于当前序列，不能自动替代协调层对同级另一条 start 的等待。"
+      },
+      {
+        "title": "两个 fork 分支的差别",
+        "text": "打开 vsq-join。正常组把 w.start 和 r.start 放入 fork…join，两个任务都返回才继续。故障组使用 join_any，首个分支结束就执行后面的语句，另一个分支仍可运行。两组都在继续执行的这一刻宣告两者完成，检查器分别查询两条序列的真实状态。"
+      },
+      {
+        "title": "先记错误，再继续观察",
+        "text": "课堂故障组在 45 ns 看到 w_finished=1、r_finished=0，却已宣布完成。随后显式等读者进入 UVM_FINISHED。正常组在 136 ns 宣告，此时读者也已完成。两组协调序列都在 137 ns 返回，读口 152 ns 才真正取走数据。补等待能避免仿真提前结束，不能修正 45 ns 的错误声明。"
+      },
+      {
+        "title": "为什么原工程用了 join_none",
+        "text": "原 fifo_seqs.svh 第 16 行写者只发指定数量，第 38 行读者却使用 forever。fifo_tests.svh 第 48–63 行让读者在后台运行，等待写者发完，再检查计分板剩余项、超时和收尾。若把原工程的无限读者也放进必须等齐的 join，写者即使结束，也无法靠它自己让整个 join 返回。"
+      }
+    ],
+    "pitfall": "join_any 只表示至少一个分支返回，不会自动取消其他分支。join 也只保证对应分支结束，控制器仍需检查状态与实际数据。",
+    "exercise": "打开 vsq-join，在 45、136、137、152 ns 各写一句当时能证明的事实。再打开上游 fifo_seqs.svh，指出哪一行使原工程不能直接等待两条序列都正常返回。",
+    "quiz": {
+      "q": "写、读两个有限分支用 join_any 启动。写者先返回，读者仍在等待非空，后续没有取消代码。接下来会怎样？",
+      "options": [
+        "父进程可以继续，读者仍有机会完成",
+        "读者自动停止，必须重新创建",
+        "父进程仍被阻塞到两个分支全部返回"
+      ],
+      "answer": 0,
+      "why": "join_any 在首个分支结束时允许继续。另一个分支的生命周期仍要单独管理。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L401-L420"
+  },
+  {
+    "id": "uvm-vseq-stop",
+    "title": "等到终态，能把取消的请求算成成功吗",
+    "subtitle": "用 wait_for_sequence_state 与 kill 辨认 STOPPED，并单独核对恢复交易",
+    "minutes": 23,
+    "file": "core/src/seq/uvm_sequence_base.svh",
+    "line": 920,
+    "end": 954,
+    "body": [
+      {
+        "title": "先找一个安全的取消位置",
+        "text": "vsq-stop 的两条子序列在 31 ns 启动。读者在 fixture.sv 第 61 行暂停，还没有调用 start_item。62 ns 到达本题规定的等待上限，协调者只取消这个读者。写入已经在 55 ns 被硬件接受，仍需要另一个读者负责取回。"
+      },
+      {
+        "title": "第 920–954 行，kill 清理什么",
+        "text": "精读版先检查是否有运行中的序列进程。没有关联 sequencer 时走本地 m_kill，否则第 948 行交给关联的 sequencer 处理。这里被取消的是绑定到读侧的子序列。源码还提示，跨多个 sequencer 直接申请过锁或请求时，需要考虑其他 sequencer 上的登记。"
+      },
+      {
+        "title": "分清退出回调与终态",
+        "text": "第 975–988 行 m_kill 调用 do_kill，也会处理子序列并终止对应进程。第 965–973 行 m_killed 将状态设为 UVM_STOPPED。取消时不能指望正常结束路径的 post_body、post_start 替你清理。XSim 预编译 UVM 1.2 里，课堂的 do_kill 在 62 ns 留下一条 VSQ_KILL。精读版内部实现以本页为准。"
+      },
+      {
+        "title": "等到了什么",
+        "text": "回看第 235–250 行。get_sequence_state 读当前状态，wait_for_sequence_state 用状态与掩码按位与。传入 UVM_FINISHED | UVM_STOPPED 时，任一种终态都能让等待结束。如果调用前已到达其中一种，等待可以立刻返回。需要正常完成时，还要显式判断状态等于 UVM_FINISHED。"
+      },
+      {
+        "title": "为什么最终仍有一笔读回",
+        "text": "63 ns 两组都看到原读者 r_stopped=1、r_finished=0。故障组误把命中任一终态当作正常完成。随后两组都新建名为 recovery 的子序列，105 ns 发请求，152 ns 真正读回数据。验收时只把这次读记在恢复序列名下。"
+      }
+    ],
+    "pitfall": "本例在取授权前取消。若 driver 已经获得 item，或硬件已接受操作，需要另行定义排空、响应和复位规则。不能把 kill 当作回滚硬件的命令。",
+    "exercise": "打开 vsq-stop，找到原读者的 VSQ_CHILD、VSQ_KILL 与恢复读者的 VSQ_ISSUE。写明哪个对象真正发送了请求，再给一个正常结束和取消均可唤醒的等待语句补上状态判断。",
+    "quiz": {
+      "q": "wait_for_sequence_state(UVM_FINISHED | UVM_STOPPED) 已返回。怎样确认这条读序列走完了正常结束路径？",
+      "options": [
+        "只要等待已经返回就记成功",
+        "检查另一条恢复序列有没有读到数据",
+        "再读取原读序列的状态，确认它是 UVM_FINISHED"
+      ],
+      "answer": 2,
+      "why": "掩码允许两种终态。恢复序列的成功不能改变原序列已经停止的事实。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_base.svh#L920-L954"
+  }
+]

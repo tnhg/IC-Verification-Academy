@@ -1,0 +1,113 @@
+.benchTabs{flex-wrap:wrap}
+.driveMenu{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 19px;gap:10px}
+.driveMenu a{display:flex;align-items:center;gap:10px;padding:12px;font-size:14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.driveMenu span{background:var(--soft);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-size:12px;color:var(--muted);flex:none}
+.driveMenu a.current{color:var(--blue);border-color:var(--blue);font-weight:650}
+.driveMenu a.current span{background:var(--tint);color:var(--blue)}
+.driveMenu a:hover{color:var(--blue)}
+.driveSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(278px,28%);gap:18px;align-items:start}
+.driveCard{min-width:0;padding:23px 25px}
+.driveCard p{margin:9px 0;color:var(--body)}
+.driveCard .titleline{gap:10px;flex-wrap:wrap}
+.driveSize{font-size:13px;color:var(--blue);background:var(--tint);padding:4px 10px;border-radius:8px}
+.driveTools,.driveTools>div,.driveTools label,.driveActions,.driveRun,.driveLinks,.driveGoal b{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.driveTools{margin:18px 0 12px;justify-content:space-between;font-size:13px}
+.driveTools label{gap:5px}
+.driveTools label:has(input){cursor:pointer}
+.driveTools input[type=file]{width:1px;height:1px;clip-path:inset(50%);position:absolute}
+.driveTools label:focus-within{outline:2px solid var(--blue)}
+.driveTools button,.driveTools label:has(input){color:var(--blue)}
+.driveTools input[type=number]{padding:5px;width:87px}
+#driveLab button:disabled{opacity:.52;cursor:default}
+#driveLab input[type=number]{font:14px Consolas,monospace;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);min-width:0;appearance:textfield}
+#driveLab input:invalid{background:var(--rose);border-color:var(--bad)}
+#driveLab input:focus-visible,#driveLab button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#driveEditor input{width:min(100%,102px);height:33px}
+.driveTable{border:1px solid var(--border);border-radius:11px}
+.driveTable>div{display:grid;grid-template-columns:33px repeat(var(--size),minmax(0,1fr)) 78px;align-items:center;justify-items:center;text-align:center;gap:8px;padding:6px 10px}
+.diHeader{background:var(--soft);border-radius:11px 11px 0 0}
+.diHeader b{font:600 14px Consolas,monospace}
+.diHeader small{display:block;line-height:1.45;font-size:12px;overflow-wrap:anywhere}
+.diRow{border-top:1px solid var(--border)}
+.diRow:hover{background:var(--soft)}
+.diBtns,.reqMask{display:flex;gap:5px;max-width:100%}
+.diBtns button{width:32px;height:32px;color:var(--muted);border-radius:6px}
+.diBtns button:not(:disabled):hover{background:var(--tint);color:var(--blue)}
+.diRow .logicBit,.reqMask button{min-width:24px;height:32px;background:var(--soft);color:var(--muted);border:1px solid var(--border);border-radius:6px;font:600 15px Consolas,monospace}
+.diRow .logicBit{width:min(100%,102px)}
+.reqMask button{width:33px}
+.diRow button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:color-mix(in srgb,var(--blue) 27%,var(--border))}
+.driveActions,.driveLinks{justify-content:space-between;margin-top:14px}
+.driveActions .more,.driveLinks .more{color:var(--blue)}
+.driveRun{margin-top:16px;padding-top:17px;border-top:1px solid var(--border)}
+.driveGoal{padding:14px 0;border-top:1px solid var(--border)}
+.driveGoal i{font:600 14px Consolas,monospace;background:var(--tint);border-radius:7px;width:25px;height:25px;color:var(--blue);display:grid;place-items:center}
+.driveGoal p{margin:6px 0}
+.driveGoals summary{cursor:pointer;font-size:13px;color:var(--blue)}
+.driveGoals details p{background:var(--soft);padding:10px;border-radius:8px;font-size:13px}
+.driveWrite,#driveResult:not(:empty){margin-top:18px}
+.driveWrite textarea{width:100%;border:1px solid var(--border);padding:12px 14px;border-radius:10px;resize:vertical;min-height:80px;line-height:1.7;color:var(--body);background:var(--soft);margin:0 0 10px}
+.driveWrite>small{margin-top:10px;display:block}
+#driveNotice:not(:empty){color:var(--bad);padding-top:12px;overflow-wrap:anywhere}
+#driveResult{scroll-margin:20px}
+#driveFresh.pending{color:var(--amber)}
+.driveRule{font-size:13px;color:var(--muted);margin-top:5px}
+.driveSummary,.driveBins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.driveSummary>button,.driveBins>button{background:var(--mint);display:grid;gap:6px;text-align:left;justify-content:stretch;border-radius:10px;padding:12px;color:var(--text)}
+.driveSummary>button span,.driveBins b{display:flex;align-items:center;gap:5px;color:var(--green);font-size:13px}
+#driveLab .driveSummary button:disabled,#driveLab .driveBins button:disabled{background:var(--soft);opacity:1}
+.driveSummary button:disabled span,.driveBins button:disabled b{color:var(--muted)}
+.driveReduce{margin:16px 0 20px;background:var(--tint);border-radius:10px;padding:15px 18px}
+.driveReduce p{font-size:14px;margin:4px 0}
+.driveReduce .row{margin-top:9px}
+.driveReduce .more{color:var(--blue)}
+.driveScroll{overflow:auto;background:#18243b;border-radius:12px;margin:12px 0}
+.driveChart{position:relative;min-width:calc(76px + 46px * var(--count));padding:9px 10px 10px 0}
+.driveChart>div{display:grid;align-items:center;grid-template-columns:66px repeat(var(--count),minmax(0,1fr))}
+.driveChart>div:first-child button{color:#b1c6e7;font-size:12px}
+.driveChart b{font:500 13px/39px Consolas,monospace;position:sticky;left:0;background:#18243b;z-index:1;color:#aebfdd;padding-left:13px}
+.driveChart button{height:39px;font:600 14px Consolas,monospace;border-left:1px solid #293956;color:#d2e5ff}
+.driveChart button.hi{color:#63e9c8;background-image:linear-gradient(transparent 4px,#4cc2a3 4px 6px,transparent 6px)}
+.driveChart button.lo{background-image:linear-gradient(transparent 32px,#889fc5 32px 34px,transparent 34px)}
+.driveChart button:hover,.driveChart button.selected{background-color:#36496e}
+.driveChart button.delta{color:#ffcac4;background-color:#563642}
+.driveChart button.selected.delta{background-color:#824654}
+.driveCursor{display:grid;grid-template-columns:1fr auto;gap:10px;margin:12px 0 20px}
+.driveCursor small{display:block;overflow-wrap:anywhere}
+.driveCursor button{width:32px;height:32px;border:1px solid var(--border);border-radius:7px}
+.driveSamples{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.driveSamples span{background:var(--soft);border-radius:8px;padding:9px;text-align:center}
+.driveSamples span b{font-family:Consolas,monospace}
+.driveSamples span.hot{background:var(--rose);color:var(--bad)}
+.driveBins{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.driveBins>button{background:var(--tint);font-size:13px}
+.driveBins b{color:var(--blue)}
+@media(max-width:1180px){
+ .driveSplit{grid-template-columns:minmax(0,1fr)}
+ .driveMenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .driveCard{padding:19px}
+}
+@media(max-width:660px){
+ .driveMenu{gap:7px}
+ .driveCard{padding:15px}
+ .driveMenu a{padding:9px;font-size:13px;gap:6px}
+ .driveMenu span{width:22px;height:22px}
+ .driveTools>div{gap:10px}
+ .driveTools{gap:9px}
+ .driveTable>div{grid-template-columns:20px repeat(var(--size),minmax(0,1fr)) 58px;padding:6px 3px;gap:3px}
+ .diBtns{gap:2px}.diBtns button{width:27px}
+ .diHeader small{font-size:11px}
+ .diHeader b{font-size:13px}
+ #driveLab input[type=number]{padding:0;font-size:15px}
+ #driveLab input::-webkit-inner-spin-button{appearance:none}
+ #driveLab .driveTools input{height:30px}
+ .driveBins,.driveSamples{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .driveSummary{grid-template-columns:1fr;gap:7px}
+ .driveSummary>button{display:flex;flex-wrap:wrap;justify-content:space-between;padding:10px;gap:6px}
+ .driveSummary b{font-size:13px}
+ .reqMask{gap:2px}
+ .reqMask button{width:27px;min-width:0;flex:1}
+ .driveReduce{padding:13px}
+ .driveChart{min-width:calc(76px + 41px * var(--count))}
+ .driveCard h2{font-size:17px}
+}

@@ -1,0 +1,1691 @@
+{
+  "edge": [
+    {
+      "term": "Clock",
+      "match": [
+        "CLK"
+      ],
+      "to": "reset",
+      "tip": "沿着 CLK 这条线找每一次从低到高的变化，再竖着对照同一时刻的输入。",
+      "scope": "body"
+    },
+    {
+      "term": "Clock period",
+      "match": [
+        "一个周期"
+      ],
+      "to": "pwm-phase",
+      "tip": "从本次上升沿数到下次上升沿才算一整拍，高电平那一段只占周期的一部分。",
+      "scope": "body"
+    },
+    {
+      "term": "D / Q",
+      "match": [
+        "D 触发器"
+      ],
+      "to": "nba",
+      "tip": "先把 D 看作这次要写入的值，把 Q 看作上一次已经存下的值。",
+      "scope": "body"
+    },
+    {
+      "term": "Propagation delay",
+      "match": [
+        "传播延时"
+      ],
+      "to": "ram-ports",
+      "tip": "示意图把更新画得很快，读实际测试台时还要确认它给输出留了多久才观察。",
+      "scope": "body"
+    },
+    {
+      "term": "Sampling",
+      "match": [
+        "沿前 Q"
+      ],
+      "to": "sv-enable-delay",
+      "tip": "横着看到第 2 拍，沿前 Q 仍为 0，更新后 Q 才变成 1。",
+      "scope": "code"
+    },
+    {
+      "term": "Waveform",
+      "match": [
+        "理想波形"
+      ],
+      "to": "handshake",
+      "tip": "用时间轴对齐不同信号，例如把一拍的输入 D 和更新后的 Q 放在同一列看。",
+      "scope": "body"
+    }
+  ],
+  "binary": [
+    {
+      "term": "logic",
+      "match": [
+        "logic"
+      ],
+      "to": "logic",
+      "tip": "这行声明一个可保存 0、1、X、Z 的变量，各位的编号写在后面的方括号中。",
+      "scope": "code"
+    },
+    {
+      "term": "Bit width",
+      "match": [
+        "[7:0]"
+      ],
+      "to": "width",
+      "tip": "从 7 数到 0 要把两端都算进去，所以 data 一共有 8 位。",
+      "scope": "code"
+    },
+    {
+      "term": "Hexadecimal",
+      "match": [
+        "十六进制"
+      ],
+      "to": "width",
+      "tip": "把 C 看成十进制 12，0xC1 就是 12 乘 16 再加 1。",
+      "scope": "body"
+    },
+    {
+      "term": "Sized literal",
+      "match": [
+        "8'hC1"
+      ],
+      "to": "sv-mask-expand",
+      "tip": "8 是总位数，h 指后面的 C1 按十六进制读，换成二进制恰好是 11000001。",
+      "scope": "code"
+    },
+    {
+      "term": "Part-select",
+      "match": [
+        "data[7:4]"
+      ],
+      "to": "sv-slice",
+      "tip": "只取 data 的第 7、6、5、4 位，得到高半字节 1100。",
+      "scope": "code"
+    },
+    {
+      "term": "MSB / LSB",
+      "match": [
+        "最高位"
+      ],
+      "to": "uart-bits",
+      "tip": "先看接口约定从哪一端发送，不能仅凭 [7:0] 判断线上第一位是谁。",
+      "scope": "body"
+    }
+  ],
+  "reset": [
+    {
+      "term": "rst_n / reset_n",
+      "match": [
+        "reset_n"
+      ],
+      "to": "light-reset",
+      "tip": "这段规格里 0 表示复位有效，代码缩写 rst_n 用的是同一极性。",
+      "scope": "body"
+    },
+    {
+      "term": "always_ff",
+      "match": [
+        "always_ff"
+      ],
+      "to": "ram-ports",
+      "tip": "先看括号中的触发条件，再看触发后给 q 安排什么新值。",
+      "scope": "code"
+    },
+    {
+      "term": "posedge",
+      "match": [
+        "posedge clk"
+      ],
+      "to": "edge",
+      "tip": "在只有 0 和 1 的示意图中，clk 从 0 变成 1 时会触发这一段。",
+      "scope": "code"
+    },
+    {
+      "term": "negedge",
+      "match": [
+        "negedge rst_n"
+      ],
+      "to": "light-reset",
+      "tip": "rst_n 从 1 变成 0 时也会触发，所以进入复位不用等下一个时钟上升沿。",
+      "scope": "code"
+    },
+    {
+      "term": "!",
+      "match": [
+        "!rst_n"
+      ],
+      "to": "sva-reset",
+      "tip": "rst_n 为 0 时逻辑非的结果是 1，进入把 q 清零的分支。",
+      "scope": "code"
+    },
+    {
+      "term": "<=",
+      "match": [
+        "q <= d"
+      ],
+      "to": "nba",
+      "tip": "这里是非阻塞赋值，先取得 d 的当前值，稍后在这一仿真时刻更新 q。",
+      "scope": "code"
+    }
+  ],
+  "handshake": [
+    {
+      "term": "valid",
+      "match": [
+        "valid=1"
+      ],
+      "to": "monitor",
+      "tip": "发送方表示有数据可交付，还要看同一拍的 ready。",
+      "scope": "body"
+    },
+    {
+      "term": "ready",
+      "match": [
+        "ready=1"
+      ],
+      "to": "router-slots",
+      "tip": "接收方允许接收，但第 1 拍 valid 是 0，因此这拍没有接收任何数据。",
+      "scope": "body"
+    },
+    {
+      "term": "Backpressure",
+      "match": [
+        "接收方连续两拍忙碌"
+      ],
+      "to": "router-hold",
+      "tip": "第 2、3 拍都要等，不能把同一个 A 当作两笔已接收的数据。",
+      "scope": "body"
+    },
+    {
+      "term": "Data stability",
+      "match": [
+        "维持 valid 和 A 稳定"
+      ],
+      "to": "sva-hold",
+      "tip": "从暂停到接收期间都要保留 A，直到第 4 拍接收后才能换成 B。",
+      "scope": "body"
+    },
+    {
+      "term": "Back-to-back transfers",
+      "match": [
+        "第 4 和第 5 拍"
+      ],
+      "to": "monitor",
+      "tip": "连续两拍都满足接收条件，应记两笔，无需等待 valid 先降到 0。",
+      "scope": "body"
+    },
+    {
+      "term": "Transaction",
+      "match": [
+        "事务"
+      ],
+      "to": "monitor",
+      "tip": "监视器每确认一次实际接收就发出一条记录，这里应依次记录 A、B。",
+      "scope": "body"
+    }
+  ],
+  "pwm-phase": [
+    {
+      "term": "Counter",
+      "match": [
+        "4 位计数器"
+      ],
+      "to": "binary",
+      "tip": "4 位只能写出 0 到 15，若只留下这 4 位，再加 1 就回到 0。",
+      "scope": "body"
+    },
+    {
+      "term": "Duty cycle",
+      "match": [
+        "duty 取 4"
+      ],
+      "to": "light-count",
+      "tip": "这轮有 16 个位置，0 到 3 这四个位置输出为高，占空比是四分之一。",
+      "scope": "body"
+    },
+    {
+      "term": "Registered output",
+      "match": [
+        "注册输出"
+      ],
+      "to": "nba",
+      "tip": "这里看寄存器更新后的稳定输出，比较采用的旧计数值与读结果的时刻要分清。",
+      "scope": "body"
+    },
+    {
+      "term": "!==",
+      "match": [
+        "!=="
+      ],
+      "to": "logic",
+      "tip": "如果预期是确定的 0 或 1，实际却为 X 或 Z，这个判断也能进入报错分支。",
+      "scope": "code"
+    },
+    {
+      "term": "$error",
+      "match": [
+        "$error"
+      ],
+      "to": "job-regression",
+      "tip": "只在上面的比较不符时执行，读报告要继续看是哪一拍、期望什么、实际读到什么。",
+      "scope": "code"
+    },
+    {
+      "term": "Format specifier",
+      "match": [
+        "%0d"
+      ],
+      "to": "job-ticket",
+      "tip": "按出现顺序把 slot 代到 %0d，后面两个 %b 分别显示期望和实际的二进制值。",
+      "scope": "code"
+    }
+  ],
+  "fifo": [
+    {
+      "term": "FIFO depth",
+      "match": [
+        "深度 4"
+      ],
+      "to": "fifo-edge",
+      "tip": "最多存 4 项，因此 used 从 0 到 4 一共要能表示五个数。",
+      "scope": "body"
+    },
+    {
+      "term": "FIFO occupancy",
+      "match": [
+        "边沿前占用量"
+      ],
+      "to": "fifo-wrap",
+      "tip": "判断空满时使用本拍动作发生前的队列长度，先算完两项许可再更新。",
+      "scope": "body"
+    },
+    {
+      "term": "Push",
+      "match": [
+        "push"
+      ],
+      "to": "fifo-edge",
+      "tip": "这里的 push=1 表示写请求确实获准，写数据才会追加到队尾。",
+      "scope": "code"
+    },
+    {
+      "term": "Pop",
+      "match": [
+        "pop"
+      ],
+      "to": "monitor",
+      "tip": "这里的 pop=1 表示确实读走了队首，读请求遇到空队列时不计。",
+      "scope": "code"
+    },
+    {
+      "term": "wr / rd",
+      "match": [
+        "wr",
+        "rd"
+      ],
+      "to": "fifo-edge",
+      "tip": "wr 和 rd 代表请求，是否获准还要各自检查 used。",
+      "scope": "code"
+    },
+    {
+      "term": "Logical AND",
+      "match": [
+        "&&"
+      ],
+      "to": "handshake",
+      "tip": "两边的条件要同时满足，例如 wr=1 但 used=4 时仍不能入队。",
+      "scope": "code"
+    }
+  ],
+  "ram-ports": [
+    {
+      "term": "Dual-port RAM",
+      "match": [
+        "两个端口"
+      ],
+      "to": "cache-lines",
+      "tip": "本模块可以同时指定写地址和读地址，先分清要改动哪一行、又在看哪一行。",
+      "scope": "body"
+    },
+    {
+      "term": "Address bus",
+      "match": [
+        "三根地址线"
+      ],
+      "to": "binary",
+      "tip": "三位二进制共有八种取值，地址 4 和 0 只有最高位不同。",
+      "scope": "body"
+    },
+    {
+      "term": "Write enable",
+      "match": [
+        "write_en"
+      ],
+      "to": "reset",
+      "tip": "这一沿只有写使能为 1 才执行写入，单改 write_data 不会更新数组。",
+      "scope": "code"
+    },
+    {
+      "term": "assign",
+      "match": [
+        "assign"
+      ],
+      "to": "nba",
+      "tip": "右边随读地址和存储内容变化而重新求值，所以读口不必等下一拍才反映更新。",
+      "scope": "code"
+    },
+    {
+      "term": "Event control",
+      "match": [
+        "@(posedge clk)"
+      ],
+      "to": "reset",
+      "tip": "这一段只在 clk 上升沿触发，和复位课里两种变化都能触发的例子对照读。",
+      "scope": "code"
+    },
+    {
+      "term": "Address aliasing",
+      "match": [
+        "落到同一行"
+      ],
+      "to": "mutation",
+      "tip": "如果忽略最高地址位，100 与 000 就选中同一行，还要换另一对地址复查。",
+      "scope": "body"
+    }
+  ],
+  "dut": [
+    {
+      "term": "DUT",
+      "match": [
+        "DUT"
+      ],
+      "to": "plan",
+      "tip": "这里验证的是加法电路，提供输入和核对结果的代码属于测试台。",
+      "scope": "body"
+    },
+    {
+      "term": "Scoreboard",
+      "match": [
+        "计分板"
+      ],
+      "to": "score",
+      "tip": "先按接口规定的位宽算期望，再和监视器记录的实际值比较。",
+      "scope": "body"
+    },
+    {
+      "term": "Carry out",
+      "match": [
+        "进位端口"
+      ],
+      "to": "width",
+      "tip": "255 加 1 的第 9 位为 1，若端口只给低 8 位，就只能从该端口看到 0。",
+      "scope": "body"
+    },
+    {
+      "term": "automatic",
+      "match": [
+        "automatic"
+      ],
+      "to": "tasks",
+      "tip": "每次调用 check_add8 都有独立的 ref_sum，不会和另一笔并发调用共用它。",
+      "scope": "code"
+    },
+    {
+      "term": "$isunknown",
+      "match": [
+        "$isunknown"
+      ],
+      "to": "logic",
+      "tip": "一次检查输入 a、b 和输出 observed，只要其中有一位为 X 或 Z 就先报错。",
+      "scope": "code"
+    },
+    {
+      "term": "Concatenation",
+      "match": [
+        "{1'b0, a}"
+      ],
+      "to": "width",
+      "tip": "在 a 的高位拼上 0，把加法操作数扩展到 9 位，给进位留出位置。",
+      "scope": "code"
+    }
+  ],
+  "rr-rotate": [
+    {
+      "term": "Request vector",
+      "match": [
+        "请求 110"
+      ],
+      "to": "binary",
+      "tip": "把三位从右往左编号为 0、1、2，110 表示只有 1、2 号提出请求。",
+      "scope": "body"
+    },
+    {
+      "term": "Grant",
+      "match": [
+        "授权 010"
+      ],
+      "to": "sva-grant",
+      "tip": "这里仅把 1 号对应的位拉高，还要看下游是否接收，才知道它有没有成交。",
+      "scope": "body"
+    },
+    {
+      "term": "One-hot-or-zero",
+      "match": [
+        "授权为 000"
+      ],
+      "to": "sva-grant",
+      "tip": "没有请求时允许全零，其余时刻还要查是否只选中一路有效请求。",
+      "scope": "body"
+    },
+    {
+      "term": "Priority pointer",
+      "match": [
+        "从刚才的获胜者加一"
+      ],
+      "to": "sva-grant",
+      "tip": "先定位真正成交的 1 号，再从下一路 2 号开始找，不能直接把旧起点 0 加一。",
+      "scope": "body"
+    },
+    {
+      "term": "fire",
+      "match": [
+        "fire"
+      ],
+      "to": "handshake",
+      "tip": "本拍既要选中某路，又要得到下游接收，才可以把优先级起点移到下一路。",
+      "scope": "code"
+    },
+    {
+      "term": "!=",
+      "match": [
+        "!="
+      ],
+      "to": "logic",
+      "tip": "假设授权位都已知，这里只查授权是否非零，还不能排除同时选中两路。",
+      "scope": "code"
+    }
+  ],
+  "overlap": [
+    {
+      "term": "Overlapping match",
+      "match": [
+        "右移一格又能看见一次"
+      ],
+      "to": "stim-vectors",
+      "tip": "第二次命中仍可沿用前一次的后三个 1，所以窗口只右移一格。",
+      "scope": "body"
+    },
+    {
+      "term": "Non-overlapping match",
+      "match": [
+        "每位只能使用一次"
+      ],
+      "to": "stim-vectors",
+      "tip": "第 5 位已经用于第一次命中，第 6 位只能作为下一组的第一个 1。",
+      "scope": "body"
+    },
+    {
+      "term": "Mealy machine",
+      "match": [
+        "Mealy 直接根据当前状态"
+      ],
+      "to": "edge",
+      "tip": "当前状态和待接收位共同决定输出，本项目探针要在状态更新前记录。",
+      "scope": "body"
+    },
+    {
+      "term": "Moore machine",
+      "match": [
+        "Moore 依靠状态更新"
+      ],
+      "to": "nba",
+      "tip": "本项目等当前输入改变状态后再观察，结果仍归在这一个输入位名下。",
+      "scope": "body"
+    },
+    {
+      "term": "Conditional operator",
+      "match": [
+        "value ? run_length + 1 : 0"
+      ],
+      "to": "logic",
+      "tip": "输入位为 1 时连续长度加一，为 0 就清零。",
+      "scope": "code"
+    },
+    {
+      "term": "Remainder operator",
+      "match": [
+        "run_length % 4"
+      ],
+      "to": "div-steps",
+      "tip": "检查长度除以 4 是否没有余数，同时保留前面的至少 4 位条件，以免把 0 算成一次命中。",
+      "scope": "code"
+    }
+  ],
+  "light-count": [
+    {
+      "term": "One-hot",
+      "match": [
+        "哪一位为 1"
+      ],
+      "to": "rr-rotate",
+      "tip": "只看一个方向的三位编码，例如 010 恰好选中黄灯，不能把两个方向的六位混在一起数。",
+      "scope": "body"
+    },
+    {
+      "term": "Off-by-one",
+      "match": [
+        "等计到 4 才切换"
+      ],
+      "to": "pwm-phase",
+      "tip": "四个位置从 0 开始编号，最后一个位置是 3。",
+      "scope": "body"
+    },
+    {
+      "term": "Reset release",
+      "match": [
+        "释放复位"
+      ],
+      "to": "reset",
+      "tip": "20 ns 撤销复位后先看第 1 步，21 ns 尚未等到正常运行的首个上升沿。",
+      "scope": "body"
+    },
+    {
+      "term": "Mutual exclusion",
+      "match": [
+        "两路绿灯是否同时点亮"
+      ],
+      "to": "light-reset",
+      "tip": "南北黄直接切到东西绿仍满足绿灯互斥，所以还要单独检查第 7 步的全红。",
+      "scope": "body"
+    }
+  ],
+  "ttt-bits": [
+    {
+      "term": "Bitmap",
+      "match": [
+        "位图"
+      ],
+      "to": "binary",
+      "tip": "棋格编号从 0 开始，最右一位对应左上角，中心格对应第 4 位。",
+      "scope": "body"
+    },
+    {
+      "term": "Decoder",
+      "match": [
+        "pos_oh"
+      ],
+      "to": "rr-rotate",
+      "tip": "先把位置号换成对应格的一位选择信号，再检查该格是否已有人占用。",
+      "scope": "body"
+    },
+    {
+      "term": "Mutual exclusion",
+      "match": [
+        "同一格同时属于两方"
+      ],
+      "to": "sv-line-mask",
+      "tip": "逐格查看 X 和 O 的两张位图，同一个位号上不能同时写着两个 1。",
+      "scope": "body"
+    },
+    {
+      "term": "Asynchronous reset",
+      "match": [
+        "异步复位"
+      ],
+      "to": "reset",
+      "tip": "rst_n 变低可以直接清盘，查看复位时序时得同时关注两个时钟沿之间。",
+      "scope": "body"
+    },
+    {
+      "term": "Synchronous reset",
+      "match": [
+        "同步清盘"
+      ],
+      "to": "ttt-monitor",
+      "tip": "new_game 是等到上升沿才生效的清盘请求，这一拍即使带着位置号也不应落子。",
+      "scope": "body"
+    }
+  ],
+  "timer-reload": [
+    {
+      "term": "RELOAD",
+      "match": [
+        "RELOAD"
+      ],
+      "to": "timer-w1c",
+      "tip": "这里保存的是下一轮的起始数，运行中改写它不应让当前倒数立刻跳变。",
+      "scope": "body"
+    },
+    {
+      "term": "COUNT",
+      "match": [
+        "COUNT"
+      ],
+      "to": "pwm-phase",
+      "tip": "当前这一轮在递减的是 COUNT，先核对第 9 拍装载的 8 和第 10 拍剩下的 7。",
+      "scope": "body"
+    },
+    {
+      "term": "AW / W",
+      "match": [
+        "aw=1、w=1"
+      ],
+      "to": "handshake",
+      "tip": "日志里的两个 1 分别表示写地址和写数据在桥的输入侧完成握手。",
+      "scope": "body"
+    },
+    {
+      "term": "APB SETUP",
+      "match": [
+        "APB 准备阶段"
+      ],
+      "to": "sv-sample",
+      "tip": "第 13 拍已经选中外设，但尚未进入真正的传输访问阶段。",
+      "scope": "body"
+    },
+    {
+      "term": "APB ACCESS",
+      "match": [
+        "访问阶段"
+      ],
+      "to": "sv-funnel",
+      "tip": "在访问阶段还要确认 ready，第 14 拍这笔写才落到定时器。",
+      "scope": "body"
+    },
+    {
+      "term": "NBA",
+      "match": [
+        "更新前的标志"
+      ],
+      "to": "nba",
+      "tip": "本拍刚收到的信息要等寄存器更新后才能反映在两个收齐标志上。",
+      "scope": "body"
+    }
+  ],
+  "router-slots": [
+    {
+      "term": "Packet",
+      "match": [
+        "一个包有 16 位"
+      ],
+      "to": "binary",
+      "tip": "把 A001 看成一份十六位载荷，开头的 A 并不指定出口。",
+      "scope": "body"
+    },
+    {
+      "term": "Source / Destination",
+      "match": [
+        "dest 位"
+      ],
+      "to": "router-hold",
+      "tip": "dest 指示目标出口，在输出侧则用 src 区分包是从哪个输入来的。",
+      "scope": "body"
+    },
+    {
+      "term": "Handshake",
+      "match": [
+        "输入交接"
+      ],
+      "to": "handshake",
+      "tip": "输入侧接收一个新包和输出侧交付一个旧包是两件事，要分别判定。",
+      "scope": "body"
+    },
+    {
+      "term": "Fixed priority",
+      "match": [
+        "I0 优先"
+      ],
+      "to": "rr-rotate",
+      "tip": "两个输入都想去 O0 时这里固定先选 I0，和轮询仲裁逐次轮换的规则不同。",
+      "scope": "body"
+    },
+    {
+      "term": "Output buffer",
+      "match": [
+        "O0 只有一个位置"
+      ],
+      "to": "router-hold",
+      "tip": "O0 里有一个未交付的包时，先确认是否同拍送出它，才能判断能否再接一个。",
+      "scope": "body"
+    }
+  ],
+  "rle-count": [
+    {
+      "term": "Run-length encoding",
+      "match": [
+        "游程编码"
+      ],
+      "to": "arrays",
+      "tip": "把同值样本写成一份数据和一个重复次数，连续三个 A 只需记录 A×3。",
+      "scope": "body"
+    },
+    {
+      "term": "Frame boundary",
+      "match": [
+        "在哪里分帧"
+      ],
+      "to": "rle-last",
+      "tip": "相邻两帧即使都是同一种值，也不能把它们合并成一个连续段。",
+      "scope": "body"
+    },
+    {
+      "term": "Run length",
+      "match": [
+        "段长只有 8 位"
+      ],
+      "to": "width",
+      "tip": "8 位计数最大到 255，所以第一帧的 256 个相同样本至少要分成两段。",
+      "scope": "body"
+    },
+    {
+      "term": "Handshake",
+      "match": [
+        "take=1"
+      ],
+      "to": "handshake",
+      "tip": "先查这一拍有没有实际收样本，再决定它能否计入当前帧长度。",
+      "scope": "body"
+    },
+    {
+      "term": "End of frame",
+      "match": [
+        "有效交付的 ml=1"
+      ],
+      "to": "rle-last",
+      "tip": "下游确实接走带尾标记的段后，才给解码结果画出帧界线。",
+      "scope": "body"
+    }
+  ],
+  "power-count": [
+    {
+      "term": "Power island",
+      "match": [
+        "电源域"
+      ],
+      "to": "power-fault",
+      "tip": "这份课堂记录只验证数字控制顺序，不能据此推断实际电压或物理供电是否合格。",
+      "scope": "body"
+    },
+    {
+      "term": "TRACE / AFTER",
+      "match": [
+        "TRACE"
+      ],
+      "to": "edge",
+      "tip": "先读 TRACE 里的状态和输入，再看同一拍 AFTER 里状态转到了哪里。",
+      "scope": "body"
+    },
+    {
+      "term": "State transition",
+      "match": [
+        "沿后才进入 POWERING"
+      ],
+      "to": "nba",
+      "tip": "第 1 拍上升沿后才进入等待状态，第 2 拍才开始检查第一份应答。",
+      "scope": "body"
+    },
+    {
+      "term": "Deadline",
+      "match": [
+        "最后一拍有应答仍然有效"
+      ],
+      "to": "power-fault",
+      "tip": "第 4 拍是第 3 次检查，在无其他故障或停机请求时仍要接受这次有效应答。",
+      "scope": "body"
+    },
+    {
+      "term": "Isolation",
+      "match": [
+        "隔离请求 iso"
+      ],
+      "to": "power-fault",
+      "tip": "本例等到进入 RUN 才撤销隔离，不能只凭先前一次电源应答就让输出通过。",
+      "scope": "body"
+    }
+  ],
+  "fifo-edge": [
+    {
+      "term": "FIFO",
+      "match": [
+        "先进先出的队列"
+      ],
+      "to": "fifo",
+      "tip": "按先进入先取出的顺序推算，A1 先于 B2 进入，就应先于 B2 读出。",
+      "scope": "body"
+    },
+    {
+      "term": "Synchronous reset",
+      "match": [
+        "低有效同步复位"
+      ],
+      "to": "reset",
+      "tip": "在上升沿读到 rst_n=0 时，既要清空队列，也要按本课规则把读输出变回 00。",
+      "scope": "body"
+    },
+    {
+      "term": "Full / Empty",
+      "match": [
+        "沿前的 full"
+      ],
+      "to": "fifo-wrap",
+      "tip": "空满条件取操作发生前的状态，不把本拍刚读出的空位提前借给写请求。",
+      "scope": "body"
+    },
+    {
+      "term": "FIFO occupancy",
+      "match": [
+        "占用量一直是 3"
+      ],
+      "to": "score",
+      "tip": "第 9 拍同时读出 C3 和写入 F6，长度虽然不变，队列内容已经改变。",
+      "scope": "body"
+    }
+  ],
+  "uart-bits": [
+    {
+      "term": "Start bit / Stop bit",
+      "match": [
+        "起始位中间附近"
+      ],
+      "to": "uart-noise",
+      "tip": "接收线短暂变低未必代表一帧开始，要到约定的起始位采样位置再确认。",
+      "scope": "body"
+    },
+    {
+      "term": "8E1",
+      "match": [
+        "总共 11 个符号"
+      ],
+      "to": "sv-parity-fold",
+      "tip": "把起始位、八个数据位、偶校验位和停止位都算上，符号编号从 0 到 10。",
+      "scope": "body"
+    },
+    {
+      "term": "MSB / LSB",
+      "match": [
+        "先发 D0"
+      ],
+      "to": "binary",
+      "tip": "从 1001 0110 的最右位开始发送，D3 排在八个数据位的第四个。",
+      "scope": "body"
+    },
+    {
+      "term": "Shift register",
+      "match": [
+        "旧内容向右移动一位"
+      ],
+      "to": "nba",
+      "tip": "D0 第一回在左边，后面七次移位把它送到最后应在的最右位。",
+      "scope": "body"
+    },
+    {
+      "term": "Even parity",
+      "match": [
+        "偶校验位为 0"
+      ],
+      "to": "sv-parity-fold",
+      "tip": "数据里已有四个 1，再配 0 就仍是偶数个 1。",
+      "scope": "body"
+    }
+  ],
+  "manchester-pairs": [
+    {
+      "term": "Manchester encoding",
+      "match": [
+        "用 01 传数据 0"
+      ],
+      "to": "manchester-phase",
+      "tip": "先按这个项目的约定认清 01 和 10 分别代表哪个数据位，不能只看线上有没有变化。",
+      "scope": "body"
+    },
+    {
+      "term": "Half-bit",
+      "match": [
+        "第一半位"
+      ],
+      "to": "sv-enable-delay",
+      "tip": "一位数据分成两个先后到达的电平，先把第一份存好，等第二份到齐再判断。",
+      "scope": "body"
+    },
+    {
+      "term": "Symbol boundary",
+      "match": [
+        "跨越了符号边界"
+      ],
+      "to": "manchester-phase",
+      "tip": "把 0110 切成 01 和 10，中间两个相同的 1 各属一个符号。",
+      "scope": "body"
+    },
+    {
+      "term": "Code violation",
+      "match": [
+        "拉高 viol"
+      ],
+      "to": "manchester-phase",
+      "tip": "同一符号的两次电平相同才标记违规，本例 dvalid 为 1 也可能同时报违规。",
+      "scope": "body"
+    },
+    {
+      "term": "Enable alignment",
+      "match": [
+        "使能有效时取样"
+      ],
+      "to": "sv-enable-delay",
+      "tip": "两次采样中间暂停三拍也不会多出三个半位，只数使能为真的采样时刻。",
+      "scope": "body"
+    }
+  ],
+  "cache-lines": [
+    {
+      "term": "Byte address",
+      "match": [
+        "字节地址"
+      ],
+      "to": "signed-load",
+      "tip": "从 0x10 往后跨一个 32 位字要加 4，跨一条四字的行则要加 16。",
+      "scope": "body"
+    },
+    {
+      "term": "Cache line",
+      "match": [
+        "一条缓存行"
+      ],
+      "to": "cache-victim",
+      "tip": "这条行装 4 个字，每个字 4 字节，所以一次搬进缓存的是 16 字节。",
+      "scope": "body"
+    },
+    {
+      "term": "Set index",
+      "match": [
+        "组号"
+      ],
+      "to": "cache-victim",
+      "tip": "地址 0x10 和 0x30 的块号分别是 1 和 3，除以 2 的余数都为 1。",
+      "scope": "body"
+    },
+    {
+      "term": "Tag",
+      "match": [
+        "标签"
+      ],
+      "to": "cache-victim",
+      "tip": "两个地址落在同一组，仍要查有效位和不同的标签，才能知道缓存里是哪一行。",
+      "scope": "body"
+    },
+    {
+      "term": "Byte mask",
+      "match": [
+        "掩码 0101"
+      ],
+      "to": "sv-mask-expand",
+      "tip": "从右向左看，字节 0 和 2 被更新，字节 1 和 3 应保持原值。",
+      "scope": "body"
+    },
+    {
+      "term": "Dirty bit",
+      "match": [
+        "脏位"
+      ],
+      "to": "cache-victim",
+      "tip": "CPU 从缓存读到新值时主存可能还没更新，驱逐这条脏行时还要检查写回地址。",
+      "scope": "body"
+    }
+  ],
+  "vending-buttons": [
+    {
+      "term": "Debounce",
+      "match": [
+        "电平可能很快地来回变动"
+      ],
+      "to": "vending-sale",
+      "tip": "一次按键可能带来多次电平变化，要等输入满足连续稳定的条件才承认这次变化。",
+      "scope": "body"
+    },
+    {
+      "term": "Two-flop synchronizer",
+      "match": [
+        "sync1 和 sync2"
+      ],
+      "to": "cdc",
+      "tip": "两级寄存器先把外部按键电平送到接收时钟域，之后还需独立判断是否稳定。",
+      "scope": "body"
+    },
+    {
+      "term": "Counter",
+      "match": [
+        "两位计数器"
+      ],
+      "to": "binary",
+      "tip": "两位计数到 3 已经满了，但本电路还要等下一次相同样本才承认输入稳定。",
+      "scope": "body"
+    },
+    {
+      "term": "Edge detector",
+      "match": [
+        "btn_pulse"
+      ],
+      "to": "vending-sale",
+      "tip": "把当前稳定电平与上一拍比较，仅在从 0 变到 1 时发出单次投币事件。",
+      "scope": "body"
+    }
+  ],
+  "logic": [
+    {
+      "term": "logic",
+      "match": [
+        "logic"
+      ],
+      "to": "binary",
+      "tip": "用 logic 保存 actual，才能在比较前保留示例中那一位未知值。",
+      "scope": "code"
+    },
+    {
+      "term": "X / Z",
+      "match": [
+        "X 表示未知"
+      ],
+      "to": "dut",
+      "tip": "未复位寄存器可能读到 X，检查前先明确本拍是否要求它有确定值。",
+      "scope": "body"
+    },
+    {
+      "term": "Tri-state bus",
+      "match": [
+        "三态总线"
+      ],
+      "to": "interface",
+      "tip": "Z 表示这一端暂不驱动，不能直接把它理解成 0。",
+      "scope": "body"
+    },
+    {
+      "term": "Two-state conversion",
+      "match": [
+        "把 X 或 Z 赋给 bit"
+      ],
+      "to": "sv-parity-fold",
+      "tip": "一旦先把未知值转成 0，再做比较就已经失去了它原来未知的证据。",
+      "scope": "body"
+    },
+    {
+      "term": "!==",
+      "match": [
+        "!=="
+      ],
+      "to": "dut",
+      "tip": "这里比较的是 10x1 和 1001，第三个字符不同，因此会触发报错。",
+      "scope": "code"
+    }
+  ],
+  "width": [
+    {
+      "term": "Two's complement",
+      "match": [
+        "二进制补码"
+      ],
+      "to": "signed-load",
+      "tip": "八位全 1 时，最高位贡献 −128，其余七位合计 127，所以有符号值为 −1。",
+      "scope": "body"
+    },
+    {
+      "term": "Signed",
+      "match": [
+        "默认无符号"
+      ],
+      "to": "signed-load",
+      "tip": "同样的八位全 1 若按无符号解释，最高位贡献正 128，于是合计 255。",
+      "scope": "body"
+    },
+    {
+      "term": "Zero extension",
+      "match": [
+        "{1'b0,a}"
+      ],
+      "to": "dut",
+      "tip": "在 a 最高位左边补一位 0，先把八位无符号值扩成九位再参加加法。",
+      "scope": "code"
+    },
+    {
+      "term": "Carry out",
+      "match": [
+        "第 8 位为 1"
+      ],
+      "to": "dut",
+      "tip": "从第 0 位开始编号，255 加 1 的进位需要结果向量的第 8 位。",
+      "scope": "body"
+    }
+  ],
+  "signed-load": [
+    {
+      "term": "Little-endian",
+      "match": [
+        "小端存储"
+      ],
+      "to": "cache-lines",
+      "tip": "0x12345678 在最低地址的字节是 78，下一地址处的 56 才是这次被覆盖的字节。",
+      "scope": "body"
+    },
+    {
+      "term": "LB / LBU",
+      "match": [
+        "LB 和 LBU"
+      ],
+      "to": "retire-trace",
+      "tip": "两条指令从相同地址读出 80，差别在于高 24 位复制符号位还是补零。",
+      "scope": "body"
+    },
+    {
+      "term": "Replication operator",
+      "match": [
+        "{24{octet[7]}}"
+      ],
+      "to": "sv-mask-expand",
+      "tip": "octet[7] 是一个比特，把它重复 24 次才能补齐一个 32 位结果的高位。",
+      "scope": "code"
+    },
+    {
+      "term": "Zero extension",
+      "match": [
+        "24'b0"
+      ],
+      "to": "width",
+      "tip": "这一段写死 24 个 0，所以即使原字节最高位为 1，扩展出的高位仍全为 0。",
+      "scope": "code"
+    },
+    {
+      "term": "Byte mask",
+      "match": [
+        "写掩码为 0010"
+      ],
+      "to": "sv-mask-expand",
+      "tip": "只有从右往左的第二个字节被选中，另外三个字节都要核对是否保持原值。",
+      "scope": "body"
+    }
+  ],
+  "fixed-round": [
+    {
+      "term": "Q8.8",
+      "match": [
+        "Q8.8"
+      ],
+      "to": "width",
+      "tip": "低 8 位表示小数，所以原始整数码除以 256 才是本课要表达的实际值。",
+      "scope": "body"
+    },
+    {
+      "term": "Rounding",
+      "match": [
+        "远离零的方向舍入"
+      ],
+      "to": "signed-load",
+      "tip": "按这里的中点规则，负半个单位应舍到 −1，正半个单位舍到 1。",
+      "scope": "body"
+    },
+    {
+      "term": "Sign extension",
+      "match": [
+        "先符号扩展"
+      ],
+      "to": "signed-load",
+      "tip": "先把负数符号保留到较宽的中间变量里，再做补偿加法。",
+      "scope": "body"
+    },
+    {
+      "term": "Arithmetic right shift",
+      "match": [
+        "算术右移 8 位"
+      ],
+      "to": "signed-load",
+      "tip": "操作数保留有符号类型时，负数高位会补 1，因此要把正负两侧都算一遍。",
+      "scope": "body"
+    },
+    {
+      "term": "Saturation",
+      "match": [
+        "超界才钳位"
+      ],
+      "to": "width",
+      "tip": "先用完整的舍入结果查上限和下限，再决定保留原值还是贴到最近的边界。",
+      "scope": "body"
+    }
+  ],
+  "nba": [
+    {
+      "term": "Blocking assignment",
+      "match": [
+        "阻塞赋值 ="
+      ],
+      "to": "tasks",
+      "tip": "过程按顺序往下执行时，下一条语句已经能读到刚由阻塞赋值更新的值。",
+      "scope": "body"
+    },
+    {
+      "term": "NBA",
+      "match": [
+        "非阻塞赋值 <="
+      ],
+      "to": "edge",
+      "tip": "两次取右值都发生在寄存器更新之前，所以第二条拿到的是原来的 a。",
+      "scope": "body"
+    },
+    {
+      "term": "posedge",
+      "match": [
+        "posedge clk"
+      ],
+      "to": "edge",
+      "tip": "把每个上升沿当成一次同时读旧值的时刻，先在纸上写出当时的 d 与 a。",
+      "scope": "code"
+    },
+    {
+      "term": "<=",
+      "match": [
+        "b <= a"
+      ],
+      "to": "sv-enable-delay",
+      "tip": "第一个沿前 a=0，即使这一拍 d=1，沿后 b 仍是 0。",
+      "scope": "code"
+    }
+  ],
+  "arrays": [
+    {
+      "term": "Packed array",
+      "match": [
+        "8 位打包数据"
+      ],
+      "to": "sv-slice",
+      "tip": "这里 [7:0] 标识同一个数据中的八个位，可以整体作为一个字节使用。",
+      "scope": "body"
+    },
+    {
+      "term": "Unpacked array",
+      "match": [
+        "[0:15]"
+      ],
+      "to": "ram-ports",
+      "tip": "当这段范围放在变量名后，表示编号 0 到 15 的 16 个独立元素。",
+      "scope": "body"
+    },
+    {
+      "term": "Queue",
+      "match": [
+        "expected[$]"
+      ],
+      "to": "fifo",
+      "tip": "变量名后面的 [$] 表示队列，当前装了几项要看真正做过的入队和出队。",
+      "scope": "code"
+    },
+    {
+      "term": "push_back",
+      "match": [
+        "push_back"
+      ],
+      "to": "score",
+      "tip": "这次调用把十六进制 35 作为一项新期望追加到队尾。",
+      "scope": "code"
+    },
+    {
+      "term": "size()",
+      "match": [
+        "size()"
+      ],
+      "to": "score",
+      "tip": "拿走队首前先确认还有几项，空队列收到响应本身就需要调查。",
+      "scope": "code"
+    },
+    {
+      "term": "pop_front",
+      "match": [
+        "pop_front"
+      ],
+      "to": "score",
+      "tip": "这里取出并移除最早的一项期望，一次比较只能消耗一次。",
+      "scope": "code"
+    }
+  ],
+  "tasks": [
+    {
+      "term": "task / function",
+      "match": [
+        "function"
+      ],
+      "to": "interface",
+      "tip": "计算一个校验值可以用函数，真正等待接口时钟、逐拍驱动则放在任务中。",
+      "scope": "body"
+    },
+    {
+      "term": "automatic",
+      "match": [
+        "automatic"
+      ],
+      "to": "dut",
+      "tip": "每次调用都有独立的参数副本和普通局部变量，但同时驱动同一根线仍会冲突。",
+      "scope": "code"
+    },
+    {
+      "term": "negedge",
+      "match": [
+        "negedge clk"
+      ],
+      "to": "edge",
+      "tip": "在下降沿改变输入，把数据留到下一个上升沿给电路采样。",
+      "scope": "code"
+    },
+    {
+      "term": "Backpressure",
+      "match": [
+        "无背压"
+      ],
+      "to": "handshake",
+      "tip": "这段任务只发一拍，若接收方可能等待，就必须把请求保持到实际成交。",
+      "scope": "body"
+    },
+    {
+      "term": "ref",
+      "match": [
+        "ref int sum"
+      ],
+      "to": "sv-value-ref",
+      "tip": "这里 sum 直接指向调用者的整数，修改后下一次调用能看到已更新的累计值。",
+      "scope": "body"
+    }
+  ],
+  "interface": [
+    {
+      "term": "interface",
+      "match": [
+        "interface link_if"
+      ],
+      "to": "tasks",
+      "tip": "这里把 clk、valid、ready 和 data 组织成一个接口，便于一起传给测试环境。",
+      "scope": "code"
+    },
+    {
+      "term": "modport",
+      "match": [
+        "modport mon"
+      ],
+      "to": "monitor",
+      "tip": "mon 的信号都列为输入，只说明观察者的访问方向，采样时刻要另外规定。",
+      "scope": "code"
+    },
+    {
+      "term": "virtual interface",
+      "match": [
+        "virtual interface"
+      ],
+      "to": "uvm-config-type",
+      "tip": "类对象使用这个句柄访问顶层已经创建的接口实例，使用前要确认连接成功。",
+      "scope": "body"
+    },
+    {
+      "term": "new",
+      "match": [
+        "new"
+      ],
+      "to": "objects",
+      "tip": "此处用 new 创建类的对象，真正的接口实例由模块层次创建。",
+      "scope": "body"
+    },
+    {
+      "term": "always_comb",
+      "match": [
+        "always_comb"
+      ],
+      "to": "handshake",
+      "tip": "这里的组合观察值为 0 时有两种可能，要区分没有成交和传输了数据 0。",
+      "scope": "body"
+    }
+  ],
+  "plan": [
+    {
+      "term": "Test plan",
+      "match": [
+        "满时保护"
+      ],
+      "to": "job-plan",
+      "tip": "把一句保护要求拆成明确的起始状态、额外写请求和后续可读回的内容。",
+      "scope": "body"
+    },
+    {
+      "term": "Directed test",
+      "match": [
+        "先连续写四笔不读"
+      ],
+      "to": "fifo",
+      "tip": "按事先规划的顺序先填满四格，才能排除正常空位接收新数据的情况。",
+      "scope": "body"
+    },
+    {
+      "term": "Stimulus",
+      "match": [
+        "wr=1, rd=0, data=E"
+      ],
+      "to": "stim-vectors",
+      "tip": "这个组合专门检查已满时只写不读的路径，没有覆盖同拍读写。",
+      "scope": "code"
+    },
+    {
+      "term": "Functional coverage",
+      "match": [
+        "覆盖点"
+      ],
+      "to": "coverage",
+      "tip": "记录 full、wr、rd 同时满足目标能证明场景出现，还要查随后读出的内容。",
+      "scope": "body"
+    },
+    {
+      "term": "Scoreboard",
+      "match": [
+        "读出 A B C D"
+      ],
+      "to": "score",
+      "tip": "即使占用量仍为 4，也要按次序检查四个旧值都还在。",
+      "scope": "code"
+    }
+  ],
+  "monitor": [
+    {
+      "term": "Monitor",
+      "match": [
+        "监视器任务"
+      ],
+      "to": "job-review",
+      "tip": "按真实引脚活动重建操作，不能把原本准备发送的数据直接当成收到的证据。",
+      "scope": "body"
+    },
+    {
+      "term": "forever",
+      "match": [
+        "forever"
+      ],
+      "to": "tasks",
+      "tip": "每一轮都要先等一个时钟沿，循环才能随仿真拍号前进。",
+      "scope": "code"
+    },
+    {
+      "term": "continue",
+      "match": [
+        "continue"
+      ],
+      "to": "reset",
+      "tip": "这次遇到复位或复位值不确定就跳过后半段，直接等下一次时钟沿。",
+      "scope": "code"
+    },
+    {
+      "term": "Handshake",
+      "match": [
+        "valid && ready"
+      ],
+      "to": "handshake",
+      "tip": "等待七拍再成交一次，监视器也只能发布一笔记录。",
+      "scope": "code"
+    },
+    {
+      "term": "new",
+      "match": [
+        "tr = new"
+      ],
+      "to": "sv-value-ref",
+      "tip": "每次成交都新建一笔对象，避免下一次写字段时改掉已发布的旧记录。",
+      "scope": "code"
+    },
+    {
+      "term": "Analysis port",
+      "match": [
+        "observed.write(tr)"
+      ],
+      "to": "uvm-analysis",
+      "tip": "采完字段后把这笔事务发给后续检查者，发布时仍要注意对象句柄的共享。",
+      "scope": "code"
+    }
+  ],
+  "score": [
+    {
+      "term": "Transaction ID",
+      "match": [
+        "按顺序或 ID"
+      ],
+      "to": "id-order",
+      "tip": "当不同请求的响应允许乱序时，需要先按标识找到本次应检查的那一笔。",
+      "scope": "body"
+    },
+    {
+      "term": "Queue drain",
+      "match": [
+        "在途数据排空"
+      ],
+      "to": "id-drain",
+      "tip": "最后一份输入送出后先等未完成项逐个消失，再看比较是否完整。",
+      "scope": "body"
+    },
+    {
+      "term": "Timeout",
+      "match": [
+        "达到超时"
+      ],
+      "to": "job-regression",
+      "tip": "超过约定的等待上限就要报告残留项目，不能把停止等待直接当作成功。",
+      "scope": "body"
+    },
+    {
+      "term": "Logical OR",
+      "match": [
+        "||"
+      ],
+      "to": "logic",
+      "tip": "这些失败条件中只要有一项成立，就应进入下方的失败处理。",
+      "scope": "code"
+    },
+    {
+      "term": "size()",
+      "match": [
+        "pending.size()"
+      ],
+      "to": "arrays",
+      "tip": "这里取尚未配对的期望项数，非零说明仍有结果未交代。",
+      "scope": "code"
+    },
+    {
+      "term": "$fatal",
+      "match": [
+        "$fatal"
+      ],
+      "to": "job-verdict",
+      "tip": "只要完整性检查失败就发出致命报告，还要在外层日志中确认这一结论。",
+      "scope": "code"
+    }
+  ],
+  "uvm-driver": [
+    {
+      "term": "DUT",
+      "match": [
+        "DUT"
+      ],
+      "to": "dut",
+      "tip": "被测外设看到的是接口引脚，测试台要先把一次写操作转成逐拍信号。",
+      "scope": "body"
+    },
+    {
+      "term": "Sequence",
+      "match": [
+        "sequence 描述"
+      ],
+      "to": "uvm-sequence",
+      "tip": "这里先把想发送的地址、方向和数据组织成请求，交给后面的仲裁与驱动流程。",
+      "scope": "body"
+    },
+    {
+      "term": "Sequencer",
+      "match": [
+        "sequencer 决定"
+      ],
+      "to": "uvm-lock-pair",
+      "tip": "当几条序列都想发请求时，序列器负责协调下一个获准的请求。",
+      "scope": "body"
+    },
+    {
+      "term": "Driver",
+      "match": [
+        "driver 把事务"
+      ],
+      "to": "tasks",
+      "tip": "驱动器拿到请求后，还要按接口时序真正把它送到引脚上。",
+      "scope": "body"
+    },
+    {
+      "term": "Monitor",
+      "match": [
+        "monitor 从引脚"
+      ],
+      "to": "monitor",
+      "tip": "独立观察引脚，才能发现驱动器漏发或者送错值。",
+      "scope": "body"
+    },
+    {
+      "term": "seq_item_port",
+      "match": [
+        "seq_item_port"
+      ],
+      "to": "uvm-item",
+      "tip": "先确认驱动器取请求的端口连到了序列器，再查具体在哪一拍驱动信号。",
+      "scope": "body"
+    }
+  ],
+  "uvm-run-test": [
+    {
+      "term": "run_test",
+      "match": [
+        "run_test"
+      ],
+      "to": "uvm-phase",
+      "tip": "先在顶层找到启动入口，调用参数里写的是要启动的测试类型名。",
+      "scope": "body"
+    },
+    {
+      "term": "+UVM_TESTNAME",
+      "match": [
+        "+UVM_TESTNAME=reset_test"
+      ],
+      "to": "job-regression",
+      "tip": "这次命令行会覆盖默认测试名，查日志时应确认真正启动的是 reset_test。",
+      "scope": "body"
+    },
+    {
+      "term": "Factory",
+      "match": [
+        "工厂"
+      ],
+      "to": "uvm-factory",
+      "tip": "这里通过已注册的类型名字查找要创建的测试类，名字写错会影响创建。",
+      "scope": "body"
+    },
+    {
+      "term": "uvm_test_top",
+      "match": [
+        "uvm_test_top"
+      ],
+      "to": "uvm-component",
+      "tip": "这是创建出来的顶层测试实例名，不能把它与前面选择的类名混为一谈。",
+      "scope": "body"
+    }
+  ]
+}

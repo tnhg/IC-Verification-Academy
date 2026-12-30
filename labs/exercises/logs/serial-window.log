@@ -1,0 +1,177 @@
+SHA256 878979e50632205f2e995f7236f3c75487dd98fec1b38fa3d29ed42d8b819045 src/serial-window.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/exercises/.build/serial-window-bu3hwnsl/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PIN slot=8 n=0 ws=0 sd=0 shift=00
+PIN slot=8 n=1 ws=0 sd=0 shift=00
+PIN slot=8 n=2 ws=0 sd=0 shift=00
+PIN slot=8 n=3 ws=0 sd=0 shift=00
+PIN slot=8 n=4 ws=0 sd=0 shift=00
+PIN slot=8 n=5 ws=0 sd=0 shift=00
+PIN slot=8 n=6 ws=0 sd=0 shift=00
+PIN slot=8 n=7 ws=0 sd=0 shift=00
+PIN slot=8 n=8 ws=1 sd=0 shift=00
+PIN slot=8 n=9 ws=1 sd=1 shift=01
+CHECK slot=8 index=0 expected=00 early=00 actual=00 late=01 signed=0
+PIN slot=8 n=10 ws=1 sd=0 shift=02
+PIN slot=8 n=11 ws=1 sd=0 shift=04
+PIN slot=8 n=12 ws=1 sd=0 shift=08
+PIN slot=8 n=13 ws=1 sd=0 shift=10
+PIN slot=8 n=14 ws=1 sd=1 shift=21
+PIN slot=8 n=15 ws=1 sd=0 shift=42
+PIN slot=8 n=16 ws=0 sd=1 shift=85
+PIN slot=8 n=17 ws=0 sd=0 shift=0a
+CHECK slot=8 index=1 expected=85 early=42 actual=85 late=0a signed=-123
+PIN slot=8 n=18 ws=0 sd=1 shift=15
+PIN slot=8 n=19 ws=0 sd=0 shift=2a
+PIN slot=8 n=20 ws=0 sd=1 shift=55
+PIN slot=8 n=21 ws=0 sd=0 shift=aa
+PIN slot=8 n=22 ws=0 sd=0 shift=54
+PIN slot=8 n=23 ws=0 sd=1 shift=a9
+PIN slot=8 n=24 ws=1 sd=0 shift=52
+PIN slot=8 n=25 ws=1 sd=1 shift=a5
+CHECK slot=8 index=2 expected=52 early=a9 actual=52 late=a5 signed=82
+PIN slot=8 n=26 ws=1 sd=1 shift=4b
+PIN slot=8 n=27 ws=1 sd=1 shift=97
+PIN slot=8 n=28 ws=1 sd=1 shift=2f
+PIN slot=8 n=29 ws=1 sd=1 shift=5f
+PIN slot=8 n=30 ws=1 sd=1 shift=bf
+PIN slot=8 n=31 ws=1 sd=1 shift=7f
+PIN slot=8 n=32 ws=0 sd=1 shift=ff
+PIN slot=8 n=33 ws=0 sd=1 shift=ff
+CHECK slot=8 index=3 expected=ff early=7f actual=ff late=ff signed=-1
+PIN slot=8 n=34 ws=0 sd=1 shift=ff
+PIN slot=8 n=35 ws=0 sd=0 shift=fe
+PIN slot=8 n=36 ws=0 sd=0 shift=fc
+PIN slot=8 n=37 ws=0 sd=0 shift=f8
+PIN slot=8 n=38 ws=0 sd=0 shift=f0
+PIN slot=8 n=39 ws=0 sd=0 shift=e0
+PIN slot=8 n=40 ws=1 sd=0 shift=c0
+PIN slot=8 n=41 ws=1 sd=0 shift=80
+CHECK slot=8 index=4 expected=c0 early=e0 actual=c0 late=80 signed=-64
+PIN slot=8 n=42 ws=1 sd=0 shift=00
+PIN slot=8 n=43 ws=1 sd=0 shift=00
+PIN slot=8 n=44 ws=1 sd=0 shift=00
+PIN slot=8 n=45 ws=1 sd=0 shift=00
+PIN slot=8 n=46 ws=1 sd=0 shift=00
+PIN slot=8 n=47 ws=1 sd=0 shift=00
+PIN slot=8 n=48 ws=0 sd=1 shift=01
+PIN slot=8 n=49 ws=0 sd=0 shift=02
+CHECK slot=8 index=5 expected=01 early=00 actual=01 late=02 signed=1
+PIN slot=12 n=0 ws=0 sd=0 shift=00
+PIN slot=12 n=1 ws=0 sd=0 shift=00
+PIN slot=12 n=2 ws=0 sd=0 shift=00
+PIN slot=12 n=3 ws=0 sd=0 shift=00
+PIN slot=12 n=4 ws=0 sd=0 shift=00
+PIN slot=12 n=5 ws=0 sd=0 shift=00
+PIN slot=12 n=6 ws=0 sd=0 shift=00
+PIN slot=12 n=7 ws=0 sd=0 shift=00
+PIN slot=12 n=8 ws=0 sd=0 shift=00
+PIN slot=12 n=9 ws=0 sd=0 shift=00
+CHECK slot=12 index=0 expected=00 early=00 actual=00 late=00 signed=0
+PIN slot=12 n=10 ws=0 sd=0 shift=00
+PIN slot=12 n=11 ws=0 sd=0 shift=00
+PIN slot=12 n=12 ws=1 sd=0 shift=00
+PIN slot=12 n=13 ws=1 sd=1 shift=01
+PIN slot=12 n=14 ws=1 sd=0 shift=02
+PIN slot=12 n=15 ws=1 sd=0 shift=04
+PIN slot=12 n=16 ws=1 sd=0 shift=08
+PIN slot=12 n=17 ws=1 sd=0 shift=10
+PIN slot=12 n=18 ws=1 sd=1 shift=21
+PIN slot=12 n=19 ws=1 sd=0 shift=42
+PIN slot=12 n=20 ws=1 sd=1 shift=85
+PIN slot=12 n=21 ws=1 sd=0 shift=0a
+CHECK slot=12 index=1 expected=85 early=42 actual=85 late=0a signed=-123
+PIN slot=12 n=22 ws=1 sd=0 shift=14
+PIN slot=12 n=23 ws=1 sd=0 shift=28
+PIN slot=12 n=24 ws=0 sd=0 shift=50
+PIN slot=12 n=25 ws=0 sd=0 shift=a0
+PIN slot=12 n=26 ws=0 sd=1 shift=41
+PIN slot=12 n=27 ws=0 sd=0 shift=82
+PIN slot=12 n=28 ws=0 sd=1 shift=05
+PIN slot=12 n=29 ws=0 sd=0 shift=0a
+PIN slot=12 n=30 ws=0 sd=0 shift=14
+PIN slot=12 n=31 ws=0 sd=1 shift=29
+PIN slot=12 n=32 ws=0 sd=0 shift=52
+PIN slot=12 n=33 ws=0 sd=0 shift=a4
+CHECK slot=12 index=2 expected=52 early=29 actual=52 late=a4 signed=82
+PIN slot=12 n=34 ws=0 sd=0 shift=48
+PIN slot=12 n=35 ws=0 sd=0 shift=90
+PIN slot=12 n=36 ws=1 sd=0 shift=20
+PIN slot=12 n=37 ws=1 sd=1 shift=41
+PIN slot=12 n=38 ws=1 sd=1 shift=83
+PIN slot=12 n=39 ws=1 sd=1 shift=07
+PIN slot=12 n=40 ws=1 sd=1 shift=0f
+PIN slot=12 n=41 ws=1 sd=1 shift=1f
+PIN slot=12 n=42 ws=1 sd=1 shift=3f
+PIN slot=12 n=43 ws=1 sd=1 shift=7f
+PIN slot=12 n=44 ws=1 sd=1 shift=ff
+PIN slot=12 n=45 ws=1 sd=0 shift=fe
+CHECK slot=12 index=3 expected=ff early=7f actual=ff late=fe signed=-1
+PIN slot=12 n=46 ws=1 sd=0 shift=fc
+PIN slot=12 n=47 ws=1 sd=0 shift=f8
+PIN slot=12 n=48 ws=0 sd=0 shift=f0
+PIN slot=12 n=49 ws=0 sd=1 shift=e1
+PIN slot=12 n=50 ws=0 sd=1 shift=c3
+PIN slot=12 n=51 ws=0 sd=0 shift=86
+PIN slot=12 n=52 ws=0 sd=0 shift=0c
+PIN slot=12 n=53 ws=0 sd=0 shift=18
+PIN slot=12 n=54 ws=0 sd=0 shift=30
+PIN slot=12 n=55 ws=0 sd=0 shift=60
+PIN slot=12 n=56 ws=0 sd=0 shift=c0
+PIN slot=12 n=57 ws=0 sd=0 shift=80
+CHECK slot=12 index=4 expected=c0 early=60 actual=c0 late=80 signed=-64
+PIN slot=12 n=58 ws=0 sd=0 shift=00
+PIN slot=12 n=59 ws=0 sd=0 shift=00
+PIN slot=12 n=60 ws=1 sd=0 shift=00
+PIN slot=12 n=61 ws=1 sd=0 shift=00
+PIN slot=12 n=62 ws=1 sd=0 shift=00
+PIN slot=12 n=63 ws=1 sd=0 shift=00
+PIN slot=12 n=64 ws=1 sd=0 shift=00
+PIN slot=12 n=65 ws=1 sd=0 shift=00
+PIN slot=12 n=66 ws=1 sd=0 shift=00
+PIN slot=12 n=67 ws=1 sd=0 shift=00
+PIN slot=12 n=68 ws=1 sd=1 shift=01
+PIN slot=12 n=69 ws=1 sd=0 shift=02
+CHECK slot=12 index=5 expected=01 early=00 actual=01 late=02 signed=1
+PIN slot=12 n=70 ws=1 sd=0 shift=04
+PIN slot=12 n=71 ws=1 sd=0 shift=08
+PIN slot=12 n=72 ws=0 sd=0 shift=10
+PIN slot=12 n=73 ws=0 sd=0 shift=20
+RESULT words=12 correct=12 early_misses=10 late_misses=10
+$finish called at time : 1255 ns : File "D:/codex_project/20261229-IC/labs/exercises/.build/serial-window-bu3hwnsl/exercise.sv" Line 63
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 08:30:10 2026...
+

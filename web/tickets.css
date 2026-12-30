@@ -1,0 +1,61 @@
+#ticketLab{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:1px solid var(--border);border-radius:14px;padding:clamp(12px,1.4vw,20px);margin-top:24px;overflow-wrap:anywhere;color:var(--body)}
+#ticketLab[data-state=locked],#ticketLab[data-state=loading]{background:var(--soft);gap:6px}
+#ticketLab[data-state=error]{background:var(--rose)}
+#ticketLab p{margin:0;font-size:14px;line-height:1.75;white-space:normal}
+#ticketLab h2,.tkRow,.tkNotes span,.tkActions,.tkDrafts label>span{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#ticketLab h2{margin:0;font-size:18px;color:var(--text)}
+#ticketLab h2 .ic,.tkNotes .ic,#ticketLab .more{color:var(--blue)}
+#ticketLab button{min-height:38px}
+.tkRow,.tkDrafts label>span{justify-content:space-between}
+.tkTag{padding:3px 9px;background:var(--warm);border-radius:7px;font-size:12px;color:var(--amber);font-weight:600}
+#ticketScope{padding:10px 13px;background:var(--tint);border-radius:9px}
+.tkSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tkSources>section{padding:12px;border-radius:10px;background:var(--soft)}
+.tkSources [data-ticket-source=fault]{background:var(--warm)}
+.tkSources b,.tkDrafts label>span{color:var(--text);font-weight:600}
+.tkPath{display:block;font-family:Consolas,monospace;line-height:1.55;margin:3px 0 9px}
+.tkEvidence{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px;font:12.5px/1.65 Consolas,monospace}
+.tkEvidence+.tkEvidence{margin-top:8px}
+.tkEvidence i{font-style:normal;color:var(--muted)}
+.tkEvidence code,#ticketDetails code,#ticketMarkdown{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:transparent;color:var(--body);padding:0;font:inherit}
+.tkEvidence mark{color:var(--text);background:color-mix(in srgb,var(--amber) 18%,transparent)}
+#ticketDetails summary{cursor:pointer;font-weight:600;color:var(--blue)}
+#ticketLab #ticketDetails p{margin-top:9px}
+#ticketDetails code{display:block;margin-top:5px;background:var(--soft);border-radius:8px;padding:9px 11px;font:13px/1.65 Consolas,monospace}
+.tkNotes{border-top:1px solid var(--border);padding-top:10px}
+.tkDrafts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tkDrafts label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.tkDrafts label:last-child{grid-column:1/-1}
+.tkDrafts small{font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+#ticketLab textarea{display:block;width:100%;margin:0;padding:9px 11px;background:var(--card);font-size:14px}
+#ticketLab textarea:focus{border-color:var(--blue)}
+.tkActions button{gap:6px;justify-content:center}
+#ticketAppend{margin-left:auto}
+#ticketMarkdown{display:block;margin:16px 0 0;background:var(--soft);border-radius:12px;padding:16px;font:13px/1.75 Consolas,"Microsoft YaHei",monospace}
+@container (max-width:570px){
+ .tkSources,.tkDrafts{grid-template-columns:minmax(0,1fr)}
+ .tkSources>section{padding:10px}
+ #ticketAppend{margin:0}
+ .tkActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px}
+ #ticketLab .tkActions button{padding:0 5px;font-size:13px}
+ #ticketAppend{grid-column:1/-1}
+ .tkNotes{gap:3px}
+}
+@container (max-width:260px){
+ #ticketLab h2{font-size:16px}
+ .tkActions{grid-template-columns:minmax(0,1fr)}
+ .tkEvidence{font-size:12px}
+}
+
+#ticketSync{padding:10px 12px;border-radius:10px;color:var(--body);background:var(--soft)}
+#ticketSync[data-sync=changed]{background:var(--warm);color:var(--amber)}
+#ticketSync[data-sync=saved]{background:var(--mint);color:var(--green)}
+#ticketVersions{padding:16px;background:var(--soft);border-radius:13px;overflow-wrap:anywhere;margin:18px 0}
+#ticketVersions[hidden]{display:none}
+#ticketVersions h2{margin:0;font-size:17px}
+#ticketVersions p{font-size:14px;line-height:1.7;margin:6px 0 12px}
+#ticketVersions section{border-top:1px solid var(--border);padding:13px 0 3px}
+#ticketVersions .tkLinks{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px}
+#ticketVersions button,#ticketVersions a{white-space:normal;line-height:1.5;min-height:36px;color:var(--blue)}
+#ticketVersions details{font-size:13px;color:var(--muted);margin:8px 0}
+#ticketVersions summary{cursor:pointer}

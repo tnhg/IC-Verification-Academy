@@ -1,0 +1,25 @@
+2026-12-30T02:02:46+08:00
+make: Entering directory '<work>/sim'
+./obj_main/Vtb_nmea_core +SEED=7 +N=500 +ERR=0 | tee test.log
+tb_nmea_core: seed=7 n=500 err=0%  CLK=11059200 in=115200 out=230400 fifo=256
+---- functional coverage ----
+  messages   OTHER=113 RMC=129 HDT=118 DPT=140
+  terminator CRLF=174 LF=160 CR=166
+  lat decimals 0..5: 21 18 15 22 17 19
+  RMC with empty position: 17
+  inject INJ_NONE       500
+  inject INJ_FLIP_CHAR  0
+  inject INJ_BAD_CSUM   0
+  inject INJ_BAD_HEX    0
+  inject INJ_NO_CSUM    0
+  inject INJ_TRUNCATE   0
+  inject INJ_TOO_LONG   0
+  inject INJ_NO_TERM    0
+---- result ----
+  good 502  bad 0  repeated 502  dropped(ovf) 0
+[190079345] ERROR: 7 coverage bins not hit
+TEST FAILED (1 errors)
+- ../tb/tb_nmea_core.sv:287: Verilog $finish
+make: Leaving directory '<work>/sim'
+EXIT 2
+make: *** [Makefile:59: test] Error 1

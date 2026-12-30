@@ -1,0 +1,4 @@
+!vendor/traffic/docs/waveforms/traffic_light_controller.vcd
+!logs/*.vcd
+.runtime/
+.runs/

@@ -1,0 +1,109 @@
+#rleLab{
+  --rl-mono:Consolas,"Liberation Mono",monospace;
+  container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  padding:clamp(12px,1.4vw,18px);margin:20px 0;border-radius:14px;
+  color:var(--body);background:var(--card);border:1px solid var(--border)
+}
+#rleLab [hidden]{display:none!important}
+#rleLab p{margin:0;font-size:14px;line-height:1.72;white-space:normal;overflow-wrap:anywhere}
+#rleLab button,#rleLab select{min-height:37px;font-size:14px;border-radius:8px;font-weight:550}
+#rleLab .rlHead,#rleLab h3,#rleLab .rlNav,#rleLab .rlOptions,#rleLab .rlCounts{
+  display:flex;align-items:center;gap:7px
+}
+#rleLab .rlHead,#rleLab .rlCounts{justify-content:space-between;flex-wrap:wrap}
+#rleLab h3{color:var(--text)}
+#rleLab h3 .ic,#rleLab #rleDiff,#rleLab summary{color:var(--blue)}
+#rleLab #rleDiff:hover,#rleLab summary:hover{text-decoration:underline;text-underline-offset:4px}
+#rleLab .rlJump,#rleLab .rlModes,#rleLab .rlPair,#rleLab #rlePorts,#rleLab .rlRuns,#rleLab .rlBits{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px
+}
+#rleLab .rlJump{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#rleLab .rlJump button,#rleLab .rlModes button,#rleLab .rlOptions button{
+  border:1px solid var(--border);padding:6px 0;background:var(--card)
+}
+#rleLab .rlJump button{font-size:13px;background:var(--soft);border-color:transparent;gap:5px}
+#rleLab .rlJump b{font:700 15px/1.2 var(--rl-mono)}
+#rleLab .rlJump button[aria-current=step],#rleLab .rlModes button[aria-pressed=true],
+#rleLab .rlJump button:hover,#rleLab .rlModes button:not(:disabled):hover,#rleLab .rlOptions button:hover{
+  border-color:var(--blue);color:var(--blue);background:var(--tint)
+}
+#rleLab #rleFault[aria-pressed=true]{background:var(--rose);color:var(--bad);border-color:var(--bad)}
+#rleLab .rlNav select{
+  flex:1;min-width:0;background:var(--card);padding:0 8px;
+  color:var(--text);border:1px solid var(--border);text-align:center
+}
+#rleLab .rlNav button.sub{width:50px;padding:0}
+#rleLab button:disabled{cursor:default;opacity:.55}
+#rleLab .rlPort{border-radius:10px;padding:11px;background:var(--soft);display:grid;gap:8px}
+#rleLab .rlPort>div:not(.rlBits){display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+#rleLab .rlPort strong{font-size:13px;font-weight:550;padding:2px 6px;border-radius:6px}
+#rleLab .rlPort[data-status=pass] strong{background:var(--tint);color:var(--blue)}
+#rleLab .rlPort[data-status=wait] strong{background:var(--warm);color:var(--amber)}
+#rleLab .rlPort[data-status=error] strong{background:var(--rose);color:var(--bad)}
+#rleLab .rlPayload b{color:var(--text);font-size:17px}
+#rleLab .rlPayload code{padding:0;background:transparent;font:14px/1.3 var(--rl-mono)}
+#rleLab .rlBits{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#rleLab .rlBits span{
+  padding:4px 0;text-align:center;border-radius:6px;background:var(--card);font:13px/1.4 var(--rl-mono)
+}
+#rleLab .rlBits span[data-high="1"]{color:var(--blue);background:var(--tint);font-weight:700}
+#rleLab .rlBits span[data-high="1"]:last-child{color:var(--card);background:var(--blue)}
+#rleLab .rlPort[data-status=error] [data-signal=ml]{background:var(--rose);color:var(--bad)}
+#rleLab p.rlKey,#rleLab details p,#rleLab #rleCompare,#rleLab #rleHint{font-size:13px;line-height:1.65}
+#rleLab .rlCounts{font-size:13px;margin:0 0 6px}
+#rleLab .rlCounts b{color:var(--text);font:700 15px/1.2 var(--rl-mono)}
+#rleLab .rlRuns{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rleLab .rlRuns>div{display:grid;gap:2px;padding:7px 2px;text-align:center;background:var(--soft);border-radius:9px}
+#rleLab .rlRuns small{color:var(--body)}
+#rleLab .rlRuns span{font:13px/1.4 var(--rl-mono)}
+#rleLab .rlRuns [data-status=sent],#rleLab .rlPair b{background:var(--mint)}
+#rleLab .rlRuns [data-status=active]{background:var(--tint);color:var(--blue)}
+#rleLab .rlRuns [data-status=fault],#rleLab .rlPair b:last-child{background:var(--rose);color:var(--bad)}
+#rleLab #rleHalt,#rleLab #rleAsk,#rleLab #rleExplain{background:var(--tint);padding:9px 12px;border-radius:10px}
+#rleLab #rleHalt{background:var(--rose);color:var(--bad)}
+#rleLab #rleExplain>b,#rleLab #rleAsk>b{color:var(--text)}
+#rleLab #rleAsk{background:var(--warm)}
+#rleLab .rlOptions{margin-top:6px}
+#rleLab .rlOptions button{flex:1;color:var(--blue)}
+#rleLab .rlOptions button[aria-pressed=true]{color:var(--bad);border-color:var(--bad)}
+#rleLab #rleHint:not(:empty){margin-top:6px}
+#rleLab .rlPair{margin-bottom:5px}
+#rleLab .rlPair b{font-size:14px;text-align:center;border-radius:8px;padding:8px 3px}
+#rleLab details{border-top:1px solid var(--border);padding-top:5px}
+#rleLab summary{cursor:pointer;font-weight:550;line-height:2.5;font-size:14px}
+#rleLab details p{margin-top:5px}
+#rleLab .rlRaw>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:6px}
+#rleLab .rlRaw b{font-size:12px}
+#rleLab .rlRaw code{font:13px/1.6 var(--rl-mono);background:transparent;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@container (max-width:525px){
+  #rleLab .rlJump button{flex-direction:column;gap:2px}
+  #rleLab .rlBits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rleLab .rlPort{padding:8px}
+  #rleLab .rlCounts{justify-content:flex-start;gap:4px 12px}
+}
+@container (max-width:385px){
+  #rleLab .rlNav{gap:4px}
+  #rleLab .rlNav button.sub{width:36px}
+  #rleLab .rlNav select{font-size:13px;padding:0 3px}
+  #rleLab .rlJump,#rleLab .rlRuns,#rleLab #rlePorts{gap:4px}
+  #rleLab .rlJump button{font-size:12px}
+  #rleLab .rlJump b{font-size:14px}
+  #rleLab .rlPort{gap:5px;padding:7px 5px}
+  #rleLab .rlPort>div:not(.rlBits){flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:1px}
+  #rleLab .rlPort strong{font-size:12px}
+  #rleLab .rlPayload b{font-size:15px}
+  #rleLab .rlPayload code{font-size:13px}
+  #rleLab .rlBits{gap:3px}
+  #rleLab .rlBits span{font-size:12px;padding:3px 0}
+  #rleLab .rlRuns small,#rleLab .rlCounts{font-size:12px}
+  #rleLab .rlRuns b{font-size:13px}
+  #rleLab .rlCounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;text-align:center}
+  #rleLab #rleAsk,#rleLab #rleHalt,#rleLab #rleExplain{padding:8px}
+}
+@container (max-width:285px){
+  #rleLab .rlHead{justify-content:center;gap:0 8px}
+  #rleLab .rlHead h3{font-size:15px}
+  #rleLab .rlJump{gap:3px}
+  #rleLab .rlNav button.sub{width:31px}
+  #rleLab .rlJump b{font-size:13px}
+}

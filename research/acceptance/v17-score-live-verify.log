@@ -1,0 +1,14 @@
+score-fire n 3 guide value 0 model [0, 0, 0, 0, 0, -1, -1, -1]
+score-predict n 5 guide value 300 model [2, 0, 0, 0, 2, 1, 300, -1]
+score-match n 6 guide value 13 model [3, 1, 0, 0, 2, 2, 13, -1]
+score-close n 18 guide value 1 model [2, 1, 0, 0, 1, 1, 24, 0]
+Stimulus model verified 74 observations and 19 windows
+Model only, first counterexample 49 [2, 2, 1, 0, 0, -1, -1, 0]
+Model only, first counterexample 63 [3, 2, 0, 0, 1, 2, 6, 0]
+Model only, first counterexample 68 [2, 2, 1, 1, 0, -1, -1, 0]
+score-all.solution.log different observations 0 first []
+score-fire.solution.log different observations 0 first []
+score-fire.starter.log different observations 15 first [3]
+score-all.solution.log source SHA256 c471abd9f3f95336d86f79c8a038f6a603f234cb0bae1dc7c1848364747a2ce8 log SHA256 35b37dc951255bc5ef3a4a21ccbd939ec1d59f053934ade988fc3f1b14488322
+score-fire.solution.log source SHA256 05a5ad3997efba6c14a7226b83a4c029fac69e3d73a885a062c652b34348aef7 log SHA256 0fc246416b6b2a53fc9c89cb4cd6aa353347df357d324bc03cb012ccbd7bab79
+score-fire.starter.log source SHA256 d284f0b2be326cabd5ea01b54101dd19513a3dd6acdf335359b9fa3d0bec8e66 log SHA256 3e8c1cee07853a403733ef46123901a6f5918f5f6cfaff3560a990f04311fb0e

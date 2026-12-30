@@ -1,0 +1,99 @@
+#tttLab{
+  --tb-font:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;gap:11px;
+  margin:20px 0;padding:clamp(12px,1.5vw,19px);color:var(--body);
+  background:var(--card);border:1px solid var(--border);border-radius:15px
+}
+#tttLab p{font-size:14px;line-height:1.72;margin:0;white-space:normal}
+#tttLab h3,#tttLab .tbHead,#tttLab .tbNav,#tttLab .tbTabs,#tttLab .tbJump,#tttLab .tbSlider{
+  display:flex;gap:8px;align-items:center
+}
+#tttLab h3{color:var(--text)}
+#tttLab button,#tttLab select{font-size:13px;font-weight:550;min-height:38px;gap:4px}
+#tttLab button{padding:0 12px}
+#tttLab button:disabled{cursor:default}
+#tttLab [hidden]{display:none}
+#tttLab #tttCheck{color:var(--blue);margin-top:5px;padding:0}
+#tttLab #tttRange{scroll-margin-top:calc(var(--bar) + 10px)}
+#tttLab .tbHead{justify-content:space-between;flex-wrap:wrap}
+#tttLab .tbHead .ic,#tttLab #tttDiff,#tttLab #tttPlay{color:var(--blue)}
+#tttLab .tbTabs{gap:3px;border-radius:10px;background:var(--soft);padding:3px}
+#tttLab .tbTabs button{min-height:32px;border-radius:8px;border:1px solid transparent}
+#tttLab .tbTabs button[aria-pressed=true],#tttLab .tbOptions button[aria-pressed=true]{
+  background:var(--card);border-color:var(--blue);color:var(--blue)
+}
+#tttLab select{flex:1;min-width:0;padding:0 7px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+#tttLab .tbSlider{gap:12px}
+#tttLab #tttStamp{font-size:14px;min-width:83px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+#tttLab input{min-width:0;flex:1;height:26px;margin:0;accent-color:var(--blue);cursor:pointer}
+#tttLab .tbNav{justify-content:center}
+#tttLab .tbNav button{flex:1}
+#tttLab #tttInput{
+  font:600 14px/1.5 var(--tb-font);color:var(--text);text-align:center;
+  background:var(--soft);padding:6px 4px;border-radius:8px
+}
+#tttLab .tbPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tttLab .tbPanel{
+  display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center;
+  background:var(--soft);border:1px solid transparent;border-radius:12px;padding:10px
+}
+#tttLab .tbPanel[data-mismatch=true]{background:var(--rose);border-color:var(--bad)}
+#tttLab .tbPanel h4{font-size:14px;line-height:1.45;color:var(--text);margin:0}
+#tttLab .tbPanel p{font-size:13px;max-width:180px}
+#tttLab .tbGrid{width:min(100%,182px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#tttLab .tbCell{
+  position:relative;aspect-ratio:1;display:grid;place-items:center;
+  border:1px solid var(--border);border-radius:9px;background:var(--card)
+}
+#tttLab .tbCell small{font:500 14px/1 var(--tb-font);color:var(--body)}
+#tttLab .tbCell strong{font:700 clamp(19px,6cqi,32px)/1 var(--tb-font)}
+#tttLab .tbCell[data-owner="X"] strong{color:var(--blue)}
+#tttLab .tbCell[data-owner="O"] strong{color:var(--amber)}
+#tttLab .tbCell:not([data-owner=""]) small{position:absolute;left:4px;top:4px;font-size:11px}
+#tttLab .tbCell.tbLine{background:var(--mint);border-color:var(--green)}
+#tttLab .tbCell.tbTarget{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#tttLab .tbState{font-size:14px;line-height:1.5;color:var(--text);font-weight:600}
+#tttLab .tbMasks,#tttLab .tbFields{font:14px/1.45 var(--tb-font);color:var(--body);white-space:nowrap}
+#tttLab .tbMasks{letter-spacing:1px}
+#tttLab .tbMasks b{font-weight:700;background:var(--blue);color:var(--card);border-radius:2px}
+#tttLab .tbFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+#tttLab .tbFields .tbWrong{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#tttLab .tbReport{background:var(--mint);border-radius:10px;padding:10px 13px}
+#tttLab .tbReport strong{display:block;color:var(--text);margin-bottom:3px;font-size:14px}
+#tttLab[data-mismatch=true] .tbReport{background:var(--rose)}
+#tttLab[data-mismatch=true] .tbReport strong{color:var(--bad)}
+#tttLab details{border-top:1px solid var(--border);padding-top:6px}
+#tttLab summary{cursor:pointer;color:var(--blue);font-size:14px;line-height:2.2;font-weight:550}
+#tttLab summary:hover{text-decoration:underline;text-underline-offset:3px}
+#tttLab details p{font-size:13px;margin-top:5px}
+#tttLab .tbRaw>div{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);background:var(--soft);border-radius:8px;padding:9px;margin:6px 0}
+#tttLab .tbRaw b{font-size:12px}
+#tttLab .tbRaw code{font:13px/1.6 var(--tb-font);white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;padding:0}
+#tttLab .tbOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}
+#tttLab #tttFeedback:not(:empty){border-radius:8px;padding:8px;background:var(--warm)}
+#tttLab #tttFeedback[data-result=correct]{background:var(--mint)}
+@container (max-width:435px){
+  #tttLab .tbHead{justify-content:center}
+  #tttLab .tbTabs{width:100%}
+  #tttLab .tbTabs button{flex:1}
+  #tttLab button{padding:0 5px;gap:2px}
+  #tttLab .tbPair,#tttLab .tbNav,#tttLab .tbJump{gap:6px}
+  #tttLab .tbPanel{padding:8px 5px;gap:6px}
+  #tttLab .tbGrid{gap:3px}
+  #tttLab .tbCell{border-radius:6px}
+  #tttLab .tbCell:not([data-owner=""]) small{font-size:10px;left:2px;top:2px}
+  #tttLab .tbCell strong{transform:translate(1px,2px)}
+  #tttLab .tbMasks{letter-spacing:0;font-size:13px}
+  #tttLab .tbFields{font-size:12px;gap:3px;display:flex;justify-content:center;flex-wrap:wrap}
+  #tttLab .tbFields span{padding:0 2px}
+  #tttLab .tbState{font-size:13px}
+  #tttLab #tttInput{font-size:13px}
+  #tttLab .tbReport{padding:9px}
+}
+@container (max-width:270px){
+  #tttLab .tbNav .ic,#tttLab .tbJump .ic{display:none}
+  #tttLab button{padding:0 3px;font-size:12px}
+  #tttLab .tbCell:not([data-owner=""]) small{font-size:9px}
+  #tttLab .tbCell strong{font-size:17px;transform:translate(2px,2px)}
+  #tttLab #tttInput{font-size:12px}
+}

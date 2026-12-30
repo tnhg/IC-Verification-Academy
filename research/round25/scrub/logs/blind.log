@@ -1,0 +1,28 @@
+https://github.com/vrctsssundaram/32-bit-secded-memory @ 50b25152d3637c457724ac10c448110c8304478a
+2026-12-30T00:30:11.271387+00:00
+RTL sha256=46f0a06885514d6dc0c63d753f2114df410830f7a29bdc9b932c3753baa702d7
+CASE blind BUG=1
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ iverilog -g2012 -Wall -s tb -Ptb.BUG=1 -o sim.vvp secded_sram.sv controller.sv tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module secded_sram declared here: secded_sram.sv:1
+EXIT 0
+$ vvp -N sim.vvp
+TRACE tick=0 ns=16 op=reset addr=3 arg=00000000 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=xxxxxxxxxx valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=1 ns=26 op=host addr=3 arg=a5a51234 slot=0 pre=0 add=0 pending=0 wb=0 write=1 wa=3 wd=a5a51234 raw=2ca5a51234 valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=2 ns=36 op=flip addr=3 arg=00000001 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51235 valid=0 data=00000000 corr=0 unc=0 want=00000000 wc=0 wu=0
+TRACE tick=3 ns=46 op=read addr=3 arg=00000000 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=4 ns=56 op=read addr=3 arg=00000000 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51235 valid=1 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=5 ns=66 op=flip addr=3 arg=00000002 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51237 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0
+TRACE tick=6 ns=76 op=scan addr=3 arg=00000000 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51237 valid=1 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=7 ns=86 op=wait addr=3 arg=00000000 slot=0 pre=0 add=1 pending=1 wb=0 write=0 wa=0 wd=00000000 raw=2ca5a51237 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+TRACE tick=8 ns=96 op=slot addr=3 arg=00000000 slot=1 pre=1 add=0 pending=0 wb=1 write=1 wa=3 wd=a5a51237 raw=2aa5a51237 valid=0 data=a5a51237 corr=0 unc=1 want=a5a51237 wc=0 wu=1
+ILLEGAL tick=8 wb=1 write=1 wd=a5a51237 expected_write=0 expected_wd=00000000
+TRACE tick=9 ns=106 op=read addr=3 arg=00000000 slot=0 pre=0 add=0 pending=0 wb=0 write=0 wa=0 wd=00000000 raw=2aa5a51237 valid=1 data=a5a51237 corr=0 unc=0 want=a5a51237 wc=0 wu=1
+FATAL: tb.sv:74: READBACK tick=9 illegal=8 data=a5a51237 unc=0 want=a5a51237 wu=1
+       Time: 106000  Scope: tb.step
+EXIT 1
+DETECTED blind | first=7 illegal=8 readback=9

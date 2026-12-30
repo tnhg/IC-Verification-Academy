@@ -1,0 +1,53 @@
+[
+  {
+    "id": "reset-kinds",
+    "title": "SOFT 复位后还保留计划写入值吗",
+    "lesson": "uvm-ral-reset",
+    "file": "src/reset-kinds.sv",
+    "log": "logs/reset-kinds.log",
+    "faultLog": "logs/reset-kinds-fault.log",
+    "question": "正常运行时，字段 HARD 复位值为 12，另设 SOFT 复位值 34。predict(9A) 后调用 set(AB)，再调用 model.reset(\"SOFT\")。此时期望值和镜像值分别是多少？所有数值均为十六进制。",
+    "options": [
+      "AB / 9A",
+      "34 / 34",
+      "12 / 12"
+    ],
+    "answer": 1,
+    "why": "predict 把镜像和期望值对齐到 9A，set 只把期望值改成 AB。SOFT 已配置为 34，reset 会把两者一起设为 34。打开负例日志，漏掉 SOFT 配置时两者保留 AB / 9A。模型不会自动采用 HARD 的 12。",
+    "result": "RESULT hard=12 before=ab/9a soft=34/34"
+  },
+  {
+    "id": "reset-fields",
+    "title": "高四位没有复位值",
+    "lesson": "uvm-ral-reset",
+    "file": "src/reset-fields.sv",
+    "log": "logs/reset-fields.log",
+    "faultLog": "logs/reset-fields-fault.log",
+    "question": "正常运行时，低四位 HARD 复位为 3，高四位 configure 传入 7 但 has_reset 为 0。复位前期望值为 B6，镜像为 A5。r.reset() 后两者及高四位 hi.get_reset() 依次是什么？数值均为十六进制。",
+    "options": [
+      "73 / 73 / 7",
+      "03 / 03 / 0",
+      "B3 / A3 / B"
+    ],
+    "answer": 2,
+    "why": "低四位都变成 3。高四位未定义 HARD 复位值，期望值保留 B，镜像保留 A，所以拼回 B3 和 A3。hi.get_reset() 回退到字段当前的期望值 B。整寄存器 has_reset() 为 1 只需有一个字段配置了复位值。负例误把高四位标为有复位，结果两者都变成 73。",
+    "result": "RESULT desired=b3 mirrored=a3 hi_get_reset=b needs_update=1"
+  },
+  {
+    "id": "reset-check",
+    "title": "模型复位时，硬件也跟着变吗",
+    "lesson": "uvm-ral-mirror",
+    "file": "src/reset-check.sv",
+    "log": "logs/reset-check.log",
+    "faultLog": "logs/reset-check-fault.log",
+    "question": "正常运行时，寄存器已写成 A5，模型复位值为 3C。只调用 model.reset() 后，镜像与硬件 q 分别是多少？随后拉低同步复位引脚并经过一个上升沿，q 又是多少？数值均为十六进制。",
+    "options": [
+      "3C / A5，随后 3C",
+      "3C / 3C，随后 3C",
+      "A5 / A5，随后 A5"
+    ],
+    "answer": 0,
+    "why": "model.reset() 更新模型，硬件 q 仍为 A5。复位引脚在上升沿生效后，实际 q 为 3C。负例只把硬件复位值改到 3D，后门读成功，最终镜像也更新为 3D。UVM_CHECK 把读数与读取前保存的 3C 比较，产生一条 RegModel 错误。",
+    "result": "RESULT model_only=3c/a5 after_pin=3c status=UVM_IS_OK final_mirror=3c"
+  }
+]

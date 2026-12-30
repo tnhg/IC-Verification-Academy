@@ -1,0 +1,29 @@
+{
+  "repo": "https://github.com/vishrutsharma777/manchester-encoding",
+  "commit": "303153ed639a060edf928f36cc238112378adfd7",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/vishrutsharma777/manchester-encoding/zip/303153ed639a060edf928f36cc238112378adfd7",
+  "archive_sha256": "4300e459b064e34e794e46f367dcbff9c868ab589e1b18788b4ee28395577088",
+  "files": {
+    ".github/workflows/pages.yml": "d21e6e96f5a8e247535ad47b9c4736ef251ff4ca8bda3bc2a184cfd5fbcaa91e",
+    ".gitignore": "45da95b0878b59bf4a3d88130d5d8cf269b28a3d8accf227038d502719f7bdae",
+    "LICENSE": "c9d046ec0abae118e850eac55e64db73f52ace514df859a0719bc92b1dc50fd5",
+    "Makefile": "6e97db2e6180eb7d69351973d8f0f72e608904df80e2f3a516415eeaa5726a7b",
+    "README.md": "2a9802640589dc73501cdc42b63f69c301299577be27f40123dd74917bef7760",
+    "demo/app.js": "ff9c18dbc40f5f8f3dbcc0aede72e9831d0957ea1c35441a6c5a547f80a359c7",
+    "demo/check_model.js": "c6cf337b9c24240f081469848c2443e5deb590a8190edf3ab1b6f1693b495d52",
+    "demo/index.html": "9fda7940175a52ce8b8bb4fe6a56ac0e2cd37051f2edcaa0b0640417a87c9b62",
+    "demo/model.js": "dcbd3c7c68450c1f89774ae4ebcb4ce2ce5fc05becc61a4be1d93f89fcf12704",
+    "docs/link_results.md": "36cf766cba41139c3419415685c0cd5ecf26305933ec40bd746da393960f655e",
+    "rtl/link_top.v": "ac83234e938f347d331d3aba978f5c9a5df9e68a219cd9b76f16603fa6a973f0",
+    "rtl/manchester_dec.v": "eb96809d7f705a699b75e6924cfc14404c06277c9b8b1d47f7eaf68054829b20",
+    "rtl/manchester_enc.v": "361bb1c550980ebc34c0f7c6f8982a55da94379a1911262b198b4800a741d5d4",
+    "rtl/prbs_check.v": "7ef91e55c653667516bc9f66c2af663c59f2e929bb7ac4bcbfaf721b1560bc1b",
+    "rtl/prbs_gen.v": "3d62fc81e07bda88180225e58a96aff2848b55022490209da401ae4413a6ef9f",
+    "scripts/compare_with_c.m": "23dbc5427f17c312385ff35a1a78fa36e6f1354c614d753c4874d5ccd2d2c5e9",
+    "scripts/golden_model.py": "963dd0eb41ad860d42de7d7d41a0178d350093b2d213546519e7beca0dc31317",
+    "scripts/run_all.py": "ff7dc4abd113937bb33d863c94a381f16a21b82debce918206f1bd03ae4873af",
+    "tb/tb_link.v": "db4ba02504afa52be278c95af3635010eaf5a6f16024107a2db1fa13ee538b2d",
+    "tb/tb_prbs_dump.v": "dfa241322b8837ccd240c2dc4e97aa592a246589eb19543a5a5cc4565de97e43"
+  }
+}

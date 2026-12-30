@@ -1,0 +1,715 @@
+[
+  {
+    "repo": "https://github.com/BHa2R00/i2s_interface",
+    "commit": "8528c8b781094106634f168c08dd5e90659fb40f",
+    "root": "fde4a24a6f08cc3d6434b935c7e05d1928271de7",
+    "files": 12,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/i2s_pcm16sle_tb.sv",
+      "tb/i2s_tb.sv",
+      "tb/iis_tb.sv",
+      "work/Makefile"
+    ],
+    "omitted_media_count": 0,
+    "note": "BSD-2-Clause，work/Makefile 的 i2s_tb 调用波形查看器，tb/i2s_tb.sv 以定时结束，没有逐帧失败判据。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/Arvern-Silicon/arvern-ips",
+    "commit": "6ec96869c094f97edbe229ecf536540741a1a7c3",
+    "root": "c0d9a5882c42ac7c1dac0223c9798a4c9c33b825",
+    "files": 1696,
+    "scan": "verified source subset",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "apb_i2s/bench/verilog/tb_apb_i2s.v",
+      "apb_i2s/sim/rtl_sim/bin/cov_const.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_const_cfg.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_html.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_public.vlt",
+      "apb_i2s/sim/rtl_sim/bin/cov_report.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_scope.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_vlfix.py",
+      "apb_i2s/sim/rtl_sim/bin/cov_waive.py",
+      "apb_i2s/sim/rtl_sim/bin/flatten_filelist.py",
+      "apb_i2s/sim/rtl_sim/bin/gen_rtl_params.py",
+      "apb_i2s/sim/rtl_sim/bin/parse_results"
+    ],
+    "omitted_media_count": 0,
+    "note": "首选子模块 apb_i2s。BSD-3-Clause，封闭的 APB 请求、独立串行设备模型、25 个源测试，另有参数扫描和覆盖报告。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/kilpelaj/tt26c_spdif_to_i2s_kilpelaj",
+    "commit": "cfd1fe5ef3ba7724622b557289dc63d68e461dfd",
+    "root": "0928127c90d0399eab24733a1487fb88fbe156f7",
+    "files": 185,
+    "scan": "verified source subset",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "mag/Makefile",
+      "mag/tcl/extract_for_sim.tcl",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt",
+      "test/spdif_to_i2s_tb.sv",
+      "test/tb.gtkw",
+      "test/tb.v",
+      "test/test.py",
+      "xschem/comp_tb.sch"
+    ],
+    "omitted_media_count": 0,
+    "note": "Apache-2.0。原始 make -B 在 RTL 展开阶段退出 2。test/spdif_to_i2s_tb.sv 实例化 tt_um_kilpelaj_spdif2i2s，src/project.v 只有异名空模块。保留失败，不修补。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/tonythetiger168/open-vip-portfolio",
+    "commit": "7a55fa868945d0127b3acde454f3221aa1bd4f93",
+    "root": "a64cd0b4731d7df615289fa7acd744149d3a1689",
+    "files": 436,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "docs/TEST_SUITE.md",
+      "docs/design/media_system_verification.md",
+      "docs/design/platform_verification_contract.md",
+      "docs/test_suites/ACE-UVM-VIP.md",
+      "docs/test_suites/ACE_Lite-UVM-VIP.md",
+      "docs/test_suites/AHB-VIP.md",
+      "docs/test_suites/APB-VIP.md",
+      "docs/test_suites/ATB-UVM-VIP.md",
+      "docs/test_suites/AVSBus-VIP.md",
+      "docs/test_suites/AXI-VIP.md",
+      "docs/test_suites/AXI4_Lite-UVM-VIP.md",
+      "docs/test_suites/AXI_Stream-UVM-VIP.md"
+    ],
+    "omitted_media_count": 0,
+    "note": "目录中 I2S-VIP、I2S_Codec-UVM-VIP 仅以 ZIP 提供，交叉检查另有独立 SV。未下载归档，未核验压缩包依赖。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/jgpeiro/i2s_fir_i2s",
+    "commit": "a7e82cbdf4594689c7467238539abb63fed6ac58",
+    "root": "04469b6a350897a3c43526ae064d6da445e70ff2",
+    "files": 49,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "run_test.py",
+      "testbench/audio_adder_tb.py",
+      "testbench/control_fsm_tb.py",
+      "testbench/debounce_tb.py",
+      "testbench/encoder_reader_tb.py",
+      "testbench/fir_filter_tb.py",
+      "testbench/gain_control_tb.py",
+      "testbench/i2s_audio_filter_tb.py",
+      "testbench/i2s_receiver_tb.py",
+      "testbench/i2s_transmitter_tb.py",
+      "testbench/spi_master_tb.py",
+      "testbench/st7789_driver_tb.py"
+    ],
+    "omitted_media_count": 0,
+    "note": "有 cocotb 入口 run_test.py。README 指向 MIT 的 LICENSE，但本次固定树未找到该文件，暂不分发。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/suoglu/Simple-I2S",
+    "commit": "a915f38f95a3cd2b1795516280bab0a5a84f466d",
+    "root": "2b00f06a1ee40b8d6f419dcd00ba43896a0a52e8",
+    "files": 8,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENCE"
+    ],
+    "test_paths": [
+      "Simulation/sim.v",
+      "Test/Basys3.xdc",
+      "Test/btn_debouncer.v",
+      "Test/i2s_test.v"
+    ],
+    "omitted_media_count": 0,
+    "note": "CERN-OHL-W-2.0，Simulation/sim.v 给定固定字和停止时间，未找到自判数据错误逻辑。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/Shiri-sh/I2S_RX_verification",
+    "commit": "9aa72572d584b6796e528018f7fd01ddedad0b2b",
+    "root": "ba260419e222c799cb49523c21c362d1dddd4db7",
+    "files": 39,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "tb/cfg_agent/cfg_agent.sv",
+      "tb/cfg_agent/cfg_driver.sv",
+      "tb/cfg_agent/cfg_monitor.sv",
+      "tb/cfg_agent/cfg_sequencer.sv",
+      "tb/env/env.sv",
+      "tb/env/scoreboard.sv",
+      "tb/i2s_agent/i2s_agent.sv",
+      "tb/i2s_agent/i2s_driver.sv",
+      "tb/i2s_agent/i2s_monitor.sv",
+      "tb/i2s_agent/i2s_sequencer.sv",
+      "tb/pcm_agent/pcm_agent.sv",
+      "tb/pcm_agent/pcm_driver.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "有多组配置、单双声道 SV 用例，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/Arafat-Miah/Digital-Technique-3_Lab-08-RTL-I2S-Verification",
+    "commit": "183c8314f56c2d765d010be881b0a0b0fdbd7010",
+    "root": "3a2fddd7272525f2f15714797bdc4c1874099429",
+    "files": 7,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_media_count": 0,
+    "note": "有 i2s_unit.vhd 和 i2s_unit_svamod.sv，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/kokkonisg/I2S_transceiver",
+    "commit": "211150bceb91fe895cf559821801cf5d079beff4",
+    "root": "9137854d6fb31b0971003de5259e598b958584c0",
+    "files": 116,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      ".simvision/7049_gkokkonis__autosave.tcl",
+      ".simvision/7049_gkokkonis__autosave.tcl.svcf",
+      ".simvision/dbrowser-bookmarks",
+      ".simvision/schematic-bookmarks",
+      ".simvision/source-bookmarks",
+      "tb_top.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "包含大量仿真输出，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/jacklpayne/i2s-transceiver",
+    "commit": "8b0b4d4dfd327a86ae0c3d381da9386878d63b31",
+    "root": "c29c3dd199cf3865b2a4f9003daf27ee3374795a",
+    "files": 21,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "i2s_cdc/tb/tb_fifo1.sv",
+      "i2s_cdc/tb/tb_transceiver.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "有 tb_fifo1.sv、tb_transceiver.sv，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/ProfMarkLabs/i2s-tdm",
+    "commit": "20e4a4c08c84af523063794ccfabb2e0cd36ce3d",
+    "root": "21503d47e1e5473a13c7e9d8e1406db6cff6a9e0",
+    "files": 23,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "fpga/main_tb.gtkw",
+      "fpga/main_tb.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "0BSD，fpga/main_tb.sv 有配置、时钟、TDM 和 I²C 断言。重点是板级多时隙，保留作后备。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/x-heep/xheep_i2s",
+    "commit": "61b2d7491d8248e7205f8c8665f317067e8a0a89",
+    "root": "48a9b0468c36d5638a8f2d4184e1f92623b97751",
+    "files": 14,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "Makefile"
+    ],
+    "omitted_media_count": 0,
+    "note": "Makefile 和 X-HEEP 集成模块，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/pulp-platform/udma_i2s",
+    "commit": "aa3e698a56824493da3b9334f7236cc7f85699de",
+    "root": "d24ddd862217b6ed953a54b7ed702b2d59977790",
+    "files": 21,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_media_count": 0,
+    "note": "有 LICENSE 和 udma 子模块，完整树未见独立 testbench 或回归目录。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/astrakhov-design/apb_i2s",
+    "commit": "aa300e8acf6c2b5476c65c6a9c943a666b8db518",
+    "root": "929e749da6db253d2efac553b0a90bb48d22ab52",
+    "files": 49,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "common/tb_list.f",
+      "common/tb_uvm_list.f",
+      "sim/Makefile",
+      "sim/apb_i2s_no_uvm.svwf",
+      "sim/ncinput.cmds",
+      "sim/signals.svwf",
+      "sim/test.do",
+      "verification/apb_tasks.sv",
+      "verification/apb_uvm_components/apb_agent.svh",
+      "verification/apb_uvm_components/apb_defines.svh",
+      "verification/apb_uvm_components/apb_driver.svh",
+      "verification/apb_uvm_components/apb_env.svh"
+    ],
+    "omitted_media_count": 0,
+    "note": "包含 UVM 和非 UVM 文件清单，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/hsu10/i2s",
+    "commit": "a42c1b6c51de89885e2b28e86d200fce4f1449be",
+    "root": "140d9b00805ba93cb9c38097ad55ede95467848e",
+    "files": 6,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "mudules/i2s_receiver_tb.sv",
+      "mudules/i2s_transmitter_tb.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "有收发两个独立 testbench，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/retroSoC/i2s",
+    "commit": "bd0978e8b45e4cf4c1335a1fa7311385d2a4e805",
+    "root": "df990354db8b16c7d022535b9de9a9e6bfd5f66f",
+    "files": 17,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/apb4_i2s_tb.sv",
+      "tb/i2s_test.sv",
+      "tb/test_top.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "Mulan PSL v2。Makefile 绑定 VCS 和 Verdi，不具备原生环境。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/Emin017/i2s",
+    "commit": "bd0978e8b45e4cf4c1335a1fa7311385d2a4e805",
+    "root": "df990354db8b16c7d022535b9de9a9e6bfd5f66f",
+    "files": 17,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/apb4_i2s_tb.sv",
+      "tb/i2s_test.sv",
+      "tb/test_top.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "与 retroSoC/i2s 根目录 Git Tree 完全相同，不再单独统计实质工程。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/alan-sarkis/I2S_PIPELINED_FIR",
+    "commit": "e60cf643bf871479ff5f795b00015ec9ca29f965",
+    "root": "15404df4860d86f59f47359920ba6d6d48f9171f",
+    "files": 7,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "test/FIR_tb.v",
+      "test/I2S2_Transciever_tb.v"
+    ],
+    "omitted_media_count": 0,
+    "note": "有 I2S2_Transciever_tb.v、FIR_tb.v，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/anniejchu/i2scontroller",
+    "commit": "ed56d235ea5f66e599f8003e3cd0d199d215ea76",
+    "root": "74d0908584662c0344641cd423890e0f371a1a06",
+    "files": 26,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "tests/test_i2s_controller.sv",
+      "tests/test_main.sv"
+    ],
+    "omitted_media_count": 5,
+    "note": "有测试目录但未找到独立许可证。目录检索发现媒体后不下载。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/albingomes/i2s_rcvr",
+    "commit": "d93c1c0fc2f68bef6b2f41a905c4675980bf7660",
+    "root": "f2d442eb7c60a4f7cbb8281dceb0712e215fdc31",
+    "files": 6,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "top/sim/design/testbench.sv",
+      "top/sim/design/testbench.sv.bak"
+    ],
+    "omitted_media_count": 0,
+    "note": "有仿真 testbench，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/mattsini1/i2s_microphone",
+    "commit": "32ddca62ea2c446a8985a485b4a41c77ba023c4a",
+    "root": "1cab212c06b4641ef3c1aa4506b8d8d393bd4bfd",
+    "files": 1,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_media_count": 0,
+    "note": "树中仅 i2s_microphone.sv 一份，缺少独立测试台。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/lmarron7138/i2s2_pmod",
+    "commit": "df9233df8dcebe261395cf5ed448e71367ec1c51",
+    "root": "0596dc3ddfe7edc32bc23103e3ff2cf1dc5e063d",
+    "files": 176,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/README.txt",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/clk_wiz_0.sh",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/clk_wiz_0.udo",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/compile.do",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/file_info.txt",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/glbl.v",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/activehdl/simulate.do",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/modelsim/README.txt",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/modelsim/clk_wiz_0.sh",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/modelsim/clk_wiz_0.udo",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/modelsim/compile.do",
+      "i2s2_pmod_lm_passthrough/i2s2_pmod_lm_passthrough.ip_user_files/sim_scripts/clk_wiz_0/modelsim/file_info.txt"
+    ],
+    "omitted_media_count": 0,
+    "note": "以 Vivado 生成的项目和 IP 输出为主，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/faridfma/I2S_Audio_VHDL",
+    "commit": "6e4c5d2df3762b6a8f2e77120af3a0dd524cb5f1",
+    "root": "cf2b904c1cb842668f00f33e5c0c8cc1bad37f37",
+    "files": 219,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "I2S_Audio/I2S_Audio.cache/ip/2020.2/8410d39f617be17b/clk_wiz_0_sim_netlist.v",
+      "I2S_Audio/I2S_Audio.cache/ip/2020.2/8410d39f617be17b/clk_wiz_0_sim_netlist.vhdl",
+      "I2S_Audio/I2S_Audio.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_sim_netlist.v",
+      "I2S_Audio/I2S_Audio.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_sim_netlist.vhdl",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/README.txt",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/README.txt",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/clk_wiz_0.sh",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/clk_wiz_0.udo",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/compile.do",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/file_info.txt",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/glbl.v",
+      "I2S_Audio/I2S_Audio.ip_user_files/sim_scripts/clk_wiz_0/activehdl/simulate.do"
+    ],
+    "omitted_media_count": 0,
+    "note": "包含 Vivado 生成内容和板级示例，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/mattsini1/i2s_dsp_device",
+    "commit": "8954f6b55b35b1ae81bfc46e73d1465ccddd767d",
+    "root": "c9a98b9a1766c3cd29c53341ffd0e5be8e0068b1",
+    "files": 1,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_media_count": 0,
+    "note": "树中仅 i2s_dsp_device.sv 一份，缺少独立测试台。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/rifkiiiafdd/I2S-Phipip-MetroSoC",
+    "commit": "32c32c912eb0a7195262f44fd095401666c02194",
+    "root": "e3bb161ff539ed0d48ea729f0ce18431a72d3582",
+    "files": 8,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "tb/apb4_i2s_tb.sv",
+      "tb/i2s_audio_checker/i2s_audio_checker.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "有 apb4_i2s_tb.sv 和独立检查模块，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/nguyenquanicd/022_APB_I2S",
+    "commit": "cb8aa9549dd04e51b8741fcdb74a2da5ef2e83df",
+    "root": "6967a80364e73e83c46b7027bd8a7ab159feab4f",
+    "files": 269,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "verification/docs/README.md",
+      "verification/docs/coverage_report_v1_1.md",
+      "verification/docs/legacy_planREADME.md",
+      "verification/docs/model_register.json",
+      "verification/docs/modelsREADME.md",
+      "verification/docs/simREADME.md",
+      "verification/docs/testsREADME.md",
+      "verification/docs/verificationREADME.md",
+      "verification/docs/wf_test_050.json",
+      "verification/docs/wf_test_050.svg",
+      "verification/docs/wf_test_051.json",
+      "verification/docs/wf_test_051.svg"
+    ],
+    "omitted_media_count": 0,
+    "note": "Apache-2.0。verificationMakefile 含回归、覆盖、变异测试，adi 目标须 GHDL 和独立 ADI_I2S_DIR，保留作后备。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/marwaneltoukhy/i2s_test",
+    "commit": "23d9fc5b8570e46b12285641ff14c1bed4c3dae5",
+    "root": "eb295aa6e704f33b6e360c86668a8832e84b8632",
+    "files": 547,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "docs/Makefile",
+      "openlane/Makefile",
+      "verilog/dv/Makefile",
+      "verilog/dv/README.md",
+      "verilog/dv/cocotb/.gitignore",
+      "verilog/dv/cocotb/README.md",
+      "verilog/dv/cocotb/cocotb_tests.py",
+      "verilog/dv/cocotb/design_info.yaml",
+      "verilog/dv/cocotb/gpio_test/gpio_test.c",
+      "verilog/dv/cocotb/gpio_test/gpio_test.py",
+      "verilog/dv/cocotb/hello_world/hello_world.c"
+    ],
+    "omitted_media_count": 0,
+    "note": "verilog/dv/cocotb 主要为 GPIO、UART 与计数器示例，未从目录识别专门的 I²S 收发验证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/KashyapAdodariya/I2S_systemVerilog_Revision-1",
+    "commit": "813e38331f9c6cefc5dba978dc989c82ef0ee571",
+    "root": "44b016ed233d1ebb846e5ba915c98485f683171e",
+    "files": 43,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "i2s_testbench.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "存在多种数据与字长用例，未找到独立许可证。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/ameetgohil/i2s-mpw7",
+    "commit": "6770fae2ae86e68e00b59db0f6b1b7f18de3246f",
+    "root": "87fd065ac7604c29c15d9344c5fc6056e3b43a09",
+    "files": 70,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "docs/Makefile",
+      "openlane/Makefile",
+      "verilog/dv/Makefile",
+      "verilog/dv/README.md",
+      "verilog/dv/io_ports/Makefile",
+      "verilog/dv/io_ports/io_ports.c",
+      "verilog/dv/io_ports/io_ports_tb.v",
+      "verilog/dv/la_test1/Makefile",
+      "verilog/dv/la_test1/la_test1.c",
+      "verilog/dv/la_test1/la_test1_tb.v",
+      "verilog/dv/la_test2/Makefile"
+    ],
+    "omitted_media_count": 0,
+    "note": "verilog/dv 可见 IO、逻辑分析仪和 Wishbone 模板用例，未从目录识别独立的 I²S 收发检查。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/marwaneltoukhy/i2s_mini_test",
+    "commit": "07eb955f791b330d5932a08bca76e5ca04426625",
+    "root": "e746c6b9d39c9d85c56814c027bec2e8e7ae4c85",
+    "files": 62,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "openlane/Makefile",
+      "verilog/dv/Makefile",
+      "verilog/dv/README.md",
+      "verilog/dv/cocotb/.gitignore",
+      "verilog/dv/cocotb/cocotb_tests.py",
+      "verilog/dv/cocotb/counter_tests/common/common.h",
+      "verilog/dv/cocotb/counter_tests/counter_la/counter_la.c",
+      "verilog/dv/cocotb/counter_tests/counter_la/counter_la.py",
+      "verilog/dv/cocotb/counter_tests/counter_la/counter_la.yaml",
+      "verilog/dv/cocotb/counter_tests/counter_la_clk/counter_la_clk.c",
+      "verilog/dv/cocotb/counter_tests/counter_la_clk/counter_la_clk.py"
+    ],
+    "omitted_media_count": 0,
+    "note": "verilog/rtl/i2s_example.v 存在，cocotb 下可见的是 counter 测试，未识别协议自检入口。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/exarchou/I2S-transceiver-ZYNQ-7000-SoC",
+    "commit": "3592bf368bae77d0360ddbc3a2cf1fbc6e443c20",
+    "root": "19a4699ca51b7eeca4bf29cece669fa9602ee95b",
+    "files": 395,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/compile.bat",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/elaborate.bat",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/glbl.v",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/i2s_receive1_test_vlog.prj",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xelab.pb",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xsim.dir/xil_defaultlib/glbl.sdb",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xsim.dir/xil_defaultlib/i2s_receive1.sdb",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xsim.dir/xil_defaultlib/i2s_receive1_test.sdb",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xsim.dir/xil_defaultlib/xil_defaultlib.rlx",
+      "I2C_receiver/I2C_receiver.sim/sim_1/behav/xsim/xvlog.pb",
+      "I2C_receiver/I2C_receiver.srcs/sim_1/new/i2s_receive1_test.v",
+      "I2C_transmitter/I2C_transmitter.sim/sim_1/behav/xsim/bench.tcl"
+    ],
+    "omitted_media_count": 0,
+    "note": "包含板级工程和 i2s_receive1_test.v，提交中混有仿真缓存，未优先于独立回归。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/NazaninAzhdari/i2s-audio-engine",
+    "commit": "ad9fea1bcd4541f1b17b304974af87df0e218b8d",
+    "root": "0d3703c571c1c0718a97a9386729591d86b71867",
+    "files": 45,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/UART_RX_TB.vhd",
+      "sim/i2s_tx_TB.vhd"
+    ],
+    "omitted_media_count": 26,
+    "note": "MIT。sim/i2s_tx_TB.vhd 部分检查只发 severity note，且正常终止使用 severity failure。未下载媒体。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/agentdavo/pcie_audio",
+    "commit": "8b3f200da838a581cf829d72dbb776392a1a4f16",
+    "root": "ea4d7d14d15d0d63b398a104c02a31a1488f6dc6",
+    "files": 29,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "driver/Makefile",
+      "hardware/src/test/scala/audio/HardwareSpec.scala",
+      "simulation/src/main/scala/audio/AudioTestBench.scala",
+      "simulation/src/main/scala/audio/PerformanceTest.scala",
+      "simulation/src/main/scala/audio/SimulationHelpers.scala",
+      "simulation/src/test/scala/audio/AudioPCIeTest.scala",
+      "simulation/src/test/scala/audio/PerformanceTest.scala"
+    ],
+    "omitted_media_count": 0,
+    "note": "Scala 平台和 PCIe 相关测试，偏离小型 RTL 数字接口自检。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/KUBIX2026/I2S",
+    "commit": "fd18cdfd8b02018a4cd707e4ef0e9d95d5aeb39e",
+    "root": "c77222afe07856c23d3d1d5a0c3f2540a4fbc9ee",
+    "files": 155,
+    "scan": "tree or selected text",
+    "license_names": [],
+    "test_paths": [
+      "cores/i2s/rtl/Makefile",
+      "cores/i2s/rtl/ctrl_i2s_TB.v",
+      "cores/i2s/rtl/ctrl_i2s_sim.gtkw",
+      "cores/i2s/rtl/div_i2s_TB.v",
+      "cores/i2s/rtl/div_i2s_sim.gtkw",
+      "cores/i2s/rtl/fifo_i2s_TB.v",
+      "cores/i2s/rtl/fifo_i2s_sim.gtkw",
+      "cores/i2s/rtl/lattice_sim/ccu2c_sim.vh",
+      "cores/i2s/rtl/lattice_sim/cells_ff.vh",
+      "cores/i2s/rtl/lattice_sim/cells_io.vh",
+      "cores/i2s/rtl/lattice_sim/common_sim.vh",
+      "cores/i2s/rtl/perip_i2s_TB.v"
+    ],
+    "omitted_media_count": 36,
+    "note": "包含多个 RTL 测试，未找到独立许可证。未下载媒体。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  },
+  {
+    "repo": "https://github.com/ArthurPan2026/EmbeddedAudioIP",
+    "commit": "6edb427527c3fd02e43319ce004d24aa94c49dfa",
+    "root": "1312bdd1655c559c8ed7793d0d3d1446f845d296",
+    "files": 126,
+    "scan": "tree or selected text",
+    "license_names": [
+      "LICENSES/Apache-2.0.txt",
+      "LICENSES/CC-BY-4.0.txt",
+      "LICENSES/CERN-OHL-W-2.0.txt"
+    ],
+    "test_paths": [
+      "examples/loopback/short_verify.py",
+      "examples/loopback/tb_short.sv",
+      "examples/loopback/test.c",
+      "examples/loopback/verify.py",
+      "tests/asrc_drift.py",
+      "tests/asrc_response.py",
+      "tests/codec.c",
+      "tests/driver.c",
+      "tests/tb_asrc.sv",
+      "tests/tb_audio.sv",
+      "tests/tb_axil.sv",
+      "tests/tb_envelope.sv"
+    ],
+    "omitted_media_count": 0,
+    "note": "由多类授权和多组件组成，能看到 ASRC 和短回环测试，未从路径定位专门的 I²S 测试。",
+    "source": "GitHub REST via GitHub connector, /commits?per_page=1 then /git/trees/{root}?recursive=1"
+  }
+]

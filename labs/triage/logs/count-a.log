@@ -1,0 +1,51 @@
+SOURCE src/count.sv SHA256 d35e9f1f6b6f5d6ed0a9667560dfe297d06f2f8c963dc5ee1265ca0c4fa67a94
+$ xvlog -sv src/count.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "src/count.sv" into library work
+INFO: [VRFC 10-311] analyzing module counter
+INFO: [VRFC 10-311] analyzing module monitor
+INFO: [VRFC 10-311] analyzing module replay
+EXIT 0
+$ xelab -timescale 1ns/1ps replay -s triage_demo
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps replay -s triage_demo 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.counter
+Compiling module work.monitor
+Compiling module work.replay
+Built simulation snapshot triage_demo
+EXIT 0
+trial.args
+-testplusarg TRIAL=1
+$ xsim triage_demo -sv_seed 1 -runall -f trial.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/triage_demo/xsim_script.tcl
+# xsim {triage_demo} -testplusarg TRIAL=1 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PLAN trial=1 planned=5
+TRACE tick=0 rst_n=0 valid=0 ready=0 expected=0 dut=0 monitor=0
+TRACE tick=1 rst_n=1 valid=1 ready=1 expected=1 dut=1 monitor=1
+TRACE tick=2 rst_n=1 valid=1 ready=0 expected=1 dut=1 monitor=1
+TRACE tick=3 rst_n=1 valid=1 ready=0 expected=1 dut=1 monitor=1
+TRACE tick=4 rst_n=1 valid=1 ready=1 expected=2 dut=2 monitor=2
+TRACE tick=5 rst_n=1 valid=0 ready=1 expected=2 dut=2 monitor=2
+SUMMARY planned=5 checks=5 errors=0
+$finish called at time : 66 ns : File "src/count.sv" Line 78
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:04:48 2026...
+EXIT 0

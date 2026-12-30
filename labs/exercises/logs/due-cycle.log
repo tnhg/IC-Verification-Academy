@@ -1,0 +1,55 @@
+SHA256 e0da6351143c0971f5b1cd13cec88d1ffff5fb20298dc08af6dc274a41da0e53 src/due-cycle.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v17-sv/.build/due-cycle-e0i9mk6y/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module add_one_cycle
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.add_one_cycle
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+EDGE n=1 accepted=0 compared=0 pending=0
+EDGE n=2 accepted=0 compared=0 pending=0
+EDGE n=3 accepted=1 compared=0 pending=1
+DIFF lane=1 n=4 due=1 got=1 tag=2 sum=0
+DIFF lane=2 n=4 due=1 got=1 tag=0 sum=16
+EDGE n=4 accepted=2 compared=1 pending=1
+DIFF lane=1 n=5 due=1 got=1 tag=0 sum=0
+EDGE n=5 accepted=3 compared=2 pending=1
+DIFF lane=3 n=6 due=1 got=0 tag=0 sum=7
+EDGE n=6 accepted=3 compared=3 pending=0
+DIFF lane=4 n=7 due=0 got=1 tag=0 sum=7
+EDGE n=7 accepted=3 compared=3 pending=0
+RESULT compared=3 first=0,4,4,6,7
+$finish called at time : 75 ns : File "D:/codex_project/20261229-IC/.work/v17-sv/.build/due-cycle-e0i9mk6y/exercise.sv" Line 83
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:38:43 2026...
+

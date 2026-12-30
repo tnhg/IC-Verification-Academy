@@ -1,0 +1,49 @@
+https://github.com/vrctsssundaram/power-island-sequencer @ 06d3d91d7b47a9cf04c588584b5c143ec414e211
+2026-12-29T19:15:07.654078+00:00
+Scratch only: refuse power_good on the final permitted edge
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB verilator-5020 bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca
+DEB libc6-base af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3
+
+$ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+EXIT 0
+
+$ g++ -dumpfullversion
+10.5.0
+EXIT 0
+
+$ verilator -Wall --binary --timing --assert -j 4 --top-module timeline power_island_fsm.sv timeline.sv
+make: Entering directory '/tmp/power-0yr2rzms/sva/obj_dir'
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/verilated.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/verilated_timing.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /tmp/power-0yr2rzms/sva/noble/usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtimeline.cpp Vtimeline___024root__DepSet_hbad29e80__0.cpp Vtimeline___024root__DepSet_h431184e7__0.cpp Vtimeline__main.cpp Vtimeline___024root__Slow.cpp Vtimeline___024root__DepSet_hbad29e80__0__Slow.cpp Vtimeline___024root__DepSet_h431184e7__0__Slow.cpp Vtimeline__Syms.cpp > Vtimeline__ALL.cpp
+echo "" > Vtimeline__ALL.verilator_deplist.tmp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include -I/tmp/power-0yr2rzms/sva/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtimeline__ALL.o Vtimeline__ALL.cpp
+Archive ar -rcs Vtimeline__ALL.a Vtimeline__ALL.o
+g++ -pthread     verilated.o verilated_timing.o verilated_threads.o Vtimeline__ALL.a    -pthread -lpthread -latomic   -o Vtimeline
+rm Vtimeline__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/power-0yr2rzms/sva/obj_dir'
+EXIT 0
+
+$ ./obj_dir/Vtimeline
+TRACE tick=0 rst_n=0 limit=3 on=0 off=0 pg=0 ck=0 rd=0 fault=0 clear=0 state=0 pe=0 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+AFTER tick=0 state=0 pe=0 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+TRACE tick=1 rst_n=1 limit=3 on=1 off=0 pg=0 ck=0 rd=0 fault=0 clear=0 state=0 pe=0 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+AFTER tick=1 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+TRACE tick=2 rst_n=1 limit=3 on=0 off=0 pg=0 ck=0 rd=0 fault=0 clear=0 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+AFTER tick=2 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+TRACE tick=3 rst_n=1 limit=3 on=0 off=0 pg=0 ck=0 rd=0 fault=0 clear=0 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+AFTER tick=3 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+TRACE tick=4 rst_n=1 limit=3 on=0 off=0 pg=1 ck=0 rd=0 fault=0 clear=0 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0
+AFTER tick=4 state=6 pe=0 ce=0 rel=0 iso=1 ready=0 latched=1 events=1
+TRACE tick=5 rst_n=1 limit=3 on=0 off=0 pg=1 ck=0 rd=0 fault=0 clear=0 state=6 pe=0 ce=0 rel=0 iso=1 ready=0 latched=1 events=1
+[65] %Fatal: timeline.sv:24: Assertion failed in TOP.timeline.pg_progress: ACK_LOST tick=5 expected=2 got=6
+%Error: timeline.sv:24: Verilog $stop
+Aborting...
+EXIT -6
+DETECTED power | ACK_LOST tick=5 expected=2 got=6

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+labs/sv/spi/** -text
+labs/uvm/faults/** -text
+labs/apbsram/vendor/** -text

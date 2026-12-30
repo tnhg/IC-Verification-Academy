@@ -1,0 +1,36 @@
+#firFixedLab{container-type:inline-size;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(10px,2vw,18px);margin:18px 0 24px;color:var(--text);font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+#firFixedLab,#firFixedLab *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#firFixedLab [hidden],#firFixedLab p:empty{display:none}
+#firFixedLab h3,#firFixedLab b{color:var(--text);margin:0}
+#firFixedLab h3{font-size:17px}
+#firFixedLab p{font-size:14px;color:var(--body);margin:10px 0;line-height:1.7}
+#firFixedLab small{font-size:12px;color:var(--body)}
+#firFixedLab button,#firFixedLab select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;min-height:38px;line-height:1.4;padding:7px 5px;font-size:13px;cursor:pointer}
+#firFixedLab :is(button,select,summary):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#firFixedLab button:disabled{opacity:.5;cursor:default}
+#firFixedLab button[aria-pressed=true],#firFixedLab button:hover:not(:disabled){color:var(--blue);background:var(--tint);border-color:var(--blue)}
+#firFixedLab .fxTop,#firFixedLab .fxEnds{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+#firFixedLab .fxOptions,#firFixedLab .fxNav,#firFixedValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+#firFixedLab .fxNav{grid-template-columns:minmax(0,1fr) minmax(108px,1.6fr) minmax(0,1fr)}
+#firFixedLab #firFixedPoint{text-align:center}
+#firFixedLab #firFixedHint{padding:8px 10px;background:var(--tint);border-left:3px solid var(--blue)}
+#firFixedLab[data-solved=false] #firFixedHint{border-color:var(--bad);background:var(--rose)}
+#firFixedResult{margin:12px 0}
+#firFixedValues>div{text-align:center;border:1px solid var(--border);border-radius:8px;padding:5px 2px;font-size:13px}
+#firFixedValues strong{display:block;font:600 15px/1.8 ui-monospace,Consolas,monospace;color:var(--blue);white-space:nowrap}
+#firFixedLab .fxBits{font:600 clamp(14px,4cqi,19px)/1.5 ui-monospace,Consolas,monospace;display:flex;gap:3px;justify-content:center;align-items:center;margin:3px 0}
+#firFixedLab .fxBits span,#firFixedLab .fxBits b{border-radius:4px;padding:0 4px}
+#firFixedLab .fxBits span{background:var(--tint);color:var(--blue)}
+#firFixedLab .fxBits b{border:1px solid var(--blue)}
+#firFixedLab .fxRuler{position:relative;height:16px;margin:16px 22px 6px;background:linear-gradient(var(--body),var(--body)) center/100% 2px no-repeat,repeating-linear-gradient(to right,var(--border) 0 1px,transparent 1px 12.5%);border-right:1px solid var(--border)}
+#firFixedLab .fxRuler i{position:absolute;top:2px;display:block;width:12px;height:12px;background:var(--blue);border-radius:50%;transform:translateX(-50%)}
+#firFixedLab .fxEnds{font:13px/1.3 ui-monospace,Consolas,monospace}
+#firFixedLab .fxEnds span{min-width:44px;text-align:center}
+#firFixedLab summary{cursor:pointer;color:var(--blue);padding:6px 0;font-size:13px}
+#firFixedLab #firFixedTrace{white-space:pre-wrap;word-break:break-word;background:var(--tint);color:var(--text);font-size:12px;padding:10px;border-radius:8px}
+#firFixedLab #firFixedAgain{margin-top:8px;padding:5px 10px}
+@container (max-width:300px){
+  #firFixedLab button,#firFixedLab select{font-size:12px;padding:6px 2px}
+  #firFixedLab .fxNav,#firFixedLab .fxOptions,#firFixedValues{gap:3px}
+  #firFixedValues strong{font-size:13px}
+}

@@ -1,0 +1,9 @@
+PASS 1440 project/apbsram reset, first deviation, two reads, pointer and keyboard
+PASS all 96 archived samples with line numbers, times, visible values and matching flags
+PASS 1440 201 seed views and 22 paired directed/random errors
+PASS 320 lesson/apbsram-counts reset, first deviation, two reads, pointer and keyboard
+PASS 320 4 seed views and 4 paired directed/random errors
+PASS 390 lesson/apbsram-mutations reset, first deviation, two reads, pointer and keyboard
+PASS 390 4 seed views and 4 paired directed/random errors
+PASS delayed response from previous route ignored
+PASS four damaged documents rejected separately and clean evidence reloaded

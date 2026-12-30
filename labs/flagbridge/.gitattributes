@@ -1,0 +1,4 @@
+*.sv text eol=lf
+*.svh text eol=lf
+logs/*.log -text
+SPI-LICENSE.txt -text

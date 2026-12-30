@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-drain-path",
+    "title": "等待设对了时长，为什么还是提前结束",
+    "subtitle": "找到持有 objection 的组件，再沿父子关系检查排空时间",
+    "minutes": 20,
+    "file": "core/src/base/uvm_objection.svh",
+    "line": 929,
+    "end": 950,
+    "body": [
+      {
+        "title": "谁还需要 run_phase",
+        "text": "把 objection 理解为一个具名的“还有工作”声明。测试对某个对象 raise 时给它记一笔，drop 时撤销一笔。工程里常用 phase.raise_objection(this)，这里先取出当前阶段的 objection 对象 gate，再用 gate.raise_objection(a) 明确指定来源 A。执行语句的测试和记账用的组件可以不同。"
+      },
+      {
+        "title": "第 943–950 行，只给一个对象登记",
+        "text": "drn-path 的测试组件 uvm_test_top 有两个直接子组件 A 和 B。set_drain_time 会把 drain 存到 m_drain_time[obj]。对象参数为 null 时才用 m_top。为 B 登记 8 ns 不会给所有组件增加 8 ns，也不会凭空创建一项等待。"
+      },
+      {
+        "title": "第 933–939 行，什么时刻开始等",
+        "text": "当这个对象处累计的计数降到零，UVM 在通知它的 all_dropped 回调、继续向父层传递释放之前，按设定时长等待。drn-path 中只有 A 申请和释放。A 的释放经过父测试组件，路径上没有兄弟 B。"
+      },
+      {
+        "title": "看实测的两种零",
+        "text": "打开回放，在 4 ns 找 DRN_EDGE。A 和 B 的来源计数均为 0，测试组件自己的来源计数 own 也为 0，此刻测试组件的累计计数 total 仍为 1。第 1134–1146、1156–1171 行分别读取来源和累计两张表。两组刚释放时读数相同，随后 A 的回调时间不同。"
+      },
+      {
+        "title": "谁能看到最后一笔",
+        "text": "正常组等到 12 ns，安排在 10 ns 的观察成功比较 35。故障组的 A 未设等待，4 ns 就在同一仿真时刻完成后续调度。run_phase 结束使未完成的观察线程被终止。check_phase 仍能看见一笔待比较记录，输出 DRAIN_CHECK。这里的 35 是十六进制。"
+      }
+    ],
+    "pitfall": "给空闲兄弟设等待，或把等待时间当成能使队列自动清空的命令。是否有时间接收响应和是否真的收到了响应，要分开检查。",
+    "exercise": "打开 drn-path 共用测试台的第 41–65 行。标出调用 set_drain_time 的目标、调用 raise 和 drop 的来源、pending 入队位置。再从两份日志查 DRN_CFG、DRN_ALL 和 DRN_CHECK。用“有记录”或“未观察到”填写，避免把计划时间当作观测时间。",
+    "quiz": {
+      "q": "A 和 B 是兄弟。只有 B 持有一次 objection，6 ns 时释放。A 配置 20 ns 等待，B 和父层都未配置。回调不耗时且无人再申请。B 最早在何时触发 all_dropped？",
+      "options": [
+        "6 ns",
+        "20 ns",
+        "26 ns"
+      ],
+      "answer": 0,
+      "why": "B 的释放不会经过 A，B 本身没有额外等待。这里说的是仿真时间，6 ns 内仍可能有后续调度。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_objection.svh#L929-L950"
+  },
+  {
+    "id": "uvm-drain-overlap",
+    "title": "两路依次释放，等待时间怎样重叠",
+    "subtitle": "用回调时间推导最后一笔释放何时到达测试组件",
+    "minutes": 22,
+    "file": "core/src/base/uvm_objection.svh",
+    "line": 859,
+    "end": 913,
+    "body": [
+      {
+        "title": "先画三行",
+        "text": "在纸上从上到下写 A、B、测试组件。A 在 4 ns 释放，设有 8 ns 等待。B 在 7 ns 释放，设有 4 ns 等待。两路独立，B 可以在 A 等待期间开始自己的等待。先算各自的结束时刻，再看哪一路最后到达父层。"
+      },
+      {
+        "title": "第 865–879 行，先等再通知",
+        "text": "m_forked_drain 处理一次计数降零。若当前对象设置过时长，先经历对应的延时，随后调用 all_dropped 并等待有关回调中的子进程完成。实验的回调只打印，不消耗仿真时间。第 1015–1025 行可看到怎样把通知递给组件和注册的回调。"
+      },
+      {
+        "title": "第 890–910 行，回调时父层还没减",
+        "text": "子层在回调之后清理零计数项，默认逐层传播模式下第 909 行再向上传递。drn-overlap 中 B 在 7 + 4 = 11 ns 先回调，此时 parent_total=2。B 的释放传上去后余 1，等到 A 在 4 + 8 = 12 ns 回调时正好读出 1。切勿把 parent_total 当作回调后的结果。"
+      },
+      {
+        "title": "父层有自己的起点",
+        "text": "父层收到第二次释放才降到零，所以它的等待从 12 ns 起算。正常组给父层加 4 ns，等到 16 ns。故障组没有这一步，12 ns 即结束。第二次观察安排在 14 ns，只有正常组打印第二条 DRN_CHECK。"
+      },
+      {
+        "title": "给公式写上限制",
+        "text": "本题可用 max(4 + 8, 7 + 4) + 父层等待。条件是两路独立、回调不耗时、没有其他持有者、没有再次申请。真实项目要另查父层本身的持有和最后一次传播。"
+      }
+    ],
+    "pitfall": "把子层 8 ns 和 4 ns 相加，再从最后一次 drop 计时，会高估可用时间。把父层计数直接当作待比较笔数，也会错判。",
+    "exercise": "回放 drn-overlap，分别写下 7、9、11、12 ns 的实测行。在看到 DRN_ALL 后，另起一列推算向父层传播后的累计值。用 DRN_TOP 确认父层等待是否发生，再找出故障组缺少的比较编号。",
+    "quiz": {
+      "q": "A 在 3 ns 释放后等 9 ns，B 在 8 ns 释放后等 6 ns。父组件另等 2 ns。没有重提、其他计数或耗时回调。父组件何时调用 all_dropped？",
+      "options": [
+        "14 ns",
+        "20 ns",
+        "16 ns"
+      ],
+      "answer": 2,
+      "why": "A 在 12 ns、B 在 14 ns 向上传递。父组件等到 14 ns 才开始最后的 2 ns。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_objection.svh#L859-L913"
+  },
+  {
+    "id": "uvm-drain-rearm",
+    "title": "第二笔来了，第一次等待还会结束吗",
+    "subtitle": "追踪同一对象重新申请时，旧等待的撤销与计数差额",
+    "minutes": 24,
+    "file": "core/src/base/uvm_objection.svh",
+    "line": 449,
+    "end": 496,
+    "body": [
+      {
+        "title": "先辨认第二笔的来源",
+        "text": "drn-rearm 第一笔以 A 为来源，在 4 ns 释放。A 有 8 ns 等待。第二笔同样在 9 ns 申请，10 ns 释放，但两组记账对象不同。正常组仍用 A，故障组用父测试组件。先看 DRN_EDGE 的 at，再看 own 和 total。"
+      },
+      {
+        "title": "第 449–467 行，取消正在运行的等待",
+        "text": "登记过等待的对象已经开始计时，新的申请到达同一对象时，m_raise 找到该对象正在运行的上下文，移出记录并终止相应进程。停止的是这次等待进程。题目的观察线程独立运行，第一笔已比较的记录也保留。若新申请来得更早，第 415–447 行还有处理待调度和刚派生上下文的分支。"
+      },
+      {
+        "title": "第 469–495 行，为什么父层没有多一笔",
+        "text": "A 的上一次释放还没传给父层。新申请数量为 1，被撤销的待传释放也是 1。源码用 count 减去 ctxt.count 得到差额 0，因此这次无需再给父层加 1。实测正常组 9 ns 时 a=1、own=0、total=1。10 ns 再次放下，重新完整等待 8 ns，18 ns 才看到 A 的回调。"
+      },
+      {
+        "title": "把第二笔记到父组件会怎样",
+        "text": "故障组 9 ns 时 own=1、total=2。父层自己申请不会向下进入 A 的等待上下文。10 ns 父层撤销自己那一笔，total 回到 1。A 的旧等待在 12 ns 正常完成。计划在 17 ns 的第二次比较来不及执行。"
+      },
+      {
+        "title": "从实测区分推断和观测",
+        "text": "日志直接记录了申请对象、计数、回调和比较。撤销旧定时的内部代码来自精读版 2020.3.1。实跑用 XSim 的 UVM 1.2，能通过结果核对行为，日志并未打印库内部的进程句柄。"
+      }
+    ],
+    "pitfall": "把“再次申请会取消等待”理解成全局规则。要沿新申请的传播路径追踪。父组件自己的新申请不会向下取消子组件的等待。",
+    "exercise": "对照两组 9 ns 的 DRN_EDGE，解释为何 total 相差 1。分别圈出 12 ns 和 18 ns 的回调，再检查 17 ns 是否有 id=2 的 DRN_CHECK。若末笔总延迟提高到 20 ns，仅靠这两组定时能否保住比较？",
+    "quiz": {
+      "q": "同一组件在 5 ns 释放并等待 10 ns。12 ns 它重新申请一次，13 ns 再次释放，没有其他动作。它最终何时回调？",
+      "options": [
+        "15 ns，第一次等待继续",
+        "23 ns，从第二次释放重新等满",
+        "16 ns，只等第一次剩余的 3 ns"
+      ],
+      "answer": 1,
+      "why": "新申请撤销了第一次尚未完成的等待。第二次释放开启新的完整等待，13 + 10 = 23 ns。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_objection.svh#L449-L496"
+  }
+]

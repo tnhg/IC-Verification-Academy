@@ -1,0 +1,8 @@
+python -B -u -X utf8 .work\v29-learner\tests\project_return_ui.py --shots .work\v29-learner\trace-fix
+PASS 320 debug_roundtrip
+PASS 390 correction
+PASS 320 filename_search
+PASS 1440 filename_search
+PASS 1440 plain
+PASS 390 invalid
+EXIT 0

@@ -1,0 +1,94 @@
+#vendingLab {
+  --vmMono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;
+  gap:10px;margin:20px 0;padding:clamp(12px,1.4vw,18px);overflow-wrap:anywhere;
+  color:var(--body);font-size:14px;background:var(--card);border:1px solid var(--border);border-radius:14px
+}
+#vendingLab [hidden],#vendingLab #vendingCompare:empty {display:none!important}
+#vendingLab h3,#vendingLab h4,#vendingLab b {color:var(--text);margin:0}
+#vendingLab h4 {font-size:16px}
+#vendingLab p {font-size:14px;line-height:1.65;white-space:normal;margin:0}
+#vendingLab .vmHeader,#vendingLab h3,#vendingLab .vmNav,#vendingLab .vmStops,
+#vendingLab #vendingStatus,#vendingLab #vendingLookup,#vendingLab #vendingCompare>div {
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap
+}
+#vendingLab .vmHeader,#vendingLab .vmNav,#vendingLab #vendingStatus,
+#vendingLab #vendingCompare>div,#vendingLab #vendingLookup {justify-content:space-between}
+#vendingLab .vmHeader span,#vendingLab details p,#vendingLab #vendingMatrix p {font-size:13px}
+#vendingLab button,#vendingLab select {
+  font-size:14px;min-height:38px;padding:4px 7px;border-radius:8px;
+  font-weight:550;gap:4px;color:var(--body);background:var(--card);border:1px solid var(--border)
+}
+#vendingLab select {cursor:pointer}
+#vendingLab button:not(:disabled):hover,#vendingLab [aria-pressed=true],#vendingLab [aria-current=step] {
+  background:var(--tint);color:var(--blue);border-color:var(--blue)
+}
+#vendingLab button:disabled {opacity:.5;cursor:default}
+#vendingLab .ic,#vendingLab summary,#vendingLab #vendingReset {color:var(--blue)}
+#vendingLab #vendingReset {padding:2px;border:0;font-size:13px}
+#vendingLab #vendingRange {
+  accent-color:var(--blue);width:100%;min-width:0;height:24px;cursor:pointer;padding:0;
+  margin:-5px 0;border:none;box-shadow:none
+}
+#vendingLab .vmStops {gap:4px}
+#vendingLab .vmStops button {flex:1 1 auto;padding:3px;font-size:13px;min-height:35px}
+#vendingLab .vmModes,#vendingLab .vmMemory,#vendingLab #vendingCompare,
+#vendingLab .vmPick {
+  display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+#vendingLab .vmModes {grid-template-columns:repeat(4,minmax(0,1fr))}
+#vendingLab .vmMemory>div {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:4px;text-align:center;
+  padding:8px 3px;background:var(--soft);border-radius:10px;font-size:13px
+}
+#vendingLab .vmMemory b {display:flex;justify-content:center;gap:4px;font:600 24px/34px var(--vmMono)}
+#vendingLab #vendingStatus,#vendingLab #vendingLookup {
+  font-size:13px;padding:9px 12px;border-radius:9px;background:var(--tint)
+}
+#vendingLab #vendingCompare>div {font-size:13px;border-left:3px solid var(--blue);padding:0 7px}
+#vendingLab #vendingCompare>div+div {border-left-color:var(--bad)}
+#vendingLab #vendingFault[aria-pressed=true],#vendingLab #vendingHalt {
+  color:var(--bad);background:var(--rose);border-color:var(--bad)
+}
+#vendingLab [data-error=true],#vendingLab [data-error="1"] {color:var(--bad);font-weight:600}
+#vendingLab summary {font-weight:600;font-size:13px;cursor:pointer}
+#vendingLab details {margin:0}
+#vendingLab details[open] summary {margin-bottom:6px}
+#vendingLab details code,#vendingLab #vendingHalt {
+  display:block;font:13px/1.6 var(--vmMono);white-space:pre-wrap;word-break:break-word;
+  padding:6px 9px;border-radius:8px
+}
+#vendingLab details code {margin:5px 0;color:var(--text);background:var(--soft)}
+#vendingLab .vmRaw b {display:block;font-size:13px;margin-top:8px}
+#vendingLab #vendingMatrix {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-top:8px;border-top:1px solid var(--border)
+}
+@container (max-width:540px) {
+  #vendingLab .vmModes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #vendingLab #vendingCompare {grid-template-columns:minmax(0,1fr)}
+  #vendingLab .vmStops button {flex-basis:20%}
+}
+@container (max-width:365px) {
+  #vendingLab .vmNav button {font-size:13px;padding:3px;gap:0}
+}
+#vendingLab .vmMemory {grid-template-columns:repeat(3,minmax(0,1fr))}
+#vendingLab .vmMemory b {font:600 21px/1.25 var(--vmMono)}
+#vendingLab #vendingWaves {
+  display:grid;grid-template-columns:68px minmax(0,1fr) 18px;gap:3px 7px;align-items:center;
+  background:var(--soft);padding:8px 9px;border-radius:10px;font-size:13px
+}
+#vendingLab #vendingWaves svg {height:22px;width:100%;color:var(--blue)}
+#vendingLab #vendingWaves b {text-align:center}
+#vendingLab #vendingWaves svg:nth-of-type(3),#vendingLab #vendingWaves svg:nth-of-type(5) {color:var(--green)}
+#vendingLab #vendingWaves+small {font-size:13px}
+#vendingLab .vmPick {grid-template-columns:repeat(4,minmax(0,1fr))}
+#vendingLab .vmPick label {display:flex;align-items:center;gap:5px;font-size:13px}
+#vendingLab .vmPick select {min-width:42px;flex:1;padding:4px}
+#vendingLab #vendingClamp {padding:7px;background:var(--warm);border-radius:7px;color:var(--amber)}
+@container (max-width:545px) {
+  #vendingLab .vmPick {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:365px) {
+  #vendingLab .vmPick label {font-size:12px}
+  #vendingLab #vendingWaves {grid-template-columns:60px minmax(0,1fr) 14px;gap:2px 4px;padding:6px}
+}

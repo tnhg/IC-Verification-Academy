@@ -1,0 +1,72 @@
+SHA256 1daeb076cb5bf2d57aaddb7084308c54518d38bd25021b568776942de12d0ea4 src/fir-rails.sv
+DUT https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+RTL 253515f6a9204d61defc447a5c2ca23459438d65ce3df612b23e0fb2633df71c rtl/fir4_pipeline.v
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v30-fixed/.build/fir-rails-bn7x86t9/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module fir4_pipeline
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fir4_pipeline
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+STAGE ns=46 k=3 x=-32768 a=-65536 b=-65536 sum=-262144
+GAIN ns=65 k=3 y=-32768 raw=-1073741824 wide=-65536 late=0 sat=-32768
+STAGE ns=655326 k=65531 x=-16386 a=-32772 b=-32772 sum=-131088
+GAIN ns=655345 k=65531 y=-16386 raw=-536936448 wide=-32772 late=32764 sat=-32768
+STAGE ns=655366 k=65535 x=-16385 a=-32770 b=-32770 sum=-131080
+GAIN ns=655385 k=65535 y=-16385 raw=-536903680 wide=-32770 late=32766 sat=-32768
+STAGE ns=655406 k=65539 x=-16384 a=-32768 b=-32768 sum=-131072
+GAIN ns=655425 k=65539 y=-16384 raw=-536870912 wide=-32768 late=-32768 sat=-32768
+STAGE ns=655446 k=65543 x=-16383 a=-32766 b=-32766 sum=-131064
+GAIN ns=655465 k=65543 y=-16383 raw=-536838144 wide=-32766 late=-32766 sat=-32766
+STAGE ns=1310726 k=131071 x=-1 a=-2 b=-2 sum=-8
+GAIN ns=1310745 k=131071 y=-1 raw=-32768 wide=-2 late=-2 sat=-2
+STAGE ns=1310766 k=131075 x=0 a=0 b=0 sum=0
+GAIN ns=1310785 k=131075 y=0 raw=0 wide=0 late=0 sat=0
+STAGE ns=1310806 k=131079 x=1 a=2 b=2 sum=8
+GAIN ns=1310825 k=131079 y=1 raw=32768 wide=2 late=2 sat=2
+STAGE ns=1966046 k=196603 x=16382 a=32764 b=32764 sum=131056
+GAIN ns=1966065 k=196603 y=16382 raw=536805376 wide=32764 late=32764 sat=32764
+STAGE ns=1966086 k=196607 x=16383 a=32766 b=32766 sum=131064
+GAIN ns=1966105 k=196607 y=16383 raw=536838144 wide=32766 late=32766 sat=32766
+STAGE ns=1966126 k=196611 x=16384 a=32768 b=32768 sum=131072
+GAIN ns=1966145 k=196611 y=16384 raw=536870912 wide=32768 late=-32768 sat=32767
+STAGE ns=1966166 k=196615 x=16385 a=32770 b=32770 sum=131080
+GAIN ns=1966185 k=196615 y=16385 raw=536903680 wide=32770 late=-32766 sat=32767
+STAGE ns=2621446 k=262143 x=32767 a=65534 b=65534 sum=262136
+GAIN ns=2621465 k=262143 y=32767 raw=1073709056 wide=65534 late=-2 sat=32767
+SWEEP sent=262144 received=262144 dc=65536 low=16384 high=16384 sum_y=-278525
+RESULT y=-16385 wide=-32770 late=32766 sat=-32768 wrong=32768
+$finish called at time : 2621476 ns : File "D:/codex_project/20261229-IC/.work/v30-fixed/.build/fir-rails-bn7x86t9/exercise.sv" Line 78
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 10:20:35 2026...
+

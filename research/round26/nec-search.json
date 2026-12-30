@@ -1,0 +1,761 @@
+{
+  "round": "round26",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector. One page per term, up to 30 names each. Discovery only. Results include historical candidates and unrelated matches.",
+  "results": [
+    {
+      "query": "ps2 cocotb",
+      "names": [
+        "abhictrl/protocol-emulator-asic"
+      ]
+    },
+    {
+      "query": "PS/2 keyboard testbench language:Verilog",
+      "names": [
+        "malak-abu-shkara/fpga-snake-game"
+      ]
+    },
+    {
+      "query": "PS/2 keyboard testbench language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "PS2 keyboard iverilog in:readme license:mit size:<400",
+      "names": [
+        "ErRennI/risc-v-soc"
+      ]
+    },
+    {
+      "query": "ps2 keyboard language:Verilog license:mit size:<300",
+      "names": [
+        "smartfoxdata/ps2_ascii",
+        "XiaobuLv0626/ps2_ascii",
+        "Nico-Smartfox/ps2_ascii"
+      ]
+    },
+    {
+      "query": "ps2 keyboard language:SystemVerilog license:mit size:<300",
+      "names": [
+        "porzell/PS2_Keyboard",
+        "AlnetharyT/ps2-interface"
+      ]
+    },
+    {
+      "query": "PS/2 keyboard language:VHDL license:mit size:<300",
+      "names": [
+        "ress/VHDL-Pong",
+        "Kalache-abdesattar/PS-2-to-LCD-Display-Controller",
+        "Canberk-Ziya-Aydin/fpga-enigma-machine",
+        "kasi09/VHDL-Pong",
+        "vipinvc51288/VHDL-Pong",
+        "majk-p/VHDL-Pong",
+        "FollySoft/VHDL-Pong",
+        "hiostreas/VHDL-Pong",
+        "5ky9uy/VHDL-Pong",
+        "RallyX26/VHDL-Pong",
+        "ezra1702/Minesweeper-FPGA-Basys-3-VHDL-Implementation"
+      ]
+    },
+    {
+      "query": "PS/2 controller language:Verilog license:apache-2.0",
+      "names": []
+    },
+    {
+      "query": "ps2 keyboard verification",
+      "names": [
+        "zarkobabic/PS2-keyboard-protocol-implementation-in-SystemVerilog",
+        "BalajiS61/PS2-Keyboard-Interface-Verification",
+        "depaya2000/PS2-Keyboard-Interface-FPGA",
+        "arsa00/VLSI-PS2-Keyboard-controller",
+        "milanzecevic/fpga-ps2-keyboard-protocol",
+        "freyder/ps2avrgb-native",
+        "teaap/PS-2-protocol"
+      ]
+    },
+    {
+      "query": "keyboard scancode cocotb",
+      "names": []
+    },
+    {
+      "query": "ps2 receiver language:SystemVerilog size:<400",
+      "names": []
+    },
+    {
+      "query": "PS/2 keyboard language:SystemVerilog license:apache-2.0 size:<400",
+      "names": []
+    },
+    {
+      "query": "ps2 keyboard ghdl in:readme language:VHDL size:<400",
+      "names": [
+        "zalfaarofal99-byte/jobsheet-teori-sistem-tertanam",
+        "rekahsoft/hack",
+        "ggg2012/Trabalho-sistemas-lineares-2-UFRJ-",
+        "adenalzah/sistem-tertanam-D-kel03-pong",
+        "MiftahulAndrianto2025/sistem-tertanam--d--kel-02---snake-",
+        "melyssaprimadani2025-arch/sistem-tertanam-D-kelompok-2---snake",
+        "FaizaJuliaRahma-25090620002-2026/sistem-tertanam-Elektronika_C-kel_1-Snake_Game.",
+        "fmnsszs/jobsheet-teori-sistem-tertanam",
+        "EvraAhnafYolan-25090620014-2026/sistem-tertanam-Elektronika_C-kel_1-Snake_Game.",
+        "adenalzah/jobsheet-teori-sistem-tertanam"
+      ]
+    },
+    {
+      "query": "ps2 controller language:Verilog iverilog size:<400",
+      "names": []
+    },
+    {
+      "query": "ps2 protocol language:Verilog size:<400",
+      "names": [
+        "aalind45/PS2-Keyboard",
+        "Bzz-max/PS2_data",
+        "Mazan-ka/ps2_mouse_interface",
+        "zliboris/FPGA-PS2-VGA-SDCARD",
+        "AlexLB97/Verilog_Pong"
+      ]
+    },
+    {
+      "query": "ps2 keyboard language:Verilog size:<250",
+      "names": [
+        "vinamarora8/FPGA-PS2-Interface",
+        "smartfoxdata/ps2_ascii",
+        "shubhamjoshim/ps2-keyboard",
+        "skyroger2/PS2",
+        "DouglasWWolf/nexys_keyboard",
+        "aalind45/PS2-Keyboard",
+        "Hann0707/ps2-keyboard",
+        "shivangi-maurya12/ps2_keyboard",
+        "Algamus/FPGAchip-KeyboardFontDisplay-PS2-VGA-",
+        "alex-hatzi/TTO-PS2-Keyboard",
+        "itvchi/PS2_KEYBOARD_READ",
+        "Paszkal/LogTerv_PS2keyboard",
+        "Ahmed0100/ps2_keyboard_interface_verilog",
+        "riberagaldon-sys/FPGA-PS2-Keyboard-Mouse",
+        "marekgottwald/fpga-ps2-keyboard-7seg",
+        "hafsaansari02/PS2_Keyboard_de1Soc",
+        "xinli-git/One-Man-Band_Verilog-DE1Soc",
+        "StephenLikesToWork/PS2_Verilog_Modules",
+        "benpayne/ps2-controller-lib",
+        "sidManthri/ps2-keyboard",
+        "Thisissandy07/ps2-keyboard",
+        "jamesjhkim/BitSnake_Odyssey",
+        "thq1005/Keyboard-and-LCD-interface-with-DE2-Altera-via-PS2-port",
+        "Ahmed-Saeed-X/PS2_KEYBOAED",
+        "nemethjandras/ps2_kb_interface",
+        "Yash-Gawner/PS2_KEYBORD_INTERFACE-VERILOG-",
+        "sumit-2020/FPGA-PS2-Interface",
+        "liuluren/FPGA-PS2-Interface",
+        "XiaobuLv0626/ps2_ascii",
+        "luweiqi/FPGA-PS2-Interface"
+      ]
+    },
+    {
+      "query": "ps2 keyboard language:SystemVerilog size:<500",
+      "names": [
+        "retroSoC/ps2",
+        "porzell/PS2_Keyboard",
+        "tallenintegsys/ps2ctrlr",
+        "JPflat/ps2_keyboard_controller",
+        "alexhatzi/fpga-lab-4",
+        "openecos-projects/apb4-ps2-keyboard-controller",
+        "AlnetharyT/ps2-interface",
+        "ArmishRehan/PS-2-port",
+        "uop2020-advanced-digital/fpga-sudoku-player",
+        "PHATVP22VT/Minesweeper-with-Nexys-A7-100T-by-using-System-Verilog"
+      ]
+    },
+    {
+      "query": "ps2 keyboard cocotb in:readme language:Verilog size:<500",
+      "names": [
+        "benpayne/ps2-controller-lib",
+        "alexandercoabad/Tiny_Pineapple_ONE_Sky130",
+        "alexandercoabad/AgilA32_IHP"
+      ]
+    },
+    {
+      "query": "ps2 protocol in:readme language:Verilog license:mit size:<500",
+      "names": [
+        "fanguoc2len/RISC-V-computer",
+        "Kxvinnnn/-hdmi-nes-demo"
+      ]
+    },
+    {
+      "query": "scan code keyboard verilog testbench in:readme language:Verilog license:mit size:<120",
+      "names": [
+        "Kxvinnnn/-hdmi-nes-demo",
+        "KATTA-00/rv32soc-vc709"
+      ]
+    },
+    {
+      "query": "PS2 receiver license:mit",
+      "names": [
+        "Vedant-lab-15/smartscan-ps26055"
+      ]
+    },
+    {
+      "query": "ps2 keyboard iverilog in:readme language:Verilog size:<300",
+      "names": [
+        "shubhamjoshim/ps2-keyboard",
+        "benpayne/ps2-controller-lib",
+        "Yash-Gawner/PS2_KEYBORD_INTERFACE-VERILOG-",
+        "z80neo/z80neo_vdp",
+        "Claudiolisyus/SNAKEGAME-VERILOG",
+        "Thisissandy07/ps2-keyboard",
+        "Devillers17/Enigma-Machine-FPGA",
+        "Shankar-122/engima_machine-fpga",
+        "Jason920819/fpga-vga-game-controller",
+        "ayonsense/tara16-verilog-basys3",
+        "hipparchus2000/BareMetalMind"
+      ]
+    },
+    {
+      "query": "ps2 keyboard verilog self checking",
+      "names": [
+        "malak-abu-shkara/fpga-snake-game"
+      ]
+    },
+    {
+      "query": "ps2 fpga decoder language:VHDL size:<300",
+      "names": []
+    },
+    {
+      "query": "ps2 receiver cocotb in:readme language:SystemVerilog size:<300",
+      "names": []
+    },
+    {
+      "query": "ps2 keyboard interface fpga size:<300 license:mit",
+      "names": []
+    },
+    {
+      "query": "ps2_keyboard language:Verilog license:apache-2.0",
+      "names": [
+        "alex-hatzi/TTO-PS2-Keyboard"
+      ]
+    },
+    {
+      "query": "PS/2 keyboard transmitter Verilog",
+      "names": []
+    },
+    {
+      "query": "keyboard matrix cocotb",
+      "names": []
+    },
+    {
+      "query": "matrix keypad cocotb in:readme language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "keyboard scanner language:Verilog license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "PS/2 mouse controller Verilog size:<400 license:mit",
+      "names": []
+    },
+    {
+      "query": "ps2 controller vhdl testbench in:readme language:VHDL license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "CAN controller language:Verilog size:<500",
+      "names": [
+        "freecores/can",
+        "WangXuan95/FPGA-CAN",
+        "dpiegdon/verilog-can",
+        "texane/can_controller",
+        "Willmac16/fpga-can",
+        "Pradeep05-m/can-fd-controller-fpga",
+        "Soubhagya4089/Design-and-Implementation-of-CAN-FD-Controller-IC-",
+        "kjrosemond/can",
+        "decheng-fang/can",
+        "lpsc1h/can",
+        "H-Roya/can",
+        "gbgbggb/can",
+        "cyberxml/can",
+        "piggy-w/can",
+        "pearson78/can",
+        "heyeger/can",
+        "baremetal-systems/can",
+        "Krupal-27/CAN",
+        "joexzhu/can",
+        "The1TrueJoe/can",
+        "regttycomit/can",
+        "PMLSTaisen/can",
+        "faststarliu/can",
+        "Xiebo0973/can",
+        "searies/can",
+        "niubility-team/can",
+        "capeter123/can",
+        "peramalaperamalageetha-dev/CAN-Controller",
+        "ORAONADITYA/CAN_Controller",
+        "amithsh/CAN_controller"
+      ]
+    },
+    {
+      "query": "CAN controller language:SystemVerilog size:<800",
+      "names": [
+        "avinashkollu-git/can-controller-rtl",
+        "jbajwa18/CAN-node-controller",
+        "pratikshaa-07/can_protcol_controller_verification",
+        "suhasr1991/CAN-Bus-controller-Design",
+        "annazdalton/CAN-Controller-ECE337",
+        "luweiqi/liteCAN",
+        "lyzsniper/liteCAN",
+        "gk17544/liteCAN",
+        "isliulin/liteCAN",
+        "lisa-liyirong/FPGA-CAN",
+        "HuXioAn/FPGA-CAN",
+        "dlutccj/liteCAN",
+        "xiangweizeng/FPGA-CAN",
+        "scw-92/liteCAN",
+        "xw1998/FPGA-CAN",
+        "yss-pku/liteCAN",
+        "shinn14/liteCAN",
+        "Christeefym/liteCAN",
+        "zhang433/liteCAN",
+        "wigleJwg/liteCAN",
+        "ZZM11/liteCAN",
+        "chchxinxinjun/liteCAN",
+        "wlz8823882/FPGA-CAN",
+        "w6s6w6/liteCAN",
+        "AccurateRTL/lio_qspi_axil",
+        "SHJ-GitHub/FPGA-LiteCAN",
+        "FarwaNaqvi/CAN-Protocol-FYP",
+        "helloworld1983/CAN-Bus-controller-Design",
+        "2117209/FPGA-CAN",
+        "YuxinAlyeska/FPGA-CAN"
+      ]
+    },
+    {
+      "query": "CAN controller language:VHDL license:mit size:<800",
+      "names": [
+        "bggardner/canopen-vhdl"
+      ]
+    },
+    {
+      "query": "CAN arbitration testbench language:Verilog",
+      "names": [
+        "Abhishek-Garg25/can2.0b_sbff",
+        "SChamarthy1/NCAN-PROTOCOL",
+        "jaya1240/Can-stm32-automotive-monitor"
+      ]
+    },
+    {
+      "query": "CAN arbitration cocotb",
+      "names": []
+    },
+    {
+      "query": "CAN arbitration language:SystemVerilog",
+      "names": [
+        "perlindgren/can-clic",
+        "linukaratnayake/serial-bus-design",
+        "danidudabare/serial-bus-design"
+      ]
+    },
+    {
+      "query": "CAN controller language:Verilog license:apache-2.0 size:<1000",
+      "names": [
+        "bhagwat-rahul/tinyqv-can-bus",
+        "andrekandore/--ttihp25b--tt_um_andrekandore_CAN_CTRL",
+        "andrekandore/ttihp25b--tt_um_andrekandore_CAN_CTRL",
+        "Hyx1111-bit/MUA-Noise-Canceller-FixedPID"
+      ]
+    },
+    {
+      "query": "CAN bus language:Verilog license:mit size:<500",
+      "names": [
+        "1jjaa/busfuse-can",
+        "jaya1240/Can-stm32-automotive-monitor",
+        "ramanr15/riscv-automotive-ecu-soc"
+      ]
+    },
+    {
+      "query": "canbus FPGA language:Verilog size:<1000",
+      "names": [
+        "otgoohawk/FPGA-uart-and-canbus-transceiver",
+        "KnigguKniggu-droid/canbus-ids-fpga",
+        "2004-kodanda/CANBUS-Interfacing-Between-FPGA-and-Arduino"
+      ]
+    },
+    {
+      "query": "canbus controller language:VHDL size:<500",
+      "names": []
+    },
+    {
+      "query": "CAN bus bit stuffing language:Verilog",
+      "names": [
+        "baibhavgiriec23-dev/CAN-Bus-Monitor-Fault-Detector",
+        "jaya1240/Can-stm32-automotive-monitor"
+      ]
+    },
+    {
+      "query": "CAN controller ghdl language:VHDL",
+      "names": []
+    },
+    {
+      "query": "CAN bus cocotb in:readme language:Verilog license:mit size:<250",
+      "names": [
+        "alexforencich/verilog-uart",
+        "schang412/verilog-spi",
+        "black569/uart",
+        "mariasanchez3/uart-verilog",
+        "devendarreddy-dyapa-rtl/UART",
+        "vgoli34/venkat_goli_RTL",
+        "fedoryka/damian_fedoryka_rtl",
+        "jingwei0331/Jingwei_Lai_RTL",
+        "Pratham7767/Uart-Core",
+        "tarunpratapsingh17/systolic-mac-array",
+        "Pratham7767/-riscv3-core",
+        "afifmoh6923/can-asic",
+        "dongguchoi/verilog-uart",
+        "alecouteurbisson/verilog-uart",
+        "AkinaNagai/verilog-uart",
+        "YiminGao0113/verilog-uart",
+        "huys01/verilog-uart",
+        "BlackkPig/verilog-uart",
+        "tanwubin/verilog-uart",
+        "suraj1singh2460/verilog-uart",
+        "000MatthewJamesKalasky/verilog-uart",
+        "xyf1098140630/verilog-uart",
+        "bguan2022/verilog-uart",
+        "evanmays/verilog-uart",
+        "FedorGurin/verilog-uart",
+        "labolas89/verilog-uart",
+        "andyliugang/verilog-uart",
+        "xueminglan/verilog-uart",
+        "UNCLELEE1117/verilog-uart",
+        "BryanVtW123/verilog-uart"
+      ]
+    },
+    {
+      "query": "CAN bus stuff bit in:readme language:SystemVerilog license:mit size:<400",
+      "names": [
+        "sidlathar/router-slathar"
+      ]
+    },
+    {
+      "query": "canbus verification language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "CAN bus iverilog language:Verilog license:mit size:<150",
+      "names": []
+    },
+    {
+      "query": "keypad language:Verilog license:mit size:<500",
+      "names": [
+        "nandland/keypad-state-machine-demo",
+        "kurumim/keypad4x4",
+        "baldurkilgannon/Basic-Keypad-Lock",
+        "Samyak-Shah34/Matrix-Keypad-Controller-Verilog",
+        "snevindsouza/FPGA_Matrix_Keypad_Verilog",
+        "allenblade-commits/Hexadecimal-Keypad-Scanner-using-Verilog-Public",
+        "kuzmaFPGA/FPGA_Matrix_Keypad_Verilog",
+        "zjarci/keypad-state-machine-demo",
+        "Dakshchandi/verilog-keylock-fsm",
+        "RuturajVyavahare/Smart-Digital-Lock-System",
+        "Adam010341/FPGA-project",
+        "Prithika09/Lock-System-Using-VHDL",
+        "abinayakumaravel/Lock-System-Using-VHDL",
+        "hemashreevenu/Lock-System-Using-VHDL",
+        "snevindsouza/FPGA_Matrix_Timer_verilog",
+        "Gagandeep-25/Keyboard_UART"
+      ]
+    },
+    {
+      "query": "keypad language:SystemVerilog license:mit size:<500",
+      "names": [
+        "avishekchoudhary/Hex_keypad",
+        "ahmadfnadka11/fpga_amongus_project",
+        "BJaideep18/FPGA-chess-DE10lite"
+      ]
+    },
+    {
+      "query": "matrix keypad language:Verilog testbench",
+      "names": []
+    },
+    {
+      "query": "keyboard scanner language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "keypad decoder verilog",
+      "names": [
+        "Samyak-Shah34/Matrix-Keypad-Controller-Verilog",
+        "Namrathasaraf/hex-keypad-controller-verilog",
+        "okparej9/FPGA-Keypad-Scanner-",
+        "Boris-Anyu/KeyPad_Scanner",
+        "Tanushka-12/PROJECT-Morse-Coding-Xilinx-Vivado-using-basys3-board-"
+      ]
+    },
+    {
+      "query": "keyboard matrix language:Verilog license:mit",
+      "names": [
+        "peplxx/keyboard-driver-vhdl",
+        "avargaz/TicTacToe-VGA-FPGA",
+        "Gagandeep-25/Keyboard_UART"
+      ]
+    },
+    {
+      "query": "quadrature decoder language:Verilog license:mit size:<300",
+      "names": [
+        "swaathir0105/quadrature-encoder-fpga"
+      ]
+    },
+    {
+      "query": "quadrature encoder language:SystemVerilog license:mit",
+      "names": []
+    },
+    {
+      "query": "rotary encoder cocotb",
+      "names": [
+        "bristol-silicon/periph-rotary"
+      ]
+    },
+    {
+      "query": "quadrature cocotb in:readme language:Verilog size:<500",
+      "names": [
+        "Forty-Bot/ethernet",
+        "jgpeiro/i2s_fir_i2s",
+        "PhanKyDat/ic-design-portfolio",
+        "adonayreynoso3-dot/ttgf-robotics-motion-coprocessor",
+        "ODGrip/ttgf-polywave2",
+        "chandra219m-cmyk/ttsky-MotionTracker",
+        "jonn26/rp-pulse",
+        "keropiyo/ttsky-verilog-keropiyo",
+        "xinghuaman/i2s_fir_i2s",
+        "Devyanshagarwal/lockin_fpga_project",
+        "ylm-adk/ethernet",
+        "Sunyata999/ethernet",
+        "electronic-dog/ethernet",
+        "minyilong/ethernet",
+        "iCE40Nexus/ethernet",
+        "flyboy82/ethernet-phy"
+      ]
+    },
+    {
+      "query": "infrared receiver language:Verilog license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "NEC decoder language:Verilog license:mit",
+      "names": []
+    },
+    {
+      "query": "nec protocol cocotb",
+      "names": []
+    },
+    {
+      "query": "ir receiver testbench language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "keyboard protocol user:vrctsssundaram",
+      "names": []
+    },
+    {
+      "query": "quadrature user:vrctsssundaram",
+      "names": []
+    },
+    {
+      "query": "quadrature encoder language:Verilog size:<1000",
+      "names": [
+        "Poofjunior/SynchronousQuadratureEncoder",
+        "swaathir0105/quadrature-encoder-fpga",
+        "dagrende/tacho_fpga",
+        "avijays/Quadrature_verilog",
+        "veeYceeY/Quadrature-encoder_test_game",
+        "DavidPaulHill/de10lite-quadrature-encoder",
+        "ManojR2707/QEM-01",
+        "Malith-Dulsara/Quadrature-Decoder-in-Arcade-games-using-FPGA",
+        "Osheen2006/Wafer-Alignment-Controller",
+        "Kalana-R/Quadrature-Decoder-in-Arcade-games-using-FPGA",
+        "adonayreynoso3-dot/ttgf-robotics-motion-coprocessor",
+        "YBOYX166/GOWIN-FPGA2027"
+      ]
+    },
+    {
+      "query": "rotary encoder language:SystemVerilog size:<500",
+      "names": [
+        "anshu986796-tech/Optical-Rotary-Encoder-Interface",
+        "Divsri9526/Binary-Gray-Code-Converters-Verilog-Simulation",
+        "Prasannakottala/Binary_to_Gray"
+      ]
+    },
+    {
+      "query": "quadrature encoder language:VHDL size:<300",
+      "names": [
+        "mavamo135/qei-vhdl",
+        "yisea123/ESL-IP_Final",
+        "felitit/quadrature-encoder-pid-vhdl",
+        "andresdasugo/Encoder-IP",
+        "freecores/quad_decoder",
+        "scottnortman/quad_decoder",
+        "MbedTinkerer/quad_decoder"
+      ]
+    },
+    {
+      "query": "rotary encoder language:Verilog license:mit",
+      "names": [
+        "pepran/Adaptive-Smart-Lighting-System-with-Tactile-Manual-Override",
+        "PRASAD-GOGULA/Gray-code-counter"
+      ]
+    },
+    {
+      "query": "rotary encoder language:Verilog license:apache-2.0",
+      "names": [
+        "BirkProjects/TT26",
+        "dg3vw/tt_rotary_encoder",
+        "faramire/TT08-rotary-encoder-WS2812B",
+        "OpenMicrochips/TT08_P455-rotary-encoder-WS2812B"
+      ]
+    },
+    {
+      "query": "rotary encoder cocotb in:readme",
+      "names": [
+        "LonghornSilicon/awesome-ai-accelerators",
+        "akerlund/RTL",
+        "jgpeiro/i2s_fir_i2s",
+        "bristol-silicon/periph-rotary",
+        "FilteredNoise/tt-infinity-core",
+        "brandcrz88/RGB-Mixer",
+        "xinghuaman/i2s_fir_i2s",
+        "TinyTapeout/skills",
+        "kassemmkk/nc-project-20260211-073609",
+        "kdp1965/ttgf-boat-um-tinyqv-prism",
+        "keropiyo/ttsky-verilog-keropiyo",
+        "XhovaniM8/fpga-showcase",
+        "jgpeiro/OpenCM4F",
+        "kdp1965/ihp-um-janestreet-prism",
+        "ttcodebot/skills",
+        "SayatAbdikul/LLM_accelerator",
+        "Pearlypride/pulsar-npu",
+        "tcmak/setun",
+        "Manan2902/Chip-design-ECE-resources-and-stuff",
+        "amersamarah/awesome-ai-accelerators",
+        "AbhayNayak-gh/awesome-ai-accelerators1",
+        "uda-eth/awesome-ai-accelerators",
+        "thomasgilbert481/tt_um_loom",
+        "sangeetsatpathy/awesome-ai-accelerators",
+        "naranyala/awesome-electrical-components",
+        "ARNAV-GHATE/awesome-ai-accelerators",
+        "vikhegde/awesome-ai-accelerators",
+        "Priyanshumishra77/awesome-ai-accelerators",
+        "clinckzone/awesome-ai-accelerators",
+        "OnezaVhora/awesome-ai-accelerators"
+      ]
+    },
+    {
+      "query": "rotary encoder testbench language:Verilog",
+      "names": []
+    },
+    {
+      "query": "quadrature cocotb",
+      "names": [
+        "jonn26/rp-pulse"
+      ]
+    },
+    {
+      "query": "matrix keypad testbench in:readme language:Verilog license:mit",
+      "names": [
+        "Dakshchandi/verilog-keylock-fsm",
+        "LAlcaide/UART",
+        "MilanMartin77/smart-traffic-light-fpga",
+        "allenblade-commits/Hexadecimal-Keypad-Scanner-using-Verilog-Public",
+        "abhyu2302/PinPIO"
+      ]
+    },
+    {
+      "query": "keyboard scanner iverilog in:readme language:Verilog license:mit",
+      "names": [
+        "AjayKumar-Gandi/iiitb_sd101011",
+        "himanshu4nagdev/iiitb_sd101011"
+      ]
+    },
+    {
+      "query": "NEC IR language:Verilog size:<500",
+      "names": [
+        "matthewpoh-ops/ttgf-ir-remote",
+        "Ashrit8982/nec-ir-remote-decoder",
+        "marcos-albuquerque/ir_receiver_display_controller"
+      ]
+    },
+    {
+      "query": "NEC IR language:SystemVerilog size:<500",
+      "names": []
+    },
+    {
+      "query": "infrared cocotb receiver in:readme language:Verilog",
+      "names": [
+        "matthewpoh-ops/ttgf-ir-remote",
+        "Sheppy-lab/tiny-asic",
+        "hansikabalanarayanan-dev/parrot-asic"
+      ]
+    },
+    {
+      "query": "PS2 keyboard language:Verilog license:bsd-3-clause",
+      "names": []
+    },
+    {
+      "query": "PS2 keyboard language:Verilog license:apache-2.0",
+      "names": [
+        "byte-me404/jku-tt06-ps2-morse-encoder",
+        "alex-hatzi/TTO-PS2-Keyboard"
+      ]
+    },
+    {
+      "query": "PS2 keyboard language:VHDL license:mit",
+      "names": [
+        "okfatma/FPGA-ALTERA-DE2-70-PS2-Application",
+        "johnDeSilencio/DK-BASIC"
+      ]
+    },
+    {
+      "query": "ps2 keyboard decoder language:Verilog testbench in:readme size:<90",
+      "names": [
+        "shubhamjoshim/ps2-keyboard",
+        "Yash-Gawner/PS2_KEYBORD_INTERFACE-VERILOG-",
+        "guruvisvesh/snake-game-FPGA",
+        "Gurunikesh/Snake_Game_Basys3",
+        "tashib11/password_lock_dsd",
+        "Claudiolisyus/SNAKEGAME-VERILOG",
+        "Kxvinnnn/-hdmi-nes-demo",
+        "Ahmed-Saeed-X/PS2_KEYBOAED",
+        "prlygates1121/CS207-Final-Project",
+        "Thisissandy07/ps2-keyboard",
+        "Devillers17/Enigma-Machine-FPGA",
+        "Shankar-122/engima_machine-fpga",
+        "dhanin555/Snake_Game_Basys3",
+        "MaisamAtamleh/fpga-snake-game",
+        "leon0ra/G09---HIT-THE-TA---CPE222---Digital-Electronics-and-Logic-Design-Project---3rdSem",
+        "Milica345/picocomputer-processor",
+        "z80neo/z80neo_vdp"
+      ]
+    },
+    {
+      "query": "keypad cocotb in:readme language:Verilog size:<300",
+      "names": [
+        "Bharathreddy02/apb_protocol",
+        "bharath20022001/apb_protocol"
+      ]
+    },
+    {
+      "query": "KFPS2IRKB",
+      "names": [
+        "kitune-san/KFPS2IRKB",
+        "spark2k06/KFPS2IRKB"
+      ]
+    },
+    {
+      "query": "tt07_ps2_decoder",
+      "names": [
+        "benpayne/tt07_ps2_decoder"
+      ]
+    },
+    {
+      "query": "tt08-ps2-68k",
+      "names": [
+        "benpayne/tt08-ps2-68k"
+      ]
+    }
+  ]
+}

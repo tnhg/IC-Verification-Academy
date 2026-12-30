@@ -1,0 +1,16 @@
+python -B -u -X utf8 .work\v29-learner\tests\spi_byte_ui.py --shots .work\v29-learner\spi-final
+PASS archived data: 1024 frames, five HTTP texts and six independent VCD decodes
+mobile input 320 {'font': '16px', 'scroll': 45, 'client': 45, 'box': [[91, 141.0625, 61, 38, True], [157, 141.0625, 64, 38, True]]}
+PASS 320 core/1/4, feedback, modes, VCD evidence, original draft and pin
+PASS 320 lesson/spi-echo and bare project
+mobile input 390 {'font': '16px', 'scroll': 45, 'client': 45, 'box': [[91, 140.765625, 61, 38, True], [157, 140.765625, 64, 38, True]]}
+PASS 390 core/1/4, feedback, modes, VCD evidence, original draft and pin
+PASS 390 lesson/spi-echo and bare project
+PASS altered and restored all.log
+PASS altered and restored ports.log
+PASS altered and restored label.log
+PASS altered and restored original.log
+PASS altered and restored probe.sv
+PASS 1440 core/1/4, feedback, modes, VCD evidence, original draft and pin
+PASS 1440 lesson/spi-echo and bare project
+EXIT 0

@@ -1,0 +1,303 @@
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+UVM_HOME lib 78c06547a2a0a29b3dc9dcafae62b75b2ff61544
+SOURCE field.sv 0b634529d9ceae263f8ad6b819477811e008fde56848b667fa86e633ccc3dab2
+$ verilator --lint-only --timing -Wno-fatal -DUVM_NO_DPI --top-module gap -I../lib/src ../lib/src/uvm_pkg.sv field.sv
+%Warning-TIMESCALEMOD: ../lib/src/uvm_pkg.sv:54:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   54 | package uvm_pkg;
+      |         ^~~~~~~
+                       field.sv:2:8: ... Location of module with timescale
+    2 | module gap;
+      |        ^~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.052
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: field.sv:11:42: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |     if (!dont_warn_if_no_positive_ops && !((UVM_DEFAULT)&UVM_FLAGS_ON) && ((UVM_DEFAULT)&(~(UVM_COPY|UVM_COMPARE|UVM_PRINT|UVM_RECORD|UVM_PACK|UVM_UNPACK)))) begin 
+      |                                          ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.052
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: field.sv:11:72: Logical operator LOGAND expects 1 bit on the RHS, but RHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |     if (!dont_warn_if_no_positive_ops && !((UVM_DEFAULT)&UVM_FLAGS_ON) && ((UVM_DEFAULT)&(~(UVM_COPY|UVM_COMPARE|UVM_PRINT|UVM_RECORD|UVM_PACK|UVM_UNPACK)))) begin 
+      |                                                                        ^~
+%Warning-WIDTHTRUNC: field.sv:11:40: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |              (((UVM_DEFAULT)&UVM_SET)) &&  
+      |                                        ^~
+%Warning-WIDTHTRUNC: field.sv:11:13: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |            (!((UVM_DEFAULT)&UVM_NOSET)) 
+      |             ^
+%Warning-WIDTHTRUNC: field.sv:11:35: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |        (((UVM_DEFAULT)&UVM_COPY)) &&  
+      |                                   ^~
+%Warning-WIDTHTRUNC: field.sv:11:7: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+   11 |      (!((UVM_DEFAULT)&UVM_NOCOPY)) 
+      |       ^
+%Warning-WIDTHEXPAND: field.sv:11:130: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                     : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                                                                                                                  ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.052
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: field.sv:11:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's MEMBERSEL 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:126: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                     : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                                                                                                              ^
+%Warning-WIDTHEXPAND: field.sv:11:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's MEMBERSEL 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:11:8: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'get_threshold' generates 32 bits.
+                                  : ... note: In instance 'gap'
+   11 |   if ((!__local_comparer__.get_threshold() || 
+      |        ^
+%Warning-WIDTHTRUNC: field.sv:11:38: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |        (((UVM_DEFAULT)&UVM_COMPARE)) &&  
+      |                                      ^~
+%Warning-WIDTHEXPAND: field.sv:11:23: Operator METHODCALL 'pack_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |      __local_packer__.pack_field_int(stamp, $bits(stamp)); 
+      |                       ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:23: Operator METHODCALL 'pack_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |      __local_packer__.pack_field(stamp, $bits(stamp)); 
+      |                       ^~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:11:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field_int' generates 64 bits.
+                                   : ... note: In instance 'gap'
+   11 |     stamp = __local_packer__.unpack_field_int($bits(stamp)); 
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:11:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field' generates 4096 bits.
+                                   : ... note: In instance 'gap'
+   11 |     stamp = __local_packer__.unpack_field($bits(stamp)); 
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:11:37: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |        (((UVM_DEFAULT)&UVM_UNPACK)) &&  
+      |                                     ^~
+%Warning-WIDTHEXPAND: field.sv:11:102: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                     : ... note: In instance 'gap'
+   11 |           __local_recorder__.record_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                                                                                                      ^
+%Warning-WIDTHEXPAND: field.sv:11:30: Operator METHODCALL 'record_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |           __local_recorder__.record_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                              ^~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:106: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                     : ... note: In instance 'gap'
+   11 |           __local_recorder__.record_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                                                                                                          ^
+%Warning-WIDTHEXPAND: field.sv:11:30: Operator METHODCALL 'record_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |           __local_recorder__.record_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                              ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:92: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+   11 |   __local_printer__.print_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                                                                                            ^
+%Warning-WIDTHEXPAND: field.sv:11:21: Operator METHODCALL 'print_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |   __local_printer__.print_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                     ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:11:96: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+   11 |   __local_printer__.print_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                                                                                                ^
+%Warning-WIDTHEXPAND: field.sv:11:21: Operator METHODCALL 'print_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                    : ... note: In instance 'gap'
+   11 |   __local_printer__.print_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                     ^~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:11:36: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |        (((UVM_DEFAULT)&UVM_PRINT)) &&  
+      |                                    ^~
+%Warning-WIDTHTRUNC: field.sv:11:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 64 bits.
+                                   : ... note: In instance 'gap'
+   11 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:11:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 4096 bits.
+                                   : ... note: In instance 'gap'
+   11 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:11:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 32 bits.
+                                   : ... note: In instance 'gap'
+   11 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:11:34: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                   : ... note: In instance 'gap'
+   11 |        (((UVM_DEFAULT)&UVM_SET)) &&  
+      |                                  ^~
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 6.280 MB sources in 361 modules, into 12.809 MB in 1804 C++ files needing 0.000 MB
+- Verilator: Walltime 8.620 s (elab=2.338, cvt=4.973, bld=0.000); cpu 9.038 s on 1 threads; allocated 270.836 MB
+EXIT 0
+$ verilator --lint-only --timing -Wno-fatal -DUVM_NO_DPI --top-module gap -I../lib/src -DOMIT ../lib/src/uvm_pkg.sv field.sv
+%Warning-TIMESCALEMOD: ../lib/src/uvm_pkg.sv:54:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   54 | package uvm_pkg;
+      |         ^~~~~~~
+                       field.sv:2:8: ... Location of module with timescale
+    2 | module gap;
+      |        ^~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.052
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: field.sv:9:42: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |     if (!dont_warn_if_no_positive_ops && !((UVM_DEFAULT)&UVM_FLAGS_ON) && ((UVM_DEFAULT)&(~(UVM_COPY|UVM_COMPARE|UVM_PRINT|UVM_RECORD|UVM_PACK|UVM_UNPACK)))) begin 
+      |                                          ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.052
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: field.sv:9:72: Logical operator LOGAND expects 1 bit on the RHS, but RHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |     if (!dont_warn_if_no_positive_ops && !((UVM_DEFAULT)&UVM_FLAGS_ON) && ((UVM_DEFAULT)&(~(UVM_COPY|UVM_COMPARE|UVM_PRINT|UVM_RECORD|UVM_PACK|UVM_UNPACK)))) begin 
+      |                                                                        ^~
+%Warning-WIDTHTRUNC: field.sv:9:40: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |              (((UVM_DEFAULT)&UVM_SET)) &&  
+      |                                        ^~
+%Warning-WIDTHTRUNC: field.sv:9:13: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |            (!((UVM_DEFAULT)&UVM_NOSET)) 
+      |             ^
+%Warning-WIDTHTRUNC: field.sv:9:35: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |        (((UVM_DEFAULT)&UVM_COPY)) &&  
+      |                                   ^~
+%Warning-WIDTHTRUNC: field.sv:9:7: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                 : ... note: In instance 'gap'
+    9 |      (!((UVM_DEFAULT)&UVM_NOCOPY)) 
+      |       ^
+%Warning-WIDTHEXPAND: field.sv:9:130: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                                                                                                                  ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.052
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: field.sv:9:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's MEMBERSEL 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field_int("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:126: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                                                                                                              ^
+%Warning-WIDTHEXPAND: field.sv:9:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's MEMBERSEL 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |        void'(__local_comparer__.compare_field("stamp" , stamp, local_rhs__.stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)))); 
+      |                                 ^~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:9:8: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'get_threshold' generates 32 bits.
+                                 : ... note: In instance 'gap'
+    9 |   if ((!__local_comparer__.get_threshold() || 
+      |        ^
+%Warning-WIDTHTRUNC: field.sv:9:38: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |        (((UVM_DEFAULT)&UVM_COMPARE)) &&  
+      |                                      ^~
+%Warning-WIDTHEXPAND: field.sv:9:23: Operator METHODCALL 'pack_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |      __local_packer__.pack_field_int(stamp, $bits(stamp)); 
+      |                       ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:23: Operator METHODCALL 'pack_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |      __local_packer__.pack_field(stamp, $bits(stamp)); 
+      |                       ^~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:9:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field_int' generates 64 bits.
+                                  : ... note: In instance 'gap'
+    9 |     stamp = __local_packer__.unpack_field_int($bits(stamp)); 
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:9:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field' generates 4096 bits.
+                                  : ... note: In instance 'gap'
+    9 |     stamp = __local_packer__.unpack_field($bits(stamp)); 
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:9:37: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |        (((UVM_DEFAULT)&UVM_UNPACK)) &&  
+      |                                     ^~
+%Warning-WIDTHEXPAND: field.sv:9:102: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+    9 |           __local_recorder__.record_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                                                                                                      ^
+%Warning-WIDTHEXPAND: field.sv:9:30: Operator METHODCALL 'record_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |           __local_recorder__.record_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                              ^~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:106: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                    : ... note: In instance 'gap'
+    9 |           __local_recorder__.record_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                                                                                                          ^
+%Warning-WIDTHEXPAND: field.sv:9:30: Operator METHODCALL 'record_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |           __local_recorder__.record_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX))); 
+      |                              ^~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:92: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                   : ... note: In instance 'gap'
+    9 |   __local_printer__.print_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                                                                                            ^
+%Warning-WIDTHEXPAND: field.sv:9:21: Operator METHODCALL 'print_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |   __local_printer__.print_field("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                     ^~~~~~~~~~~
+%Warning-WIDTHEXPAND: field.sv:9:96: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+                                   : ... note: In instance 'gap'
+    9 |   __local_printer__.print_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                                                                                                ^
+%Warning-WIDTHEXPAND: field.sv:9:21: Operator METHODCALL 'print_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'stamp' generates 8 bits.
+                                   : ... note: In instance 'gap'
+    9 |   __local_printer__.print_field_int("stamp", stamp, $bits(stamp), uvm_radix_enum'((UVM_DEFAULT)&(UVM_RADIX)), ".", "integral"); 
+      |                     ^~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: field.sv:9:36: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |        (((UVM_DEFAULT)&UVM_PRINT)) &&  
+      |                                    ^~
+%Warning-WIDTHTRUNC: field.sv:9:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 64 bits.
+                                  : ... note: In instance 'gap'
+    9 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:9:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 4096 bits.
+                                  : ... note: In instance 'gap'
+    9 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:9:11: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 32 bits.
+                                  : ... note: In instance 'gap'
+    9 |     stamp = __tmp_rsrc__.read(this);                               
+      |           ^
+%Warning-WIDTHTRUNC: field.sv:9:34: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+                                  : ... note: In instance 'gap'
+    9 |        (((UVM_DEFAULT)&UVM_SET)) &&  
+      |                                  ^~
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 6.280 MB sources in 361 modules, into 12.809 MB in 1804 C++ files needing 0.000 MB
+- Verilator: Walltime 8.520 s (elab=2.347, cvt=4.852, bld=0.000); cpu 8.895 s on 1 threads; allocated 270.824 MB
+EXIT 0

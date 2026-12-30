@@ -1,0 +1,45 @@
+https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench @ aa13c1b716692e1709f5e1244eec5aa8639d5d86
+2026-12-29T17:22:44.438082+00:00
+Scratch only: rtl/timer_core.v (int_sts_q & ~w1c_mask) | hw_event; => (int_sts_q | hw_event) & ~w1c_mask;
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ make sim
+mkdir -p build
+iverilog -g2012 -Wall -s tb_axi4l_gpio_timer -o build/sim.vvp rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v tb/axi4l_protocol_checker.sv tb/tb_axi4l_gpio_timer.sv
+vvp build/sim.vvp
+=== AXI4-Lite GPIO/Timer Testbench Start ===
+[TEST 1] Reset values and ID register
+[TEST 2] AXI4-Lite channel skew, backpressure, concurrent R/W
+[TEST 3] SLVERR on unaligned/unmapped accesses & RO writes
+[TEST 4] Byte-strobe masking
+[TEST 5] GPIO outputs, atomic SET/CLR/TGL, sync, interrupts
+[TEST 6] Timer down/up, one-shot, prescaler, CMP/OVF IRQ, PWM
+[TEST 7] Same-cycle HW event vs SW W1C priority
+[FAIL] HW OVF wins over same-cycle W1C: got 0, expected 1 (t=5365000)
+[TEST 8] Randomized AXI4-Lite stress test (200 iterations)
+[TEST 9] Mid-operation reset recovery
+==============================================
+Checks passed : 855
+Checks failed : 1
+AXI4L errors  : 0
+==============================================
+RESULT: FAILED
+FATAL: tb/tb_axi4l_gpio_timer.sv:865: 
+       Time: 23865000  Scope: tb_axi4l_gpio_timer.$unm_blk_91
+make: *** [Makefile:16: sim] Error 1
+EXIT 2
+
+$ iverilog -g2012 -Wall -s probes -o probes.vvp rtl/gpio_core.v rtl/timer_core.v rtl/axi4l_gpio_timer.v probes.sv
+EXIT 0
+
+$ vvp -N probes.vvp +collision
+TRACE tick=0 aw=1 w=1 b=0 ar=0 r=0 addr=030 data=00000029 strb=f count=2 irq=0 rv=0 rd=00000000
+TRACE tick=1 aw=0 w=0 b=1 ar=0 r=0 addr=000 data=00000000 strb=0 count=1 irq=0 rv=0 rd=00000000
+TRACE tick=2 aw=1 w=0 b=0 ar=0 r=0 addr=044 data=00000000 strb=0 count=0 irq=0 rv=0 rd=00000000
+TRACE tick=3 aw=0 w=1 b=0 ar=0 r=0 addr=000 data=00000001 strb=1 count=0 irq=0 rv=0 rd=00000000
+TRACE tick=4 aw=0 w=0 b=1 ar=1 r=0 addr=044 data=00000000 strb=0 count=0 irq=0 rv=1 rd=00000000
+FATAL: probes.sv:182: W1C_COLLISION tick=3 expected_irq=1 got_irq=0 expected_sts=00000001 got_sts=00000000
+       Time: 136000  Scope: probes.collision
+EXIT 1
+DETECTED axigpio | W1C_COLLISION tick=3 expected_irq=1 got_irq=0 expected_sts=00000001 got_sts=00000000

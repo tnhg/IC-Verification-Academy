@@ -1,0 +1,21 @@
+Started 2026-12-30T01:20:07+08:00
+rr PASS 4.7 s
+rr DETECTED 4.5 s
+pwm PASS 1.6 s
+pwm DETECTED 1.3 s
+cordic PASS 7.7 s
+cordic DETECTED 2.3 s
+rv32i PASS 20.6 s
+rv32i DETECTED 1.1 s
+divider PASS 4.6 s
+divider DETECTED 1.0 s
+systolic PASS 13.2 s
+systolic DETECTED 3.2 s
+ram PASS 1.8 s
+ram DETECTED 1.3 s
+uart PASS 32.3 s
+uart DETECTED 31.2 s
+wishbone PASS 86.7 s
+i2c PASS 86.0 s
+lfsr PASS 219.1 s
+All selected checks passed 2026-12-30T01:28:52+08:00

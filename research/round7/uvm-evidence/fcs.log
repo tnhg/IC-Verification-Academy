@@ -1,0 +1,3 @@
+### fc-elaborate
+ERROR: [XSIM 43-3980] File "tb/sva/axis_protocol_sva.sv" Line 14 : The SystemVerilog feature "Default Disable iff declaration" is not supported yet for simulation.
+EXIT 1

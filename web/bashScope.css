@@ -1,0 +1,58 @@
+#bashScope{border:1px solid var(--border);border-radius:15px;margin:20px 0;padding:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;container-type:inline-size}
+#bashScope [hidden]{display:none}
+#bashScope .bsHead,#bashScope .bsBtns{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#bashScope .bsHead{justify-content:space-between}
+#bashScope .bsHead b{font-size:18px}
+#bashScope p{font-size:14px;margin:9px 0;line-height:1.75}
+#bashScope small,#bashScope .bsTime,#bashScope .bsLabel{color:var(--muted);font-size:13px}
+#bashScope button,#bashScope select{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:0;line-height:1.45;color:var(--blue);font:inherit;font-weight:600;background:var(--card);border-radius:9px;border:1px solid var(--border);padding:7px 11px;white-space:normal;cursor:pointer}
+#bashScope button:hover,#bashScope button[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+#bashScope button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+#bashScope button:disabled{cursor:default;opacity:.45}
+#bashScope #bsModes,#bashScope #bsPinPair{scroll-margin-top:75px}
+#bashScope #bsModes,#bashScope #bsTotals,#bashScope .bsAnswers{display:grid;gap:6px}
+#bashScope #bsModes{grid-template-columns:repeat(5,1fr);margin:14px 0}
+#bashScope #bsModes button{padding:7px 4px;font-size:13px}
+#bashScope #bsQuestion,#bashScope #bsPinPair{background:var(--soft);border-radius:12px;padding:14px}
+#bashScope #bsQuestion .bsAnswers{grid-template-columns:repeat(2,1fr)}
+#bashScope #bsReveal{background:transparent;border:none;font-size:13px;margin:4px 0 -8px;padding:5px 0}
+#bashScope #bsFeedback:not(:empty){margin-top:13px}
+#bashScope #bsFeedback strong,#bashScope #bsTotals b,#bashScope #bsTransfer b{color:var(--blue)}
+#bashScope #bsTotals .bsBad,#bashScope #bsTransfer .bsTime b{color:var(--bad)}
+#bashScope #bsTotals{grid-template-columns:repeat(3,1fr);margin:12px 0}
+#bashScope #bsTotals span{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border:1px solid var(--border);padding:9px 11px;border-radius:9px;font-size:13px}
+#bashScope #bsPinPair .bsBtns button{flex:auto}
+#bashScope #bsPinPair .bsNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-top:8px}
+#bashScope #bsPinPair .bsNav button{font-size:22px;line-height:1}
+#bashScope #bsPinPair .bsNav select{text-align:center}
+#bashScope #bsTransfer .bsWord{display:grid;grid-template-columns:5.2em repeat(6,1fr);font-variant-numeric:tabular-nums;line-height:2.05}
+#bashScope #bsTransfer .bsWord span:not(:first-child){text-align:center}
+#bashScope #bsTransfer .bsBit{background:var(--card);color:var(--blue);font-weight:700;border-left:1px solid var(--blue);border-right:1px solid var(--blue)}
+#bashScope #bsTransfer .bsTime{font-variant-numeric:tabular-nums}
+#bashScope details{border-top:1px solid var(--border);padding:0}
+#bashScope summary{color:var(--blue);font-weight:600;cursor:pointer;padding:11px 0;min-height:42px}
+#bashScope #bsRaw summary{padding-bottom:3px}
+#bashScope pre{background:var(--soft);font-family:ui-monospace,Consolas,monospace;line-height:1.65;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;padding:10px;border-radius:9px;margin:5px 0 12px}
+#bashScope #bsRaw pre{background:var(--card)}
+#bashScope pre b{color:var(--blue);font-weight:700}
+#bashScope #bsLedger button{width:100%;justify-content:space-between;gap:4px;margin-bottom:5px;font-size:13px}
+#bashScope #bsLedger button b{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+#bashScope .bsFooter{justify-content:space-between;margin-top:12px}
+@container (max-width:520px){
+#bashScope #bsModes{grid-template-columns:repeat(6,1fr)}
+#bashScope #bsModes button{grid-column:span 2}
+#bashScope #bsModes button:nth-last-child(-n+2){grid-column:span 3}
+#bashScope #bsTotals{grid-template-columns:1fr}
+#bashScope #bsTotals span{padding:6px 8px}
+#bashScope #bsPinPair,#bashScope #bsQuestion{padding:10px}
+#bashScope #bsPinPair .bsBtns button{padding:7px}
+}
+@container (max-width:345px){
+#bashScope #bsQuestion .bsAnswers{grid-template-columns:1fr}
+#bashScope #bsPinPair .bsBtns button{font-size:13px}
+#bashScope #bsPinPair .bsNav select{font-size:13px;padding:5px}
+#bashScope #bsTransfer .bsWord{grid-template-columns:4.6em repeat(6,1fr)}
+  #bashScope #bsLedger button{padding:8px 5px;font-size:12px}
+  #bashScope .bsFooter{justify-content:center}
+}
+@media(max-width:480px){#bashScope{padding:10px}}

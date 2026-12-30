@@ -1,0 +1,8 @@
+{
+  "run.py": "46ca401fc7fa1131a08e6ea022e80f1c8c2a1d634a6930fe5ee1c8cc1585d133",
+  "lab_checks.py": "1f30049dc833ba7de71b1292f7397aeb98539a25eebee13632064ee0b3a02984",
+  "setup.sh": "2c64be5a0d3a54d5e6a86f9be0ea8c03c054bbb0b551a829efa2ec71fb4c1cab",
+  "source.json": "2c122b70720ae3eca9b68f45eb9e6046b5e71e732d184160b404b8b4cde7d68c",
+  "logs/cordic.log": "7e7cae5fa1eb04e7bab3422455f8f8d06c92c8c000e54ddf1adb68137e69ef8f",
+  "logs/cordic.fault.log": "3fef47b69c8c4a30a9055c50e7cf17cc0bb98899ac0266ed2c9fcdbe2e07e9dd"
+}

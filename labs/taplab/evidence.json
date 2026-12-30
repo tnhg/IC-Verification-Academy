@@ -1,0 +1,8 @@
+{
+  "logs/tap-route.log": "d081720ed199551316992ee127d9dea5277b1f1d2c2c0beff3dcfd68605080ec",
+  "logs/tap-route-fault.log": "100804eb785df2eb7dd757f43c12cbc216faa7ffb1bc28ae73bc757de70fa536",
+  "logs/tap-order.log": "8b23b75fc3130c0427216d7b189c73108c4f4828418e619dd2c24f5b65cee088",
+  "logs/tap-order-fault.log": "60b9062edfbf638f0e637f57265ce6ac43206032bd17ab08bfbedb470e407c1b",
+  "logs/tap-reset.log": "ac073499fe915aad5f6e80ef81b475b6482ec226c5e0f2dc0ee51560baae3f6c",
+  "logs/tap-reset-fault.log": "6564c39c4c8cea50d5f47964af672352114ec0038b5022df457f99011aa7a848"
+}

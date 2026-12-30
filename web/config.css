@@ -1,0 +1,46 @@
+#configLab{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;container-type:inline-size;margin:22px 0 12px;padding:clamp(12px,1.5vw,20px);border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#configLab p{font-size:14px;margin:0;line-height:1.8;white-space:normal}
+#configLab button:disabled{cursor:default}
+#configLab h3,.cfgTop,.cfgTitle,.cfgLine,.cfgLane>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cfgTitle,.cfgLine{justify-content:space-between}
+#configLab h3,.cfgTop,.cfgLine b{color:var(--text)}
+#configLab h3 .ic{color:var(--blue)}
+.cfgSteps{display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}
+.cfgSteps button,.cfgTop .sub{min-height:38px;font-size:13px;padding:0 5px}
+.cfgSteps button{background:var(--soft);border:1px solid transparent;border-radius:8px}
+.cfgSteps [aria-pressed=true],.cfgSteps button:hover{background:var(--tint);color:var(--blue);border-color:var(--blue);font-weight:600}
+.cfgTop b{font-variant-numeric:tabular-nums;min-width:102px;text-align:center}
+.cfgTop .sub{min-width:38px}
+#cfgDiff,#cfgPin{padding:0 10px;color:var(--blue)}
+#cfgDiff{margin-left:auto}
+.cfgStreams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cfgBox{min-width:0;background:var(--soft);border-radius:12px;padding:13px;display:flex;flex-direction:column}
+.cfgBox[data-changed=true]{background:var(--warm)}
+.cfgAct{line-height:1.75;margin:7px 0 12px;flex:1}
+.cfgLane{display:grid;grid-template-columns:35px 1fr 34px;gap:6px;align-items:center;padding:6px 10px;border-radius:8px;margin-top:5px;background:var(--card);font-size:13px}
+.cfgLane>div{min-height:27px;gap:5px;color:var(--muted)}
+.cfgLane>small{text-align:right}
+.cfgLane span{font-family:Consolas,monospace;font-weight:600;background:var(--soft);color:var(--body);padding:4px 7px;border-radius:5px}
+.cfgLane i{font-style:normal;font-weight:400;font-size:12px}
+.cfgLane .cfgNew{background:var(--mint);color:var(--green)}
+#configLab #cfgNote{background:var(--tint);padding:11px 14px;border-radius:9px}
+#cfgRaw summary{cursor:pointer;color:var(--blue);font-weight:600}
+#cfgRaw>div>div{display:grid;gap:5px;margin-top:8px}
+#cfgRaw code{display:block;background:var(--soft);color:var(--body);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
+@container (max-width:565px){
+ .cfgStreams{grid-template-columns:1fr}
+ .cfgSteps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .cfgSteps:has(button:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cfgBox{padding:10px}
+ .cfgAct{margin:4px 0 1px}
+ .cfgTop{justify-content:center;gap:6px}
+ #cfgDiff{margin:0}
+ .cfgLine small{font-size:12px}
+}
+@container (max-width:414px){
+ .cfgTop{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+ .cfgTop b{grid-column:span 4}
+ #cfgDiff,#cfgPin{grid-column:span 3;padding:0}
+ .cfgSteps button{font-size:12px;padding:0}
+ .cfgLane{gap:3px;padding:5px 7px}
+}

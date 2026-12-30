@@ -1,0 +1,4 @@
+*.sv text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+logs/** -text

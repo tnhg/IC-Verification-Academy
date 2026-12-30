@@ -1,0 +1,606 @@
+LAB idle-count SHA256 f2dabfdb299c1fdb230288a906b4bd83d9ce1fcdb0fba86918e7337015e18187
+$ xvlog -sv work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module lesson
+INFO: [VRFC 10-311] analyzing module trace_rle32
+INFO: [VRFC 10-311] analyzing module fault_rle32
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off lesson -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off lesson -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.trace_rle32
+Compiling module work.fault_rle32
+Compiling module work.lesson
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BEGIN fault=0
+TRACE tick=0 rst_n=0 sv=0 sr=1 sd=00000000 sl=0 mv=0 mr=1 md=00000000 mc=0 ml=0 take=0 send=0 samples=0 runs=0
+TRACE tick=1 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=00000000 mc=0 ml=0 take=1 send=0 samples=0 runs=0
+TRACE tick=2 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=1 ml=0 take=1 send=0 samples=1 runs=0
+TRACE tick=3 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=2 ml=0 take=1 send=0 samples=2 runs=0
+TRACE tick=4 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=3 ml=0 take=1 send=0 samples=3 runs=0
+TRACE tick=5 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=4 ml=0 take=1 send=0 samples=4 runs=0
+TRACE tick=6 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=5 ml=0 take=1 send=0 samples=5 runs=0
+TRACE tick=7 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=6 ml=0 take=1 send=0 samples=6 runs=0
+TRACE tick=8 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=7 ml=0 take=1 send=0 samples=7 runs=0
+TRACE tick=9 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=8 ml=0 take=1 send=0 samples=8 runs=0
+TRACE tick=10 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=9 ml=0 take=1 send=0 samples=9 runs=0
+TRACE tick=11 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=10 ml=0 take=1 send=0 samples=10 runs=0
+TRACE tick=12 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=11 ml=0 take=1 send=0 samples=11 runs=0
+TRACE tick=13 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=12 ml=0 take=1 send=0 samples=12 runs=0
+TRACE tick=14 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=13 ml=0 take=1 send=0 samples=13 runs=0
+TRACE tick=15 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=14 ml=0 take=1 send=0 samples=14 runs=0
+TRACE tick=16 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=15 ml=0 take=1 send=0 samples=15 runs=0
+TRACE tick=17 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=16 ml=0 take=1 send=0 samples=16 runs=0
+TRACE tick=18 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=17 ml=0 take=1 send=0 samples=17 runs=0
+TRACE tick=19 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=18 ml=0 take=1 send=0 samples=18 runs=0
+TRACE tick=20 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=19 ml=0 take=1 send=0 samples=19 runs=0
+TRACE tick=21 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=20 ml=0 take=1 send=0 samples=20 runs=0
+TRACE tick=22 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=21 ml=0 take=1 send=0 samples=21 runs=0
+TRACE tick=23 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=22 ml=0 take=1 send=0 samples=22 runs=0
+TRACE tick=24 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=23 ml=0 take=1 send=0 samples=23 runs=0
+TRACE tick=25 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=24 ml=0 take=1 send=0 samples=24 runs=0
+TRACE tick=26 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=25 ml=0 take=1 send=0 samples=25 runs=0
+TRACE tick=27 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=26 ml=0 take=1 send=0 samples=26 runs=0
+TRACE tick=28 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=27 ml=0 take=1 send=0 samples=27 runs=0
+TRACE tick=29 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=28 ml=0 take=1 send=0 samples=28 runs=0
+TRACE tick=30 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=29 ml=0 take=1 send=0 samples=29 runs=0
+TRACE tick=31 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=30 ml=0 take=1 send=0 samples=30 runs=0
+TRACE tick=32 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=31 ml=0 take=1 send=0 samples=31 runs=0
+TRACE tick=33 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=32 ml=0 take=1 send=0 samples=32 runs=0
+TRACE tick=34 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=33 ml=0 take=1 send=0 samples=33 runs=0
+TRACE tick=35 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=34 ml=0 take=1 send=0 samples=34 runs=0
+TRACE tick=36 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=35 ml=0 take=1 send=0 samples=35 runs=0
+TRACE tick=37 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=36 ml=0 take=1 send=0 samples=36 runs=0
+TRACE tick=38 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=37 ml=0 take=1 send=0 samples=37 runs=0
+TRACE tick=39 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=38 ml=0 take=1 send=0 samples=38 runs=0
+TRACE tick=40 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=39 ml=0 take=1 send=0 samples=39 runs=0
+TRACE tick=41 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=40 ml=0 take=1 send=0 samples=40 runs=0
+TRACE tick=42 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=41 ml=0 take=1 send=0 samples=41 runs=0
+TRACE tick=43 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=42 ml=0 take=1 send=0 samples=42 runs=0
+TRACE tick=44 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=43 ml=0 take=1 send=0 samples=43 runs=0
+TRACE tick=45 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=44 ml=0 take=1 send=0 samples=44 runs=0
+TRACE tick=46 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=45 ml=0 take=1 send=0 samples=45 runs=0
+TRACE tick=47 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=46 ml=0 take=1 send=0 samples=46 runs=0
+TRACE tick=48 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=47 ml=0 take=1 send=0 samples=47 runs=0
+TRACE tick=49 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=48 ml=0 take=1 send=0 samples=48 runs=0
+TRACE tick=50 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=49 ml=0 take=1 send=0 samples=49 runs=0
+TRACE tick=51 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=50 ml=0 take=1 send=0 samples=50 runs=0
+TRACE tick=52 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=51 ml=0 take=1 send=0 samples=51 runs=0
+TRACE tick=53 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=52 ml=0 take=1 send=0 samples=52 runs=0
+TRACE tick=54 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=53 ml=0 take=1 send=0 samples=53 runs=0
+TRACE tick=55 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=54 ml=0 take=1 send=0 samples=54 runs=0
+TRACE tick=56 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=55 ml=0 take=1 send=0 samples=55 runs=0
+TRACE tick=57 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=56 ml=0 take=1 send=0 samples=56 runs=0
+TRACE tick=58 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=57 ml=0 take=1 send=0 samples=57 runs=0
+TRACE tick=59 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=58 ml=0 take=1 send=0 samples=58 runs=0
+TRACE tick=60 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=59 ml=0 take=1 send=0 samples=59 runs=0
+TRACE tick=61 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=60 ml=0 take=1 send=0 samples=60 runs=0
+TRACE tick=62 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=61 ml=0 take=1 send=0 samples=61 runs=0
+TRACE tick=63 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=62 ml=0 take=1 send=0 samples=62 runs=0
+TRACE tick=64 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=63 ml=0 take=1 send=0 samples=63 runs=0
+TRACE tick=65 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=64 ml=0 take=1 send=0 samples=64 runs=0
+TRACE tick=66 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=65 ml=0 take=1 send=0 samples=65 runs=0
+TRACE tick=67 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=66 ml=0 take=1 send=0 samples=66 runs=0
+TRACE tick=68 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=67 ml=0 take=1 send=0 samples=67 runs=0
+TRACE tick=69 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=68 ml=0 take=1 send=0 samples=68 runs=0
+TRACE tick=70 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=69 ml=0 take=1 send=0 samples=69 runs=0
+TRACE tick=71 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=70 ml=0 take=1 send=0 samples=70 runs=0
+TRACE tick=72 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=71 ml=0 take=1 send=0 samples=71 runs=0
+TRACE tick=73 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=72 ml=0 take=1 send=0 samples=72 runs=0
+TRACE tick=74 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=73 ml=0 take=1 send=0 samples=73 runs=0
+TRACE tick=75 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=74 ml=0 take=1 send=0 samples=74 runs=0
+TRACE tick=76 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=75 ml=0 take=1 send=0 samples=75 runs=0
+TRACE tick=77 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=76 ml=0 take=1 send=0 samples=76 runs=0
+TRACE tick=78 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=77 ml=0 take=1 send=0 samples=77 runs=0
+TRACE tick=79 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=78 ml=0 take=1 send=0 samples=78 runs=0
+TRACE tick=80 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=79 ml=0 take=1 send=0 samples=79 runs=0
+TRACE tick=81 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=80 ml=0 take=1 send=0 samples=80 runs=0
+TRACE tick=82 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=81 ml=0 take=1 send=0 samples=81 runs=0
+TRACE tick=83 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=82 ml=0 take=1 send=0 samples=82 runs=0
+TRACE tick=84 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=83 ml=0 take=1 send=0 samples=83 runs=0
+TRACE tick=85 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=84 ml=0 take=1 send=0 samples=84 runs=0
+TRACE tick=86 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=85 ml=0 take=1 send=0 samples=85 runs=0
+TRACE tick=87 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=86 ml=0 take=1 send=0 samples=86 runs=0
+TRACE tick=88 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=87 ml=0 take=1 send=0 samples=87 runs=0
+TRACE tick=89 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=88 ml=0 take=1 send=0 samples=88 runs=0
+TRACE tick=90 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=89 ml=0 take=1 send=0 samples=89 runs=0
+TRACE tick=91 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=90 ml=0 take=1 send=0 samples=90 runs=0
+TRACE tick=92 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=91 ml=0 take=1 send=0 samples=91 runs=0
+TRACE tick=93 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=92 ml=0 take=1 send=0 samples=92 runs=0
+TRACE tick=94 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=93 ml=0 take=1 send=0 samples=93 runs=0
+TRACE tick=95 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=94 ml=0 take=1 send=0 samples=94 runs=0
+TRACE tick=96 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=95 ml=0 take=1 send=0 samples=95 runs=0
+TRACE tick=97 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=96 ml=0 take=1 send=0 samples=96 runs=0
+TRACE tick=98 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=97 ml=0 take=1 send=0 samples=97 runs=0
+TRACE tick=99 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=98 ml=0 take=1 send=0 samples=98 runs=0
+TRACE tick=100 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=99 ml=0 take=1 send=0 samples=99 runs=0
+TRACE tick=101 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=100 ml=0 take=1 send=0 samples=100 runs=0
+TRACE tick=102 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=101 ml=0 take=1 send=0 samples=101 runs=0
+TRACE tick=103 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=102 ml=0 take=1 send=0 samples=102 runs=0
+TRACE tick=104 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=103 ml=0 take=1 send=0 samples=103 runs=0
+TRACE tick=105 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=104 ml=0 take=1 send=0 samples=104 runs=0
+TRACE tick=106 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=105 ml=0 take=1 send=0 samples=105 runs=0
+TRACE tick=107 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=106 ml=0 take=1 send=0 samples=106 runs=0
+TRACE tick=108 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=107 ml=0 take=1 send=0 samples=107 runs=0
+TRACE tick=109 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=108 ml=0 take=1 send=0 samples=108 runs=0
+TRACE tick=110 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=109 ml=0 take=1 send=0 samples=109 runs=0
+TRACE tick=111 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=110 ml=0 take=1 send=0 samples=110 runs=0
+TRACE tick=112 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=111 ml=0 take=1 send=0 samples=111 runs=0
+TRACE tick=113 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=112 ml=0 take=1 send=0 samples=112 runs=0
+TRACE tick=114 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=113 ml=0 take=1 send=0 samples=113 runs=0
+TRACE tick=115 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=114 ml=0 take=1 send=0 samples=114 runs=0
+TRACE tick=116 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=115 ml=0 take=1 send=0 samples=115 runs=0
+TRACE tick=117 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=116 ml=0 take=1 send=0 samples=116 runs=0
+TRACE tick=118 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=117 ml=0 take=1 send=0 samples=117 runs=0
+TRACE tick=119 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=118 ml=0 take=1 send=0 samples=118 runs=0
+TRACE tick=120 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=119 ml=0 take=1 send=0 samples=119 runs=0
+TRACE tick=121 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=120 ml=0 take=1 send=0 samples=120 runs=0
+TRACE tick=122 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=121 ml=0 take=1 send=0 samples=121 runs=0
+TRACE tick=123 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=122 ml=0 take=1 send=0 samples=122 runs=0
+TRACE tick=124 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=123 ml=0 take=1 send=0 samples=123 runs=0
+TRACE tick=125 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=124 ml=0 take=1 send=0 samples=124 runs=0
+TRACE tick=126 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=125 ml=0 take=1 send=0 samples=125 runs=0
+TRACE tick=127 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=126 ml=0 take=1 send=0 samples=126 runs=0
+TRACE tick=128 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=127 ml=0 take=1 send=0 samples=127 runs=0
+TRACE tick=129 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=128 ml=0 take=1 send=0 samples=128 runs=0
+TRACE tick=130 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=129 ml=0 take=1 send=0 samples=129 runs=0
+TRACE tick=131 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=130 ml=0 take=1 send=0 samples=130 runs=0
+TRACE tick=132 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=131 ml=0 take=1 send=0 samples=131 runs=0
+TRACE tick=133 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=132 ml=0 take=1 send=0 samples=132 runs=0
+TRACE tick=134 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=133 ml=0 take=1 send=0 samples=133 runs=0
+TRACE tick=135 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=134 ml=0 take=1 send=0 samples=134 runs=0
+TRACE tick=136 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=135 ml=0 take=1 send=0 samples=135 runs=0
+TRACE tick=137 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=136 ml=0 take=1 send=0 samples=136 runs=0
+TRACE tick=138 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=137 ml=0 take=1 send=0 samples=137 runs=0
+TRACE tick=139 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=138 ml=0 take=1 send=0 samples=138 runs=0
+TRACE tick=140 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=139 ml=0 take=1 send=0 samples=139 runs=0
+TRACE tick=141 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=140 ml=0 take=1 send=0 samples=140 runs=0
+TRACE tick=142 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=141 ml=0 take=1 send=0 samples=141 runs=0
+TRACE tick=143 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=142 ml=0 take=1 send=0 samples=142 runs=0
+TRACE tick=144 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=143 ml=0 take=1 send=0 samples=143 runs=0
+TRACE tick=145 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=144 ml=0 take=1 send=0 samples=144 runs=0
+TRACE tick=146 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=145 ml=0 take=1 send=0 samples=145 runs=0
+TRACE tick=147 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=146 ml=0 take=1 send=0 samples=146 runs=0
+TRACE tick=148 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=147 ml=0 take=1 send=0 samples=147 runs=0
+TRACE tick=149 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=148 ml=0 take=1 send=0 samples=148 runs=0
+TRACE tick=150 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=149 ml=0 take=1 send=0 samples=149 runs=0
+TRACE tick=151 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=150 ml=0 take=1 send=0 samples=150 runs=0
+TRACE tick=152 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=151 ml=0 take=1 send=0 samples=151 runs=0
+TRACE tick=153 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=152 ml=0 take=1 send=0 samples=152 runs=0
+TRACE tick=154 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=153 ml=0 take=1 send=0 samples=153 runs=0
+TRACE tick=155 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=154 ml=0 take=1 send=0 samples=154 runs=0
+TRACE tick=156 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=155 ml=0 take=1 send=0 samples=155 runs=0
+TRACE tick=157 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=156 ml=0 take=1 send=0 samples=156 runs=0
+TRACE tick=158 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=157 ml=0 take=1 send=0 samples=157 runs=0
+TRACE tick=159 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=158 ml=0 take=1 send=0 samples=158 runs=0
+TRACE tick=160 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=159 ml=0 take=1 send=0 samples=159 runs=0
+TRACE tick=161 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=160 ml=0 take=1 send=0 samples=160 runs=0
+TRACE tick=162 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=161 ml=0 take=1 send=0 samples=161 runs=0
+TRACE tick=163 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=162 ml=0 take=1 send=0 samples=162 runs=0
+TRACE tick=164 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=163 ml=0 take=1 send=0 samples=163 runs=0
+TRACE tick=165 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=164 ml=0 take=1 send=0 samples=164 runs=0
+TRACE tick=166 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=165 ml=0 take=1 send=0 samples=165 runs=0
+TRACE tick=167 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=166 ml=0 take=1 send=0 samples=166 runs=0
+TRACE tick=168 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=167 ml=0 take=1 send=0 samples=167 runs=0
+TRACE tick=169 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=168 ml=0 take=1 send=0 samples=168 runs=0
+TRACE tick=170 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=169 ml=0 take=1 send=0 samples=169 runs=0
+TRACE tick=171 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=170 ml=0 take=1 send=0 samples=170 runs=0
+TRACE tick=172 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=171 ml=0 take=1 send=0 samples=171 runs=0
+TRACE tick=173 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=172 ml=0 take=1 send=0 samples=172 runs=0
+TRACE tick=174 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=173 ml=0 take=1 send=0 samples=173 runs=0
+TRACE tick=175 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=174 ml=0 take=1 send=0 samples=174 runs=0
+TRACE tick=176 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=175 ml=0 take=1 send=0 samples=175 runs=0
+TRACE tick=177 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=176 ml=0 take=1 send=0 samples=176 runs=0
+TRACE tick=178 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=177 ml=0 take=1 send=0 samples=177 runs=0
+TRACE tick=179 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=178 ml=0 take=1 send=0 samples=178 runs=0
+TRACE tick=180 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=179 ml=0 take=1 send=0 samples=179 runs=0
+TRACE tick=181 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=180 ml=0 take=1 send=0 samples=180 runs=0
+TRACE tick=182 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=181 ml=0 take=1 send=0 samples=181 runs=0
+TRACE tick=183 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=182 ml=0 take=1 send=0 samples=182 runs=0
+TRACE tick=184 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=183 ml=0 take=1 send=0 samples=183 runs=0
+TRACE tick=185 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=184 ml=0 take=1 send=0 samples=184 runs=0
+TRACE tick=186 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=185 ml=0 take=1 send=0 samples=185 runs=0
+TRACE tick=187 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=186 ml=0 take=1 send=0 samples=186 runs=0
+TRACE tick=188 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=187 ml=0 take=1 send=0 samples=187 runs=0
+TRACE tick=189 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=188 ml=0 take=1 send=0 samples=188 runs=0
+TRACE tick=190 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=189 ml=0 take=1 send=0 samples=189 runs=0
+TRACE tick=191 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=190 ml=0 take=1 send=0 samples=190 runs=0
+TRACE tick=192 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=191 ml=0 take=1 send=0 samples=191 runs=0
+TRACE tick=193 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=192 ml=0 take=1 send=0 samples=192 runs=0
+TRACE tick=194 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=193 ml=0 take=1 send=0 samples=193 runs=0
+TRACE tick=195 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=194 ml=0 take=1 send=0 samples=194 runs=0
+TRACE tick=196 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=195 ml=0 take=1 send=0 samples=195 runs=0
+TRACE tick=197 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=196 ml=0 take=1 send=0 samples=196 runs=0
+TRACE tick=198 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=197 ml=0 take=1 send=0 samples=197 runs=0
+TRACE tick=199 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=198 ml=0 take=1 send=0 samples=198 runs=0
+TRACE tick=200 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=199 ml=0 take=1 send=0 samples=199 runs=0
+TRACE tick=201 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=200 ml=0 take=1 send=0 samples=200 runs=0
+TRACE tick=202 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=201 ml=0 take=1 send=0 samples=201 runs=0
+TRACE tick=203 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=202 ml=0 take=1 send=0 samples=202 runs=0
+TRACE tick=204 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=203 ml=0 take=1 send=0 samples=203 runs=0
+TRACE tick=205 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=204 ml=0 take=1 send=0 samples=204 runs=0
+TRACE tick=206 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=205 ml=0 take=1 send=0 samples=205 runs=0
+TRACE tick=207 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=206 ml=0 take=1 send=0 samples=206 runs=0
+TRACE tick=208 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=207 ml=0 take=1 send=0 samples=207 runs=0
+TRACE tick=209 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=208 ml=0 take=1 send=0 samples=208 runs=0
+TRACE tick=210 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=209 ml=0 take=1 send=0 samples=209 runs=0
+TRACE tick=211 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=210 ml=0 take=1 send=0 samples=210 runs=0
+TRACE tick=212 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=211 ml=0 take=1 send=0 samples=211 runs=0
+TRACE tick=213 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=212 ml=0 take=1 send=0 samples=212 runs=0
+TRACE tick=214 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=213 ml=0 take=1 send=0 samples=213 runs=0
+TRACE tick=215 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=214 ml=0 take=1 send=0 samples=214 runs=0
+TRACE tick=216 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=215 ml=0 take=1 send=0 samples=215 runs=0
+TRACE tick=217 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=216 ml=0 take=1 send=0 samples=216 runs=0
+TRACE tick=218 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=217 ml=0 take=1 send=0 samples=217 runs=0
+TRACE tick=219 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=218 ml=0 take=1 send=0 samples=218 runs=0
+TRACE tick=220 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=219 ml=0 take=1 send=0 samples=219 runs=0
+TRACE tick=221 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=220 ml=0 take=1 send=0 samples=220 runs=0
+TRACE tick=222 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=221 ml=0 take=1 send=0 samples=221 runs=0
+TRACE tick=223 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=222 ml=0 take=1 send=0 samples=222 runs=0
+TRACE tick=224 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=223 ml=0 take=1 send=0 samples=223 runs=0
+TRACE tick=225 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=224 ml=0 take=1 send=0 samples=224 runs=0
+TRACE tick=226 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=225 ml=0 take=1 send=0 samples=225 runs=0
+TRACE tick=227 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=226 ml=0 take=1 send=0 samples=226 runs=0
+TRACE tick=228 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=227 ml=0 take=1 send=0 samples=227 runs=0
+TRACE tick=229 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=228 ml=0 take=1 send=0 samples=228 runs=0
+TRACE tick=230 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=229 ml=0 take=1 send=0 samples=229 runs=0
+TRACE tick=231 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=230 ml=0 take=1 send=0 samples=230 runs=0
+TRACE tick=232 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=231 ml=0 take=1 send=0 samples=231 runs=0
+TRACE tick=233 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=232 ml=0 take=1 send=0 samples=232 runs=0
+TRACE tick=234 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=233 ml=0 take=1 send=0 samples=233 runs=0
+TRACE tick=235 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=234 ml=0 take=1 send=0 samples=234 runs=0
+TRACE tick=236 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=235 ml=0 take=1 send=0 samples=235 runs=0
+TRACE tick=237 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=236 ml=0 take=1 send=0 samples=236 runs=0
+TRACE tick=238 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=237 ml=0 take=1 send=0 samples=237 runs=0
+TRACE tick=239 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=238 ml=0 take=1 send=0 samples=238 runs=0
+TRACE tick=240 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=239 ml=0 take=1 send=0 samples=239 runs=0
+TRACE tick=241 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=240 ml=0 take=1 send=0 samples=240 runs=0
+TRACE tick=242 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=241 ml=0 take=1 send=0 samples=241 runs=0
+TRACE tick=243 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=242 ml=0 take=1 send=0 samples=242 runs=0
+TRACE tick=244 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=243 ml=0 take=1 send=0 samples=243 runs=0
+TRACE tick=245 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=244 ml=0 take=1 send=0 samples=244 runs=0
+TRACE tick=246 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=245 ml=0 take=1 send=0 samples=245 runs=0
+TRACE tick=247 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=246 ml=0 take=1 send=0 samples=246 runs=0
+TRACE tick=248 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=247 ml=0 take=1 send=0 samples=247 runs=0
+TRACE tick=249 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=248 ml=0 take=1 send=0 samples=248 runs=0
+TRACE tick=250 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=249 ml=0 take=1 send=0 samples=249 runs=0
+TRACE tick=251 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=250 ml=0 take=1 send=0 samples=250 runs=0
+TRACE tick=252 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=251 ml=0 take=1 send=0 samples=251 runs=0
+TRACE tick=253 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=252 ml=0 take=1 send=0 samples=252 runs=0
+TRACE tick=254 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=253 ml=0 take=1 send=0 samples=253 runs=0
+TRACE tick=255 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=254 ml=0 take=1 send=0 samples=254 runs=0
+TRACE tick=256 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=0 mr=1 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=255 runs=0
+TRACE tick=257 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=1 mr=0 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=255 runs=0
+
+Time: 2585 ns Started: 2575 ns Scope: /lesson File: work.sv Line:17
+HIT tick=257 ns=2585
+TRACE tick=258 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=1 mr=0 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=255 runs=0
+
+Time: 2595 ns Started: 2585 ns Scope: /lesson File: work.sv Line:17
+HIT tick=258 ns=2595
+TRACE tick=259 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=1 mr=1 md=a5a55a5a mc=255 ml=0 take=0 send=1 samples=255 runs=0
+
+Time: 2605 ns Started: 2595 ns Scope: /lesson File: work.sv Line:17
+HIT tick=259 ns=2605
+TRACE tick=260 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=1 mv=0 mr=1 md=a5a55a5a mc=0 ml=0 take=1 send=0 samples=255 runs=1
+
+Time: 2615 ns Started: 2605 ns Scope: /lesson File: work.sv Line:17
+HIT tick=260 ns=2615
+TRACE tick=261 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=1 mr=1 md=a5a55a5a mc=1 ml=1 take=0 send=1 samples=256 runs=1
+TRACE tick=262 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=1 mv=0 mr=1 md=a5a55a5a mc=0 ml=0 take=1 send=0 samples=256 runs=2
+
+Time: 2635 ns Started: 2625 ns Scope: /lesson File: work.sv Line:17
+HIT tick=262 ns=2635
+TRACE tick=263 rst_n=1 sv=0 sr=0 sd=00000000 sl=0 mv=1 mr=1 md=a5a55a5a mc=1 ml=1 take=0 send=1 samples=257 runs=2
+TRACE tick=264 rst_n=1 sv=0 sr=1 sd=00000000 sl=0 mv=0 mr=1 md=a5a55a5a mc=0 ml=0 take=0 send=0 samples=257 runs=3
+
+Time: 2655 ns Started: 2645 ns Scope: /lesson File: work.sv Line:17
+HIT tick=264 ns=2655
+END ticks=265
+$finish called at time : 2656 ns : File "work.sv" Line 41
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:13:56 2026...
+EXIT 0
+$ xsim sim -sv_seed 1 -testplusarg FAULT -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BEGIN fault=1
+TRACE tick=0 rst_n=0 sv=0 sr=1 sd=00000000 sl=0 mv=0 mr=1 md=00000000 mc=0 ml=0 take=0 send=0 samples=0 runs=0
+TRACE tick=1 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=00000000 mc=0 ml=0 take=1 send=0 samples=0 runs=0
+TRACE tick=2 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=1 ml=0 take=1 send=0 samples=1 runs=0
+TRACE tick=3 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=2 ml=0 take=1 send=0 samples=2 runs=0
+TRACE tick=4 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=3 ml=0 take=1 send=0 samples=3 runs=0
+TRACE tick=5 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=4 ml=0 take=1 send=0 samples=4 runs=0
+TRACE tick=6 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=5 ml=0 take=1 send=0 samples=5 runs=0
+TRACE tick=7 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=6 ml=0 take=1 send=0 samples=6 runs=0
+TRACE tick=8 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=7 ml=0 take=1 send=0 samples=7 runs=0
+TRACE tick=9 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=8 ml=0 take=1 send=0 samples=8 runs=0
+TRACE tick=10 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=9 ml=0 take=1 send=0 samples=9 runs=0
+TRACE tick=11 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=10 ml=0 take=1 send=0 samples=10 runs=0
+TRACE tick=12 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=11 ml=0 take=1 send=0 samples=11 runs=0
+TRACE tick=13 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=12 ml=0 take=1 send=0 samples=12 runs=0
+TRACE tick=14 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=13 ml=0 take=1 send=0 samples=13 runs=0
+TRACE tick=15 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=14 ml=0 take=1 send=0 samples=14 runs=0
+TRACE tick=16 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=15 ml=0 take=1 send=0 samples=15 runs=0
+TRACE tick=17 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=16 ml=0 take=1 send=0 samples=16 runs=0
+TRACE tick=18 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=17 ml=0 take=1 send=0 samples=17 runs=0
+TRACE tick=19 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=18 ml=0 take=1 send=0 samples=18 runs=0
+TRACE tick=20 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=19 ml=0 take=1 send=0 samples=19 runs=0
+TRACE tick=21 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=20 ml=0 take=1 send=0 samples=20 runs=0
+TRACE tick=22 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=21 ml=0 take=1 send=0 samples=21 runs=0
+TRACE tick=23 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=22 ml=0 take=1 send=0 samples=22 runs=0
+TRACE tick=24 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=23 ml=0 take=1 send=0 samples=23 runs=0
+TRACE tick=25 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=24 ml=0 take=1 send=0 samples=24 runs=0
+TRACE tick=26 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=25 ml=0 take=1 send=0 samples=25 runs=0
+TRACE tick=27 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=26 ml=0 take=1 send=0 samples=26 runs=0
+TRACE tick=28 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=27 ml=0 take=1 send=0 samples=27 runs=0
+TRACE tick=29 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=28 ml=0 take=1 send=0 samples=28 runs=0
+TRACE tick=30 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=29 ml=0 take=1 send=0 samples=29 runs=0
+TRACE tick=31 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=30 ml=0 take=1 send=0 samples=30 runs=0
+TRACE tick=32 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=31 ml=0 take=1 send=0 samples=31 runs=0
+TRACE tick=33 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=32 ml=0 take=1 send=0 samples=32 runs=0
+TRACE tick=34 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=33 ml=0 take=1 send=0 samples=33 runs=0
+TRACE tick=35 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=34 ml=0 take=1 send=0 samples=34 runs=0
+TRACE tick=36 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=35 ml=0 take=1 send=0 samples=35 runs=0
+TRACE tick=37 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=36 ml=0 take=1 send=0 samples=36 runs=0
+TRACE tick=38 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=37 ml=0 take=1 send=0 samples=37 runs=0
+TRACE tick=39 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=38 ml=0 take=1 send=0 samples=38 runs=0
+TRACE tick=40 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=39 ml=0 take=1 send=0 samples=39 runs=0
+TRACE tick=41 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=40 ml=0 take=1 send=0 samples=40 runs=0
+TRACE tick=42 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=41 ml=0 take=1 send=0 samples=41 runs=0
+TRACE tick=43 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=42 ml=0 take=1 send=0 samples=42 runs=0
+TRACE tick=44 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=43 ml=0 take=1 send=0 samples=43 runs=0
+TRACE tick=45 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=44 ml=0 take=1 send=0 samples=44 runs=0
+TRACE tick=46 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=45 ml=0 take=1 send=0 samples=45 runs=0
+TRACE tick=47 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=46 ml=0 take=1 send=0 samples=46 runs=0
+TRACE tick=48 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=47 ml=0 take=1 send=0 samples=47 runs=0
+TRACE tick=49 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=48 ml=0 take=1 send=0 samples=48 runs=0
+TRACE tick=50 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=49 ml=0 take=1 send=0 samples=49 runs=0
+TRACE tick=51 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=50 ml=0 take=1 send=0 samples=50 runs=0
+TRACE tick=52 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=51 ml=0 take=1 send=0 samples=51 runs=0
+TRACE tick=53 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=52 ml=0 take=1 send=0 samples=52 runs=0
+TRACE tick=54 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=53 ml=0 take=1 send=0 samples=53 runs=0
+TRACE tick=55 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=54 ml=0 take=1 send=0 samples=54 runs=0
+TRACE tick=56 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=55 ml=0 take=1 send=0 samples=55 runs=0
+TRACE tick=57 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=56 ml=0 take=1 send=0 samples=56 runs=0
+TRACE tick=58 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=57 ml=0 take=1 send=0 samples=57 runs=0
+TRACE tick=59 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=58 ml=0 take=1 send=0 samples=58 runs=0
+TRACE tick=60 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=59 ml=0 take=1 send=0 samples=59 runs=0
+TRACE tick=61 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=60 ml=0 take=1 send=0 samples=60 runs=0
+TRACE tick=62 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=61 ml=0 take=1 send=0 samples=61 runs=0
+TRACE tick=63 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=62 ml=0 take=1 send=0 samples=62 runs=0
+TRACE tick=64 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=63 ml=0 take=1 send=0 samples=63 runs=0
+TRACE tick=65 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=64 ml=0 take=1 send=0 samples=64 runs=0
+TRACE tick=66 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=65 ml=0 take=1 send=0 samples=65 runs=0
+TRACE tick=67 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=66 ml=0 take=1 send=0 samples=66 runs=0
+TRACE tick=68 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=67 ml=0 take=1 send=0 samples=67 runs=0
+TRACE tick=69 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=68 ml=0 take=1 send=0 samples=68 runs=0
+TRACE tick=70 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=69 ml=0 take=1 send=0 samples=69 runs=0
+TRACE tick=71 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=70 ml=0 take=1 send=0 samples=70 runs=0
+TRACE tick=72 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=71 ml=0 take=1 send=0 samples=71 runs=0
+TRACE tick=73 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=72 ml=0 take=1 send=0 samples=72 runs=0
+TRACE tick=74 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=73 ml=0 take=1 send=0 samples=73 runs=0
+TRACE tick=75 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=74 ml=0 take=1 send=0 samples=74 runs=0
+TRACE tick=76 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=75 ml=0 take=1 send=0 samples=75 runs=0
+TRACE tick=77 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=76 ml=0 take=1 send=0 samples=76 runs=0
+TRACE tick=78 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=77 ml=0 take=1 send=0 samples=77 runs=0
+TRACE tick=79 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=78 ml=0 take=1 send=0 samples=78 runs=0
+TRACE tick=80 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=79 ml=0 take=1 send=0 samples=79 runs=0
+TRACE tick=81 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=80 ml=0 take=1 send=0 samples=80 runs=0
+TRACE tick=82 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=81 ml=0 take=1 send=0 samples=81 runs=0
+TRACE tick=83 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=82 ml=0 take=1 send=0 samples=82 runs=0
+TRACE tick=84 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=83 ml=0 take=1 send=0 samples=83 runs=0
+TRACE tick=85 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=84 ml=0 take=1 send=0 samples=84 runs=0
+TRACE tick=86 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=85 ml=0 take=1 send=0 samples=85 runs=0
+TRACE tick=87 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=86 ml=0 take=1 send=0 samples=86 runs=0
+TRACE tick=88 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=87 ml=0 take=1 send=0 samples=87 runs=0
+TRACE tick=89 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=88 ml=0 take=1 send=0 samples=88 runs=0
+TRACE tick=90 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=89 ml=0 take=1 send=0 samples=89 runs=0
+TRACE tick=91 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=90 ml=0 take=1 send=0 samples=90 runs=0
+TRACE tick=92 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=91 ml=0 take=1 send=0 samples=91 runs=0
+TRACE tick=93 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=92 ml=0 take=1 send=0 samples=92 runs=0
+TRACE tick=94 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=93 ml=0 take=1 send=0 samples=93 runs=0
+TRACE tick=95 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=94 ml=0 take=1 send=0 samples=94 runs=0
+TRACE tick=96 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=95 ml=0 take=1 send=0 samples=95 runs=0
+TRACE tick=97 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=96 ml=0 take=1 send=0 samples=96 runs=0
+TRACE tick=98 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=97 ml=0 take=1 send=0 samples=97 runs=0
+TRACE tick=99 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=98 ml=0 take=1 send=0 samples=98 runs=0
+TRACE tick=100 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=99 ml=0 take=1 send=0 samples=99 runs=0
+TRACE tick=101 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=100 ml=0 take=1 send=0 samples=100 runs=0
+TRACE tick=102 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=101 ml=0 take=1 send=0 samples=101 runs=0
+TRACE tick=103 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=102 ml=0 take=1 send=0 samples=102 runs=0
+TRACE tick=104 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=103 ml=0 take=1 send=0 samples=103 runs=0
+TRACE tick=105 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=104 ml=0 take=1 send=0 samples=104 runs=0
+TRACE tick=106 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=105 ml=0 take=1 send=0 samples=105 runs=0
+TRACE tick=107 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=106 ml=0 take=1 send=0 samples=106 runs=0
+TRACE tick=108 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=107 ml=0 take=1 send=0 samples=107 runs=0
+TRACE tick=109 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=108 ml=0 take=1 send=0 samples=108 runs=0
+TRACE tick=110 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=109 ml=0 take=1 send=0 samples=109 runs=0
+TRACE tick=111 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=110 ml=0 take=1 send=0 samples=110 runs=0
+TRACE tick=112 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=111 ml=0 take=1 send=0 samples=111 runs=0
+TRACE tick=113 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=112 ml=0 take=1 send=0 samples=112 runs=0
+TRACE tick=114 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=113 ml=0 take=1 send=0 samples=113 runs=0
+TRACE tick=115 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=114 ml=0 take=1 send=0 samples=114 runs=0
+TRACE tick=116 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=115 ml=0 take=1 send=0 samples=115 runs=0
+TRACE tick=117 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=116 ml=0 take=1 send=0 samples=116 runs=0
+TRACE tick=118 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=117 ml=0 take=1 send=0 samples=117 runs=0
+TRACE tick=119 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=118 ml=0 take=1 send=0 samples=118 runs=0
+TRACE tick=120 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=119 ml=0 take=1 send=0 samples=119 runs=0
+TRACE tick=121 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=120 ml=0 take=1 send=0 samples=120 runs=0
+TRACE tick=122 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=121 ml=0 take=1 send=0 samples=121 runs=0
+TRACE tick=123 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=122 ml=0 take=1 send=0 samples=122 runs=0
+TRACE tick=124 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=123 ml=0 take=1 send=0 samples=123 runs=0
+TRACE tick=125 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=124 ml=0 take=1 send=0 samples=124 runs=0
+TRACE tick=126 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=125 ml=0 take=1 send=0 samples=125 runs=0
+TRACE tick=127 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=126 ml=0 take=1 send=0 samples=126 runs=0
+TRACE tick=128 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=127 ml=0 take=1 send=0 samples=127 runs=0
+TRACE tick=129 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=128 ml=0 take=1 send=0 samples=128 runs=0
+TRACE tick=130 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=129 ml=0 take=1 send=0 samples=129 runs=0
+TRACE tick=131 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=130 ml=0 take=1 send=0 samples=130 runs=0
+TRACE tick=132 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=131 ml=0 take=1 send=0 samples=131 runs=0
+TRACE tick=133 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=132 ml=0 take=1 send=0 samples=132 runs=0
+TRACE tick=134 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=133 ml=0 take=1 send=0 samples=133 runs=0
+TRACE tick=135 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=134 ml=0 take=1 send=0 samples=134 runs=0
+TRACE tick=136 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=135 ml=0 take=1 send=0 samples=135 runs=0
+TRACE tick=137 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=136 ml=0 take=1 send=0 samples=136 runs=0
+TRACE tick=138 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=137 ml=0 take=1 send=0 samples=137 runs=0
+TRACE tick=139 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=138 ml=0 take=1 send=0 samples=138 runs=0
+TRACE tick=140 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=139 ml=0 take=1 send=0 samples=139 runs=0
+TRACE tick=141 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=140 ml=0 take=1 send=0 samples=140 runs=0
+TRACE tick=142 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=141 ml=0 take=1 send=0 samples=141 runs=0
+TRACE tick=143 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=142 ml=0 take=1 send=0 samples=142 runs=0
+TRACE tick=144 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=143 ml=0 take=1 send=0 samples=143 runs=0
+TRACE tick=145 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=144 ml=0 take=1 send=0 samples=144 runs=0
+TRACE tick=146 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=145 ml=0 take=1 send=0 samples=145 runs=0
+TRACE tick=147 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=146 ml=0 take=1 send=0 samples=146 runs=0
+TRACE tick=148 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=147 ml=0 take=1 send=0 samples=147 runs=0
+TRACE tick=149 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=148 ml=0 take=1 send=0 samples=148 runs=0
+TRACE tick=150 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=149 ml=0 take=1 send=0 samples=149 runs=0
+TRACE tick=151 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=150 ml=0 take=1 send=0 samples=150 runs=0
+TRACE tick=152 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=151 ml=0 take=1 send=0 samples=151 runs=0
+TRACE tick=153 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=152 ml=0 take=1 send=0 samples=152 runs=0
+TRACE tick=154 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=153 ml=0 take=1 send=0 samples=153 runs=0
+TRACE tick=155 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=154 ml=0 take=1 send=0 samples=154 runs=0
+TRACE tick=156 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=155 ml=0 take=1 send=0 samples=155 runs=0
+TRACE tick=157 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=156 ml=0 take=1 send=0 samples=156 runs=0
+TRACE tick=158 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=157 ml=0 take=1 send=0 samples=157 runs=0
+TRACE tick=159 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=158 ml=0 take=1 send=0 samples=158 runs=0
+TRACE tick=160 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=159 ml=0 take=1 send=0 samples=159 runs=0
+TRACE tick=161 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=160 ml=0 take=1 send=0 samples=160 runs=0
+TRACE tick=162 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=161 ml=0 take=1 send=0 samples=161 runs=0
+TRACE tick=163 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=162 ml=0 take=1 send=0 samples=162 runs=0
+TRACE tick=164 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=163 ml=0 take=1 send=0 samples=163 runs=0
+TRACE tick=165 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=164 ml=0 take=1 send=0 samples=164 runs=0
+TRACE tick=166 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=165 ml=0 take=1 send=0 samples=165 runs=0
+TRACE tick=167 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=166 ml=0 take=1 send=0 samples=166 runs=0
+TRACE tick=168 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=167 ml=0 take=1 send=0 samples=167 runs=0
+TRACE tick=169 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=168 ml=0 take=1 send=0 samples=168 runs=0
+TRACE tick=170 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=169 ml=0 take=1 send=0 samples=169 runs=0
+TRACE tick=171 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=170 ml=0 take=1 send=0 samples=170 runs=0
+TRACE tick=172 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=171 ml=0 take=1 send=0 samples=171 runs=0
+TRACE tick=173 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=172 ml=0 take=1 send=0 samples=172 runs=0
+TRACE tick=174 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=173 ml=0 take=1 send=0 samples=173 runs=0
+TRACE tick=175 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=174 ml=0 take=1 send=0 samples=174 runs=0
+TRACE tick=176 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=175 ml=0 take=1 send=0 samples=175 runs=0
+TRACE tick=177 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=176 ml=0 take=1 send=0 samples=176 runs=0
+TRACE tick=178 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=177 ml=0 take=1 send=0 samples=177 runs=0
+TRACE tick=179 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=178 ml=0 take=1 send=0 samples=178 runs=0
+TRACE tick=180 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=179 ml=0 take=1 send=0 samples=179 runs=0
+TRACE tick=181 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=180 ml=0 take=1 send=0 samples=180 runs=0
+TRACE tick=182 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=181 ml=0 take=1 send=0 samples=181 runs=0
+TRACE tick=183 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=182 ml=0 take=1 send=0 samples=182 runs=0
+TRACE tick=184 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=183 ml=0 take=1 send=0 samples=183 runs=0
+TRACE tick=185 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=184 ml=0 take=1 send=0 samples=184 runs=0
+TRACE tick=186 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=185 ml=0 take=1 send=0 samples=185 runs=0
+TRACE tick=187 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=186 ml=0 take=1 send=0 samples=186 runs=0
+TRACE tick=188 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=187 ml=0 take=1 send=0 samples=187 runs=0
+TRACE tick=189 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=188 ml=0 take=1 send=0 samples=188 runs=0
+TRACE tick=190 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=189 ml=0 take=1 send=0 samples=189 runs=0
+TRACE tick=191 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=190 ml=0 take=1 send=0 samples=190 runs=0
+TRACE tick=192 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=191 ml=0 take=1 send=0 samples=191 runs=0
+TRACE tick=193 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=192 ml=0 take=1 send=0 samples=192 runs=0
+TRACE tick=194 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=193 ml=0 take=1 send=0 samples=193 runs=0
+TRACE tick=195 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=194 ml=0 take=1 send=0 samples=194 runs=0
+TRACE tick=196 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=195 ml=0 take=1 send=0 samples=195 runs=0
+TRACE tick=197 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=196 ml=0 take=1 send=0 samples=196 runs=0
+TRACE tick=198 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=197 ml=0 take=1 send=0 samples=197 runs=0
+TRACE tick=199 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=198 ml=0 take=1 send=0 samples=198 runs=0
+TRACE tick=200 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=199 ml=0 take=1 send=0 samples=199 runs=0
+TRACE tick=201 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=200 ml=0 take=1 send=0 samples=200 runs=0
+TRACE tick=202 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=201 ml=0 take=1 send=0 samples=201 runs=0
+TRACE tick=203 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=202 ml=0 take=1 send=0 samples=202 runs=0
+TRACE tick=204 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=203 ml=0 take=1 send=0 samples=203 runs=0
+TRACE tick=205 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=204 ml=0 take=1 send=0 samples=204 runs=0
+TRACE tick=206 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=205 ml=0 take=1 send=0 samples=205 runs=0
+TRACE tick=207 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=206 ml=0 take=1 send=0 samples=206 runs=0
+TRACE tick=208 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=207 ml=0 take=1 send=0 samples=207 runs=0
+TRACE tick=209 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=208 ml=0 take=1 send=0 samples=208 runs=0
+TRACE tick=210 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=209 ml=0 take=1 send=0 samples=209 runs=0
+TRACE tick=211 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=210 ml=0 take=1 send=0 samples=210 runs=0
+TRACE tick=212 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=211 ml=0 take=1 send=0 samples=211 runs=0
+TRACE tick=213 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=212 ml=0 take=1 send=0 samples=212 runs=0
+TRACE tick=214 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=213 ml=0 take=1 send=0 samples=213 runs=0
+TRACE tick=215 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=214 ml=0 take=1 send=0 samples=214 runs=0
+TRACE tick=216 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=215 ml=0 take=1 send=0 samples=215 runs=0
+TRACE tick=217 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=216 ml=0 take=1 send=0 samples=216 runs=0
+TRACE tick=218 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=217 ml=0 take=1 send=0 samples=217 runs=0
+TRACE tick=219 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=218 ml=0 take=1 send=0 samples=218 runs=0
+TRACE tick=220 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=219 ml=0 take=1 send=0 samples=219 runs=0
+TRACE tick=221 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=220 ml=0 take=1 send=0 samples=220 runs=0
+TRACE tick=222 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=221 ml=0 take=1 send=0 samples=221 runs=0
+TRACE tick=223 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=222 ml=0 take=1 send=0 samples=222 runs=0
+TRACE tick=224 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=223 ml=0 take=1 send=0 samples=223 runs=0
+TRACE tick=225 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=224 ml=0 take=1 send=0 samples=224 runs=0
+TRACE tick=226 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=225 ml=0 take=1 send=0 samples=225 runs=0
+TRACE tick=227 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=226 ml=0 take=1 send=0 samples=226 runs=0
+TRACE tick=228 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=227 ml=0 take=1 send=0 samples=227 runs=0
+TRACE tick=229 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=228 ml=0 take=1 send=0 samples=228 runs=0
+TRACE tick=230 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=229 ml=0 take=1 send=0 samples=229 runs=0
+TRACE tick=231 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=230 ml=0 take=1 send=0 samples=230 runs=0
+TRACE tick=232 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=231 ml=0 take=1 send=0 samples=231 runs=0
+TRACE tick=233 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=232 ml=0 take=1 send=0 samples=232 runs=0
+TRACE tick=234 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=233 ml=0 take=1 send=0 samples=233 runs=0
+TRACE tick=235 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=234 ml=0 take=1 send=0 samples=234 runs=0
+TRACE tick=236 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=235 ml=0 take=1 send=0 samples=235 runs=0
+TRACE tick=237 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=236 ml=0 take=1 send=0 samples=236 runs=0
+TRACE tick=238 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=237 ml=0 take=1 send=0 samples=237 runs=0
+TRACE tick=239 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=238 ml=0 take=1 send=0 samples=238 runs=0
+TRACE tick=240 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=239 ml=0 take=1 send=0 samples=239 runs=0
+TRACE tick=241 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=240 ml=0 take=1 send=0 samples=240 runs=0
+TRACE tick=242 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=241 ml=0 take=1 send=0 samples=241 runs=0
+TRACE tick=243 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=242 ml=0 take=1 send=0 samples=242 runs=0
+TRACE tick=244 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=243 ml=0 take=1 send=0 samples=243 runs=0
+TRACE tick=245 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=244 ml=0 take=1 send=0 samples=244 runs=0
+TRACE tick=246 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=245 ml=0 take=1 send=0 samples=245 runs=0
+TRACE tick=247 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=246 ml=0 take=1 send=0 samples=246 runs=0
+TRACE tick=248 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=247 ml=0 take=1 send=0 samples=247 runs=0
+TRACE tick=249 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=248 ml=0 take=1 send=0 samples=248 runs=0
+TRACE tick=250 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=249 ml=0 take=1 send=0 samples=249 runs=0
+TRACE tick=251 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=250 ml=0 take=1 send=0 samples=250 runs=0
+TRACE tick=252 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=251 ml=0 take=1 send=0 samples=251 runs=0
+TRACE tick=253 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=252 ml=0 take=1 send=0 samples=252 runs=0
+TRACE tick=254 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=253 ml=0 take=1 send=0 samples=253 runs=0
+TRACE tick=255 rst_n=1 sv=1 sr=1 sd=a5a55a5a sl=0 mv=0 mr=1 md=a5a55a5a mc=254 ml=0 take=1 send=0 samples=254 runs=0
+TRACE tick=256 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=0 mr=1 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=255 runs=0
+TRACE tick=257 rst_n=1 sv=1 sr=0 sd=a5a55a5a sl=1 mv=1 mr=0 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=256 runs=0
+
+Time: 2585 ns Started: 2575 ns Scope: /lesson File: work.sv Line:17
+FAIL tick=257 ns=2585
+END ticks=258
+$finish called at time : 2586 ns : File "work.sv" Line 41
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:14:00 2026...
+EXIT 0

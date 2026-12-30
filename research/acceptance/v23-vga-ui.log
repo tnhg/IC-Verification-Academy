@@ -1,0 +1,6 @@
+PASS vga three routes, first fault, halt, white and checkerboard shortcuts
+PASS vga 16 PPM hashes and canvas RGB hashes, 4,915,200 pixels, all first differences and coordinate limits
+PASS vga all 28 normal and 5 fault stops match logged pins, visibility, timestamps, alert and raw text
+PASS vga 1440, 768, 390, 320 px, both themes, click mapping, keyboard and expanded provenance
+PASS vga 14 missing, swapped, altered or truncated files rejected and restored
+PASS vga lesson bookmarks and note restoration at fault tick=4

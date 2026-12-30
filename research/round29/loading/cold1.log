@@ -1,0 +1,68 @@
+Chrome 159.0.8154.113 source d20b5d3e97d4bbebdbbdcad514a7fd96f6196bb25e8df267fc3eb52b0d64d1c7
+live separate n=1 #1 http= 104 errors= 0 server_ms= {'/': [62], '/api/library': [956]}
+  ready=1149ms painted=1230 FCP=476 html=93 css=0@0-0 js=100@70-398 api=1@126-1105 long=0 errors=[]
+links separate n=1 #1 http= 192 errors= 0 server_ms= {'/': [1], '/api/library': [973]}
+  ready=1202ms painted=1284 FCP=200 html=3 css=88@7-136 js=100@12-369 api=1@177-1158 long=0 errors=[]
+live separate n=3 #1 http= 312 errors= 0 server_ms= {'/': [104, 103, 111], '/api/library': [1578, 1448, 1626]}
+  ready=1839ms painted=1924 FCP=184 html=118 css=0@0-0 js=100@130-582 api=1@176-1796 long=0 errors=[]
+  ready=1892ms painted=1973 FCP=176 html=113 css=0@0-0 js=100@131-586 api=1@186-1848 long=0 errors=[]
+  ready=1886ms painted=1970 FCP=200 html=153 css=0@0-0 js=100@161-714 api=1@363-1844 long=0 errors=[]
+links separate n=3 #1 http= 576 errors= 0 server_ms= {'/': [1, 0, 0], '/api/library': [1583, 1727, 1737]}
+  ready=2363ms painted=2458 FCP=596 html=3 css=88@8-335 js=100@12-1240 api=1@563-2321 long=0 errors=[]
+  ready=2240ms painted=2339 FCP=592 html=4 css=88@33-361 js=100@37-1382 api=1@581-2198 long=0 errors=[]
+  ready=2415ms painted=2508 FCP=620 html=47 css=88@287-482 js=100@291-1442 api=1@608-2368 long=91 errors=[]
+live shared n=3 #1 http= 312 errors= 0 server_ms= {'/': [50, 58, 149], '/api/library': [1091, 853, 793]}
+  ready=1265ms painted=-1 FCP=132 html=74 css=0@0-0 js=100@83-301 api=1@108-1225 long=0 errors=[]
+  ready=2922ms painted=-1 FCP=356 html=260 css=0@0-0 js=100@284-620 api=1@384-2875 long=0 errors=[]
+  ready=2118ms painted=2201 FCP=192 html=128 css=0@0-0 js=100@144-474 api=1@291-2078 long=0 errors=[]
+links shared n=3 #1 http= 576 errors= 0 server_ms= {'/': [0, 1, 0], '/api/library': [1044, 872, 945]}
+  ready=1545ms painted=-1 FCP=472 html=2 css=88@6-226 js=100@10-776 api=1@431-1504 long=0 errors=[]
+  ready=2412ms painted=-1 FCP=464 html=2 css=88@6-229 js=100@10-758 api=1@434-2372 long=80 errors=[]
+  ready=3369ms painted=3457 FCP=460 html=34 css=88@229-351 js=100@233-873 api=1@588-3328 long=0 errors=[]
+links separate n=1 #2 http= 192 errors= 0 server_ms= {'/': [0], '/api/library': [868]}
+  ready=1095ms painted=1176 FCP=156 html=2 css=88@7-119 js=100@11-312 api=1@158-1053 long=0 errors=[]
+live separate n=1 #2 http= 104 errors= 0 server_ms= {'/': [53], '/api/library': [858]}
+  ready=1033ms painted=1118 FCP=144 html=69 css=0@0-0 js=100@60-259 api=1@101-992 long=84 errors=[]
+links separate n=3 #2 http= 576 errors= 0 server_ms= {'/': [0, 1, 1], '/api/library': [1412, 1555, 1595]}
+  ready=1970ms painted=2056 FCP=492 html=31 css=88@253-397 js=100@257-975 api=1@490-1930 long=0 errors=[]
+  ready=2133ms painted=2213 FCP=516 html=4 css=88@8-270 js=100@12-993 api=1@479-2091 long=0 errors=[]
+  ready=2095ms painted=2179 FCP=508 html=10 css=88@32-262 js=100@36-983 api=1@473-2052 long=81 errors=[]
+live separate n=3 #2 http= 312 errors= 0 server_ms= {'/': [90, 87, 90], '/api/library': [1468, 1503, 1565]}
+  ready=1714ms painted=1797 FCP=184 html=98 css=0@0-0 js=100@107-608 api=1@153-1673 long=0 errors=[]
+  ready=1776ms painted=1856 FCP=160 html=104 css=0@0-0 js=100@116-608 api=1@157-1733 long=0 errors=[]
+  ready=1680ms painted=1762 FCP=156 html=98 css=0@0-0 js=100@112-606 api=1@148-1636 long=0 errors=[]
+links shared n=3 #2 http= 576 errors= 0 server_ms= {'/': [0, 0, 0], '/api/library': [994, 819, 890]}
+  ready=1474ms painted=-1 FCP=452 html=2 css=88@6-226 js=100@10-780 api=1@422-1432 long=0 errors=[]
+  ready=2293ms painted=-1 FCP=448 html=2 css=88@7-238 js=100@10-840 api=1@427-2250 long=0 errors=[]
+  ready=3198ms painted=3294 FCP=472 html=75 css=88@248-367 js=100@251-890 api=1@576-3156 long=0 errors=[]
+live shared n=3 #2 http= 312 errors= 0 server_ms= {'/': [50, 70, 133], '/api/library': [1026, 833, 829]}
+  ready=1185ms painted=-1 FCP=144 html=75 css=0@0-0 js=100@86-309 api=1@110-1142 long=0 errors=[]
+  ready=2853ms painted=-1 FCP=344 html=254 css=0@0-0 js=100@272-597 api=1@308-2812 long=82 errors=[]
+  ready=2032ms painted=2113 FCP=204 html=137 css=0@0-0 js=100@166-596 api=1@302-1992 long=0 errors=[]
+live separate n=1 #3 http= 104 errors= 0 server_ms= {'/': [56], '/api/library': [888]}
+  ready=1107ms painted=1194 FCP=136 html=74 css=0@0-0 js=100@87-261 api=1@110-1040 long=85 errors=[]
+links separate n=1 #3 http= 192 errors= 0 server_ms= {'/': [0], '/api/library': [882]}
+  ready=1112ms painted=1196 FCP=176 html=2 css=88@6-117 js=100@10-310 api=1@156-1067 long=82 errors=[]
+live separate n=3 #3 http= 312 errors= 0 server_ms= {'/': [92, 94, 92], '/api/library': [1378, 1409, 1368]}
+  ready=1699ms painted=1781 FCP=208 html=100 css=0@0-0 js=100@116-670 api=1@255-1660 long=0 errors=[]
+  ready=1586ms painted=1666 FCP=184 html=94 css=0@0-0 js=100@100-616 api=1@147-1547 long=0 errors=[]
+  ready=1644ms painted=1728 FCP=180 html=96 css=0@0-0 js=100@99-644 api=1@149-1601 long=83 errors=[]
+links separate n=3 #3 http= 576 errors= 0 server_ms= {'/': [0, 0, 1], '/api/library': [1410, 1429, 1367]}
+  ready=1956ms painted=2035 FCP=520 html=2 css=88@7-236 js=100@10-1031 api=1@486-1910 long=0 errors=[]
+  ready=1978ms painted=2073 FCP=512 html=13 css=88@42-268 js=100@46-1042 api=1@485-1939 long=0 errors=[]
+  ready=2079ms painted=2186 FCP=504 html=19 css=88@234-379 js=100@239-1061 api=1@614-2038 long=0 errors=[]
+live shared n=3 #3 http= 312 errors= 0 server_ms= {'/': [57, 69, 111], '/api/library': [1082, 879, 858]}
+  ready=1268ms painted=-1 FCP=132 html=58 css=0@0-0 js=100@65-328 api=1@109-1227 long=0 errors=[]
+  ready=2979ms painted=-1 FCP=352 html=243 css=0@0-0 js=100@266-628 api=1@329-2939 long=80 errors=[]
+  ready=2133ms painted=2212 FCP=228 html=128 css=0@0-0 js=100@192-637 api=1@328-2094 long=77 errors=[]
+links shared n=3 #3 http= 576 errors= 0 server_ms= {'/': [1, 0, 2], '/api/library': [994, 803, 803]}
+  ready=3151ms painted=-1 FCP=488 html=11 css=88@221-351 js=100@224-932 api=1@483-3086 long=53 errors=[]
+  ready=1502ms painted=-1 FCP=464 html=2 css=88@6-222 js=100@10-934 api=1@447-1457 long=0 errors=[]
+  ready=2311ms painted=2396 FCP=460 html=7 css=88@24-243 js=100@28-934 api=1@449-2267 long=0 errors=[]
+source changed during run: False
+('live', 1, False) median/min/max 1107 1033 1149
+('links', 1, False) median/min/max 1112 1095 1202
+('live', 3, False) median/min/max 1714 1586 1892
+('links', 3, False) median/min/max 2095 1956 2415
+('live', 3, True) median/min/max 2118 1185 2979
+('links', 3, True) median/min/max 2311 1474 3369

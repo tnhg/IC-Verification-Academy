@@ -1,0 +1,3066 @@
+$ make test
+python3 verification/test_p15.py
+[PASS] verilator lint rtl/twoflop_sync.sv
+[PASS] verilator lint rtl/gray_async_fifo.sv
+[PASS] verilator lint rtl/broken_binary_fifo.sv
+[PASS] verilator lint rtl/req_ack_sync.sv
+[PASS] verilator lint rtl/broken_direct_bus.sv
+[PASS] verilator build
+[PASS] icarus build
+[PASS] verilator: 2-flop synchronizer clean (200 toggles)
+[PASS] verilator: req/ack handshake 400/400 in order, zero errors
+[PASS] verilator: gray FIFO seed=3 400/400, zero errors
+[PASS] verilator: gray FIFO seed=7 400/400, zero errors
+[PASS] verilator: gray FIFO seed=11 400/400, zero errors
+[PASS] verilator: gray FIFO seed=19 400/400, zero errors
+[PASS] icarus: 2-flop synchronizer clean (200 toggles)
+[PASS] icarus: req/ack handshake 400/400 in order, zero errors
+[PASS] icarus: gray FIFO seed=3 400/400, zero errors
+[PASS] icarus: gray FIFO seed=7 400/400, zero errors
+[PASS] icarus: gray FIFO seed=11 400/400, zero errors
+[PASS] icarus: gray FIFO seed=19 400/400, zero errors
+[PASS] verilator: direct bus crossing CAUGHT (torn multi-bit samples)
+[PASS] verilator: binary-pointer FIFO CAUGHT on 10/12 seeds (intermittent: passed 2)
+[PASS] icarus: direct bus crossing CAUGHT (torn multi-bit samples)
+[PASS] icarus: binary-pointer FIFO CAUGHT on 10/12 seeds (intermittent: passed 2)
+[PASS] identical gray-FIFO verdict on both simulators
+[PASS] identical binary-FIFO verdict on both simulators
+
+25/25 checks passed.
+All Project 15 tests passed.
+EXIT 0
+$ make lint
+verilator --lint-only -Wno-fatal --timing rtl/twoflop_sync.sv rtl/gray_async_fifo.sv rtl/broken_binary_fifo.sv rtl/req_ack_sync.sv rtl/broken_direct_bus.sv
+%Warning-MULTITOP: rtl/broken_binary_fifo.sv:13:8: Multiple top level modules
+                                                 : ... Suggest see manual; fix the duplicates, or use --top-module to select top.
+                   ... For warning description see https://verilator.org/warn/MULTITOP?v=5.048
+                   ... Use "/* verilator lint_off MULTITOP */" and lint_on around source to disable this message.
+                                                 : ... Top module 'gray_async_fifo'
+   18 | module gray_async_fifo #(
+      |        ^~~~~~~~~~~~~~~
+                                                 : ... Top module 'broken_binary_fifo'
+   13 | module broken_binary_fifo #(
+      |        ^~~~~~~~~~~~~~~~~~
+                                                 : ... Top module 'req_ack_sync'
+   14 | module req_ack_sync #(
+      |        ^~~~~~~~~~~~
+                                                 : ... Top module 'broken_direct_bus'
+   14 | module broken_direct_bus #(
+      |        ^~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:65:60: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                     : ... note: In instance 'broken_binary_fifo'
+   65 |     wire [ABITS:0] wbin_next = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                            ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.048
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:65:60: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                     : ... note: In instance 'broken_binary_fifo'
+   65 |     wire [ABITS:0] wbin_next = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                            ^
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:74:61: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                     : ... note: In instance 'broken_binary_fifo'
+   74 |     wire [ABITS:0] rbin_next = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:74:61: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                     : ... note: In instance 'broken_binary_fifo'
+   74 |     wire [ABITS:0] rbin_next = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:86:61: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                  : ... note: In instance 'gray_async_fifo'
+   86 |     wire [ABITS:0] wbin_next  = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:86:61: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                  : ... note: In instance 'gray_async_fifo'
+   86 |     wire [ABITS:0] wbin_next  = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:116:62: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                   : ... note: In instance 'gray_async_fifo'
+  116 |     wire [ABITS:0] rbin_next  = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                              ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:116:62: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                   : ... note: In instance 'gray_async_fifo'
+  116 |     wire [ABITS:0] rbin_next  = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                              ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.121 MB sources in 6 modules, into 0.061 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.009 s on 1 threads; allocated 21.359 MB
+EXIT 0
+$ make verilator
+verilator --binary --quiet-build -Wno-fatal --timescale 1ns/1ps \
+    -o sim_v rtl/twoflop_sync.sv rtl/gray_async_fifo.sv rtl/broken_binary_fifo.sv rtl/req_ack_sync.sv rtl/broken_direct_bus.sv tb/tb_cdc.sv
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:65:60: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                     : ... note: In instance 'tb_cdc.u_bf'
+   65 |     wire [ABITS:0] wbin_next = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                            ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.048
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:65:60: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                     : ... note: In instance 'tb_cdc.u_bf'
+   65 |     wire [ABITS:0] wbin_next = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                            ^
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:74:61: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                     : ... note: In instance 'tb_cdc.u_bf'
+   74 |     wire [ABITS:0] rbin_next = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/broken_binary_fifo.sv:74:61: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                     : ... note: In instance 'tb_cdc.u_bf'
+   74 |     wire [ABITS:0] rbin_next = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:86:61: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                  : ... note: In instance 'tb_cdc.u_gf'
+   86 |     wire [ABITS:0] wbin_next  = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:86:61: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                  : ... note: In instance 'tb_cdc.u_gf'
+   86 |     wire [ABITS:0] wbin_next  = wbin + ((wr_en && !wfull_r) ? 1'b1 : 1'b0);
+      |                                                             ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:116:62: Operator COND expects 4 bits on the Conditional True, but Conditional True's CONST '1'h1' generates 1 bits.
+                                                   : ... note: In instance 'tb_cdc.u_gf'
+  116 |     wire [ABITS:0] rbin_next  = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                              ^
+%Warning-WIDTHEXPAND: rtl/gray_async_fifo.sv:116:62: Operator COND expects 4 bits on the Conditional False, but Conditional False's CONST '1'h0' generates 1 bits.
+                                                   : ... note: In instance 'tb_cdc.u_gf'
+  116 |     wire [ABITS:0] rbin_next  = rbin + ((rd_en && !rempty_r) ? 1'b1 : 1'b0);
+      |                                                              ^
+%Warning-WIDTHEXPAND: tb/tb_cdc.sv:185:42: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'dc_out_q' generates 8 bits.
+                                         : ... note: In instance 'tb_cdc'
+  185 |                     expected <= dc_out_q + 1;    
+      |                                          ^
+%Warning-WIDTHEXPAND: tb/tb_cdc.sv:243:38: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'rd_s' generates 16 bits.
+                                         : ... note: In instance 'tb_cdc'
+  243 |                     expected <= rd_s + 1;    
+      |                                      ^
+%Warning-WIDTHEXPAND: tb/tb_cdc.sv:284:34: Operator AND expects 32 bits on the RHS, but RHS's CONST '8'hff' generates 8 bits.
+                                         : ... note: In instance 'tb_cdc'
+  284 |         dc_skew_sel = (seed * 7) & 8'hFF;
+      |                                  ^
+%Warning-WIDTHTRUNC: tb/tb_cdc.sv:284:21: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
+                                        : ... note: In instance 'tb_cdc'
+  284 |         dc_skew_sel = (seed * 7) & 8'hFF;
+      |                     ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.048
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: tb/tb_cdc.sv:285:34: Operator AND expects 32 bits on the RHS, but RHS's CONST '5'h1f' generates 5 bits.
+                                         : ... note: In instance 'tb_cdc'
+  285 |         wptr_skew   = (seed * 3) & 5'h1F;
+      |                                  ^
+%Warning-WIDTHTRUNC: tb/tb_cdc.sv:285:21: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
+                                        : ... note: In instance 'tb_cdc'
+  285 |         wptr_skew   = (seed * 3) & 5'h1F;
+      |                     ^
+%Warning-WIDTHEXPAND: tb/tb_cdc.sv:286:34: Operator AND expects 32 bits on the RHS, but RHS's CONST '5'h1f' generates 5 bits.
+                                         : ... note: In instance 'tb_cdc'
+  286 |         rptr_skew   = (seed * 5) & 5'h1F;
+      |                                  ^
+%Warning-WIDTHTRUNC: tb/tb_cdc.sv:286:21: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's AND generates 32 bits.
+                                        : ... note: In instance 'tb_cdc'
+  286 |         rptr_skew   = (seed * 5) & 5'h1F;
+      |                     ^
+%Warning-ZERODLY: tb/tb_cdc.sv:287:9: Value of # delay control statically unknown. Assuming it can be #0.
+                                    : ... If all # delays are non-zero at runtime,
+                                    : ... use '--no-sched-zero-delay' for improved performance.
+                                    : ... If a real #0 is expected at runtime,
+                                    : ... use '--sched-zero-delay' to suppress this warning.
+  287 |         #(seed % 7);
+      |         ^
+                  ... For warning description see https://verilator.org/warn/ZERODLY?v=5.048
+                  ... Use "/* verilator lint_off ZERODLY */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.157 MB sources in 7 modules, into 0.188 MB in 6 C++ files needing 0.001 MB
+- Verilator: Walltime 4.565 s (elab=0.003, cvt=0.011, bld=4.546); cpu 0.018 s on 1 threads; allocated 22.344 MB
+for m in 0 1 2 3 4 ; do obj_dir/sim_v +MODE=$m +SEED=7 | grep CDC_RESULT ; done
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+EXIT 0
+$ make icarus
+iverilog -g2012 -o sim_iv rtl/twoflop_sync.sv rtl/gray_async_fifo.sv rtl/broken_binary_fifo.sv rtl/req_ack_sync.sv rtl/broken_direct_bus.sv tb/tb_cdc.sv
+for m in 0 1 2 3 4 ; do vvp sim_iv +MODE=$m +SEED=7 | grep CDC_RESULT ; done
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+EXIT 0
+$ ./obj_dir/sim_v +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+- tb/tb_cdc.sv:309: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 12us; walltime 0.006 s; speed 1.923 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+- tb/tb_cdc.sv:309: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 12us; walltime 0.006 s; speed 1.961 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+- tb/tb_cdc.sv:309: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 12us; walltime 0.006 s; speed 1.960 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+- tb/tb_cdc.sv:309: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 12us; walltime 0.006 s; speed 1.952 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+- tb/tb_cdc.sv:309: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 12us; walltime 0.006 s; speed 1.892 ms/s
+- Verilator: cpu 0.006 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 65us; walltime 0.032 s; speed 1.990 ms/s
+- Verilator: cpu 0.032 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 65us; walltime 0.032 s; speed 1.994 ms/s
+- Verilator: cpu 0.032 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 65us; walltime 0.032 s; speed 2.001 ms/s
+- Verilator: cpu 0.032 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 65us; walltime 0.032 s; speed 2.027 ms/s
+- Verilator: cpu 0.032 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 65us; walltime 0.036 s; speed 1.786 ms/s
+- Verilator: cpu 0.036 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 4us; walltime 0.002 s; speed 1.916 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 4us; walltime 0.002 s; speed 1.950 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 4us; walltime 0.002 s; speed 1.937 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 4us; walltime 0.002 s; speed 1.925 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+- tb/tb_cdc.sv:329: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 4us; walltime 0.002 s; speed 1.869 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.827 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.938 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.999 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.987 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.970 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.940 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.967 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.965 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.922 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.965 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.965 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.953 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.965 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.951 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.982 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.952 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.944 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.893 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.931 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.959 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.913 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.927 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.933 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.941 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.913 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.926 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.947 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.962 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.966 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.986 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.951 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.953 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.986 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.957 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.966 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.925 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.977 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.967 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.967 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.961 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.971 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.974 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.993 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.997 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.912 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.930 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.937 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.945 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.957 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.915 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.968 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.981 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.960 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.991 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.979 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.982 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.941 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.974 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.982 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.948 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.949 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.954 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.970 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.981 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.980 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=1
+LOSS/DUP exp=149 got=141
+LOSS/DUP exp=171 got=163
+LOSS/DUP exp=262 got=254
+LOSS/DUP exp=255 got=263
+LOSS/DUP exp=265 got=257
+LOSS/DUP exp=295 got=287
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+CDC_RESULT: FAIL mode=4 seed=1 errors=38
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.955 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=1
+LOSS/DUP exp=149 got=141
+LOSS/DUP exp=171 got=163
+LOSS/DUP exp=262 got=254
+LOSS/DUP exp=255 got=263
+LOSS/DUP exp=265 got=257
+LOSS/DUP exp=295 got=287
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+CDC_RESULT: FAIL mode=4 seed=1 errors=38
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.942 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=1
+LOSS/DUP exp=149 got=141
+LOSS/DUP exp=171 got=163
+LOSS/DUP exp=262 got=254
+LOSS/DUP exp=255 got=263
+LOSS/DUP exp=265 got=257
+LOSS/DUP exp=295 got=287
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+CDC_RESULT: FAIL mode=4 seed=1 errors=38
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.949 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=1
+LOSS/DUP exp=149 got=141
+LOSS/DUP exp=171 got=163
+LOSS/DUP exp=262 got=254
+LOSS/DUP exp=255 got=263
+LOSS/DUP exp=265 got=257
+LOSS/DUP exp=295 got=287
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+CDC_RESULT: FAIL mode=4 seed=1 errors=38
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.948 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=1
+LOSS/DUP exp=149 got=141
+LOSS/DUP exp=171 got=163
+LOSS/DUP exp=262 got=254
+LOSS/DUP exp=255 got=263
+LOSS/DUP exp=265 got=257
+LOSS/DUP exp=295 got=287
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+CDC_RESULT: FAIL mode=4 seed=1 errors=38
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.951 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=2
+PHANTOM read #401: FIFO underflow, stale=393
+PHANTOM read #402: FIFO underflow, stale=394
+PHANTOM read #403: FIFO underflow, stale=395
+PHANTOM read #404: FIFO underflow, stale=396
+PHANTOM read #405: FIFO underflow, stale=397
+PHANTOM read #406: FIFO underflow, stale=398
+PHANTOM read #407: FIFO underflow, stale=399
+PHANTOM read #408: FIFO underflow, stale=400
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+PHANTOM read #412: FIFO underflow, stale=396
+PHANTOM read #413: FIFO underflow, stale=397
+CDC_RESULT: FAIL mode=4 seed=2 errors=16
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.964 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=2
+PHANTOM read #401: FIFO underflow, stale=393
+PHANTOM read #402: FIFO underflow, stale=394
+PHANTOM read #403: FIFO underflow, stale=395
+PHANTOM read #404: FIFO underflow, stale=396
+PHANTOM read #405: FIFO underflow, stale=397
+PHANTOM read #406: FIFO underflow, stale=398
+PHANTOM read #407: FIFO underflow, stale=399
+PHANTOM read #408: FIFO underflow, stale=400
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+PHANTOM read #412: FIFO underflow, stale=396
+PHANTOM read #413: FIFO underflow, stale=397
+CDC_RESULT: FAIL mode=4 seed=2 errors=16
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.952 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=2
+PHANTOM read #401: FIFO underflow, stale=393
+PHANTOM read #402: FIFO underflow, stale=394
+PHANTOM read #403: FIFO underflow, stale=395
+PHANTOM read #404: FIFO underflow, stale=396
+PHANTOM read #405: FIFO underflow, stale=397
+PHANTOM read #406: FIFO underflow, stale=398
+PHANTOM read #407: FIFO underflow, stale=399
+PHANTOM read #408: FIFO underflow, stale=400
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+PHANTOM read #412: FIFO underflow, stale=396
+PHANTOM read #413: FIFO underflow, stale=397
+CDC_RESULT: FAIL mode=4 seed=2 errors=16
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.969 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=2
+PHANTOM read #401: FIFO underflow, stale=393
+PHANTOM read #402: FIFO underflow, stale=394
+PHANTOM read #403: FIFO underflow, stale=395
+PHANTOM read #404: FIFO underflow, stale=396
+PHANTOM read #405: FIFO underflow, stale=397
+PHANTOM read #406: FIFO underflow, stale=398
+PHANTOM read #407: FIFO underflow, stale=399
+PHANTOM read #408: FIFO underflow, stale=400
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+PHANTOM read #412: FIFO underflow, stale=396
+PHANTOM read #413: FIFO underflow, stale=397
+CDC_RESULT: FAIL mode=4 seed=2 errors=16
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.936 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=2
+PHANTOM read #401: FIFO underflow, stale=393
+PHANTOM read #402: FIFO underflow, stale=394
+PHANTOM read #403: FIFO underflow, stale=395
+PHANTOM read #404: FIFO underflow, stale=396
+PHANTOM read #405: FIFO underflow, stale=397
+PHANTOM read #406: FIFO underflow, stale=398
+PHANTOM read #407: FIFO underflow, stale=399
+PHANTOM read #408: FIFO underflow, stale=400
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+PHANTOM read #412: FIFO underflow, stale=396
+PHANTOM read #413: FIFO underflow, stale=397
+CDC_RESULT: FAIL mode=4 seed=2 errors=16
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.948 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=3
+LOSS/DUP exp=341 got=333
+LOSS/DUP exp=364 got=356
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=3 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.950 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=3
+LOSS/DUP exp=341 got=333
+LOSS/DUP exp=364 got=356
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=3 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.920 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=3
+LOSS/DUP exp=341 got=333
+LOSS/DUP exp=364 got=356
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=3 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.938 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=3
+LOSS/DUP exp=341 got=333
+LOSS/DUP exp=364 got=356
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=3 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.937 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=3
+LOSS/DUP exp=341 got=333
+LOSS/DUP exp=364 got=356
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=3 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.885 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=4
+CDC_RESULT: PASS mode=4 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.937 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=4
+CDC_RESULT: PASS mode=4 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.920 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=4
+CDC_RESULT: PASS mode=4 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.930 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=4
+CDC_RESULT: PASS mode=4 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.991 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=4
+CDC_RESULT: PASS mode=4 seed=4 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.927 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=5
+LOSS/DUP exp=334 got=326
+LOSS/DUP exp=356 got=348
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=5 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.898 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=5
+LOSS/DUP exp=334 got=326
+LOSS/DUP exp=356 got=348
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=5 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.942 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=5
+LOSS/DUP exp=334 got=326
+LOSS/DUP exp=356 got=348
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=5 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.906 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=5
+LOSS/DUP exp=334 got=326
+LOSS/DUP exp=356 got=348
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=5 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.940 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=5
+LOSS/DUP exp=334 got=326
+LOSS/DUP exp=356 got=348
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=5 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.942 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=246 got=238
+LOSS/DUP exp=266 got=258
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=36
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.956 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=246 got=238
+LOSS/DUP exp=266 got=258
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=36
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.946 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=246 got=238
+LOSS/DUP exp=266 got=258
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=36
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.915 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=246 got=238
+LOSS/DUP exp=266 got=258
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=36
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.937 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=246 got=238
+LOSS/DUP exp=266 got=258
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=36
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.903 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=7
+LOSS/DUP exp=59 got=51
+LOSS/DUP exp=79 got=71
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.845 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=7
+LOSS/DUP exp=59 got=51
+LOSS/DUP exp=79 got=71
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.944 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=7
+LOSS/DUP exp=59 got=51
+LOSS/DUP exp=79 got=71
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.900 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=7
+LOSS/DUP exp=59 got=51
+LOSS/DUP exp=79 got=71
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.899 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=7
+LOSS/DUP exp=59 got=51
+LOSS/DUP exp=79 got=71
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=7 errors=34
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.894 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=8
+CDC_RESULT: PASS mode=4 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.989 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=8
+CDC_RESULT: PASS mode=4 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.980 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=8
+CDC_RESULT: PASS mode=4 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.986 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=8
+CDC_RESULT: PASS mode=4 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.952 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=8
+CDC_RESULT: PASS mode=4 seed=8 transfers=400
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.996 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=101 got=93
+LOSS/DUP exp=293 got=285
+LOSS/DUP exp=318 got=310
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+PHANTOM read #406: FIFO underflow, stale=358
+PHANTOM read #407: FIFO underflow, stale=359
+CDC_RESULT: FAIL mode=4 seed=9 errors=54
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.004 s; speed 1.955 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=101 got=93
+LOSS/DUP exp=293 got=285
+LOSS/DUP exp=318 got=310
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+PHANTOM read #406: FIFO underflow, stale=358
+PHANTOM read #407: FIFO underflow, stale=359
+CDC_RESULT: FAIL mode=4 seed=9 errors=54
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.930 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=101 got=93
+LOSS/DUP exp=293 got=285
+LOSS/DUP exp=318 got=310
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+PHANTOM read #406: FIFO underflow, stale=358
+PHANTOM read #407: FIFO underflow, stale=359
+CDC_RESULT: FAIL mode=4 seed=9 errors=54
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.004 s; speed 1.948 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=101 got=93
+LOSS/DUP exp=293 got=285
+LOSS/DUP exp=318 got=310
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+PHANTOM read #406: FIFO underflow, stale=358
+PHANTOM read #407: FIFO underflow, stale=359
+CDC_RESULT: FAIL mode=4 seed=9 errors=54
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.004 s; speed 1.947 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=101 got=93
+LOSS/DUP exp=293 got=285
+LOSS/DUP exp=318 got=310
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+PHANTOM read #406: FIFO underflow, stale=358
+PHANTOM read #407: FIFO underflow, stale=359
+CDC_RESULT: FAIL mode=4 seed=9 errors=54
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.004 s; speed 1.975 ms/s
+- Verilator: cpu 0.004 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=10
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=182 got=174
+LOSS/DUP exp=221 got=213
+LOSS/DUP exp=245 got=237
+PHANTOM read #401: FIFO underflow, stale=361
+PHANTOM read #402: FIFO underflow, stale=362
+PHANTOM read #403: FIFO underflow, stale=363
+PHANTOM read #404: FIFO underflow, stale=364
+PHANTOM read #405: FIFO underflow, stale=365
+PHANTOM read #406: FIFO underflow, stale=366
+PHANTOM read #407: FIFO underflow, stale=367
+PHANTOM read #408: FIFO underflow, stale=368
+PHANTOM read #409: FIFO underflow, stale=369
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.926 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=10
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=182 got=174
+LOSS/DUP exp=221 got=213
+LOSS/DUP exp=245 got=237
+PHANTOM read #401: FIFO underflow, stale=361
+PHANTOM read #402: FIFO underflow, stale=362
+PHANTOM read #403: FIFO underflow, stale=363
+PHANTOM read #404: FIFO underflow, stale=364
+PHANTOM read #405: FIFO underflow, stale=365
+PHANTOM read #406: FIFO underflow, stale=366
+PHANTOM read #407: FIFO underflow, stale=367
+PHANTOM read #408: FIFO underflow, stale=368
+PHANTOM read #409: FIFO underflow, stale=369
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.930 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=10
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=182 got=174
+LOSS/DUP exp=221 got=213
+LOSS/DUP exp=245 got=237
+PHANTOM read #401: FIFO underflow, stale=361
+PHANTOM read #402: FIFO underflow, stale=362
+PHANTOM read #403: FIFO underflow, stale=363
+PHANTOM read #404: FIFO underflow, stale=364
+PHANTOM read #405: FIFO underflow, stale=365
+PHANTOM read #406: FIFO underflow, stale=366
+PHANTOM read #407: FIFO underflow, stale=367
+PHANTOM read #408: FIFO underflow, stale=368
+PHANTOM read #409: FIFO underflow, stale=369
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.897 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=10
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=182 got=174
+LOSS/DUP exp=221 got=213
+LOSS/DUP exp=245 got=237
+PHANTOM read #401: FIFO underflow, stale=361
+PHANTOM read #402: FIFO underflow, stale=362
+PHANTOM read #403: FIFO underflow, stale=363
+PHANTOM read #404: FIFO underflow, stale=364
+PHANTOM read #405: FIFO underflow, stale=365
+PHANTOM read #406: FIFO underflow, stale=366
+PHANTOM read #407: FIFO underflow, stale=367
+PHANTOM read #408: FIFO underflow, stale=368
+PHANTOM read #409: FIFO underflow, stale=369
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.885 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=10
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=182 got=174
+LOSS/DUP exp=221 got=213
+LOSS/DUP exp=245 got=237
+PHANTOM read #401: FIFO underflow, stale=361
+PHANTOM read #402: FIFO underflow, stale=362
+PHANTOM read #403: FIFO underflow, stale=363
+PHANTOM read #404: FIFO underflow, stale=364
+PHANTOM read #405: FIFO underflow, stale=365
+PHANTOM read #406: FIFO underflow, stale=366
+PHANTOM read #407: FIFO underflow, stale=367
+PHANTOM read #408: FIFO underflow, stale=368
+PHANTOM read #409: FIFO underflow, stale=369
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.903 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=11
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=108 got=100
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=11 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.847 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=11
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=108 got=100
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=11 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.901 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=11
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=108 got=100
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=11 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.915 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=11
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=108 got=100
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=11 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.957 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=11
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=108 got=100
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=11 errors=18
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.922 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=75 got=67
+LOSS/DUP exp=124 got=116
+LOSS/DUP exp=147 got=139
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=12 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.904 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=75 got=67
+LOSS/DUP exp=124 got=116
+LOSS/DUP exp=147 got=139
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=12 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.908 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=75 got=67
+LOSS/DUP exp=124 got=116
+LOSS/DUP exp=147 got=139
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=12 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.904 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=75 got=67
+LOSS/DUP exp=124 got=116
+LOSS/DUP exp=147 got=139
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=12 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.902 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ ./obj_dir/sim_v +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=75 got=67
+LOSS/DUP exp=124 got=116
+LOSS/DUP exp=147 got=139
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=12 errors=52
+- tb/tb_cdc.sv:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 9us; walltime 0.005 s; speed 1.930 ms/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 5 MB
+EXIT 0
+$ vvp sim_iv +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+tb/tb_cdc.sv:309: $finish called at 12010000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+tb/tb_cdc.sv:309: $finish called at 12010000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+tb/tb_cdc.sv:309: $finish called at 12010000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+tb/tb_cdc.sv:309: $finish called at 12010000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=0 +SEED=7
+CDC_RESULT: PASS mode=0 seed=7 toggles=200
+tb/tb_cdc.sv:309: $finish called at 12010000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+tb/tb_cdc.sv:329: $finish called at 64535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+tb/tb_cdc.sv:329: $finish called at 64535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+tb/tb_cdc.sv:329: $finish called at 64535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+tb/tb_cdc.sv:329: $finish called at 64535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=1 +SEED=7
+CDC_RESULT: PASS mode=1 seed=7 transfers=400
+tb/tb_cdc.sv:329: $finish called at 64535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+tb/tb_cdc.sv:329: $finish called at 4476000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+tb/tb_cdc.sv:329: $finish called at 4476000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+tb/tb_cdc.sv:329: $finish called at 4476000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+tb/tb_cdc.sv:329: $finish called at 4476000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=2 +SEED=7
+TORN exp=1 got=0
+TORN exp=1 got=3
+TORN exp=4 got=2
+TORN exp=3 got=2
+TORN exp=3 got=5
+TORN exp=6 got=4
+CDC_RESULT: FAIL mode=2 seed=7 errors=400
+tb/tb_cdc.sv:329: $finish called at 4476000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=1
+CDC_RESULT: PASS mode=3 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9411000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9411000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9411000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9411000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=2
+CDC_RESULT: PASS mode=3 seed=2 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9411000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=3
+CDC_RESULT: PASS mode=3 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9436000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9436000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9436000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9436000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=4
+CDC_RESULT: PASS mode=3 seed=4 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9436000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=5
+CDC_RESULT: PASS mode=3 seed=5 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9485000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9485000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9485000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9485000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=6
+CDC_RESULT: PASS mode=3 seed=6 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9485000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9471000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9471000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9471000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9471000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=7
+CDC_RESULT: PASS mode=3 seed=7 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9471000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9403000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9403000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9403000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9403000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=8
+CDC_RESULT: PASS mode=3 seed=8 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9403000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9405000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9405000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9405000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9405000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=9
+CDC_RESULT: PASS mode=3 seed=9 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9405000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=10
+CDC_RESULT: PASS mode=3 seed=10 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9460000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9415000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9415000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9415000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9415000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=11
+CDC_RESULT: PASS mode=3 seed=11 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9415000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9428000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9428000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9428000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9428000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=12
+CDC_RESULT: PASS mode=3 seed=12 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9428000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9441000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9441000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9441000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9441000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=3 +SEED=19
+CDC_RESULT: PASS mode=3 seed=19 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9441000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=1
+CDC_RESULT: PASS mode=4 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=1
+CDC_RESULT: PASS mode=4 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=1
+CDC_RESULT: PASS mode=4 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=1
+CDC_RESULT: PASS mode=4 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=1
+CDC_RESULT: PASS mode=4 seed=1 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9435000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=2
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=94 got=86
+LOSS/DUP exp=200 got=192
+LOSS/DUP exp=220 got=212
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=2 errors=36
+tb/tb_cdc.sv:319: $finish called at 8963000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=2
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=94 got=86
+LOSS/DUP exp=200 got=192
+LOSS/DUP exp=220 got=212
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=2 errors=36
+tb/tb_cdc.sv:319: $finish called at 8963000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=2
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=94 got=86
+LOSS/DUP exp=200 got=192
+LOSS/DUP exp=220 got=212
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=2 errors=36
+tb/tb_cdc.sv:319: $finish called at 8963000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=2
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=94 got=86
+LOSS/DUP exp=200 got=192
+LOSS/DUP exp=220 got=212
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=2 errors=36
+tb/tb_cdc.sv:319: $finish called at 8963000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=2
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=94 got=86
+LOSS/DUP exp=200 got=192
+LOSS/DUP exp=220 got=212
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=2 errors=36
+tb/tb_cdc.sv:319: $finish called at 8963000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=3
+CDC_RESULT: PASS mode=4 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=3
+CDC_RESULT: PASS mode=4 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=3
+CDC_RESULT: PASS mode=4 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=3
+CDC_RESULT: PASS mode=4 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=3
+CDC_RESULT: PASS mode=4 seed=3 transfers=400
+tb/tb_cdc.sv:319: $finish called at 9426000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=4
+LOSS/DUP exp=218 got=210
+LOSS/DUP exp=238 got=230
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=4 errors=18
+tb/tb_cdc.sv:319: $finish called at 9216000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=4
+LOSS/DUP exp=218 got=210
+LOSS/DUP exp=238 got=230
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=4 errors=18
+tb/tb_cdc.sv:319: $finish called at 9216000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=4
+LOSS/DUP exp=218 got=210
+LOSS/DUP exp=238 got=230
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=4 errors=18
+tb/tb_cdc.sv:319: $finish called at 9216000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=4
+LOSS/DUP exp=218 got=210
+LOSS/DUP exp=238 got=230
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=4 errors=18
+tb/tb_cdc.sv:319: $finish called at 9216000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=4
+LOSS/DUP exp=218 got=210
+LOSS/DUP exp=238 got=230
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=4 errors=18
+tb/tb_cdc.sv:319: $finish called at 9216000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=5
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=86 got=78
+LOSS/DUP exp=229 got=221
+LOSS/DUP exp=250 got=242
+LOSS/DUP exp=277 got=269
+LOSS/DUP exp=272 got=280
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+CDC_RESULT: FAIL mode=4 seed=5 errors=56
+tb/tb_cdc.sv:319: $finish called at 8769000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=5
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=86 got=78
+LOSS/DUP exp=229 got=221
+LOSS/DUP exp=250 got=242
+LOSS/DUP exp=277 got=269
+LOSS/DUP exp=272 got=280
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+CDC_RESULT: FAIL mode=4 seed=5 errors=56
+tb/tb_cdc.sv:319: $finish called at 8769000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=5
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=86 got=78
+LOSS/DUP exp=229 got=221
+LOSS/DUP exp=250 got=242
+LOSS/DUP exp=277 got=269
+LOSS/DUP exp=272 got=280
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+CDC_RESULT: FAIL mode=4 seed=5 errors=56
+tb/tb_cdc.sv:319: $finish called at 8769000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=5
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=86 got=78
+LOSS/DUP exp=229 got=221
+LOSS/DUP exp=250 got=242
+LOSS/DUP exp=277 got=269
+LOSS/DUP exp=272 got=280
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+CDC_RESULT: FAIL mode=4 seed=5 errors=56
+tb/tb_cdc.sv:319: $finish called at 8769000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=5
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=86 got=78
+LOSS/DUP exp=229 got=221
+LOSS/DUP exp=250 got=242
+LOSS/DUP exp=277 got=269
+LOSS/DUP exp=272 got=280
+PHANTOM read #401: FIFO underflow, stale=353
+PHANTOM read #402: FIFO underflow, stale=354
+PHANTOM read #403: FIFO underflow, stale=355
+PHANTOM read #404: FIFO underflow, stale=356
+PHANTOM read #405: FIFO underflow, stale=357
+CDC_RESULT: FAIL mode=4 seed=5 errors=56
+tb/tb_cdc.sv:319: $finish called at 8769000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=280 got=272
+LOSS/DUP exp=308 got=300
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=52
+tb/tb_cdc.sv:319: $finish called at 9002000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=280 got=272
+LOSS/DUP exp=308 got=300
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=52
+tb/tb_cdc.sv:319: $finish called at 9002000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=280 got=272
+LOSS/DUP exp=308 got=300
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=52
+tb/tb_cdc.sv:319: $finish called at 9002000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=280 got=272
+LOSS/DUP exp=308 got=300
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=52
+tb/tb_cdc.sv:319: $finish called at 9002000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=6
+LOSS/DUP exp=73 got=65
+LOSS/DUP exp=103 got=95
+LOSS/DUP exp=280 got=272
+LOSS/DUP exp=308 got=300
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=6 errors=52
+tb/tb_cdc.sv:319: $finish called at 9002000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=7
+LOSS/DUP exp=137 got=129
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=358 got=350
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+PHANTOM read #410: FIFO underflow, stale=378
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+tb/tb_cdc.sv:319: $finish called at 9092000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=7
+LOSS/DUP exp=137 got=129
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=358 got=350
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+PHANTOM read #410: FIFO underflow, stale=378
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+tb/tb_cdc.sv:319: $finish called at 9092000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=7
+LOSS/DUP exp=137 got=129
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=358 got=350
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+PHANTOM read #410: FIFO underflow, stale=378
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+tb/tb_cdc.sv:319: $finish called at 9092000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=7
+LOSS/DUP exp=137 got=129
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=358 got=350
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+PHANTOM read #410: FIFO underflow, stale=378
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+tb/tb_cdc.sv:319: $finish called at 9092000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=7
+LOSS/DUP exp=137 got=129
+LOSS/DUP exp=157 got=149
+LOSS/DUP exp=358 got=350
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+PHANTOM read #410: FIFO underflow, stale=378
+CDC_RESULT: FAIL mode=4 seed=7 errors=35
+tb/tb_cdc.sv:319: $finish called at 9092000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=8
+LOSS/DUP exp=225 got=217
+LOSS/DUP exp=219 got=227
+LOSS/DUP exp=234 got=226
+LOSS/DUP exp=227 got=235
+LOSS/DUP exp=236 got=228
+LOSS/DUP exp=264 got=256
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+CDC_RESULT: FAIL mode=4 seed=8 errors=22
+tb/tb_cdc.sv:319: $finish called at 9166000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=8
+LOSS/DUP exp=225 got=217
+LOSS/DUP exp=219 got=227
+LOSS/DUP exp=234 got=226
+LOSS/DUP exp=227 got=235
+LOSS/DUP exp=236 got=228
+LOSS/DUP exp=264 got=256
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+CDC_RESULT: FAIL mode=4 seed=8 errors=22
+tb/tb_cdc.sv:319: $finish called at 9166000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=8
+LOSS/DUP exp=225 got=217
+LOSS/DUP exp=219 got=227
+LOSS/DUP exp=234 got=226
+LOSS/DUP exp=227 got=235
+LOSS/DUP exp=236 got=228
+LOSS/DUP exp=264 got=256
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+CDC_RESULT: FAIL mode=4 seed=8 errors=22
+tb/tb_cdc.sv:319: $finish called at 9166000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=8
+LOSS/DUP exp=225 got=217
+LOSS/DUP exp=219 got=227
+LOSS/DUP exp=234 got=226
+LOSS/DUP exp=227 got=235
+LOSS/DUP exp=236 got=228
+LOSS/DUP exp=264 got=256
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+CDC_RESULT: FAIL mode=4 seed=8 errors=22
+tb/tb_cdc.sv:319: $finish called at 9166000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=8
+LOSS/DUP exp=225 got=217
+LOSS/DUP exp=219 got=227
+LOSS/DUP exp=234 got=226
+LOSS/DUP exp=227 got=235
+LOSS/DUP exp=236 got=228
+LOSS/DUP exp=264 got=256
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+CDC_RESULT: FAIL mode=4 seed=8 errors=22
+tb/tb_cdc.sv:319: $finish called at 9166000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=108 got=100
+LOSS/DUP exp=186 got=178
+LOSS/DUP exp=204 got=196
+PHANTOM read #401: FIFO underflow, stale=337
+PHANTOM read #402: FIFO underflow, stale=338
+PHANTOM read #403: FIFO underflow, stale=339
+PHANTOM read #404: FIFO underflow, stale=340
+PHANTOM read #405: FIFO underflow, stale=341
+CDC_RESULT: FAIL mode=4 seed=9 errors=72
+tb/tb_cdc.sv:319: $finish called at 8535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=108 got=100
+LOSS/DUP exp=186 got=178
+LOSS/DUP exp=204 got=196
+PHANTOM read #401: FIFO underflow, stale=337
+PHANTOM read #402: FIFO underflow, stale=338
+PHANTOM read #403: FIFO underflow, stale=339
+PHANTOM read #404: FIFO underflow, stale=340
+PHANTOM read #405: FIFO underflow, stale=341
+CDC_RESULT: FAIL mode=4 seed=9 errors=72
+tb/tb_cdc.sv:319: $finish called at 8535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=108 got=100
+LOSS/DUP exp=186 got=178
+LOSS/DUP exp=204 got=196
+PHANTOM read #401: FIFO underflow, stale=337
+PHANTOM read #402: FIFO underflow, stale=338
+PHANTOM read #403: FIFO underflow, stale=339
+PHANTOM read #404: FIFO underflow, stale=340
+PHANTOM read #405: FIFO underflow, stale=341
+CDC_RESULT: FAIL mode=4 seed=9 errors=72
+tb/tb_cdc.sv:319: $finish called at 8535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=108 got=100
+LOSS/DUP exp=186 got=178
+LOSS/DUP exp=204 got=196
+PHANTOM read #401: FIFO underflow, stale=337
+PHANTOM read #402: FIFO underflow, stale=338
+PHANTOM read #403: FIFO underflow, stale=339
+PHANTOM read #404: FIFO underflow, stale=340
+PHANTOM read #405: FIFO underflow, stale=341
+CDC_RESULT: FAIL mode=4 seed=9 errors=72
+tb/tb_cdc.sv:319: $finish called at 8535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=9
+LOSS/DUP exp=38 got=30
+LOSS/DUP exp=60 got=52
+LOSS/DUP exp=77 got=69
+LOSS/DUP exp=108 got=100
+LOSS/DUP exp=186 got=178
+LOSS/DUP exp=204 got=196
+PHANTOM read #401: FIFO underflow, stale=337
+PHANTOM read #402: FIFO underflow, stale=338
+PHANTOM read #403: FIFO underflow, stale=339
+PHANTOM read #404: FIFO underflow, stale=340
+PHANTOM read #405: FIFO underflow, stale=341
+CDC_RESULT: FAIL mode=4 seed=9 errors=72
+tb/tb_cdc.sv:319: $finish called at 8535000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=10
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=111 got=103
+LOSS/DUP exp=188 got=180
+LOSS/DUP exp=214 got=206
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+tb/tb_cdc.sv:319: $finish called at 9024000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=10
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=111 got=103
+LOSS/DUP exp=188 got=180
+LOSS/DUP exp=214 got=206
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+tb/tb_cdc.sv:319: $finish called at 9024000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=10
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=111 got=103
+LOSS/DUP exp=188 got=180
+LOSS/DUP exp=214 got=206
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+tb/tb_cdc.sv:319: $finish called at 9024000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=10
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=111 got=103
+LOSS/DUP exp=188 got=180
+LOSS/DUP exp=214 got=206
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+tb/tb_cdc.sv:319: $finish called at 9024000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=10
+LOSS/DUP exp=85 got=77
+LOSS/DUP exp=111 got=103
+LOSS/DUP exp=188 got=180
+LOSS/DUP exp=214 got=206
+PHANTOM read #401: FIFO underflow, stale=369
+PHANTOM read #402: FIFO underflow, stale=370
+PHANTOM read #403: FIFO underflow, stale=371
+PHANTOM read #404: FIFO underflow, stale=372
+PHANTOM read #405: FIFO underflow, stale=373
+PHANTOM read #406: FIFO underflow, stale=374
+PHANTOM read #407: FIFO underflow, stale=375
+PHANTOM read #408: FIFO underflow, stale=376
+PHANTOM read #409: FIFO underflow, stale=377
+CDC_RESULT: FAIL mode=4 seed=10 errors=52
+tb/tb_cdc.sv:319: $finish called at 9024000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=11
+LOSS/DUP exp=178 got=170
+LOSS/DUP exp=201 got=193
+LOSS/DUP exp=195 got=203
+LOSS/DUP exp=207 got=199
+LOSS/DUP exp=383 got=375
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=379
+PHANTOM read #404: FIFO underflow, stale=380
+PHANTOM read #405: FIFO underflow, stale=381
+PHANTOM read #406: FIFO underflow, stale=382
+PHANTOM read #407: FIFO underflow, stale=383
+PHANTOM read #408: FIFO underflow, stale=384
+CDC_RESULT: FAIL mode=4 seed=11 errors=37
+tb/tb_cdc.sv:319: $finish called at 9126000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=11
+LOSS/DUP exp=178 got=170
+LOSS/DUP exp=201 got=193
+LOSS/DUP exp=195 got=203
+LOSS/DUP exp=207 got=199
+LOSS/DUP exp=383 got=375
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=379
+PHANTOM read #404: FIFO underflow, stale=380
+PHANTOM read #405: FIFO underflow, stale=381
+PHANTOM read #406: FIFO underflow, stale=382
+PHANTOM read #407: FIFO underflow, stale=383
+PHANTOM read #408: FIFO underflow, stale=384
+CDC_RESULT: FAIL mode=4 seed=11 errors=37
+tb/tb_cdc.sv:319: $finish called at 9126000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=11
+LOSS/DUP exp=178 got=170
+LOSS/DUP exp=201 got=193
+LOSS/DUP exp=195 got=203
+LOSS/DUP exp=207 got=199
+LOSS/DUP exp=383 got=375
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=379
+PHANTOM read #404: FIFO underflow, stale=380
+PHANTOM read #405: FIFO underflow, stale=381
+PHANTOM read #406: FIFO underflow, stale=382
+PHANTOM read #407: FIFO underflow, stale=383
+PHANTOM read #408: FIFO underflow, stale=384
+CDC_RESULT: FAIL mode=4 seed=11 errors=37
+tb/tb_cdc.sv:319: $finish called at 9126000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=11
+LOSS/DUP exp=178 got=170
+LOSS/DUP exp=201 got=193
+LOSS/DUP exp=195 got=203
+LOSS/DUP exp=207 got=199
+LOSS/DUP exp=383 got=375
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=379
+PHANTOM read #404: FIFO underflow, stale=380
+PHANTOM read #405: FIFO underflow, stale=381
+PHANTOM read #406: FIFO underflow, stale=382
+PHANTOM read #407: FIFO underflow, stale=383
+PHANTOM read #408: FIFO underflow, stale=384
+CDC_RESULT: FAIL mode=4 seed=11 errors=37
+tb/tb_cdc.sv:319: $finish called at 9126000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=11
+LOSS/DUP exp=178 got=170
+LOSS/DUP exp=201 got=193
+LOSS/DUP exp=195 got=203
+LOSS/DUP exp=207 got=199
+LOSS/DUP exp=383 got=375
+PHANTOM read #401: FIFO underflow, stale=377
+PHANTOM read #402: FIFO underflow, stale=378
+PHANTOM read #403: FIFO underflow, stale=379
+PHANTOM read #404: FIFO underflow, stale=380
+PHANTOM read #405: FIFO underflow, stale=381
+PHANTOM read #406: FIFO underflow, stale=382
+PHANTOM read #407: FIFO underflow, stale=383
+PHANTOM read #408: FIFO underflow, stale=384
+CDC_RESULT: FAIL mode=4 seed=11 errors=37
+tb/tb_cdc.sv:319: $finish called at 9126000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=81 got=73
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=12 errors=34
+tb/tb_cdc.sv:319: $finish called at 9188000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=81 got=73
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=12 errors=34
+tb/tb_cdc.sv:319: $finish called at 9188000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=81 got=73
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=12 errors=34
+tb/tb_cdc.sv:319: $finish called at 9188000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=81 got=73
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=12 errors=34
+tb/tb_cdc.sv:319: $finish called at 9188000 (1ps)
+EXIT 0
+$ vvp sim_iv +MODE=4 +SEED=12
+LOSS/DUP exp=52 got=44
+LOSS/DUP exp=81 got=73
+PHANTOM read #401: FIFO underflow, stale=385
+PHANTOM read #402: FIFO underflow, stale=386
+PHANTOM read #403: FIFO underflow, stale=387
+PHANTOM read #404: FIFO underflow, stale=388
+PHANTOM read #405: FIFO underflow, stale=389
+PHANTOM read #406: FIFO underflow, stale=390
+PHANTOM read #407: FIFO underflow, stale=391
+PHANTOM read #408: FIFO underflow, stale=392
+PHANTOM read #409: FIFO underflow, stale=393
+PHANTOM read #410: FIFO underflow, stale=394
+PHANTOM read #411: FIFO underflow, stale=395
+CDC_RESULT: FAIL mode=4 seed=12 errors=34
+tb/tb_cdc.sv:319: $finish called at 9188000 (1ps)
+EXIT 0

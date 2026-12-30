@@ -1,0 +1,76 @@
+PASS generated SV truth inputs 000..111, starter only row 4 differs, reference only row 8 positive
+320 starter 第 4 组 · 误放行　应记 0，草稿得 1。
+
+rst_n 为 0，复位有效，这一组不能记数。
+
+rst_n = 0
+valid = 1
+ready = 1
+valid && ready
+1 && 1 → 1
+320 inverted 第 8 组 · 漏计　应记 1，草稿得 0。
+
+复位已解除，数据有效且接收端就绪，应记一次。
+
+rst_n = 1
+valid = 1
+ready = 1
+!rst_n && valid && ready
+! 1 → 0
+0 && 1 → 0
+0 && 1 → 0
+PASS 320 truth tables, row selection, reset, precedence, constants, no credit
+PASS 320 12/13 nesting, 96/97 tokens, ordinary whitespace and invalid separators
+PASS 320 return from handshake lesson retains portfolio and expression
+PASS 320 search aliases, optional day 5 task and return, preserved draft and pin
+PASS 320 edits, stale, invalid and unsupported syntax, reload, next question, GET only
+390 starter 第 4 组 · 误放行　应记 0，草稿得 1。
+
+rst_n 为 0，复位有效，这一组不能记数。
+
+rst_n = 0
+valid = 1
+ready = 1
+valid && ready
+1 && 1 → 1
+390 inverted 第 8 组 · 漏计　应记 1，草稿得 0。
+
+复位已解除，数据有效且接收端就绪，应记一次。
+
+rst_n = 1
+valid = 1
+ready = 1
+!rst_n && valid && ready
+! 1 → 0
+0 && 1 → 0
+0 && 1 → 0
+PASS 390 truth tables, row selection, reset, precedence, constants, no credit
+PASS 390 12/13 nesting, 96/97 tokens, ordinary whitespace and invalid separators
+PASS 390 return from handshake lesson retains portfolio and expression
+PASS 390 search aliases, optional day 5 task and return, preserved draft and pin
+PASS 390 edits, stale, invalid and unsupported syntax, reload, next question, GET only
+1440 starter 第 4 组 · 误放行　应记 0，草稿得 1。
+
+rst_n 为 0，复位有效，这一组不能记数。
+
+rst_n = 0
+valid = 1
+ready = 1
+valid && ready
+1 && 1 → 1
+1440 inverted 第 8 组 · 漏计　应记 1，草稿得 0。
+
+复位已解除，数据有效且接收端就绪，应记一次。
+
+rst_n = 1
+valid = 1
+ready = 1
+!rst_n && valid && ready
+! 1 → 0
+0 && 1 → 0
+0 && 1 → 0
+PASS 1440 truth tables, row selection, reset, precedence, constants, no credit
+PASS 1440 12/13 nesting, 96/97 tokens, ordinary whitespace and invalid separators
+PASS 1440 return from handshake lesson retains portfolio and expression
+PASS 1440 search aliases, optional day 5 task and return, preserved draft and pin
+PASS 1440 edits, stale, invalid and unsupported syntax, reload, next question, GET only

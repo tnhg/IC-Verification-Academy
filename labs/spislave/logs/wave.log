@@ -1,0 +1,21 @@
+https://github.com/XhovaniM8/spi-register-slave @ 3f3cad908f17d679aca7bd360ec0430fa99fe560
+2026-12-30T01:23:31.721097+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ make wave
+iverilog -g2012 -Wall -o build/tb_baby_spi_top.vvp tb/tb_baby_spi_top.v rtl/spi_slave.v rtl/spi_regs.v rtl/baby_spi_top.v
+vvp -N build/tb_baby_spi_top.vvp +wave
+VCD info: dumpfile build/tb_baby_spi_top.vcd opened for output.
+PASS: 144 checks
+tb/tb_baby_spi_top.v:227: $finish called at 650220000 (1ps)
+gtkwave build/tb_baby_spi_top.vcd
+
+GTKWave Analyzer v3.3.103 (w)1999-2019 BSI
+
+[0] start time.
+[650220000] end time.
+WINDOW GTKWave - build/tb_baby_spi_top.vcd
+Exiting.
+EXIT 0
+VCD 2259924 0b228db518b78ff2907faf48cdd4dc9515903edcfe2ea1bd6a552e382337704f
+PASS wave | GTKWave 3.3.103 | upstream=144 checks repeated | range_ps=0..650220000

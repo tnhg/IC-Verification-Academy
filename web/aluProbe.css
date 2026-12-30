@@ -1,0 +1,43 @@
+#aluProbe{border:1px solid var(--border);border-radius:16px;margin:23px 0;padding:20px;overflow-wrap:anywhere;min-width:0}
+#aluProbe h2,#aluProbe h3{margin:5px 0;line-height:1.5}
+#aluProbe h2{font-size:20px}
+#aluProbe h3{font-size:16px}
+#aluProbe p{font-size:14px;line-height:1.8;margin:9px 0 13px}
+#aluProbe button{font-size:14px;height:auto;min-width:0;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.55;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+#aluProbe button:enabled:hover,#aluProbe button[aria-pressed=true]{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+#aluProbe button:disabled{cursor:default;opacity:.55}
+#aluProbe pre{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;color:#e0eaff;background:#14213b;max-height:330px;overflow:auto;border-radius:9px;margin:9px 0}
+#aluProbe details{margin-top:12px;padding:9px 0;border-top:1px solid var(--border)}
+#aluProbe summary{cursor:pointer;color:var(--blue);font-weight:600}
+#aluProbe .apHead,#aluProbe .apButtons{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#aluProbe .apHead{justify-content:space-between}
+.apHead span,.apHead small{font-size:13px;color:var(--blue);font-weight:600}
+#apBuilds,#apRuns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+#aluProbe #apBuilds button{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#apBuilds b{font:600 18px/1.4 Consolas,monospace}
+#apBuilds small,#apRuns small{color:var(--body);font-size:12px;overflow-wrap:anywhere}
+#apRuns{grid-template-columns:repeat(2,minmax(0,1fr))}
+#apRuns article{border:1px solid var(--border);border-radius:11px;padding:13px;min-width:0}
+.apValue{border-radius:9px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;color:var(--green);background:var(--mint)}
+.apValue b{font:600 19px/1.4 Consolas,monospace}
+.apValue.wrong{color:var(--bad);background:var(--rose)}
+#apInsight{background:var(--soft);border-radius:10px;padding:13px}
+#aluProbe #apInsight p{margin:5px 0}
+.apTasks{padding:18px 0 6px}
+#aluProbe fieldset{min-width:0;border:0;padding:0;margin:14px 0;display:grid;gap:6px}
+#aluProbe legend{font-weight:600;margin-bottom:9px;max-width:100%}
+#aluProbe fieldset p:empty{display:none}
+#aluProbe fieldset p{border-left:3px solid var(--green);background:var(--mint);padding:10px;margin:6px 0}
+#aluProbe fieldset p[data-result=retry]{border-color:var(--amber);background:var(--warm)}
+@media(max-width:1200px){#apRuns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+ #aluProbe{padding:12px}
+ #apBuilds{grid-template-columns:minmax(0,1fr)}
+ #aluProbe #apBuilds button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:9px}
+ #aluProbe #apBuilds small{grid-column:1/-1}
+ #apBuilds br{display:none}
+ #apBuilds small::first-line{line-height:1.7}
+ #apBuilds b{font-size:16px}
+ #aluProbe #apRuns article{padding:10px}
+ #aluProbe pre{font-size:12px;padding:9px}
+}

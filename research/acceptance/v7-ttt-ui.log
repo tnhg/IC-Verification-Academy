@@ -1,0 +1,4 @@
+PASS 1440 px, both lessons, 48th event, 3 fields, 9 variants and 18 reports
+PASS 360 px, both lessons, 48th event, 3 fields, 9 variants and 18 reports
+PASS 320 px, both lessons, 48th event, 3 fields, 9 variants and 18 reports
+PASS failure drill and UVM batch selection

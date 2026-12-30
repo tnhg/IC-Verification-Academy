@@ -1,0 +1,58 @@
+fd5a9d164efe89226ded684aa08eb67d785291bf
+revision
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ make -f Makefile.de2 basys3-top extended-bist
+mkdir -p build
+iverilog -g2012 -Wall -s basys3_top_tb -o build/basys3_top_tb rtl/fir4_pipeline.v fpga/common/fir_bist4096.v fpga/basys3/basys3_top.v tb/basys3_top_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module basys3_top declared here: fpga/basys3/basys3_top.v:3
+       :   -- module fir4_pipeline declared here: rtl/fir4_pipeline.v:3
+       :   -- module fir_bist4096 declared here: fpga/common/fir_bist4096.v:4
+vvp build/basys3_top_tb
+PASS basys3 wrapper: power-on, re-run, bad vector, watchdog, recovery, empty ROM
+tb/basys3_top_tb.sv:52: $finish called at 1966806000 (1ps)
+mkdir -p build
+python3 scripts/generate_extended.py --check
+4096-word 35-bit board ROM SHA256 19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc
+iverilog -g2012 -Wall -s bist4096_tb -o build/bist4096_tb rtl/fir4_pipeline.v fpga/common/fir_bist4096.v tb/bist4096_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module fir4_pipeline declared here: rtl/fir4_pipeline.v:3
+       :   -- module fir_bist4096 declared here: fpga/common/fir_bist4096.v:4
+vvp build/bist4096_tb
+PASS extended BIST trial=0 outputs=4096 good_cycles=16388 fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 timeout_cycles=131072
+PASS extended BIST trial=1 outputs=4096 good_cycles=16388 fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 timeout_cycles=131072
+tb/bist4096_tb.sv:40: $finish called at 2621620000 (1ps)
+EXIT 0
+$ iverilog -g2012 -Wall -s button_tb -o build/button rtl/fir4_pipeline.v fpga/common/fir_bist4096.v fpga/basys3/basys3_top.v button_tb.sv
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module basys3_top declared here: fpga/basys3/basys3_top.v:3
+       :   -- module fir4_pipeline declared here: rtl/fir4_pipeline.v:3
+       :   -- module fir_bist4096 declared here: fpga/common/fir_bist4096.v:4
+EXIT 0
+$ vvp build/button +revision=1
+BIST run=0 accepted=4096 checked=4096 retired=4096 pass=1 fail=0 timeout=0
+PRESS run=1 offset_ns=1 previous=4096 first_clear_edge=3
+INTERRUPT run=2 retired=37 phase_before_edge=0
+PRESS run=2 offset_ns=3 previous=37 first_clear_edge=3
+INTERRUPT run=3 retired=1023 phase_before_edge=1
+PRESS run=3 offset_ns=7 previous=1023 first_clear_edge=3
+INTERRUPT run=4 retired=3071 phase_before_edge=2
+PRESS run=4 offset_ns=9 previous=3071 first_clear_edge=3
+INTERRUPT run=5 retired=4096 phase_before_edge=3
+PRESS run=5 offset_ns=1 previous=4096 first_clear_edge=3
+BIST run=5 accepted=4096 checked=4096 retired=4096 pass=1 fail=0 timeout=0
+PRESS run=6 offset_ns=3 previous=4096 first_clear_edge=3
+BAD_REFERENCE index=60 checked=61 retired=60 fail=1 timeout=0
+PRESS run=7 offset_ns=7 previous=60 first_clear_edge=3
+BIST run=7 accepted=4096 checked=4096 retired=4096 pass=1 fail=0 timeout=0
+SHORT_PULSE duration_ns=3 captured=0 done=1
+PASS button_tb revision=1
+button_tb.sv:108: $finish called at 823795100 (1ps)
+EXIT 0

@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository search, first page up to 30 names per query. Name discovery only, no quality or license implied.",
+  "results": [
+    {
+      "query": "\"uvm\" \"XSim\" \"scoreboard\" language:SystemVerilog",
+      "names": [
+        "efedemi/axi4-lite-uvm",
+        "Himanish-30/Sync-FIFO-UVM",
+        "yzecharia/alu-uvm-testbench",
+        "Ayaz17S/uart_uvm",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "DuttPanchal04/axi4-lite-design-verification-project",
+        "Joydeb123-Bharat/AMBA-Protocols"
+      ]
+    },
+    {
+      "query": "\"UVM\" \"xsim\" \"coverage\" license:mit",
+      "names": [
+        "Raveem13/VivadoXSIM-UVM_verification",
+        "Mahendr99ar/async-fifo-uvm",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"analysis_port\" language:SystemVerilog license:mit",
+      "names": [
+        "yzecharia/alu-uvm-testbench"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"scoreboard\" \"AXI-Stream\" language:SystemVerilog",
+      "names": [
+        "Ajayyyyyyyyyyy/axi-stream-bridge-uvm-verification",
+        "jtrejoss/axis-fcs-uvm"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"scoreboard\" \"cocotb\" language:SystemVerilog",
+      "names": [
+        "Saikoushik1423/axi4-uvm-interconnect"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"packet\" \"router\" license:mit language:SystemVerilog",
+      "names": [
+        "Yashas2801/Router_1x3_verification_uvm",
+        "sinjinigupta01/axis-qos-router",
+        "uoftasic/dd105-a",
+        "shubodaya/1x3-Router",
+        "sinjinigupta01/dv-regression-framework"
+      ]
+    },
+    {
+      "query": "\"UVM\" \"ethernet\" \"Xilinx\" language:SystemVerilog",
+      "names": [
+        "yibo-hou/fpga-limit-order-book"
+      ]
+    },
+    {
+      "query": "\"UVM\" \"DMA\" \"scoreboard\" license:mit",
+      "names": []
+    },
+    {
+      "query": "\"uvm\" \"SPI\" \"RAL\" license:mit",
+      "names": [
+        "MaduDayal/APB-SPI-Verification"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"apb\" \"scoreboard\" license:mit",
+      "names": [
+        "FLASHICON/uvm-based-amba-ip-verification-environment",
+        "vi535/AHB---to---APB---Bridge---Verification",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals",
+        "NguyenDinhNhatNguyen/uvm-bus-bridges",
+        "Raushan-kumar0/apb-uvm-verification",
+        "archanal156/APB_Slave_Verification_UVM",
+        "CraftedByDavid/uart16550-uvm-verification",
+        "chidanand726/AMBA-APB-UVM-Verification",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "VisheshG1/APB-Protocol-Verification-using-UVM",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "siddhaantxsingh/UVM-SOC-VERIFICATION",
+        "sushmabondala/AMBA-APB-UVM-Verification-Environment",
+        "sarthak-varshney-dv/Aligner-uvm-verification",
+        "saravana-kumar-T-J-A/APB-AHB-Bus-Protocol-Checker",
+        "smitarekar/apb-uart-verification",
+        "kaushikvelapareddy-vlsi/axi2apb_vip",
+        "CodeOn-ArK/verification-basics",
+        "jtrejoss/axis-fcs-uvm",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"FIFO\" \"config_db\" license:mit",
+      "names": []
+    },
+    {
+      "query": "\"uvm\" \"arbiter\" license:apache-2.0 language:SystemVerilog",
+      "names": [
+        "haberme42/arbiter_verification",
+        "sidhantp1906/FCFS_Arbiter_Design_And_Verification"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"interrupt\" license:mit language:SystemVerilog",
+      "names": [
+        "seabeam/yuu_int",
+        "sskonda/AI-Inference-Accelerator-SoC",
+        "LitchiKnight/yuu_int",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"sequence item\" license:mit language:SystemVerilog",
+      "names": [
+        "Thirumavalavasethurayar/Automated-Sequence-Item-Generation-for-Different-Serial-Communication-Protocols",
+        "Mohamed-Sala77/ALU",
+        "Kotesh000/Sync_FIFO"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"scoreboard\" license:bsd-3-clause language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "\"uvm\" \"xsim\" \"verification\" license:apache-2.0 language:SystemVerilog",
+      "names": []
+    }
+  ],
+  "unique": 46
+}

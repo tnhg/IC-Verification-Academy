@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/vrctsssundaram/run-length-trace-compressor",
+  "commit": "e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/vrctsssundaram/run-length-trace-compressor/zip/e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+  "archive_sha256": "61d2e8e3b56290dd4c915a58fec36cd8adaade2f977f9f29cc03a5afa35e1318",
+  "files": {
+    ".github/workflows/rtl.yml": "4d66e71f2f8abde6c0b4b0da633dd69a30a23d224e7f7dd973a3ff206c7ce253",
+    ".gitignore": "4be49384508072309303fd0ebf0a21dd8f3df70b750c2fd998c1ce8c1f5a7c0b",
+    "LICENSE": "ba622573b5fbfccf1c52254414c9e8b95830500540c97e8416e28bc9be497583",
+    "Makefile": "cf18eac8a7f3f643d3456751d552e52133357fbd7881b983e10c4c093617021f",
+    "README.md": "1f18d5d68754b4098ef67311f213936df39fa5cbe1dae50610bc64f5383c4cf4",
+    "docs/DATASHEET.md": "0957829dbccd369d2a66ebf85ead9a93251216f610e61ae4136f1e4c3223bbad",
+    "docs/DESIGN.md": "2ea3eacb6276ec37dd79cb2f32793609812cf3120b336d55e2489b7aa89258dd",
+    "docs/RESULTS.md": "d12bce70963ec4436cb53dc3a5cb5627c6c3e709d766c969683567e922777e91",
+    "docs/TESTING.md": "0eabccc17ce8bfb3300e57e6c4aa4abc9de3d721e949f8e5d3f705825f04e1fc",
+    "rtl/trace_rle32.sv": "2fa5543c30d1eee3c1b8877ca9394d3a0b63829015880da442cf9f023f51b513",
+    "tb/tb_trace_rle32.sv": "79a1e1b23ee0b3be1cabe3362446fc07c1774e8d4d7dd403bdc9cf114a4591f6"
+  }
+}

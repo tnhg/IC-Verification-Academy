@@ -1,0 +1,118 @@
+[
+  {
+    "id": "addr-set",
+    "title": "四个对齐地址",
+    "lesson": "random",
+    "project": "uvm-bridge",
+    "week": 5,
+    "fields": {
+      "addr": 8
+    },
+    "task": "只访问 0x10 到 0x1F，含两个端点。地址必须是 4 的倍数。请恰好保留所有可用起点。",
+    "hint": "低两位全是 0 才以 4 字节对齐。先保留整个窗口，再补一行检查 addr[1:0]。",
+    "focus": 16,
+    "starter": "addr inside {[8'h10:8'h1F]};",
+    "reference": "addr inside {[8'h10:8'h1F]};\naddr[1:0] == 0;",
+    "examples": [
+      [
+        "只选高于 0x18",
+        "addr inside {[8'h10:8'h1F]};\naddr[1:0] == 0;\naddr > 8'h18;"
+      ],
+      [
+        "再要求奇地址",
+        "addr inside {[8'h10:8'h1F]};\naddr[1:0] == 0;\naddr > 8'h18;\naddr[0] == 1;"
+      ]
+    ],
+    "note": "这是对基础课地址窗口的单独推演。桥接工程使用自己的地址映射。",
+    "fieldNotes": [
+      "起始字节地址"
+    ]
+  },
+  {
+    "id": "byte-range",
+    "title": "一笔交易能放得下吗",
+    "lesson": "sv-range",
+    "project": "axiswide",
+    "week": 5,
+    "fields": {
+      "addr": 4,
+      "len": 3,
+      "wr": 1
+    },
+    "task": "一个练习缓冲区共 16 字节，地址为 0 到 15。读可以取 1 到 4 个连续字节，写只能取 1 到 2 个。末字节必须在缓冲区内，允许恰好用到地址 15。",
+    "hint": "len 是实际字节数。起点 12、长度 4 占用 12 到 15。把末地址的条件改写为 addr + len <= 16。",
+    "focus": 200,
+    "starter": "len inside {[1:4]};\naddr + len < 16;\nwr == 1 -> len <= 2;",
+    "reference": "len inside {[1:4]};\naddr + len <= 16;\nwr == 1 -> len <= 2;",
+    "examples": [
+      [
+        "忘记写长度",
+        "len inside {[1:4]};\naddr + len <= 16;"
+      ]
+    ],
+    "note": "练习采用字节地址和实际长度。AXI4-Stream 只承载数据与掩码，练习字段没有添加到该接口。",
+    "fieldNotes": [
+      "起始字节地址",
+      "实际字节数",
+      "0 读，1 写"
+    ]
+  },
+  {
+    "id": "timer-mask",
+    "title": "给四个寄存器安排读写",
+    "lesson": "sv-implication",
+    "project": "apbtimer",
+    "week": 9,
+    "fields": {
+      "reg_id": 2,
+      "wr": 1,
+      "strb": 4
+    },
+    "task": "四个寄存器均可读，读时 strb 为 0。写时，0 号 RELOAD 遍历所有非零掩码，1 号 COUNT 只读，2 号 CTRL 和 3 号 STATUS 本轮仅测试低字节写入，即 strb 为 1。",
+    "hint": "条件只在前件为真时生效。按 wr 拆成读和写，再用 reg_id 区分三种写入约定。",
+    "focus": 48,
+    "starter": "wr == 0 -> strb == 0;\nwr == 1 -> strb != 0;",
+    "reference": "wr == 0 -> strb == 0;\nwr == 1 -> reg_id != 1;\nwr == 1 && reg_id == 0 -> strb != 0;\nwr == 1 && reg_id >= 2 -> strb == 1;",
+    "examples": [
+      [
+        "遗漏全字写",
+        "wr == 0 -> strb == 0;\nwr == 1 -> reg_id != 1;\nwr == 1 && reg_id == 0 -> strb inside {[1:14]};\nwr == 1 && reg_id >= 2 -> strb == 1;"
+      ]
+    ],
+    "note": "这里约束的是定时器的正向测试计划。总线还能表达其他请求，例如写 COUNT 返回错误，要另行做故障测试。",
+    "fieldNotes": [
+      "寄存器编号，偏移量为编号乘 4",
+      "0 读，1 写",
+      "字节选通信号，十六进制"
+    ]
+  },
+  {
+    "id": "fifo-legal",
+    "title": "为什么一笔请求也生成不了",
+    "lesson": "sv-conflict",
+    "project": "uvm-async",
+    "week": 7,
+    "fields": {
+      "used": 3,
+      "rd": 1,
+      "wr": 1
+    },
+    "task": "按同一拍开始时的占用量，给深度 4 的同步 FIFO 生成至少一个操作。空时禁止读，满时禁止写，其余允许同时读写。保留每种合法组合。",
+    "hint": "先消掉互相矛盾的条件，再把占用量放宽到 0 至 4。rd == 1 || wr == 1 才排除了空闲。",
+    "focus": 2,
+    "starter": "used == 0;\nrd == 1;\nused == 0 -> rd == 0;",
+    "reference": "used <= 4;\nrd == 1 || wr == 1;\nused == 0 -> rd == 0;\nused == 4 -> wr == 0;",
+    "examples": [
+      [
+        "仅去掉冲突",
+        "used == 0;\nused == 0 -> rd == 0;"
+      ]
+    ],
+    "note": "本题采用波形实验室的同步 FIFO 约定。异步 FIFO 有独立读写时钟，需另外判断各自的本地标志。",
+    "fieldNotes": [
+      "拍前已占用的格数",
+      "读请求",
+      "写请求"
+    ]
+  }
+]

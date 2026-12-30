@@ -1,0 +1,188 @@
+https://github.com/sindhelohitaksh/sync-fifo-verilog @ 910320179f77c9fd10a5a360f47b815938b0eb7d
+2026-12-29T19:41:05.990832+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB verilator-5020 bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca
+DEB libc6-base af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+EXIT 0
+
+$ make test
+VCD info: dumpfile build/dump.vcd opened for output.
+[PASS] T1 Reset state (DEPTH=16 & DEPTH=4)
+[PASS] T2 Worked example trace
+[PASS] T3 Fill to DEPTH=16
+[PASS] T4 Overflow protection and drain
+[PASS] T5 Underflow protection
+[PASS] T6 Simultaneous R+W (empty/mid/full)
+[PASS] T7 Pointer wrap (>2*DEPTH)
+[PASS] T8 Mid-operation reset
+[PASS] T9 Random 10000 cycles (DEPTH=16)
+[PASS] T10 Corner + Random 10000 cycles (DEPTH=4)
+TEST PASSED
+tb/tb_sync_fifo.v:430: $finish called at 203036000 (1ps)
+EXIT 0
+
+$ make mutate
+=== Mutation: BUG_1 ===
+CAUGHT BUG_1: TEST FAILED: 28103 errors (seed=1)
+=== Mutation: BUG_2 ===
+CAUGHT BUG_2: TEST FAILED: 20902 errors (seed=1)
+=== Mutation: BUG_3 ===
+CAUGHT BUG_3: TEST FAILED: 76304 errors (seed=1)
+=== Mutation: BUG_4 ===
+CAUGHT BUG_4: TEST FAILED: 40274 errors (seed=1)
+All 4 mutations caught.
+EXIT 0
+BEGIN BUG_1
+VCD info: dumpfile build/dump.vcd opened for output.
+[PASS] T1 Reset state (DEPTH=16 & DEPTH=4)
+[PASS] T2 Worked example trace
+[PASS] T3 Fill to DEPTH=16
+FIRST MISMATCH @ 256000 [T4_overflow_wr1_full]: expected=0x1 (1), actual=0x0 (0)
+[FAIL] T4 Overflow protection and drain (25 errors)
+[FAIL] T5 Underflow protection (6 errors)
+[FAIL] T6 Simultaneous R+W (empty/mid/full) (19 errors)
+[FAIL] T7 Pointer wrap (>2*DEPTH) (390 errors)
+[FAIL] T8 Mid-operation reset (10 errors)
+[FAIL] T9 Random 10000 cycles (DEPTH=16) (15704 errors)
+[FAIL] T10 Corner + Random 10000 cycles (DEPTH=4) (11949 errors)
+TEST FAILED: 28103 errors (seed=1)
+tb/tb_sync_fifo.v:430: $finish called at 203036000 (1ps)
+make[1]: *** [Makefile:57: test] Error 1
+END BUG_1
+BEGIN BUG_2
+VCD info: dumpfile build/dump.vcd opened for output.
+[PASS] T1 Reset state (DEPTH=16 & DEPTH=4)
+FIRST MISMATCH @ 86000 [T2_wx5_underflow_empty]: expected=0x1 (1), actual=0x0 (0)
+[FAIL] T2 Worked example trace (4 errors)
+[FAIL] T3 Fill to DEPTH=16 (35 errors)
+[FAIL] T4 Overflow protection and drain (18 errors)
+[FAIL] T5 Underflow protection (8 errors)
+[FAIL] T6 Simultaneous R+W (empty/mid/full) (74 errors)
+[FAIL] T7 Pointer wrap (>2*DEPTH) (385 errors)
+[FAIL] T8 Mid-operation reset (14 errors)
+[FAIL] T9 Random 10000 cycles (DEPTH=16) (7235 errors)
+[FAIL] T10 Corner + Random 10000 cycles (DEPTH=4) (13129 errors)
+TEST FAILED: 20902 errors (seed=1)
+tb/tb_sync_fifo.v:430: $finish called at 203036000 (1ps)
+make[1]: *** [Makefile:57: test] Error 1
+END BUG_2
+BEGIN BUG_3
+VCD info: dumpfile build/dump.vcd opened for output.
+FIRST MISMATCH @ 16000 [T1_rst16_full]: expected=0x0 (0), actual=0x1 (1)
+[FAIL] T1 Reset state (DEPTH=16 & DEPTH=4) (3 errors)
+[FAIL] T2 Worked example trace (14 errors)
+[FAIL] T3 Fill to DEPTH=16 (78 errors)
+[FAIL] T4 Overflow protection and drain (68 errors)
+[FAIL] T5 Underflow protection (4 errors)
+[FAIL] T6 Simultaneous R+W (empty/mid/full) (133 errors)
+[FAIL] T7 Pointer wrap (>2*DEPTH) (607 errors)
+[FAIL] T8 Mid-operation reset (132 errors)
+[FAIL] T9 Random 10000 cycles (DEPTH=16) (39113 errors)
+[FAIL] T10 Corner + Random 10000 cycles (DEPTH=4) (36152 errors)
+TEST FAILED: 76304 errors (seed=1)
+tb/tb_sync_fifo.v:430: $finish called at 203036000 (1ps)
+make[1]: *** [Makefile:57: test] Error 1
+END BUG_3
+BEGIN BUG_4
+VCD info: dumpfile build/dump.vcd opened for output.
+[PASS] T1 Reset state (DEPTH=16 & DEPTH=4)
+[PASS] T2 Worked example trace
+[PASS] T3 Fill to DEPTH=16
+[PASS] T4 Overflow protection and drain
+[PASS] T5 Underflow protection
+FIRST MISMATCH @ 466000 [T6_sim_mid_1_count]: expected=0x1 (1), actual=0x2 (2)
+[FAIL] T6 Simultaneous R+W (empty/mid/full) (51 errors)
+[FAIL] T7 Pointer wrap (>2*DEPTH) (1 errors)
+[PASS] T8 Mid-operation reset
+[FAIL] T9 Random 10000 cycles (DEPTH=16) (22181 errors)
+[FAIL] T10 Corner + Random 10000 cycles (DEPTH=4) (18041 errors)
+TEST FAILED: 40274 errors (seed=1)
+tb/tb_sync_fifo.v:430: $finish called at 203036000 (1ps)
+make[1]: *** [Makefile:57: test] Error 1
+END BUG_4
+
+$ make lint
+EXIT 0
+PLAN short depth=2 groups=16807 cycles=133381 inputs_and_expected_sha256=bcb8a22cd423301a2e827eb8f863bc628ca0498095d752f6272bbf119348a9bf
+
+$ iverilog -g2012 -Wall -s replay -Preplay.DEPTH=2 -o replay.vvp rtl/sync_fifo.v replay.sv
+EXIT 0
+
+$ vvp -N replay.vvp +STEPS=133381
+REPLAY PASS depth=2 cycles=133381 writes=42260 reads=34548 discarded=7712 reject_w=5760 reject_r=34006 dual=9664 reset_live=6272
+replay.sv:59: $finish called at 1333816000 (1ps)
+EXIT 0
+PLAN matrix depth=4 groups=320 cycles=4160 inputs_and_expected_sha256=f7ade54558a15cb684b3d80ee99cc5553461de47c9f9ab2ef04bd966edbbdb61
+
+$ iverilog -g2012 -Wall -s replay -Preplay.DEPTH=4 -o replay.vvp rtl/sync_fifo.v replay.sv
+EXIT 0
+
+$ vvp -N replay.vvp +STEPS=4160
+REPLAY PASS depth=4 cycles=4160 writes=1824 reads=1504 discarded=320 reject_w=16 reject_r=336 dual=24 reset_live=128
+replay.sv:59: $finish called at 41606000 (1ps)
+EXIT 0
+POSITIONS PASS rows=320 sha256=0d2eced0c695447981a89be95b52f80c2cefaa4f4b1db8af19ccab1d64c90796
+PLAN pressure depth=16 groups=1 cycles=8200 inputs_and_expected_sha256=da5a531cd172a58c4305cecda9cc5a0f4f99f087b7709c8221ad9e063ef4d653
+
+$ iverilog -g2012 -Wall -s replay -Preplay.DEPTH=16 -o replay.vvp rtl/sync_fifo.v replay.sv
+EXIT 0
+
+$ vvp -N replay.vvp +STEPS=8200
+REPLAY PASS depth=16 cycles=8200 writes=4046 reads=3911 discarded=135 reject_w=680 reject_r=864 dual=2162 reset_live=15
+replay.sv:59: $finish called at 82006000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/sync_fifo.v timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+TRACE tick=0 rst_n=0 wr=1 rd=1 din=ff count=0 full=0 empty=1 dout=00 wp=0 rp=0
+AFTER tick=0 count=0 full=0 empty=1 dout=00 wp=0 rp=0 m0=xx m1=xx m2=xx m3=xx
+TRACE tick=1 rst_n=1 wr=1 rd=1 din=a1 count=0 full=0 empty=1 dout=00 wp=0 rp=0
+AFTER tick=1 count=1 full=0 empty=0 dout=00 wp=1 rp=0 m0=a1 m1=xx m2=xx m3=xx
+TRACE tick=2 rst_n=1 wr=1 rd=0 din=b2 count=1 full=0 empty=0 dout=00 wp=1 rp=0
+AFTER tick=2 count=2 full=0 empty=0 dout=00 wp=2 rp=0 m0=a1 m1=b2 m2=xx m3=xx
+TRACE tick=3 rst_n=1 wr=1 rd=0 din=c3 count=2 full=0 empty=0 dout=00 wp=2 rp=0
+AFTER tick=3 count=3 full=0 empty=0 dout=00 wp=3 rp=0 m0=a1 m1=b2 m2=c3 m3=xx
+TRACE tick=4 rst_n=1 wr=1 rd=0 din=d4 count=3 full=0 empty=0 dout=00 wp=3 rp=0
+AFTER tick=4 count=4 full=1 empty=0 dout=00 wp=4 rp=0 m0=a1 m1=b2 m2=c3 m3=d4
+TRACE tick=5 rst_n=1 wr=1 rd=0 din=ee count=4 full=1 empty=0 dout=00 wp=4 rp=0
+AFTER tick=5 count=4 full=1 empty=0 dout=00 wp=4 rp=0 m0=a1 m1=b2 m2=c3 m3=d4
+TRACE tick=6 rst_n=1 wr=1 rd=1 din=e5 count=4 full=1 empty=0 dout=00 wp=4 rp=0
+AFTER tick=6 count=3 full=0 empty=0 dout=a1 wp=4 rp=1 m0=a1 m1=b2 m2=c3 m3=d4
+TRACE tick=7 rst_n=1 wr=1 rd=0 din=e5 count=3 full=0 empty=0 dout=a1 wp=4 rp=1
+AFTER tick=7 count=4 full=1 empty=0 dout=a1 wp=5 rp=1 m0=e5 m1=b2 m2=c3 m3=d4
+TRACE tick=8 rst_n=1 wr=0 rd=1 din=00 count=4 full=1 empty=0 dout=a1 wp=5 rp=1
+AFTER tick=8 count=3 full=0 empty=0 dout=b2 wp=5 rp=2 m0=e5 m1=b2 m2=c3 m3=d4
+TRACE tick=9 rst_n=1 wr=1 rd=1 din=f6 count=3 full=0 empty=0 dout=b2 wp=5 rp=2
+AFTER tick=9 count=3 full=0 empty=0 dout=c3 wp=6 rp=3 m0=e5 m1=f6 m2=c3 m3=d4
+TRACE tick=10 rst_n=1 wr=1 rd=1 din=07 count=3 full=0 empty=0 dout=c3 wp=6 rp=3
+AFTER tick=10 count=3 full=0 empty=0 dout=d4 wp=7 rp=4 m0=e5 m1=f6 m2=07 m3=d4
+TRACE tick=11 rst_n=1 wr=1 rd=1 din=18 count=3 full=0 empty=0 dout=d4 wp=7 rp=4
+AFTER tick=11 count=3 full=0 empty=0 dout=e5 wp=0 rp=5 m0=e5 m1=f6 m2=07 m3=18
+TRACE tick=12 rst_n=1 wr=0 rd=1 din=00 count=3 full=0 empty=0 dout=e5 wp=0 rp=5
+AFTER tick=12 count=2 full=0 empty=0 dout=f6 wp=0 rp=6 m0=e5 m1=f6 m2=07 m3=18
+TRACE tick=13 rst_n=1 wr=0 rd=1 din=00 count=2 full=0 empty=0 dout=f6 wp=0 rp=6
+AFTER tick=13 count=1 full=0 empty=0 dout=07 wp=0 rp=7 m0=e5 m1=f6 m2=07 m3=18
+TRACE tick=14 rst_n=1 wr=0 rd=1 din=00 count=1 full=0 empty=0 dout=07 wp=0 rp=7
+AFTER tick=14 count=0 full=0 empty=1 dout=18 wp=0 rp=0 m0=e5 m1=f6 m2=07 m3=18
+TRACE tick=15 rst_n=1 wr=0 rd=1 din=00 count=0 full=0 empty=1 dout=18 wp=0 rp=0
+AFTER tick=15 count=0 full=0 empty=1 dout=18 wp=0 rp=0 m0=e5 m1=f6 m2=07 m3=18
+TRACE tick=16 rst_n=1 wr=1 rd=0 din=29 count=0 full=0 empty=1 dout=18 wp=0 rp=0
+AFTER tick=16 count=1 full=0 empty=0 dout=18 wp=1 rp=0 m0=29 m1=f6 m2=07 m3=18
+TRACE tick=17 rst_n=0 wr=1 rd=1 din=3a count=1 full=0 empty=0 dout=18 wp=1 rp=0
+AFTER tick=17 count=0 full=0 empty=1 dout=00 wp=0 rp=0 m0=29 m1=f6 m2=07 m3=18
+TRACE tick=18 rst_n=1 wr=0 rd=0 din=00 count=0 full=0 empty=1 dout=00 wp=0 rp=0
+AFTER tick=18 count=0 full=0 empty=1 dout=00 wp=0 rp=0 m0=29 m1=f6 m2=07 m3=18
+TIMELINE PASS ticks=19 writes=9 reads=8 reset_drops=1
+timeline.sv:78: $finish called at 196000 (1ps)
+EXIT 0
+PASS syncfifo | 10 upstream groups | 4 independent probes | 4 upstream mutations caught

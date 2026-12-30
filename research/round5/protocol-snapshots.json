@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-30",
+  "scope": "Discovery metadata only. File counts exclude directories. GitLab archives use project archive.zip, except alex.forencich/verilog-axis (master.zip). GitHub discovery hashes use /zip/HEAD. ZIP hashes vary with the root folder name. The admitted source uses /zip/<commit>.",
+  "gitlab_queries": [
+    "mdio",
+    "i2s",
+    "onewire",
+    "axi-stream",
+    "apb",
+    "axis_fifo",
+    "ps2",
+    "axi4",
+    "can bus",
+    "sdram",
+    "vga",
+    "fpga uart",
+    "wishbone",
+    "verilog",
+    "qspi",
+    "i2s_tx",
+    "axi_stream",
+    "riscv_peripheral",
+    "avalon",
+    "gpio",
+    "axi-lite",
+    "timer_verilog",
+    "1wire"
+  ],
+  "gitlab_tree_checks": [
+    "hotwolf/WbXbc",
+    "koral/SD-card-controller",
+    "ohwr/project/wb-serializer-core",
+    "personal-group3950337/spi-to-axi4",
+    "rishitborad/SDRAM_InterfaceDesign_Verilog",
+    "semihalf-fpga-public/axi-lite-memory",
+    "suoglu/axi-lite-slave",
+    "suoglu/axis-split",
+    "tanerguven/StreamIF",
+    "vanbwodonk/axi4-stream-learning",
+    "wallento/cocomod-wishbone"
+  ],
+  "gitlab": [
+    {
+      "repo": "https://gitlab.com/hotwolf/WbXbc",
+      "commit": "369a848739e5996bb6b05b1972266c4ee8bd918d",
+      "archive_sha256": "043b9b77946c955e22faf90c6a83177e1f526b5be2a937b08af5bc059b3dbdcd",
+      "files": 69
+    },
+    {
+      "repo": "https://gitlab.com/semihalf-fpga-public/axi-lite-memory",
+      "commit": "af226636a52b93106ba18986b62bfa6a288535a0",
+      "archive_sha256": "c739d03184a280f11f171aff1353025d37730ed9e2827ef3aaab421aadb42525",
+      "files": 2
+    },
+    {
+      "repo": "https://gitlab.com/suoglu/axi-lite-slave",
+      "commit": "17a8ab9bebaa98a77734dd077321d3b6463ddc0e",
+      "archive_sha256": "042e5458805235d5c4c881fa70c4cd7c9f92faf338c6418547e3af1f3948ac4d",
+      "files": 67
+    },
+    {
+      "repo": "https://gitlab.com/suoglu/axis-split",
+      "commit": "4cf5a5a26ec2c37ac91244517aa944c5ee784622",
+      "archive_sha256": "2978033ca839f8776cd013a585f1c4349774de110e5ccd97f0ea4efeac021d24",
+      "files": 12
+    },
+    {
+      "repo": "https://gitlab.com/koral/SD-card-controller",
+      "commit": "5ff806a8b00dc06bf545771a2b0ea59317c102d7",
+      "archive_sha256": "a36faed90669dda7f7bc585d24ec71a28b09b66052198b6dbcabeec2e40a2fa1",
+      "files": 76
+    },
+    {
+      "repo": "https://gitlab.com/rishitborad/SDRAM_InterfaceDesign_Verilog",
+      "commit": "d741eb6f498a29a10a2f042ba33bdd63c497e7bf",
+      "archive_sha256": "8393236c2f948d7d07e8f91ebef16356653ce3ee4c07437aee9c30b238af3ef3",
+      "files": 17
+    },
+    {
+      "repo": "https://gitlab.com/tanerguven/StreamIF",
+      "commit": "db266535038af4b6161660445019609a22cae5ff",
+      "archive_sha256": "312afb5851ec9082927e3f639ac140389cea2999472cf576ac530d580f9e28e1",
+      "files": 13
+    },
+    {
+      "repo": "https://gitlab.com/alex.forencich/verilog-axis",
+      "commit": "2972a1fa81b068653880b40c3725b682bd9ac4d1",
+      "archive_sha256": "a6f0839c8d17944fa268236bf5fb397e689f91b367e1678e004c49276b41b704",
+      "files": 206
+    }
+  ],
+  "github": [
+    {
+      "repo": "https://github.com/3more102/axi-interconnect-verif",
+      "commit": "bd5b51421b10cb9e41c210733f387cd454987634",
+      "archive_sha256": "db19a3f89664618ceceda2891f73a0c143e0a5df512c318956dd59d637016e9a",
+      "files": 45
+    },
+    {
+      "repo": "https://github.com/abdelazeem201/APB-I2S",
+      "commit": "d752373db7e73cf932d1ecd762371a555f345505",
+      "archive_sha256": "f84a506a60daea7a1b9bfb6df00871e1e661ac4cb38b26f72f6c8049fba2e7a8",
+      "files": 6
+    },
+    {
+      "repo": "https://github.com/ayoub-ac/axi-from-the-first-handshake-up",
+      "commit": "9bb08f52cb7a66970e21eae39813804f0f85721a",
+      "archive_sha256": "8565d6d5efed40e43241e9d3686229218aa7ec2d45c2539bed2aea945cbac9bb",
+      "files": 305
+    },
+    {
+      "repo": "https://github.com/CJHtutou/axis_cdc_bridge",
+      "commit": "a1c169a28353b504b1ee4dd8e90bdefd1165eaad",
+      "archive_sha256": "ae26931bae7df2842c7ec9824fb8c8ce5bfbc5988b7278eda2b8b3723a1a184f",
+      "files": 32
+    },
+    {
+      "repo": "https://github.com/devext924-ui/AHB-protocol",
+      "commit": "d41a1a17a551fe799751a6aa9e26853be3e158e8",
+      "archive_sha256": "8fbca71f7eea4753dc9d71c45e07275580c9169b363fc1f04c9a8cb2ad596825",
+      "files": 4
+    },
+    {
+      "repo": "https://github.com/diegofa2004/i2s-modules",
+      "commit": "29af695b0c35e9bdaa3405b85f79d697397f6b66",
+      "archive_sha256": "63664b1d389c9b228ac59e07e49b7778dabbb983629bd5a0c376225c4b539813",
+      "files": 10
+    },
+    {
+      "repo": "https://github.com/kik1211/Protocol-Monitor-IP",
+      "commit": "fe3441083b02217bda0a90650310063be1de1b42",
+      "archive_sha256": "994f157495cebc6025fe167c952a7d7bcf3245029ba2f79abbefb1f52cd80c00",
+      "files": 25
+    },
+    {
+      "repo": "https://github.com/manutyagi/apb-protocol-verilog",
+      "commit": "92dfdf0223266b3e11a10e2745b0a33e33a86326",
+      "archive_sha256": "c91e3e960900c925463f5ac6f8bfa45c105188a436618dcae9d2f9d0a2190c16",
+      "files": 10
+    },
+    {
+      "repo": "https://github.com/MasterPlayer/axis_i2s_interface",
+      "commit": "b9c14d4fcce707af03da0305882318eeb9d8ecc7",
+      "archive_sha256": "d984d22e6e2835e2a403081dfede69d79e3c53bc2360a7c57146dbd3317dacc6",
+      "files": 11
+    },
+    {
+      "repo": "https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench",
+      "commit": "aa13c1b716692e1709f5e1244eec5aa8639d5d86",
+      "archive_sha256": "eb811ef128cc6c8129c79d10c096a2399c4e07483a22ab4485dd9248282f6908",
+      "files": 9
+    },
+    {
+      "repo": "https://github.com/NiranjankumarKatragadda/axis-skid-arbiter-cocotb-vip",
+      "commit": "bef1609ac53775d68802036eedcc60e77b7e5a81",
+      "archive_sha256": "4af871d68cd1b03c236865090ddf240e184775da78492d514efb71a063a129bf",
+      "files": 7
+    },
+    {
+      "repo": "https://github.com/rubinsteina13/SV_I2S_RX_CORE",
+      "commit": "2713563efc5e84798ffce6fe9bb15655f26efae5",
+      "archive_sha256": "0bd1822f13980e27be0c8cd80a9312974f2b60038bcccd2c00aac71d0893a013",
+      "files": 7
+    },
+    {
+      "repo": "https://github.com/saper6569/Verilog-I2S-Transmitter",
+      "commit": "24ae8f840598c8608b1dcdbad789cb3e4db1c65e",
+      "archive_sha256": "4a7811f20f47235ae0130198f81ccb5218103d17a8bfbda5e2a2294f04e24429",
+      "files": 4
+    },
+    {
+      "repo": "https://github.com/sledward-dot-com/I2S2Test",
+      "commit": "f3f8e62b07137454df85d0be6e90795cbf4f1eaf",
+      "archive_sha256": "765d8258297ecedf0043b452878f783fc6215df6ffcfe3dd82eea1567231f8df",
+      "files": 8
+    },
+    {
+      "repo": "https://github.com/smartfoxdata/ps2_ascii",
+      "commit": "d729f9390075c09450a3e3a3f85e3325bc4480ad",
+      "archive_sha256": "de1d2d92a7c1a102eb63e2d0205ae89950d984d2b8a71762286dcde1cad98a1a",
+      "files": 3
+    },
+    {
+      "repo": "https://github.com/smit-1301/axi4-lite-slave-peripheral",
+      "commit": "3354e2fcb2a38908917beb04fd09c17654729f4d",
+      "archive_sha256": "8bebfb3973a8c3d0aaecf9df2b402879ddf25e8a3c2d5f507ce68b6b8dd024f5",
+      "files": 9
+    },
+    {
+      "repo": "https://github.com/spunkycurative/axi-lite-design-verification",
+      "commit": "4bc6c3a7d0dc57fc7662dc2707f8ac5f6ca01f1f",
+      "archive_sha256": "16e4e229c108727b8f4afc5acbdb64a950f861ac494fcbb4a95412133d697143",
+      "files": 12
+    },
+    {
+      "repo": "https://github.com/Tomer-Harari/cdc-verification-lib",
+      "commit": "5f160b65f3116a499af23fff92021c6b4e7128b7",
+      "archive_sha256": "a7b7b88ccaf44fcb1d9ee8509440a123e40feba452e3e80a5b2ec8def0caf6d8",
+      "files": 18
+    },
+    {
+      "repo": "https://github.com/zhaoshengteh/FPGA-CDC-Verification",
+      "commit": "ecf248254f742cdbfbf97ecba66d4b743c209c41",
+      "archive_sha256": "240a7df540f8a38a1169357bba157e6b5e2bdee925d323329e6d59ff4211a97f",
+      "files": 25
+    },
+    {
+      "repo": "https://github.com/ZZAAHID/image-pipeline-axi-stream",
+      "commit": "54057ec972892a8ca065aaa7196cdb1d5500fa62",
+      "archive_sha256": "4dd47dc2e1c146b23a4f3557688a3455b1894d8c0825f1085028592a9621b92c",
+      "files": 8
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench",
+    "commit": "aa13c1b716692e1709f5e1244eec5aa8639d5d86",
+    "archive_sha256": "56b09eab9f28ccc46472d50f183c6eac3af7978c1dcffe358f5df75e96fd69ef",
+    "license": "MIT"
+  }
+}

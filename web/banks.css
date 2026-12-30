@@ -1,0 +1,48 @@
+#banksLab{margin:20px 0;color:var(--body);font-size:14px;container-type:inline-size}
+#banksLab,#banksLab *{min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+#banksLab h3{margin:0;color:var(--text)}
+#banksLab p{margin:9px 0 13px;line-height:1.7;font-size:14px}
+#banksLab button{font:inherit;font-size:13px;font-weight:550;color:var(--body);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;min-height:36px}
+#banksLab button:hover:not(:disabled){border-color:var(--blue)}
+#banksLab button:disabled{opacity:.48;cursor:default}
+#banksLab button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:currentColor}
+#banksLab #banksFault[aria-pressed=true]{background:var(--rose);color:var(--bad)}
+#banksLab .bkLine,#banksLab .bkLine>div,#banksCompare{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#banksLab .bkLine>div{justify-content:start}
+#banksLab .bkNav{margin-top:12px}
+#banksLab .bkNav button{display:grid;place-content:center;width:38px}
+#banksNow{color:var(--text);font-variant-numeric:tabular-nums}
+#banksRange{width:100%;height:27px;margin:3px 0;accent-color:var(--blue);cursor:pointer}
+#banksPriority,#banksMeters{font-size:13px;line-height:1.6}
+#banksPriority{padding:8px;background:var(--soft);border-radius:8px;color:var(--text)}
+#banksLab table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;line-height:1.5;margin:5px 0 9px}
+#banksLab td,#banksLab th{padding:6px 2px;text-align:center;border-bottom:1px solid var(--border)}
+#banksLab th:first-child{width:13%}
+#banksLab th:nth-child(2){width:28%}
+#banksLab th:nth-child(3){width:20%}
+#banksLab th{font-weight:550}
+#banksLab td{font-variant-numeric:tabular-nums;color:var(--text)}
+#banksLab td small{display:block;font-size:12px;line-height:1.5;color:var(--body)}
+#banksLab td.bkHold{background:var(--soft);box-shadow:inset 3px 0 var(--blue)}
+#banksLab td.bkHold small{font-weight:600}
+#banksLab td.bkGo{background:var(--tint);color:var(--blue);font-weight:600}
+#banksCompare{justify-content:start;gap:10px 18px;margin:12px 0 6px;font-size:13px}
+#banksCompare b{font:600 17px Consolas,monospace;letter-spacing:.07em}
+#banksCompare small{font-size:12px}
+#banksLab :is(#banksExplain,#banksResult,#banksHalt){background:var(--soft);border-radius:8px;padding:9px 12px}
+#banksLab :is(.bkBad,#banksExplain.bkBad,#banksHalt){background:var(--rose);color:var(--bad)}
+#banksLab details{border-top:1px solid var(--border)}
+#banksLab summary{cursor:pointer;padding:10px 0;font-weight:600}
+#banksLab pre{white-space:pre-wrap;padding:11px;word-break:break-all;background:var(--soft);border-radius:8px;color:var(--body);font:13px/1.6 Consolas,monospace}
+#banksLab[data-hide=yes] :is(#banksCompare,#banksExplain,#banksHalt,#banksSource,#banksMeters){display:none}
+#banksLab[data-hide=yes] tbody td:last-child{background:var(--soft)}
+#banksLab[data-hide=yes] tbody td:last-child span{display:none}
+#banksLab[data-hide=yes] tbody td:last-child:after{content:"?";color:var(--body)}
+@container(max-width:360px){
+ #banksLab .bkLine,#banksLab .bkLine>div{gap:6px}
+ #banksLab button{padding:7px 8px}
+ #banksLab table,#banksLab td small{font-size:12px}
+ #banksLab th,#banksLab td{padding:6px 1px}
+ #banksCompare{gap:4px 11px}
+ #banksLab #banksNow{font-size:13px}
+}

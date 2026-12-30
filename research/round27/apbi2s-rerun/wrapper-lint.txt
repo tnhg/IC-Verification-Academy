@@ -1,0 +1,4 @@
+BEGIN 2026-12-30T08:54:56.2465425+08:00
+$ python -B -X utf8 extended.py lint
+PASS apbi2s lint default and 12 parameter sets
+END 2026-12-30T08:55:11.6931068+08:00 exit=0 seconds=15.447

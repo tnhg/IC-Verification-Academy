@@ -1,0 +1,24 @@
+320 200 MISS 4 rst_n=0 valid=1 ready=1 want=0 got=1
+CHECK total=8 errors=1 positives=1
+FATAL: workshop.sv:31: Condition failed
+       Time: 0 Scope: workshop
+320 400 第 7 个字符是赋值符。比较两个量可用 == 或 ===。
+320 200 CHECK total=8 errors=0 positives=1
+320 400 第 1 个字符的左括号尚未闭合。
+PASS 320 | find editor | 1 / 8 miss | locate 2 errors | verified 8 / 8 | restored | next exercise
+390 200 MISS 4 rst_n=0 valid=1 ready=1 want=0 got=1
+CHECK total=8 errors=1 positives=1
+FATAL: workshop.sv:31: Condition failed
+       Time: 0 Scope: workshop
+390 400 第 7 个字符是赋值符。比较两个量可用 == 或 ===。
+390 200 CHECK total=8 errors=0 positives=1
+390 400 第 1 个字符的左括号尚未闭合。
+PASS 390 | find editor | 1 / 8 miss | locate 2 errors | verified 8 / 8 | restored | next exercise
+1440 200 MISS 4 rst_n=0 valid=1 ready=1 want=0 got=1
+CHECK total=8 errors=1 positives=1
+FATAL: workshop.sv:31: Condition failed
+       Time: 0 Scope: workshop
+1440 400 第 7 个字符是赋值符。比较两个量可用 == 或 ===。
+1440 200 CHECK total=8 errors=0 positives=1
+1440 400 第 1 个字符的左括号尚未闭合。
+PASS 1440 | find editor | 1 / 8 miss | locate 2 errors | verified 8 / 8 | restored | next exercise

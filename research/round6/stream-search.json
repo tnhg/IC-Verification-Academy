@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-30",
+  "scope": "Repository names found via GitHub connector. Up to 30 results per query. Search hits only.",
+  "results": [
+    {
+      "query": "\"AXI Stream\" \"width\" license:mit",
+      "names": [
+        "jswtyc/SystemVerilog_UART",
+        "omar1405/axis-stream-blocks",
+        "MasterPlayer/micron-nor-ctrlr",
+        "VijayaBala-V/SILICONMIND",
+        "vaseegoo/micron-nor-ctrlr",
+        "radiolok/SystemVerilog_UART"
+      ]
+    },
+    {
+      "query": "\"AXI4-Stream\" \"width\" license:mit",
+      "names": [
+        "bard0-design/fpga_agentic_axi4s_example",
+        "omar1405/axis-stream-blocks",
+        "e-laniakea/Config_ip_fifo"
+      ]
+    },
+    {
+      "query": "\"AXI Stream\" FIFO license:mit",
+      "names": [
+        "bkenololo/AXI-Stream-FIFO-",
+        "MasterPlayer/axis_register",
+        "TomProMax/Gowin-Tang-Primer-20K-DDR3-AXI-Stream-FIFO-Warpper",
+        "bigsmart250/fpga-modules",
+        "nghoangnam25072016-del/axis-stream-npu-datapath",
+        "omar1405/axis-stream-blocks",
+        "Jobanpreet-Brar/LZ77_AXI-Stream_Decompressor",
+        "SwastikAwasthi25/axi-stream-vdif-packetizer",
+        "VijayaBala-V/SILICONMIND",
+        "chipc2svlsilab/LZ77_AXI-Stream_Decompressor",
+        "Roiasr/SmartNIC_Packet_Filter"
+      ]
+    },
+    {
+      "query": "\"AXI4-Stream\" FIFO license:mit",
+      "names": [
+        "nelsoncsc/verilaxi",
+        "nhattong1909/DATN_FIFO",
+        "ethanacharyaa/asynchronous-fifo",
+        "arvi2006/Parameterized-AXI4-Stream-Async-FIFO",
+        "Mahdi-Qanbari/vhdl-axis-fifo-cocotb",
+        "omar1405/axis-stream-blocks",
+        "e-laniakea/Config_ip_fifo",
+        "billdmar/fifo-verification-suite",
+        "meminehobe24435-cmyk/rtl-ip-lab",
+        "zdxddmx/rtl-ip-lab"
+      ]
+    },
+    {
+      "query": "\"skid buffer\" license:mit",
+      "names": [
+        "bmartini/skid-buffer",
+        "aignacio/skid_buffer",
+        "dozecat/skid_buffer",
+        "felipx/pipeline_skid_buffer",
+        "mk1057493329/skid-buffer",
+        "shanyinshuiyue/skid-buffer",
+        "manxoh/skid-buffer",
+        "manxoh/skid_buffer",
+        "githubhjs/aignacio-skid_buffer",
+        "bilalmthl/AXI4-Lite-Crossbar",
+        "omar1405/axis-stream-blocks",
+        "tinumathew-stuff/High-Throughput-AXI4-DMA-Controller",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "AXIS adapter language:Verilog",
+      "names": [
+        "SleepBook/axis_bram_adapter",
+        "vyges-ip/verilog-axis",
+        "mfkiwl/axis_bram_adapter"
+      ]
+    }
+  ],
+  "unique": 40
+}

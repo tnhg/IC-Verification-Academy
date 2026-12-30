@@ -1,0 +1,4 @@
+PASS fld-compare RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fld-print RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fld-pack RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fieldlab evidence: 6 originals accepted, 1699 damaged transcripts/pairings rejected

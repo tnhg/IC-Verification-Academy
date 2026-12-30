@@ -1,0 +1,31 @@
+https://github.com/Josedg45/pwm-verilog @ e10085df7149e3ac4cc342e7f480bc15eadd289c
+2026-12-29T15:45:57.045406+00:00
+Icarus Verilog version 11.0 (stable) ()
+LIBRARY labs/bonus/.runtime (-B and -M)
+RTL pwm_out <= ((counter != 0) && (counter <= duty_reg));
+SHA256 3a8acf305a158d0dc1e0f67dc7bbb7275bfd787e606495e38e36eb80638a1722 rtl/pwm.sv
+SHA256 4e5e885ba3dc3e1b6392f597e90b1a71d9c30ee5c9ce43e0e1d8c6e9f29a43a1 pulse_check.sv
+$ iverilog -g2012 -Wall -o sim rtl/pwm.sv tb/tb_pwm.sv
+EXIT 0
+$ vvp sim
+VCD info: dumpfile dump.vcd opened for output.
+PASS: duty=0  high=0/256
+PASS: duty=1  high=1/256
+PASS: duty=64  high=64/256
+PASS: duty=128  high=128/256
+PASS: duty=192  high=192/256
+PASS: duty=255  high=255/256
+PASS: duty 64->192 at 128  current=64 next=192
+PASS: duty 192->64 at 128  current=192 next=64
+--------------------------------
+ALL 8 TESTS PASSED
+--------------------------------
+EXIT 0
+$ iverilog -g2012 -Wall -s pulse_check -Ppulse_check.WIDTH=8 -o pulse rtl/pwm.sv pulse_check.sv
+EXIT 0
+$ vvp pulse
+FRAME width=8 duty=64 next=192 high=64 first=1 last=64
+FATAL: pulse_check.sv:50: PHASE_MISMATCH width=8 duty=64 slot=0 expected=1 got=0
+       Time: 2570000 Scope: pulse_check.frame
+EXIT 1
+DETECTED pwm | PHASE_MISMATCH width=8 duty=64 slot=0 expected=1 got=0

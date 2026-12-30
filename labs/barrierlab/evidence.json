@@ -1,0 +1,8 @@
+{
+  "logs/bar-count.log": "3e7d1d9930734ca0dca67b522884e496ecc6ab8f164bf9a2c4ffe4fcd00138bf",
+  "logs/bar-count-fault.log": "8f79d03f7a5b9ce3d5c573ac633dfe4972565b5f2e47a65da34cc05ea579adfd",
+  "logs/bar-reuse.log": "b67a022117517aac3dea62b5093339c747db360e5c1f5bae522cad2598797f30",
+  "logs/bar-reuse-fault.log": "0ec8cb84f1687c87503fbb3fa18f5475b00158d10466f7dd310d2d9e018f571a",
+  "logs/bar-reset.log": "bbc5cdc1881cea170318e8910eeb300fc419a458f70e1c7c9d933ce094389c77",
+  "logs/bar-reset-fault.log": "679595906dafe259e57a02b0772eed4ca33a20d45497536a5acf1f31d07b54b6"
+}

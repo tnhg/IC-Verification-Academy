@@ -1,0 +1,42 @@
+{
+  "yosys": {
+    "file": "pool/main/y/yosys/yosys_0.52-2_amd64.deb",
+    "sha256": "c950e58a1f554546a91602e5124eb05019a92040e57b0aaa43cf33b032ee9c40",
+    "bytes": 6226136
+  },
+  "yosys-abc": {
+    "file": "pool/main/y/yosys/yosys-abc_0.52-2_amd64.deb",
+    "sha256": "f54c92c5ce88959f6aedc71c7b01eaf2b39d6c8c3e5f02784b6ce24736dc50e4",
+    "bytes": 4944476
+  },
+  "libtcl8.6": {
+    "file": "pool/main/t/tcl8.6/libtcl8.6_8.6.16+dfsg-1_amd64.deb",
+    "sha256": "7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a",
+    "bytes": 1041872
+  },
+  "libc6": {
+    "file": "pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+    "sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+    "bytes": 2850108
+  },
+  "libstdc++6": {
+    "file": "pool/main/g/gcc-14/libstdc++6_14.2.0-19_amd64.deb",
+    "sha256": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0",
+    "bytes": 713628
+  },
+  "libffi8": {
+    "file": "pool/main/libf/libffi/libffi8_3.4.8-2_amd64.deb",
+    "sha256": "0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68",
+    "bytes": 24144
+  },
+  "libreadline8t64": {
+    "file": "pool/main/r/readline/libreadline8t64_8.2-6_amd64.deb",
+    "sha256": "eeadf2b5e755c9f183883feea2d9b5b28560284275d5f54d3e55d0923b1d0967",
+    "bytes": 168832
+  },
+  "libgcc-s1": {
+    "file": "pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+    "sha256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150",
+    "bytes": 72772
+  }
+}

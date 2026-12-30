@@ -1,0 +1,39 @@
+#apbi2sLab{margin:18px 0;background:var(--card);color:var(--text);font-size:14px;line-height:1.65;padding:18px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:14px;font-variant-numeric:tabular-nums}
+#apbi2sLab h3{font-size:18px;margin:0}#apbi2sLab h4{font-size:16px;margin:16px 0 10px}
+#apbi2sLab p{font-size:14px;line-height:1.75;margin:10px 0}
+#apbi2sLab .aiButtons,.aiKey,.aiSlider,.aiQueue{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}
+#apbi2sLab button{cursor:pointer;max-width:100%;min-width:0;min-height:42px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:9px;white-space:normal;line-height:1.45;padding:8px 10px;font-size:14px}
+#apbi2sLab button:hover:not(:disabled),#apbi2sLab button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+#apbi2sLab button:disabled{opacity:.5;cursor:default}
+#apbi2sLab :focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#apbi2sLab pre,.aiSource{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);color:var(--text);padding:12px;border-radius:9px;margin:7px 0 14px}
+#apbi2sLab .aiKey{justify-content:space-between;margin-bottom:2px}
+#apbi2sLab .aiSlider{flex-wrap:nowrap;margin-top:0}
+#apbi2sLab .aiSlider button{min-width:42px;font-size:16px}
+#apbi2sRange{width:100%;height:40px;accent-color:var(--blue);min-width:0;cursor:pointer;margin:0}
+#apbi2sLab code{background:transparent;font:14px/1.55 Consolas,monospace;color:inherit;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#apbi2sLab .aiAccess{background:var(--soft);border-radius:10px;margin:12px 0;padding:14px}
+#apbi2sReg,#apbi2sData{display:block}
+#apbi2sLab .aiQueue code{background:var(--card);padding:3px 6px;border-radius:6px;color:var(--blue)}
+#apbi2sLab .aiAccess p{margin-bottom:0}
+#apbi2sCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#apbi2sCompare>div{padding:11px;display:flex;align-items:flex-start;flex-direction:column;border:1px solid var(--border);border-radius:10px}
+#apbi2sCompare .aiChosen{border-color:var(--blue);background:var(--tint)}
+#apbi2sCompare p{grid-column:1/-1;margin:0}
+#apbi2sCompare .aiDiff{color:var(--bad);font-weight:600}
+#apbi2sLab details{margin-top:9px;border-top:1px solid var(--border)}
+#apbi2sLab summary{cursor:pointer;padding:11px 0;font-weight:600;min-height:42px}
+#apbi2sLab .inline{margin:4px 8px 4px 0}
+#apbi2sFrames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#apbi2sFrames button{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:3px}
+#apbi2sFrames small{font-size:12px;color:var(--body)}
+@media(max-width:680px){
+ #apbi2sLab{padding:12px}#apbi2sLab button{font-size:13px;flex:auto;padding:8px 6px}
+ #apbi2sCompare{gap:6px;font-size:13px}#apbi2sCompare>div{padding:7px}
+ #apbi2sFrames{grid-template-columns:1fr}
+ #apbi2sFrames button{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;text-align:center;gap:2px 6px}
+ #apbi2sFrames small{grid-column:1/-1}
+ #apbi2sLab .aiAccess{padding:10px}
+ #apbi2sLab .aiQueue span{width:100%}
+ #apbi2sLab code{font-size:13px}
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fld-compare",
+    "title": "地址被忽略，比较还能抓错吗",
+    "lesson": "uvm-field-compare",
+    "file": "src/fld-compare.sv",
+    "log": "logs/fld-compare.log",
+    "faultLog": "logs/fld-compare-fault.log",
+    "question": "第 3 次只把 address 从 2 改成 5。故障版地址用了 UVM_NOCOMPARE，compare()、打印文本、打包位串分别会认为两对象相同吗？",
+    "options": [
+      "都相同",
+      "只有 compare() 认为相同",
+      "只有打包位串相同"
+    ],
+    "answer": 1,
+    "why": "第 3 次 equal=1，但 text_equal 和 packed_equal 都为 0。自动比较跳过了地址，独立参考仍逐项核对 write、address、value，所以 want=0、got=1。后两次改数据和方向还能抓错，不能证明地址也受检。",
+    "result": "RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5",
+    "faultResult": "RESULT rows=5 equal=3 text_equal=2 packed_equal=2 bits=12 mismatches=1 first=3 end_ns=5"
+  },
+  {
+    "id": "fld-print",
+    "title": "打印相同，事务也相同吗",
+    "lesson": "uvm-field-print",
+    "file": "src/fld-print.sv",
+    "log": "logs/fld-print.log",
+    "faultLog": "logs/fld-print-fault.log",
+    "question": "给地址加上 UVM_NOPRINT，并且只用两次 sprint() 的文本判等。第 3 次仅地址不同时，日志会显示什么？",
+    "options": [
+      "文本相同，compare() 判不同",
+      "文本不同，compare() 判相同",
+      "文本和 compare() 都判不同"
+    ],
+    "answer": 0,
+    "why": "本例固定对象名，关闭打印器的引用号、类型名和宽度。第 3 次两份文本都没有地址，text_equal=1，实际 equal=0、packed_equal=0。打印文本只展示指定字段，不能当作验证规则。",
+    "result": "RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5",
+    "faultResult": "RESULT rows=5 equal=2 text_equal=3 packed_equal=2 bits=12 mismatches=1 first=3 end_ns=5"
+  },
+  {
+    "id": "fld-pack",
+    "title": "时间戳怎样挤进了位串",
+    "lesson": "uvm-field-pack",
+    "file": "src/fld-pack.sv",
+    "log": "logs/fld-pack.log",
+    "faultLog": "logs/fld-pack-fault.log",
+    "question": "只删掉 stamp 上的 UVM_NOPACK。XSim UVM 1.2 下，故障版位宽是多少？第几次按位串判等首次违背“仅比较命令字段”的要求？",
+    "options": [
+      "12 位，第 2 次",
+      "20 位，第 1 次",
+      "20 位，第 2 次"
+    ],
+    "answer": 2,
+    "why": "第 1 次已经能看到 20 位，两份对象的时间戳都是 11，位串仍相同。第 2 次只把候选的时间戳改成十六进制 22，末 8 位不同，got=0、want=1。观察到宽度变化和首次判等错误是两个时点。",
+    "result": "RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5",
+    "faultResult": "RESULT rows=5 equal=2 text_equal=2 packed_equal=1 bits=20 mismatches=1 first=2 end_ns=5"
+  }
+]

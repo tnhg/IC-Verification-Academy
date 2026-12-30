@@ -1,0 +1,58 @@
+#predScope{container-type:inline-size;border:1px solid var(--border);border-radius:15px;padding:clamp(10px,2vw,18px);margin:20px 0;overflow-wrap:anywhere;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+#predScope [hidden]{display:none}
+#predScope p{font-size:14px;line-height:1.75;margin:8px 0}
+#predScope small{color:var(--muted);font-size:13px}
+#predScope .psHead,#predScope .psCond,#predScope .psLinks{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;justify-content:space-between}
+#predScope .psHead b{font-size:18px}
+#predScope button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;min-width:0;white-space:normal;font:inherit;line-height:1.4;font-weight:600;background:var(--card);color:var(--blue);border-radius:9px;border:1px solid var(--border);padding:7px 9px;cursor:pointer}
+#predScope button:hover,#predScope button[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
+#predScope button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+#predScope button:disabled{opacity:.45;cursor:default}
+#predScope #psModes,#predScope #psSteps,#predScope .psChoice,#predScope #psTotals{display:grid;gap:6px}
+#predScope #psModes{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0}
+#predScope #psModes button{padding:7px 4px;font-size:13px}
+#predScope #psQuiz,#predScope #psTimeline{background:var(--soft);border-radius:12px;padding:12px;scroll-margin-top:78px}
+#predScope .psChoice{grid-template-columns:repeat(2,minmax(0,1fr))}
+#predScope #psFeedback:not(:empty){margin-top:12px}
+#predScope #psFeedback b{color:var(--blue)}
+#predScope #psReveal{border:0;font-size:13px;padding:4px 0;background:transparent;margin:2px 0 -7px}
+#predScope #psTotals{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+#predScope #psTotals>div{display:flex;align-items:center;justify-content:space-between;gap:2px 6px;padding:6px 10px;border:1px solid var(--border);border-radius:10px;flex-wrap:wrap}
+#predScope #psTotals span{font-size:13px}
+#predScope #psTotals strong{font-size:18px;color:var(--blue)}
+#predScope .psWarn,#predScope #psTotals .psWarn,#predScope button.psWarn small{color:var(--bad)}
+#predScope .psNav{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;text-align:center}
+#predScope .psNav button{font-size:21px;padding:0}
+#predScope #psSteps{grid-template-columns:repeat(10,minmax(0,1fr));margin:9px 0 12px}
+#predScope #psSteps button{flex-direction:column;padding:4px 1px}
+#predScope #psSteps small{font-size:12px}
+#predScope .psCond{margin:9px 0 6px;font-size:13px}
+#predScope .psFlow{background:var(--card);padding:4px 12px;border-radius:10px}
+#predScope .psFlow>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(100px,1fr) 44px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+#predScope .psFlow>div:last-child{border:0}
+#predScope .psFlow b,#predScope #psMatrix b{font-family:ui-monospace,Consolas,monospace;font-size:14px;text-align:left}
+#predScope .psFlow small{text-align:right}
+#predScope details{border-top:1px solid var(--border);padding:0;margin:8px 0}
+#predScope summary{padding:10px 0;min-height:42px;font-weight:650;color:var(--blue);cursor:pointer;font-size:14px}
+#predScope pre{font-family:ui-monospace,Consolas,monospace;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:13px;padding:10px;border-radius:9px;margin:5px 0;background:var(--soft)}
+#predScope #psRaw pre{background:var(--card)}
+#predScope #psMatrix button{width:100%;display:grid;grid-template-columns:minmax(80px,1fr) auto minmax(64px,1fr);text-align:left;gap:5px;margin:5px 0;font-size:13px}
+#predScope #psMatrix button span:last-child{text-align:right}
+#predScope .psLinks{padding-top:6px}
+@container(max-width:555px){
+  #predScope #psSteps{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #predScope #psModes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #predScope #psTotals>div{flex-direction:column;text-align:center;padding:6px 3px}
+  #predScope .psFlow{padding:5px 8px}
+}
+@container(max-width:400px){
+  #predScope .psChoice{grid-template-columns:minmax(0,1fr)}
+  #predScope #psModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #predScope #psMatrix button{grid-template-columns:1fr auto;padding:7px}
+  #predScope #psMatrix b{grid-row:2;grid-column:1/-1;font-size:12px}
+  #predScope .psFlow>div{grid-template-columns:minmax(0,1fr) auto;gap:1px 8px}
+  #predScope .psFlow b{grid-row:2;grid-column:1/-1}
+  #predScope .psFlow small{grid-column:2;grid-row:1}
+  #predScope #psTimeline,#predScope #psQuiz{padding:10px}
+  #predScope #psTotals span{font-size:12px}
+}

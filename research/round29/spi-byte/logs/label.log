@@ -1,0 +1,44 @@
+BENCH label 00892ec3b551884f090bfc3499e70775840cb1dcc8508b88a83cd0c3f277a887
+RTL 61bcaf5c4f81ef1f6bb247114ac51155e32ed714eca371f207a0793928771842
+$ xvlog -sv SPI_Master.v bench.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<sim>/SPI_Master.v" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<sim>/bench.sv" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master_TB
+EXIT 0
+$ xelab -debug typical -timescale 1ns/1ps -s wave SPI_Master_TB
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -debug typical -timescale 1ns/1ps -s wave SPI_Master_TB 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.SPI_Master(SPI_MODE=3,CLKS_PER_H...
+Compiling module work.SPI_Master_TB
+Built simulation snapshot wave
+EXIT 0
+$ xsim wave -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/wave/xsim_script.tcl
+# xsim {wave} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Sent out 0xC1, Received 0x41
+Sent out 0xBE, Received 0xbe
+Sent out 0xEF, Received 0xef
+$finish called at time : 922 ns : File "<sim>/bench.sv" Line 84
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:58:16 2026...
+EXIT 0

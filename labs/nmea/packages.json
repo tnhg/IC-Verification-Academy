@@ -1,0 +1,32 @@
+{
+  "g++-10": {
+    "file": "pool/universe/g/gcc-10/g++-10_10.5.0-1ubuntu1~20.04_amd64.deb",
+    "bytes": 9873064,
+    "sha256": "97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95"
+  },
+  "gcc-10": {
+    "file": "pool/universe/g/gcc-10/gcc-10_10.5.0-1ubuntu1~20.04_amd64.deb",
+    "bytes": 17646804,
+    "sha256": "cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271"
+  },
+  "libstdc++-10-dev": {
+    "file": "pool/universe/g/gcc-10/libstdc++-10-dev_10.5.0-1ubuntu1~20.04_amd64.deb",
+    "bytes": 1780908,
+    "sha256": "106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491"
+  },
+  "libgcc-10-dev": {
+    "file": "pool/main/g/gcc-10/libgcc-10-dev_10.5.0-1ubuntu1~20.04_amd64.deb",
+    "bytes": 2343504,
+    "sha256": "ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897"
+  },
+  "verilator-5020": {
+    "file": "pool/universe/v/verilator/verilator_5.020-1_amd64.deb",
+    "bytes": 6940528,
+    "sha256": "bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca"
+  },
+  "libc6-base": {
+    "file": "pool/main/g/glibc/libc6_2.39-0ubuntu8_amd64.deb",
+    "bytes": 3264806,
+    "sha256": "af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3"
+  }
+}

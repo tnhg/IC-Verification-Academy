@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub ZIP hash for HEAD at inspection time. Admitted snapshot fetched again by full commit, then compared file by file. GitLab names are discovery results only.",
+  "github": [
+    {
+      "repo": "https://github.com/aignacio/skid_buffer",
+      "commit": "001fcae93d3372647ce84b1225a6a75870189266",
+      "archive_sha256": "ad132cbf534139759259c1f679d03b783eb67933d67653ddcd5faaf7ff63c3d0",
+      "files": 18
+    },
+    {
+      "repo": "https://github.com/arvi2006/Parameterized-AXI4-Stream-Async-FIFO",
+      "commit": "dd08e3bf771ee5999caeeb418750f6f3ad92d5112cef06a33bbdc40bb2cc13d1",
+      "archive_sha256": "eb4e852be9a6c87e019cef01f8fdb57d189810ee583075145518f212b52b9c76",
+      "files": 14
+    },
+    {
+      "repo": "https://github.com/bard0-design/fpga_agentic_axi4s_example",
+      "commit": "bad87a1334f76388d01ba25a3288b7b6f4b7fa4a",
+      "archive_sha256": "1ed7700ecf8e6cc6a5a79a4d2998870f586d1bd14720fee36bb794cef2a8f0c8",
+      "files": 20
+    },
+    {
+      "repo": "https://github.com/bigsmart250/fpga-modules",
+      "commit": "1c2f718f487c8710c30cf72da99cb9a9fe755796",
+      "archive_sha256": "9e634c73a9d7542bcd7a8451dcf0d1a886797314acf64a30f05bfbe9faabddf6",
+      "files": 26
+    },
+    {
+      "repo": "https://github.com/billdmar/fifo-verification-suite",
+      "commit": "07da90c68d6d43c245d3ead9e5894d8398390f34",
+      "archive_sha256": "25a267b623919dd780ea376be48d6533bce8cca4da0856c461a12252fa7960be",
+      "files": 82
+    },
+    {
+      "repo": "https://github.com/bkenololo/AXI-Stream-FIFO-",
+      "commit": "d737e221e1f61f15e31b5e742e4a6995a13930be",
+      "archive_sha256": "7a0831ca644c9ab8353fb97028b80c5ca013ab7ac4ba6fbf0d80293126439ad2",
+      "files": 8
+    },
+    {
+      "repo": "https://github.com/bmartini/skid-buffer",
+      "commit": "b7e84ac9368ce5edc92f03db83cf81ef83d70318",
+      "archive_sha256": "472cb11ee3e4d8da56b8a7d5ce467ff385953784237914f5d6ddcaf954fe6a32",
+      "files": 7
+    },
+    {
+      "repo": "https://github.com/dozecat/skid_buffer",
+      "commit": "ecfbd25934ed8101fbb13bc0574bd4f8a31c5f4f",
+      "archive_sha256": "98c941a1035a1823c2a1cfc8644f50a844b90445ab8fa8ffe453491287b7343c",
+      "files": 14
+    },
+    {
+      "repo": "https://github.com/ethanacharyaa/asynchronous-fifo",
+      "commit": "5145280eb6955824461e4961225e7d8c901d7e8e",
+      "archive_sha256": "ab21beaa6e8e5d8579cbf9b796c5fb3d2ee855c9d805af7eb4007a48cee3c109",
+      "files": 43
+    },
+    {
+      "repo": "https://github.com/felipx/pipeline_skid_buffer",
+      "commit": "7d65c1c714be550fa9db4ca34b00a49e5c2e8353",
+      "archive_sha256": "b06f9b87ff8c736f3005d8c3650f1c5f95ccc1a6ef1d924b293fcca986068cef",
+      "files": 3
+    },
+    {
+      "repo": "https://github.com/JaiminKadiwal/verified-rtl-blocks",
+      "commit": "f09d7da3c6868e1d0081e883b85b4120589739a9",
+      "archive_sha256": "eb882e1dd1922e7d3d1446a0d37396406be7627b29dec234a9b322f3f140a948",
+      "files": 23
+    },
+    {
+      "repo": "https://github.com/Mahdi-Qanbari/vhdl-axis-fifo-cocotb",
+      "commit": "28efee693089e3299233f3a95541fb92bbbf0e2a",
+      "archive_sha256": "bff42e6d408f3e49168401b8796b9de62cd7b9bb26357ab7548faeed1603bb8c",
+      "files": 13
+    },
+    {
+      "repo": "https://github.com/MasterPlayer/axis_register",
+      "commit": "81aad177f35b0ffd85050a83a5557ff24672e9a7",
+      "archive_sha256": "9eacbbea5c6042e007f75427f19a2e530a8eaa5ce9c553180bacc2e0caca4e3d",
+      "files": 6
+    },
+    {
+      "repo": "https://github.com/nghoangnam25072016-del/axis-stream-npu-datapath",
+      "commit": "a148fd7970657d4fbab9a75d925ca51b1a626277",
+      "archive_sha256": "6faa6faf72b5c6309e557c5fd4abbcaf5e97f9c40d154774e96e27c0b2079ac2",
+      "files": 17
+    },
+    {
+      "repo": "https://github.com/omar1405/axis-stream-blocks",
+      "commit": "f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1",
+      "archive_sha256": "b4db54dc2e41b3ae46f2690460b411e442c1ae6fad6544ae8cfe5997acc993df",
+      "files": 53
+    },
+    {
+      "repo": "https://github.com/vyges-ip/verilog-axis",
+      "commit": "cf11f8e48b51e5e03487ba5652a131e4892882af",
+      "archive_sha256": "c8594b96fae50d88d34126ce33bb4e742b66be174dff189b34967f2780d0788d",
+      "files": 51
+    },
+    {
+      "repo": "https://github.com/zdxddmx/rtl-ip-lab",
+      "commit": "55cf33568a4621155395f6e626f60c8df85f51ff",
+      "archive_sha256": "08e26195f50430eb0334722e1aa81c08a2dbb684307b2cd5c038be00ee0b39a9",
+      "files": 12
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "axis_fifo",
+      "names": []
+    },
+    {
+      "query": "axis_register",
+      "names": []
+    },
+    {
+      "query": "axis-stream",
+      "names": []
+    },
+    {
+      "query": "AXI-Stream",
+      "names": [
+        "suoglu/axis-split",
+        "shariethernet/RPHAX"
+      ]
+    },
+    {
+      "query": "axis_tkeep",
+      "names": []
+    },
+    {
+      "query": "axis_adapter",
+      "names": []
+    },
+    {
+      "query": "AXI4-Stream",
+      "names": [
+        "vanbwodonk/axi4-stream-learning"
+      ]
+    },
+    {
+      "query": "skid buffer",
+      "names": []
+    },
+    {
+      "query": "width converter",
+      "names": [
+        "tandd.packages/fullwidth-halfwidth-converter",
+        "tacomanator/fullwidth-halfwidth-converter",
+        "ldavidk/fullwidth-converter",
+        "sr-lucasteixeira/pe-control-in-smpc-for-energy-eff-wide-bw-vlc",
+        "jmcvetta/fixedwidth"
+      ]
+    },
+    {
+      "query": "axis width",
+      "names": []
+    },
+    {
+      "query": "axis_cdc",
+      "names": []
+    },
+    {
+      "query": "axis fifo",
+      "names": [
+        "progranalog/axisfifo"
+      ]
+    },
+    {
+      "query": "stream_fifo",
+      "names": []
+    },
+    {
+      "query": "axis_gearbox",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    "progranalog/axisfifo",
+    "shariethernet/RPHAX",
+    "suoglu/axis-split",
+    "vanbwodonk/axi4-stream-learning"
+  ],
+  "admitted": {
+    "repo": "https://github.com/omar1405/axis-stream-blocks",
+    "commit": "f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1",
+    "license": "MIT",
+    "archive_sha256": "65c1151468ce8d0103a347d775754ff3c9eadaf6e94ede773fd9fbaf0da7b812"
+  }
+}

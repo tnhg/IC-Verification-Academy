@@ -1,0 +1,2 @@
+PASS nec | upstream=4 tests | checked=432054 samples | complete=2 frames | reset_abort=1
+PASS formats | make -B FST and VCD | same 4 upstream tests in each mode

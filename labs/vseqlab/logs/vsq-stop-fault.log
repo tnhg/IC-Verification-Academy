@@ -1,0 +1,133 @@
+SOURCE src/fixture.sv SHA256 cdafde1939ae327463854d777deadd6e4f9342c0b5f4a1f223d9b83c3d7ca27f
+SOURCE src/vsq-ready.sv SHA256 8fb6d1e0e4dce8bbd8d6c9f18f858ba7fa0015de8df2711f23e0674b690f165a
+SOURCE src/vsq-join.sv SHA256 bb3ddd4a4c103f613ce337bb6a571e25a49e1d0740c85852741a262b6b8746dd
+SOURCE src/vsq-stop.sv SHA256 2b45da80bbd13248e68739273e3d6feab73afd378e632e974ad788221e2ae975
+SOURCE async/rtl/sync_2ff.sv SHA256 5e132a54dfd9595ed798d391baf4a649df636fdff597bc6220c67d5e920f9823
+SOURCE async/rtl/async_fifo.sv SHA256 a5c7ced130e766ae0581a737ba321305658acb0641b3f896e22e3c4e5b57ff1d
+SOURCE async/tb/uvm/fifo_if.sv SHA256 69262c3f702fe6ea176b3142c6c9e3960edea514ba6f3d7b37fae5cf82558ce3
+SOURCE async/tb/uvm/fifo_pkg.sv SHA256 7428e644a8af70debb3ab5bb57e95c4aec8518865ccf3c40e57a659efa967b10
+SOURCE async/tb/uvm/fifo_items.svh SHA256 4696ecf63b7b571c69c5bd2b0bed6152697b24428d94919b56facc735c24f48a
+SOURCE async/tb/uvm/fifo_wr_agent.svh SHA256 6a9712147b6c731fe69d401fa8e44bbde398be6abf649cb0eade74fa85ed015a
+SOURCE async/tb/uvm/fifo_rd_agent.svh SHA256 82082f742f0d266ecc69829323dfbfbfe6233d90012f56c230684d3d645d1e01
+SOURCE async/tb/uvm/fifo_scoreboard.svh SHA256 4fa89df7a176c9ce7b25cb347ad9feb563f23b544462af7720bbb462dc514bc9
+SOURCE async/tb/uvm/fifo_env.svh SHA256 014b69265695920f53beada7c6895acf728718ab1b6279572bb6fcbea4ea04aa
+SOURCE async/tb/uvm/fifo_seqs.svh SHA256 2b3278bddcae5d9455991c57e782ca36906bc182af12f1c37112d6f6cb600c2f
+SOURCE async/tb/uvm/fifo_tests.svh SHA256 f0fdf17c2387637b51dcf085bd068c253fba8bd74addfcfdf8d00b89485f9fd4
+PROJECT async 00e88d7953ab3ec5e8b3f91d53b68b8742597903
+$ xvlog -sv -L uvm -i tb/uvm rtl/sync_2ff.sv rtl/async_fifo.sv tb/uvm/fifo_if.sv tb/uvm/fifo_pkg.sv fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "rtl/sync_2ff.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_2ff
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "rtl/async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/fifo_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/fifo_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -timescale 1ns/1ps -L uvm fixture -s vsq_lab -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -L uvm fixture -s vsq_lab -mt 4
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.fifo_pkg
+Compiling module work.wdrv_cb
+Compiling module work.wmon_cb
+Compiling module work.rdrv_cb
+Compiling module work.rmon_cb
+Compiling module work.fifo_if
+Compiling module work.sync_2ff
+Compiling module work.async_fifo_default
+Compiling module work.fixture
+Built simulation snapshot vsq_lab
+EXIT 0
+test.args
+-testplusarg CASE=vsq-stop
+-testplusarg FAULT
+$ xsim vsq_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/vsq_lab/xsim_script.tcl
+# xsim {vsq_lab} -testplusarg CASE=vsq-stop -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test virtual_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+VSQ_BEGIN ns=31 case=vsq-stop fault=1
+VSQ_CHILD ns=31 child=reader wait_ready=1 parked=1
+VSQ_DONE ns=45 child=writer
+VSQ_WRITE ns=55 data=a1 full=0
+VSQ_KILL ns=62 child=reader
+VSQ_RULE ns=63 w_finished=1 r_finished=0 r_stopped=1 want=0 got=1 bad=1
+VSQ_RECOVER ns=63
+VSQ_CHILD ns=63 child=recovery wait_ready=1 parked=0
+VSQ_VISIBLE ns=104 empty=0
+VSQ_ISSUE ns=105 child=recovery empty=0
+VSQ_DONE ns=136 child=recovery
+VSQ_RETURN ns=136 parent_finished=1
+VSQ_READ ns=152 empty=0 accepted=1 data=a1
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 250000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=1 end_ns=250
+UVM_ERROR fixture.sv(146) @ 250000: uvm_test_top [VSQ_CHECK] incorrect coordination for vsq-stop
+UVM_INFO tb/uvm/fifo_rd_agent.svh(99) @ 250000: uvm_test_top.env.ragt.mon [RDMON] reads accepted=1 ignored(empty)=0  coverage=91.7%
+UVM_INFO tb/uvm/fifo_rd_agent.svh(102) @ 250000: uvm_test_top.env.ragt.mon [RDMON]   cp_rinc=100.0% cp_rempty=100.0% x_inc_empty=75.0%
+UVM_INFO tb/uvm/fifo_scoreboard.svh(58) @ 250000: uvm_test_top.env.sb [SB] matches=1 mismatches=0 peak_occupancy(model)=1
+UVM_INFO tb/uvm/fifo_wr_agent.svh(110) @ 250000: uvm_test_top.env.wagt.mon [WRMON] writes accepted=1 dropped(full)=0  coverage=56.2%
+UVM_INFO tb/uvm/fifo_wr_agent.svh(113) @ 250000: uvm_test_top.env.wagt.mon [WRMON]   cp_winc=100.0% cp_wfull=50.0% x_inc_full=50.0% cp_data=25.0%
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 250000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RDMON]     2
+[RNTST]     1
+[SB]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[VSQ_CHECK]     1
+[WRMON]     2
+
+$finish called at time : 250 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:34:34 2026...
+EXIT 0

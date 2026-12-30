@@ -1,0 +1,594 @@
+$ [mesi_line] sby -f mesi_line.sby
+SBY  6:33:52 [mesi_line] Removing directory '/tmp/mesi-9_0po8ei/upstream/formal/mesi_line'.
+SBY  6:33:52 [mesi_line] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_line.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_line/src/mesi_line.v'.
+SBY  6:33:52 [mesi_line] engine_0: smtbmc
+SBY  6:33:52 [mesi_line] base: starting process "cd mesi_line/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:33:52 [mesi_line] base: finished (returncode=0)
+SBY  6:33:52 [mesi_line] prep: starting process "cd mesi_line/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:33:52 [mesi_line] prep: finished (returncode=0)
+SBY  6:33:52 [mesi_line] smt2: starting process "cd mesi_line/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:33:52 [mesi_line] smt2: finished (returncode=0)
+SBY  6:33:52 [mesi_line] engine_0.basecase: starting process "cd mesi_line; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:33:52 [mesi_line] engine_0.induction: starting process "cd mesi_line; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  6:33:53 [mesi_line] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  6:33:53 [mesi_line] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  6:33:53 [mesi_line] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY  6:33:53 [mesi_line] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  6:33:53 [mesi_line] engine_0.induction: ##   0:00:00  Status: passed
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  6:33:53 [mesi_line] engine_0.induction: finished (returncode=0)
+SBY  6:33:53 [mesi_line] engine_0.induction: Status returned by engine for induction: pass
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY  6:33:53 [mesi_line] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  6:33:53 [mesi_line] engine_0.basecase: finished (returncode=0)
+SBY  6:33:53 [mesi_line] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  6:33:53 [mesi_line] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:53 [mesi_line] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:53 [mesi_line] summary: engine_0 (smtbmc) returned pass for basecase
+SBY  6:33:53 [mesi_line] summary: engine_0 (smtbmc) returned pass for induction
+SBY  6:33:53 [mesi_line] summary: engine_0 did not produce any traces
+SBY  6:33:53 [mesi_line] summary: successful proof by k-induction.
+SBY  6:33:53 [mesi_line] DONE (PASS, rc=0)
+EXIT 0
+$ [mesi_line_cover] sby -f mesi_line_cover.sby
+SBY  6:33:54 [mesi_line_cover] Removing directory '/tmp/mesi-9_0po8ei/upstream/formal/mesi_line_cover'.
+SBY  6:33:54 [mesi_line_cover] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_line.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_line_cover/src/mesi_line.v'.
+SBY  6:33:54 [mesi_line_cover] engine_0: smtbmc
+SBY  6:33:54 [mesi_line_cover] base: starting process "cd mesi_line_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:33:54 [mesi_line_cover] base: finished (returncode=0)
+SBY  6:33:54 [mesi_line_cover] prep: starting process "cd mesi_line_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:33:54 [mesi_line_cover] prep: finished (returncode=0)
+SBY  6:33:54 [mesi_line_cover] smt2: starting process "cd mesi_line_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:33:54 [mesi_line_cover] smt2: finished (returncode=0)
+SBY  6:33:54 [mesi_line_cover] engine_0: starting process "cd mesi_line_cover; yosys-smtbmc --presat --unroll -c --noprogress -t 30  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Solver: yices
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_line: reach_modified
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_line: reach_exclusive
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_line: reach_shared
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:33:54 [mesi_line_cover] engine_0: ##   0:00:00  Status: passed
+SBY  6:33:54 [mesi_line_cover] engine_0: finished (returncode=0)
+SBY  6:33:54 [mesi_line_cover] engine_0: Status returned by engine: pass
+SBY  6:33:54 [mesi_line_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:54 [mesi_line_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:54 [mesi_line_cover] summary: engine_0 (smtbmc) returned pass
+SBY  6:33:54 [mesi_line_cover] summary: cover trace: mesi_line_cover/engine_0/trace0.vcd
+SBY  6:33:54 [mesi_line_cover] summary:   reached cover statement mesi_line.reach_modified at mesi_line.v:62.13-62.50 in step 3
+SBY  6:33:54 [mesi_line_cover] summary: cover trace: mesi_line_cover/engine_0/trace1.vcd
+SBY  6:33:54 [mesi_line_cover] summary:   reached cover statement mesi_line.reach_exclusive at mesi_line.v:61.13-61.50 in step 3
+SBY  6:33:54 [mesi_line_cover] summary: cover trace: mesi_line_cover/engine_0/trace2.vcd
+SBY  6:33:54 [mesi_line_cover] summary:   reached cover statement mesi_line.reach_shared at mesi_line.v:60.13-60.50 in step 4
+SBY  6:33:54 [mesi_line_cover] DONE (PASS, rc=0)
+EXIT 0
+$ [mesi_multi_cache] sby -f mesi_multi_cache.sby
+SBY  6:33:55 [mesi_multi_cache] Removing directory '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache'.
+SBY  6:33:55 [mesi_multi_cache] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_multi_cache.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache/src/mesi_multi_cache.v'.
+SBY  6:33:55 [mesi_multi_cache] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_cache_core.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache/src/mesi_cache_core.v'.
+SBY  6:33:55 [mesi_multi_cache] engine_0: smtbmc
+SBY  6:33:55 [mesi_multi_cache] base: starting process "cd mesi_multi_cache/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:33:55 [mesi_multi_cache] base: finished (returncode=0)
+SBY  6:33:55 [mesi_multi_cache] prep: starting process "cd mesi_multi_cache/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:33:55 [mesi_multi_cache] prep: finished (returncode=0)
+SBY  6:33:55 [mesi_multi_cache] smt2: starting process "cd mesi_multi_cache/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:33:55 [mesi_multi_cache] smt2: finished (returncode=0)
+SBY  6:33:55 [mesi_multi_cache] engine_0.basecase: starting process "cd mesi_multi_cache; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  6:33:55 [mesi_multi_cache] engine_0.induction: starting process "cd mesi_multi_cache; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: ##   0:00:00  Status: passed
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: finished (returncode=0)
+SBY  6:33:56 [mesi_multi_cache] engine_0.induction: Status returned by engine for induction: pass
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: finished (returncode=0)
+SBY  6:33:56 [mesi_multi_cache] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  6:33:56 [mesi_multi_cache] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:56 [mesi_multi_cache] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:56 [mesi_multi_cache] summary: engine_0 (smtbmc) returned pass for basecase
+SBY  6:33:56 [mesi_multi_cache] summary: engine_0 (smtbmc) returned pass for induction
+SBY  6:33:56 [mesi_multi_cache] summary: engine_0 did not produce any traces
+SBY  6:33:56 [mesi_multi_cache] summary: successful proof by k-induction.
+SBY  6:33:56 [mesi_multi_cache] DONE (PASS, rc=0)
+EXIT 0
+$ [mesi_multi_cache_cover] sby -f mesi_multi_cache_cover.sby
+SBY  6:33:57 [mesi_multi_cache_cover] Removing directory '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache_cover'.
+SBY  6:33:57 [mesi_multi_cache_cover] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_multi_cache.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache_cover/src/mesi_multi_cache.v'.
+SBY  6:33:57 [mesi_multi_cache_cover] Copy '/tmp/mesi-9_0po8ei/upstream/rtl/mesi_cache_core.v' to '/tmp/mesi-9_0po8ei/upstream/formal/mesi_multi_cache_cover/src/mesi_cache_core.v'.
+SBY  6:33:57 [mesi_multi_cache_cover] engine_0: smtbmc
+SBY  6:33:57 [mesi_multi_cache_cover] base: starting process "cd mesi_multi_cache_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:33:57 [mesi_multi_cache_cover] base: finished (returncode=0)
+SBY  6:33:57 [mesi_multi_cache_cover] prep: starting process "cd mesi_multi_cache_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:33:57 [mesi_multi_cache_cover] prep: finished (returncode=0)
+SBY  6:33:57 [mesi_multi_cache_cover] smt2: starting process "cd mesi_multi_cache_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:33:57 [mesi_multi_cache_cover] smt2: finished (returncode=0)
+SBY  6:33:57 [mesi_multi_cache_cover] engine_0: starting process "cd mesi_multi_cache_cover; yosys-smtbmc --presat --unroll -c --noprogress -t 30  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Solver: yices
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_739)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_737)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_777)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_775)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_758)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_756)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_780)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_742)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace7.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace7.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_773)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_735)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace8.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace8.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: reach_two_shared
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_754)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace9.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace9_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace9.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace9.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: concurrent_shared_reads
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace10.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace10_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace10.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace10.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: cover_ownership_transfer
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace11.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace11_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace11.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace11.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_746)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace12.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace12_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace12.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace12.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_784)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace13.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace13_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace13.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace13.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_761)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace14.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace14_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace14.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace14.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_765)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace15.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace15_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace15.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace15.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 5 at mesi_multi_cache: reach_three_shared
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace16.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace16_tb.v
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace16.smtc
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace16.yw
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Status: passed
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: finished (returncode=0)
+SBY  6:33:58 [mesi_multi_cache_cover] engine_0: Status returned by engine: pass
+SBY  6:33:58 [mesi_multi_cache_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  6:33:58 [mesi_multi_cache_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  6:33:58 [mesi_multi_cache_cover] summary: engine_0 (smtbmc) returned pass
+SBY  6:33:58 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace0.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_168_739 at mesi_multi_cache.v:168.21-168.45 in step 3
+SBY  6:33:58 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace1.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_167_737 at mesi_multi_cache.v:167.21-167.45 in step 3
+SBY  6:33:58 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace10.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.concurrent_shared_reads at mesi_multi_cache.v:198.21-199.83 in step 4
+SBY  6:33:58 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace11.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.cover_ownership_transfer at mesi_multi_cache.v:190.21-190.117 in step 4
+SBY  6:33:58 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace12.vcd
+SBY  6:33:58 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_174_746 at mesi_multi_cache.v:174.21-174.73 in step 4
+SBY  6:33:58 [mesi_multi_cache_cover] summary: and 12 further traces
+SBY  6:33:58 [mesi_multi_cache_cover] summary: see mesi_multi_cache_cover/PASS for a complete summary
+SBY  6:33:58 [mesi_multi_cache_cover] DONE (PASS, rc=0)
+EXIT 0
+$ [activation] sby -f mesi_multi_cache_cover.sby
+SBY  6:34:00 [mesi_multi_cache_cover] Removing directory '/tmp/mesi-9_0po8ei/checks/formal/mesi_multi_cache_cover'.
+SBY  6:34:00 [mesi_multi_cache_cover] Copy '/tmp/mesi-9_0po8ei/checks/rtl/mesi_multi_cache.v' to '/tmp/mesi-9_0po8ei/checks/formal/mesi_multi_cache_cover/src/mesi_multi_cache.v'.
+SBY  6:34:00 [mesi_multi_cache_cover] Copy '/tmp/mesi-9_0po8ei/checks/rtl/mesi_cache_core.v' to '/tmp/mesi-9_0po8ei/checks/formal/mesi_multi_cache_cover/src/mesi_cache_core.v'.
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: smtbmc
+SBY  6:34:00 [mesi_multi_cache_cover] base: starting process "cd mesi_multi_cache_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:34:00 [mesi_multi_cache_cover] base: finished (returncode=0)
+SBY  6:34:00 [mesi_multi_cache_cover] prep: starting process "cd mesi_multi_cache_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:34:00 [mesi_multi_cache_cover] prep: finished (returncode=0)
+SBY  6:34:00 [mesi_multi_cache_cover] smt2: starting process "cd mesi_multi_cache_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  6:34:00 [mesi_multi_cache_cover] smt2: finished (returncode=0)
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: starting process "cd mesi_multi_cache_cover; yosys-smtbmc --presat --unroll -c --noprogress -t 30  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Solver: yices
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c2_invalidate_I
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c1_invalidate_I
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c0_write_I
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_1191)
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  6:34:00 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c2_write_I
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c0_invalidate_I
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_1229)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c1_cold
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_1208)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c1_write_I
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:168.21-168.45 (_witness_.check_cover_mesi_multi_cache_v_168_1210)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c2_cold
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_1227)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: c0_cold
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at mesi_multi_cache: mesi_multi_cache.v:167.21-167.45 (_witness_.check_cover_mesi_multi_cache_v_167_1189)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_invalidate_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_invalidate_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_1236)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace7.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace7.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_downgrade_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_shared
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_1225)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_1206)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace8.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace8.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_downgrade_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace9.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace9_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace9.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace9.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: reach_two_shared
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c0_downgrade_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:166.21-166.45 (_witness_.check_cover_mesi_multi_cache_v_166_1187)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace10.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace10_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace10.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace10.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: concurrent_shared_reads
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace11.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace11_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace11.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace11.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c0_invalidate_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace12.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace12_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace12.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace12.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c0_invalidate_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_1198)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace13.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace13_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace13.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace13.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: cover_ownership_transfer
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c0_downgrade_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace14.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace14_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace14.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace14.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_downgrade_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c0_shared
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace15.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace15_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace15.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace15.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_write_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace16.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace16_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace16.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace16.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_shared
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace17.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace17_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace17.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace17.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_downgrade_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace18.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace18_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace18.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace18.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_write_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_1213)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace19.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace19_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace19.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace19.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c1_invalidate_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace20.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace20_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace20.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace20.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_write_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace21.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace21_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace21.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace21.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: c2_write_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_1232)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace22.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace22_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace22.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace22.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 4 at mesi_multi_cache: c1_invalidate_M
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:174.21-174.73 (_witness_.check_cover_mesi_multi_cache_v_174_1217)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace23.vcd
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace23_tb.v
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace23.smtc
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace23.yw
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 4 at mesi_multi_cache: c0_write_E
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 4 at mesi_multi_cache: mesi_multi_cache.v:172.21-172.73 (_witness_.check_cover_mesi_multi_cache_v_172_1194)
+SBY  6:34:01 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace24.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace24_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace24.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace24.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 4 at mesi_multi_cache: c0_write_M
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace25.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace25_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace25.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace25.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: reach_three_shared
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace26.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace26_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace26.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace26.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c2_invalidate_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c0_invalidate_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace27.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace27_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace27.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace27.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c0_write_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace28.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace28_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace28.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace28.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c2_write_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace29.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace29_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace29.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace29.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c1_write_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace30.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace30_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace30.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace30.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Reached cover statement in step 5 at mesi_multi_cache: c1_invalidate_S
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace31.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace31_tb.v
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace31.smtc
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace31.yw
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: ##   0:00:01  Status: passed
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: finished (returncode=0)
+SBY  6:34:02 [mesi_multi_cache_cover] engine_0: Status returned by engine: pass
+SBY  6:34:02 [mesi_multi_cache_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  6:34:02 [mesi_multi_cache_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  6:34:02 [mesi_multi_cache_cover] summary: engine_0 (smtbmc) returned pass
+SBY  6:34:02 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace0.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_168_1191 at mesi_multi_cache.v:168.21-168.45 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c0_write_I at mesi_multi_cache.v:219.9-219.85 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c1_invalidate_I at mesi_multi_cache.v:235.9-235.96 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c2_invalidate_I at mesi_multi_cache.v:247.9-247.96 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace1.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_168_1229 at mesi_multi_cache.v:168.21-168.45 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c0_invalidate_I at mesi_multi_cache.v:223.9-223.96 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c2_write_I at mesi_multi_cache.v:243.9-243.85 in step 3
+SBY  6:34:02 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace10.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache._witness_.check_cover_mesi_multi_cache_v_166_1187 at mesi_multi_cache.v:166.21-166.45 in step 4
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c0_downgrade_E at mesi_multi_cache.v:227.9-227.93 in step 4
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.reach_two_shared at mesi_multi_cache.v:185.21-185.82 in step 4
+SBY  6:34:02 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace11.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.concurrent_shared_reads at mesi_multi_cache.v:198.21-199.83 in step 4
+SBY  6:34:02 [mesi_multi_cache_cover] summary: cover trace: mesi_multi_cache_cover/engine_0/trace12.vcd
+SBY  6:34:02 [mesi_multi_cache_cover] summary:   reached cover statement mesi_multi_cache.c0_invalidate_E at mesi_multi_cache.v:225.9-225.96 in step 4
+SBY  6:34:02 [mesi_multi_cache_cover] summary: and 27 further traces
+SBY  6:34:02 [mesi_multi_cache_cover] summary: see mesi_multi_cache_cover/PASS for a complete summary
+SBY  6:34:02 [mesi_multi_cache_cover] DONE (PASS, rc=0)
+EXIT 0

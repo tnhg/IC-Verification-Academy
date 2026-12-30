@@ -1,0 +1,27 @@
+REJECTED checked_ops=138 Record 13 read UVM_INFO /tmp/memuvm-tj93zfoo/p/tb/mem_pkg.sv(268) @ 2820000: uvm_test
+REJECTED SEED=17 Record 17 read $ make seed SEED=1, expected $ make seed SEED=17
+REJECTED EXIT 0 Record 5 read EXIT 2, expected EXIT 0
+REJECTED address_data=4096 Record 36 read CROSS rst_n_req_we=000 address_data=4095, expected CROSS rst_n_req_we=
+REJECTED tick=11 Record 59 read TRACE tick=10 ps=115001 rst_n=1 req=1 we=0 addr=f wdata=00 valid=1 dat
+REJECTED cycles=1081345 Record 44 read SWEEP PASS vectors=32768 cycles=0 readbacks=524288, expected SWEEP PAS
+REJECTED vectors=32768 Record 44 read SWEEP PASS vectors=1 cycles=1081345 readbacks=524288, expected SWEEP P
+REJECTED EVIDENCE Record 29 read MISSING build.log sha256=14b4b69f2bbfcee85e6f566d408606b17c9014658c4cd
+REJECTED UVM_HOME Tool versions
+REJECTED seed-1.log checked_ops=138 Unexpected UVM result or timestamp
+REJECTED seed-17.log WARNING :    0 UVM_WARNING count
+REJECTED seed-42.log [RESULT]     1 UVM IDs
+REJECTED build.log Walltime  Unexpected compiler diagnostic
+REJECTED EXIT 1 Record 38 read EXIT 0, expected EXIT 1
+REJECTED EXIT 2 Record 17 read EXIT 1, expected EXIT 2
+REJECTED MUTATION Record 11 read MUTED RESET_WRITE sha256=bd7f06f81499d5f587c74747c8d1500d7a3a5d3cbb6d0
+REJECTED data=a7 Record 30 read TRACE tick=7 ps=75001 rst_n=0 req=1 we=1 addr=0 wdata=58 valid=0 data=
+REJECTED tick=7 Record 30 read TRACE tick=8 ps=75001 rst_n=0 req=1 we=1 addr=0 wdata=a7 valid=0 data=
+REJECTED cell0=a7 Record 30 read TRACE tick=7 ps=75001 rst_n=0 req=1 we=1 addr=0 wdata=a7 valid=0 data=
+REJECTED errors=2 Record 36 read FATAL: probe.sv:44: RESPONSE tick=10 errors=1, expected FATAL: probe.s
+REJECTED HOLD_OR_RESET Record 35 read MISMATCH BAD tick=10 expected=58 got=a7, expected MISMATCH HOLD_OR_RES
+REJECTED seed-1.fault.log got=a7 Unexpected UVM result or timestamp
+REJECTED seed-1.fault.log 2785001 Unexpected UVM result or timestamp
+REJECTED seed-1.fault.log HOLD Unexpected UVM result or timestamp
+REJECTED build.fault.log uvm_dpi.cc Incomplete build: /tmp/memuvm-15bhd1q0/chip/src/dpi/uvm_dpi.cc
+negative checks 25
+OK memuvm | 24 files | 3 upstream seeds | UVM 414 ops | 32768 vectors | RDATA + HOLD

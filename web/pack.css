@@ -1,0 +1,65 @@
+#packLab{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0;padding:clamp(11px,1.5vw,20px);border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#packLab p{margin:0;line-height:1.7;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.pckTitle,#packLab h3,.pckHead,.pckNav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.pckTitle,.pckHead{justify-content:space-between}
+#packLab h3,.pckNav b,.pckHead b{color:var(--text)}
+#packLab h3 .ic,#pckFixture,#pckRaw summary{color:var(--blue)}
+.pckSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.pckSteps button{display:grid;justify-items:center;align-content:center;gap:2px;padding:5px 2px;min-height:36px;border-radius:8px;border:1px solid transparent;background:var(--soft);font-size:13px}
+.pckSteps small,.pckHead small{font-size:12px;font-variant-numeric:tabular-nums}
+.pckSteps button[aria-pressed=true],.pckSteps button:hover{background:var(--tint);color:var(--blue);border-color:var(--blue);font-weight:600}
+.pckNav .sub{min-height:38px;min-width:38px;padding:0 8px;font-size:13px;color:var(--blue)}
+.pckNav b{font-variant-numeric:tabular-nums;text-align:center;min-width:100px}
+#pckDiff{margin-left:auto}
+.pckStreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pckBox{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px;border-radius:12px;background:var(--soft)}
+.pckBox[data-bad="true"]{background:var(--warm)}
+.pckHead{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:3px}
+.pckHead span{font-size:12px;color:var(--blue)}
+.pckBox[data-bad="true"] .pckHead span{color:var(--bad);font-weight:600}
+.pckLine{display:flex;justify-content:space-between;gap:4px;align-items:center;flex-wrap:wrap;min-height:23px;font-size:12px;line-height:1.65}
+.pckLine b{color:var(--text);font-variant-numeric:tabular-nums}
+.pckBits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:3px 0}
+.pckBits span{display:grid;gap:3px;text-align:center;border-radius:5px;background:var(--card);color:var(--body);padding:4px 0;font-variant-numeric:tabular-nums}
+.pckBits small{font-size:11px;color:var(--muted)}
+.pckBits i{font-style:normal;font-size:13px}
+.pckBits b{font:700 16px/1.15 Consolas,monospace;color:var(--text)}
+.pckBits [data-cell="same"] b{color:var(--blue)}
+.pckBits [data-cell="spare"]{background:transparent;border:1px dashed var(--border)}
+.pckBits [data-cell="bad"]{box-shadow:inset 0 0 0 1px var(--bad)}
+.pckBits [data-cell="bad"] b{color:var(--bad)}
+.pckBits [data-now="true"]{outline:2px solid var(--blue);outline-offset:0}
+#packLab .pckBox p{font-size:13px}
+#pckAnswer{display:grid;gap:7px;line-height:1.7;font-size:13px}
+#pckAnswer code{font-size:13px;overflow-wrap:anywhere;background:none}
+#pckAnswer strong{color:var(--blue)}
+#pckCalc summary{cursor:pointer;color:var(--blue);font-weight:600}
+#pckCalc>div{margin-top:8px;background:var(--soft);border-radius:8px;padding:10px}
+.pckModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.pckModes button{padding:5px 2px;border-radius:7px;min-height:36px;background:var(--card);border:1px solid var(--border);font-size:13px}
+.pckModes button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:var(--blue)}
+#packLab #pckAnswer{font-variant-numeric:tabular-nums}
+#packLab>small{line-height:1.65;overflow-wrap:anywhere}
+#packLab #pckNote{padding:10px 13px;border-radius:9px;background:var(--tint)}
+#pckRaw summary{font-weight:600;cursor:pointer}
+#pckRaw>div>div{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+#pckRaw code{display:block;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--body);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
+@container (max-width:610px){
+ .pckNav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+ .pckNav b{grid-column:span 4;min-width:0}
+ .pckNav .sub{grid-column:span 2;min-width:0;padding:0;font-size:12px}
+ #pckDiff{margin:0}
+}
+@container (max-width:540px){
+ .pckStreams{grid-template-columns:1fr}
+ .pckBox{padding:10px}
+ .pckSteps button{font-size:12px}
+ .pckSteps small{font-size:11px}
+}
+@container (max-width:360px){
+ .pckNav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pckNav b{grid-column:span 2}
+ #pckPrev,#pckNext{grid-column:span 1}
+ #packLab .pckSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #packLab .pckSteps:not(:has(button:nth-child(10))){grid-template-columns:repeat(3,minmax(0,1fr))}
+}

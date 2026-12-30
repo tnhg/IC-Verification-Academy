@@ -1,0 +1,50 @@
+#methodLab{min-width:0}
+#methodLab :is(p,small,button,summary),.mHash{overflow-wrap:anywhere}
+#methodLab :is(.mIntro,.titleline){display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#methodLab .mIntro{margin:17px 0 12px}
+.mFields,.mKeys,.mRows{display:flex;gap:7px;flex-wrap:wrap}
+.mFields span{background:var(--soft);color:var(--body);font-size:12px;padding:6px 9px;border-radius:6px}
+.mFrame{border-radius:12px;border:1px solid var(--border);overflow:hidden;background:var(--soft)}
+.mFrame label,.mBox h3{font-weight:650}
+.mFrame .titleline{padding:10px 15px;background:var(--card);font-size:13px}
+.mFrame .row button,.mBox .row button:not(.sub,.more){display:inline-flex;gap:4px;align-items:center;color:var(--blue);padding:3px}
+#methodLab :disabled{opacity:.45;cursor:default}
+#methodLab pre,#methodCode,.mKeys button,.mTable code{font-family:Consolas,"Courier New",monospace;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#methodLab pre{margin:0;background:var(--soft);color:var(--body);padding:12px 16px}
+#methodCode{display:block;resize:vertical;min-height:112px;width:100%;padding:14px 16px;color:var(--text);background:var(--card);border:solid var(--border);border-width:1px 0 1px 3px;border-left-color:var(--blue);border-radius:0;tab-size:2}
+#methodCode:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.mKeys{padding:10px 14px}
+.mKeys button,.mRows button{border:1px solid var(--border);border-radius:7px;padding:5px 9px;background:var(--card);color:var(--blue);font-size:13px;text-align:left;max-width:100%}
+.mKeys button:hover{border-color:var(--blue)}
+.mActions{margin:17px 0}
+#methodError,#methodStatus{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--bad);font-size:14px}
+#methodStatus{color:var(--blue)}
+.mGuides,.mBox{margin:20px 0}
+#methodLab details summary{cursor:pointer;color:var(--body);font-weight:600;font-size:14px;padding:12px 0}
+#methodLab .mGuides details{border-bottom:1px solid var(--border)}
+#methodLab details[open]{padding-bottom:12px}
+#methodLab .mBox{scroll-margin-top:95px;padding:18px;border:1px solid var(--border);border-radius:14px}
+#methodResult{scroll-margin-top:94px}
+#methodLab .mBox h3{margin:0}
+.mBox .stale{color:var(--amber)}
+.mRows{margin-bottom:10px}
+.mRows button{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-height:36px;min-width:45px}
+.mRows .mBad{background:var(--rose);color:var(--bad)}
+.mRows .mOk{background:var(--mint);color:var(--green)}
+.mRows [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:1px}
+#mDetail{margin:15px 0;font-size:14px}
+#methodLab .mInput{border-radius:7px;margin:8px 0}
+.mTable>div{display:grid;align-items:center;grid-template-columns:1.4fr 1fr 1fr .65fr;gap:5px;padding:8px;border-bottom:1px solid var(--border)}
+.mTable>div>*{min-width:0;overflow-wrap:anywhere}
+.mTable .mFail{background:var(--rose)}
+.mTable .mFail :is(code:last-of-type,small){color:var(--bad);font-weight:650}
+.mBox>small{display:block;margin-top:12px}
+@media(max-width:620px){
+ #methodLab :is(.mBox,pre,.mFrame .titleline,.mKeys){padding:11px}
+ #methodLab .mTable>div{grid-template-columns:minmax(0,1fr) 69px 69px;gap:4px;padding:7px 0}
+ #methodLab .mTable>div>*{font-size:12px}
+ #methodLab .mTable>div>:last-child{display:none}
+ #methodLab pre,#methodCode,.mKeys button{font-size:13px}
+ #methodLab .mActions button{justify-content:center;flex:1 1 150px}
+ .mRows button{min-width:40px}
+}

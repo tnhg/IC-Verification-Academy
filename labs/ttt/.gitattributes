@@ -1,0 +1,6 @@
+vendor/** -text !eol
+logs/** -text
+source.json -text
+*.py text eol=lf
+probe.sv text eol=lf
+vendor/ttt/**/*.py -text !eol

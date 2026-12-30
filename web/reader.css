@@ -1,0 +1,46 @@
+/* Exact text remains selectable and copyable inside annotated code examples. */
+.article button.rdWord {
+ display:inline;position:static;white-space:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;
+ padding:0;border:0;border-radius:2px;background:transparent;color:var(--blue);
+ text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px
+}
+.article p .rdWord:hover,.article p .rdWord:focus-visible {background:var(--tint)}
+.article .snippet button.rdWord {color:#aee7ff;text-underline-offset:3px}
+.article .snippet button.rdWord:is(:hover,:focus-visible) {background:#324669;color:#fff}
+.rdTools,.rdReturn,.rdResume,#rdNoteMark,.rdMore {display:flex;align-items:center;gap:8px;min-width:0}
+.rdTools {margin-top:11px;flex-wrap:wrap;gap:3px 16px}
+.rdTools button,.rdPart {color:var(--blue);font-size:13px;min-height:32px;text-align:left}
+#rdShow {color:var(--muted)}
+#rdShow[aria-pressed=true] {color:var(--blue)}
+.rdTools :is(button,a):hover {text-decoration:underline}
+.rdReturn {padding:11px 14px;border-radius:10px;color:var(--blue);background:var(--tint);font-weight:600;margin:13px 0 6px}
+.rdResume {padding:12px 18px;margin:20px 0 0;color:var(--blue);overflow-wrap:anywhere}
+.rdResume>span {flex:1}
+.rdResume:hover {border-color:var(--blue)}
+#rdNoteMark[hidden] {display:none}
+#rdNoteMark {margin:10px 0 0;line-height:1.55;text-align:left}
+.article [data-section],.article :is(#apbscoreLab,#cachewbLab,#manchesterLab,#vendingLab) {scroll-margin-top:calc(var(--bar) + 36px)}
+.article p[data-section] {scroll-margin-top:calc(var(--bar) + 64px)}
+#rdDefinition {display:grid;gap:13px;overflow-wrap:anywhere}
+#rdDefinition h2 {margin:0;font:650 23px/1.32 Consolas,monospace}
+#rdDefinition h3 {font-size:17px}
+#rdDefinition p {font-size:15px;color:var(--body);line-height:1.85}
+#rdDefinition small {color:var(--muted)}
+.rdExample {padding:16px;border-radius:12px;background:var(--tint)}
+.rdExample code {display:block;color:var(--blue);font:600 16px/1.5 Consolas,monospace;margin-bottom:6px}
+.rdMore {color:var(--blue);justify-content:center;min-height:36px;font-size:14px}
+#matches .rdMatches summary {color:var(--muted);cursor:pointer;padding:10px 4px}
+#matches .rdHit>div {min-width:0;overflow-wrap:anywhere}
+#matches .rdHit p {font-size:13px;color:var(--muted);margin-top:4px}
+#matches .term {overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .rdFlash {animation:rdRing 1.5s ease-out}
+ @keyframes rdRing {from {outline:2px solid var(--blue);outline-offset:5px} to{outline:2px solid transparent;outline-offset:8px}}
+}
+@media(max-width:500px){
+ .rdTools {justify-content:space-between}
+ .rdTools button {min-height:38px}
+ .rdResume {font-size:13px}
+ .article .snippet pre {padding:49px 13px 16px}
+ .article .snippet button.rdWord {min-height:0}
+}

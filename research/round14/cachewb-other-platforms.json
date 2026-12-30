@@ -1,0 +1,89 @@
+[
+  {
+    "platform": "GitLab",
+    "query": "cache controller",
+    "status": "HTTP 200",
+    "names": [
+      "thomas.epperson/BrianHG-DDR3-Controller",
+      "aa-chernyh/yii2-actions-cache",
+      "redcoat/cdn-manager",
+      "Flomaster/22120",
+      "dsamsoniuk/fw_cms",
+      "nginx-modules/cachectl"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "cache verilog",
+    "status": "HTTP 200",
+    "names": [
+      "amr-essam95/setAssociativeProject"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "cache systemverilog",
+    "status": "HTTP 200",
+    "names": [
+      "aaron.chen/Single-cycle-LC-3b-processor",
+      "aaron.chen/Pipelined-LC-3b-processor"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "wishbone slave",
+    "status": "HTTP 200",
+    "names": [
+      "pvantrap/vme64x-core",
+      "km3net_bc/vme64x-core",
+      "ohwr/msaccani/vme64x-core-msaccani",
+      "ohwr/project/wishbone-gen",
+      "ohwr/project/vme64x-core",
+      "ohwr/project/ddr3-sp6-core",
+      "ohwr/project/pci-core"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "axi-lite slave",
+    "status": "HTTP 200",
+    "names": [
+      "suoglu/axi-lite-slave"
+    ]
+  },
+  {
+    "platform": "Codeberg",
+    "query": "cache controller",
+    "status": "HTTP 429"
+  },
+  {
+    "platform": "Gitee",
+    "query": "缓存控制器",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "Cache Verilog",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "写回缓存",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "Wishbone总线",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "AXI Lite 从机",
+    "status": "HTTP 200",
+    "names": []
+  }
+]

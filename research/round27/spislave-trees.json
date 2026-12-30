@@ -1,0 +1,544 @@
+[
+  {
+    "repo": "https://github.com/1337leets/VHDL-7Seg-Driver",
+    "commit": "9fbc3f5cb9b7890a4e9b123eb53d8375d8f2c88b",
+    "files": 13,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "course/tb_mux_4x1.vhd",
+      "docs/images/display4-testbench-waveform.png",
+      "docs/images/ls247-testbench-waveform.png"
+    ],
+    "omitted_asset_paths": [
+      "docs/images/display4-testbench-waveform.png",
+      "docs/images/ls247-testbench-waveform.png"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/Aabithali001/seven-segment-Vivado",
+    "commit": "fdb3d9caae0ed5e442b05e67770572935ad8b0bc",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "mux_4_1_allmodel_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/adankvitschal/tt-spi",
+    "commit": "7e23237bfbb02f02e3b6769f08c1ab9877f1fc75",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/alinajentoiu/fpga-multi-timer-7seg-display",
+    "commit": "9cfa204c7633ced6f0f1161516a232ba23ddf7ca",
+    "files": 16,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "TB.sv",
+      "TOP_SIM.sv"
+    ],
+    "omitted_asset_paths": [
+      "schematics.png.png",
+      "simulation.png.png"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/ananya343B/BCD-7seg_layered_tb",
+    "commit": "0bb8117cd270f41b8a4992a3fff003413e402faf",
+    "files": 11,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tbench_top.sv",
+      "test.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/ayoub-ac/spi-fpga-core",
+    "commit": "c569ea0dacd06e6cd1afe8761861fbab8672424d",
+    "files": 71,
+    "scan": "snapshot",
+    "license_names": [
+      "COPYING",
+      "LICENSE.md"
+    ],
+    "test_paths": [
+      "Makefile",
+      "scripts/vhdl_cosim.sh",
+      "tb/sim_axi.cpp",
+      "tb/sim_main.cpp"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/Bathreesh/Seven_Segment_Basys3",
+    "commit": "df50bb51af1d1d70eb364ca67e3f6c173194deff",
+    "files": 4,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/bushbecky/spi-slave",
+    "commit": "6f989cde12efbb354f392a289aa051f73c45d43b",
+    "files": 5,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Verilog/sim/SPI_Slave_TB.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/Entritarus/tt_sergejsumnovs_spi_slave",
+    "commit": "4393da0ac29364e1647eef73e5c0637e629b67de",
+    "files": 40,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/bit_operations.py"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/FiruzFarhodov/bcd-7seg-decoder",
+    "commit": "5d5f767f319f3e96da907ab0fdbf1560d271a575",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "testbench.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/garima19bajpayi/tt10-spi-7seg",
+    "commit": "69e30e7d7583b207f092d5e1d4a561aa020aaa79",
+    "files": 23,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/og.py"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/GustavsSinats/tt-seven-segment-decoder",
+    "commit": "5123584337a96a843feaf25b919f91dc4093fcea",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/JARVISONFIRE/SPI_Slave",
+    "commit": "60135ef4f461cb2fce1f0cc9d6f560711b72f202",
+    "files": 6,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb_spi_v1.v",
+      "tb_spi_v2.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/javin1121/muxed_seven_segment_display",
+    "commit": "fdc3613e77946f397262f4c1f4950ed57ee89433",
+    "files": 15,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/tb_muxed_seven_segment_controller.sv"
+    ],
+    "omitted_asset_paths": [
+      "docs/rtl_diagram.png"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/JuliaAn-001/verilog-fsm-7seg-controller",
+    "commit": "080dd22995cd4252a953aa390427dc1df0e28abf",
+    "files": 9,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb/tb_display_controller_top.v"
+    ],
+    "omitted_asset_paths": [
+      "images/moore_fsm_waveform.png",
+      "images/seven_segment_decoder_pass_result.png",
+      "images/top_level_waveform.png"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/junixdev360/Verilog_SPI_Slave",
+    "commit": "3a4742d46c792ed2b858b855a31465e91993315f",
+    "files": 3,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/KaiPereira/SPI-Slave-ASIC",
+    "commit": "6f919a401a33e5b74510d14c246d0ab113c86dba",
+    "files": 34,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "src/Makefile",
+      "test/Makefile",
+      "test/README.md"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/Kouskous56/ttsky-7seg-counter",
+    "commit": "7572e2a10ebea0da58ede673c64cee3ec6c97181",
+    "files": 34,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/lixiaobo0922/tt10-spi-slave",
+    "commit": "11964764883e590d9388a67da211f21bd10d2aac",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/M0stafaRady/seven_seg_gui",
+    "commit": "a695bc27c1c7b49de465da3bff80ed2c5f85b271",
+    "files": 6,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "cocotb_test.py",
+      "timer_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/mahmoudhussein1227/cocotb-based-spi_slave-verification",
+    "commit": "5b5fcb21fc97e9992da6faf3e43285ecb1617b51",
+    "files": 30,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/Makefile",
+      "sim/coverage.yaml",
+      "sim/regression_runs/coverage_merged.yaml",
+      "sim/regression_runs/regression_summary.json"
+    ],
+    "omitted_asset_paths": [
+      "spec_doc/SPI Slave + Single-Port RAM – RTL Specification.pdf",
+      "spec_doc/testbench_arch.png"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/Materloon/spi_slave_reg16b",
+    "commit": "8a7581cc8ca9b94f099528526620b99a71013cb1",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/mattvenn/seven_segment_seconds",
+    "commit": "3aa8c135aac24c28ccf4729df4447fdeabdf7df2",
+    "files": 11,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "src/Makefile",
+      "src/test.py"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/MichaelBell/tt05-spi-peripheral",
+    "commit": "02fe913d3f8b4f3bb686408dbafe071dad55c2e5",
+    "files": 18,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "src/Makefile",
+      "src/tb.gtkw",
+      "src/tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/mihail-ivan-ov/tt-priority-encoded-fault-code-display",
+    "commit": "f001c32a06095c53b825b796836346507bc24c28",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/NA-varez/tt-seven-segment",
+    "commit": "97f63187a52a5047935f98d8ac1315a901b0b5d1",
+    "files": 17,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "test/Makefile",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/nandland/spi-slave",
+    "commit": "e12af3489df78d30dd745b00d163a3848bdcea69",
+    "files": 5,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Verilog/sim/SPI_Slave_TB.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/nightseas/spi_slave_mm",
+    "commit": "a9ab387e79b108bc8393b49b0c3e4523e16c69c4",
+    "files": 16,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "source/mm_slave/product_test.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/NSB2004/FPGA-Dual-7Segment-Counter",
+    "commit": "ea4d97e26a049ec05f1eb417cca3d2eef5b11588",
+    "files": 4,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/opensatellite/spireg",
+    "commit": "09fb5874f60c206df6ca7b093db1e804fcf159c4",
+    "files": 5,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/spireg_tb.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/paulkia/2-counters-seven-segment-display-fsm",
+    "commit": "fa85fe85c89a2587dcf34d1ebf8e6236919a98ed",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/tb_top.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/rodrigoolmos/axi-7seg-cntr",
+    "commit": "fd05b296bf23574f484ab9cfcb9a66247f527adc",
+    "files": 7,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "run_sim.tcl",
+      "tb_axi_7seg_cntr.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/wlmoi/TTSKY26A-BCD-TO-7SEGMENT",
+    "commit": "baa90d626a245ee528c6187f87242b5aa7e3b4d2",
+    "files": 32,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [
+      "docs/extra-img/bcd7segment.webp",
+      "docs/extra-img/blockdiagram.png",
+      "docs/extra-img/commonanodecathode_format.webp"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/xavier1cas/Keyboard_IVerilog",
+    "commit": "eeb3606cc6c5c17b67032cf5e834da7020135171",
+    "files": 14,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "TestBench.v",
+      "TestBench.vcd",
+      "TestBench_waveforms.gtkw"
+    ],
+    "omitted_asset_paths": [
+      "TestBench.vcd"
+    ],
+    "source": "GitHub API tree HEAD"
+  },
+  {
+    "repo": "https://github.com/XhovaniM8/spi-register-slave",
+    "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+    "files": 10,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/tb_baby_spi_top.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API tree HEAD"
+  }
+]

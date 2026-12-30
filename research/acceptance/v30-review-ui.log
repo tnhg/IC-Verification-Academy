@@ -1,0 +1,9 @@
+PASS archived inputs | four GET texts match disk | two complete sweeps and two expected Fatals
+PASS 320 | six excerpts, no-line, false line, wrong decisions, correct pin, full archives, no grading, two return links
+PASS 390 | six excerpts, no-line, false line, wrong decisions, correct pin, full archives, no grading, two return links
+PASS 1440 | six excerpts, no-line, false line, wrong decisions, correct pin, full archives, no grading, two return links
+PASS rejection and recovery | logs/fir-floor.log | HTTP 404, empty, truncated, swapped, edited first line
+PASS rejection and recovery | controls/fir-floor.log | HTTP 404, empty, truncated, swapped, edited first line
+PASS rejection and recovery | logs/fir-rails.log | HTTP 404, empty, truncated, swapped, edited first line
+PASS rejection and recovery | controls/fir-rails.log | HTTP 404, empty, truncated, swapped, edited first line
+PASS FIR review | GET only | three fresh profiles | 20 invalid inputs | zero simulations

@@ -1,0 +1,1442 @@
+{
+  "drive-pattern-starter": {
+    "vectors": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "first": [
+      4,
+      null,
+      null
+    ],
+    "sample0": 16,
+    "bins": [
+      [
+        "三个 1",
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        "四个 1",
+        [
+          5
+        ]
+      ],
+      [
+        "重叠命中",
+        []
+      ],
+      [
+        "前缀中断",
+        [
+          6
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 0 0 0\nSAMPLE 4 46 0 1 0 0\nSAMPLE 5 56 1 1 1 1\nSAMPLE 6 66 0 0 0 0\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:27 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 1 & i_data $end\n$var reg 1 ' rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0'\n0&\n0%\n0$\n0#\n0\"\n0!\n$end\n#5000\n1%\n#10000\n1'\n0%\n#15000\n1%\n#20000\n1&\n0%\n#25000\n1%\n#30000\n0%\n#35000\n1%\n#40000\n0%\n#45000\n1#\n1%\n#50000\n0%\n#55000\n1$\n1\"\n1!\n1%\n#60000\n0&\n0%\n#65000\n0#\n0!\n0\"\n0$\n1%\n#70000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [0:0] i_data;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, rst_n, i_data, baseline);\n  variant_1  dev1(clk, rst_n, i_data, fault_a);\n  variant_2  dev2(clk, rst_n, i_data, fault_b);\n  variant_3  dev3(clk, rst_n, i_data, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    i_data=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 6 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-pattern",
+    "project": "seqdet",
+    "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+    "sha": "4ac957e5b34b130c33befacffa81c9048ced04eef05527b43e4b3182241f7076",
+    "simulatedAt": "2026-12-29T16:41:27+00:00",
+    "signature": "d1c8bfa9838be16fcdba4f92ee1174617b02549c083c56a97d363c80eb3de5b1",
+    "reduced": {
+      "keep": [
+        2,
+        3,
+        4
+      ],
+      "trials": 32,
+      "replay": {
+        "vectors": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "first": [
+          3,
+          null,
+          null
+        ],
+        "sample0": 16,
+        "bins": [
+          [
+            "三个 1",
+            [
+              3
+            ]
+          ],
+          [
+            "四个 1",
+            []
+          ],
+          [
+            "重叠命中",
+            []
+          ],
+          [
+            "前缀中断",
+            []
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 1 0 0\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:27 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 1 & i_data $end\n$var reg 1 ' rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0'\n0&\n0%\n0$\n0#\n0\"\n0!\n$end\n#5000\n1%\n#10000\n1&\n1'\n0%\n#15000\n1%\n#20000\n0%\n#25000\n1%\n#30000\n0%\n#35000\n1#\n1%\n#40000\n0%\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [0:0] i_data;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, rst_n, i_data, baseline);\n  variant_1  dev1(clk, rst_n, i_data, fault_a);\n  variant_2  dev2(clk, rst_n, i_data, fault_b);\n  variant_3  dev3(clk, rst_n, i_data, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    i_data=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-pattern-directed": {
+    "vectors": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "first": [
+      7,
+      9,
+      6
+    ],
+    "sample0": 16,
+    "bins": [
+      [
+        "三个 1",
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      [
+        "四个 1",
+        [
+          8,
+          9
+        ]
+      ],
+      [
+        "重叠命中",
+        [
+          9
+        ]
+      ],
+      [
+        "前缀中断",
+        [
+          4,
+          10
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 0 0 0\nSAMPLE 4 46 0 0 0 0\nSAMPLE 5 56 0 0 0 0\nSAMPLE 6 66 0 0 0 1\nSAMPLE 7 76 0 1 0 1\nSAMPLE 8 86 1 1 1 1\nSAMPLE 9 96 1 1 0 1\nSAMPLE 10 106 0 0 0 0\nSAMPLE 11 116 0 0 0 0\nSAMPLE 12 126 0 0 0 0\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:27 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 1 & i_data $end\n$var reg 1 ' rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0'\n0&\n0%\n0$\n0#\n0\"\n0!\n$end\n#5000\n1%\n#10000\n1'\n0%\n#15000\n1%\n#20000\n1&\n0%\n#25000\n1%\n#30000\n0%\n#35000\n1%\n#40000\n0&\n0%\n#45000\n1%\n#50000\n1&\n0%\n#55000\n1%\n#60000\n0%\n#65000\n1!\n1%\n#70000\n0%\n#75000\n1#\n1%\n#80000\n0%\n#85000\n1\"\n1$\n1%\n#90000\n0%\n#95000\n0\"\n1%\n#100000\n0&\n0%\n#105000\n0#\n0!\n0$\n1%\n#110000\n1&\n0%\n#115000\n1%\n#120000\n0&\n0%\n#125000\n1%\n#130000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [0:0] i_data;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, rst_n, i_data, baseline);\n  variant_1  dev1(clk, rst_n, i_data, fault_a);\n  variant_2  dev2(clk, rst_n, i_data, fault_b);\n  variant_3  dev3(clk, rst_n, i_data, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    i_data=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 6 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 7 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 8 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 9 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 10 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 11 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 12 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-pattern",
+    "project": "seqdet",
+    "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+    "sha": "4ac957e5b34b130c33befacffa81c9048ced04eef05527b43e4b3182241f7076",
+    "simulatedAt": "2026-12-29T16:41:27+00:00",
+    "signature": "3d14f7caa0290713010209d7d6d8fedb339ce744f9e5549252549fcf34021d00",
+    "reduced": {
+      "keep": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "trials": 3632,
+      "replay": {
+        "vectors": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "first": [
+          6,
+          8,
+          5
+        ],
+        "sample0": 16,
+        "bins": [
+          [
+            "三个 1",
+            [
+              6,
+              7,
+              8
+            ]
+          ],
+          [
+            "四个 1",
+            [
+              7,
+              8
+            ]
+          ],
+          [
+            "重叠命中",
+            [
+              8
+            ]
+          ],
+          [
+            "前缀中断",
+            [
+              3
+            ]
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 0 0 0\nSAMPLE 4 46 0 0 0 0\nSAMPLE 5 56 0 0 0 1\nSAMPLE 6 66 0 1 0 1\nSAMPLE 7 76 1 1 1 1\nSAMPLE 8 86 1 1 0 1\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 1 & i_data $end\n$var reg 1 ' rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0'\n0&\n0%\n0$\n0#\n0\"\n0!\n$end\n#5000\n1%\n#10000\n1&\n1'\n0%\n#15000\n1%\n#20000\n0%\n#25000\n1%\n#30000\n0&\n0%\n#35000\n1%\n#40000\n1&\n0%\n#45000\n1%\n#50000\n0%\n#55000\n1!\n1%\n#60000\n0%\n#65000\n1#\n1%\n#70000\n0%\n#75000\n1$\n1\"\n1%\n#80000\n0%\n#85000\n0\"\n1%\n#90000\n0%\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [0:0] i_data;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, rst_n, i_data, baseline);\n  variant_1  dev1(clk, rst_n, i_data, fault_a);\n  variant_2  dev2(clk, rst_n, i_data, fault_b);\n  variant_3  dev3(clk, rst_n, i_data, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    i_data=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 6 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 7 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    i_data=1'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 8 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-ram-starter": {
+    "vectors": [
+      [
+        1,
+        0,
+        16,
+        0
+      ],
+      [
+        1,
+        1,
+        32,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        1
+      ]
+    ],
+    "trace": [
+      [
+        16,
+        16,
+        16,
+        16
+      ],
+      [
+        32,
+        32,
+        32,
+        32
+      ],
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "first": [
+      null,
+      null,
+      null
+    ],
+    "sample0": 86,
+    "bins": [
+      [
+        "禁止写入",
+        [
+          3
+        ]
+      ],
+      [
+        "同址写读",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "只差最高位",
+        []
+      ],
+      [
+        "写入奇数",
+        []
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 86 16 16 16 16\nSAMPLE 2 96 32 32 32 32\nSAMPLE 3 106 32 32 32 32\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 8 ! fault_c [7:0] $end\n$var wire 8 \" fault_b [7:0] $end\n$var wire 8 # fault_a [7:0] $end\n$var wire 8 $ baseline [7:0] $end\n$var reg 1 % clk $end\n$var reg 3 & ra [2:0] $end\n$var reg 3 ' wa [2:0] $end\n$var reg 8 ( wd [7:0] $end\n$var reg 1 ) we $end\n$var integer 32 * addr [31:0] $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\nb0 *\n1)\nb0 (\nb0 '\nb0 &\n0%\nbx $\nbx #\nbx \"\nbx !\n$end\n#5000\nb0 $\nb0 #\nb0 \"\nb0 !\n1%\n#10000\nb1 '\nb1 *\n0%\n#15000\n1%\n#20000\nb10 '\nb10 *\n0%\n#25000\n1%\n#30000\nb11 '\nb11 *\n0%\n#35000\n1%\n#40000\nb100 '\nb100 *\n0%\n#45000\n1%\n#50000\nb101 '\nb101 *\n0%\n#55000\n1%\n#60000\nb110 '\nb110 *\n0%\n#65000\n1%\n#70000\nb111 '\nb111 *\n0%\n#75000\n1%\n#80000\nb10000 (\nb0 '\nb1000 *\n0%\n#85000\nb10000 $\nb10000 #\nb10000 \"\nb10000 !\n1%\n#90000\nb0 $\nb0 #\nb0 \"\nb0 !\nb1 &\nb100000 (\nb1 '\n0%\n#95000\nb100000 !\nb100000 \"\nb100000 #\nb100000 $\n1%\n#100000\nb0 (\nb10 '\n0)\n0%\n#105000\n1%\n#110000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  integer addr;\n  reg [0:0] we;\n  reg [2:0] wa;\n  reg [7:0] wd;\n  reg [2:0] ra;\n  wire [7:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, we, wa, wd, ra, baseline);\n  variant_1  dev1(clk, we, wa, wd, ra, fault_a);\n  variant_2  dev2(clk, we, wa, wd, ra, fault_b);\n  variant_3  dev3(clk, we, wa, wd, ra, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    we=1; ra=0; wd=0;\n    for (addr=0;addr<8;addr=addr+1) begin\n      wa=addr; #5 clk=1; #5 clk=0;\n    end\n    we=1'd1; wa=3'd0; wd=8'd16; ra=3'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd1; wa=3'd1; wd=8'd32; ra=3'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd0; wa=3'd2; wd=8'd0; ra=3'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-ram",
+    "project": "ram",
+    "commit": "d5a1ee7f30d06dfbb910a0aea5444253d8471245",
+    "sha": "782356e75f0ec6aa3ef43ec052f0a7868310ecc6fbd78e41c652f434247ae2c1",
+    "simulatedAt": "2026-12-29T16:41:28+00:00",
+    "signature": "ae15a3230b7d15ae75fcac2cc6e5a15314dc47b8a46d6bec7f61f050e1742079",
+    "reduced": null
+  },
+  "drive-ram-directed": {
+    "vectors": [
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        4,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        4
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "first": [
+      2,
+      3,
+      3
+    ],
+    "sample0": 86,
+    "bins": [
+      [
+        "禁止写入",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "同址写读",
+        [
+          4
+        ]
+      ],
+      [
+        "只差最高位",
+        [
+          2
+        ]
+      ],
+      [
+        "写入奇数",
+        [
+          2,
+          4
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 86 0 0 0 0\nSAMPLE 2 96 0 3 0 0\nSAMPLE 3 106 3 3 2 2\nSAMPLE 4 116 1 1 1 0\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 8 ! fault_c [7:0] $end\n$var wire 8 \" fault_b [7:0] $end\n$var wire 8 # fault_a [7:0] $end\n$var wire 8 $ baseline [7:0] $end\n$var reg 1 % clk $end\n$var reg 3 & ra [2:0] $end\n$var reg 3 ' wa [2:0] $end\n$var reg 8 ( wd [7:0] $end\n$var reg 1 ) we $end\n$var integer 32 * addr [31:0] $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\nb0 *\n1)\nb0 (\nb0 '\nb0 &\n0%\nbx $\nbx #\nbx \"\nbx !\n$end\n#5000\nb0 $\nb0 #\nb0 \"\nb0 !\n1%\n#10000\nb1 '\nb1 *\n0%\n#15000\n1%\n#20000\nb10 '\nb10 *\n0%\n#25000\n1%\n#30000\nb11 '\nb11 *\n0%\n#35000\n1%\n#40000\nb100 '\nb100 *\n0%\n#45000\n1%\n#50000\nb101 '\nb101 *\n0%\n#55000\n1%\n#60000\nb110 '\nb110 *\n0%\n#65000\n1%\n#70000\nb111 '\nb111 *\n0%\n#75000\n1%\n#80000\nb10 &\nb1 '\n0)\nb1000 *\n0%\n#85000\n1%\n#90000\nb0 &\nb11 (\nb100 '\n1)\n0%\n#95000\nb11 #\n1%\n#100000\nb11 $\nb11 \"\nb10 !\nb100 &\nb10 (\n0)\n0%\n#105000\nb10 \"\n1%\n#110000\nb0 $\nb0 \"\nb0 !\nb0 &\nb1 (\nb0 '\n1)\n0%\n#115000\nb1 \"\nb1 #\nb1 $\n1%\n#120000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  integer addr;\n  reg [0:0] we;\n  reg [2:0] wa;\n  reg [7:0] wd;\n  reg [2:0] ra;\n  wire [7:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, we, wa, wd, ra, baseline);\n  variant_1  dev1(clk, we, wa, wd, ra, fault_a);\n  variant_2  dev2(clk, we, wa, wd, ra, fault_b);\n  variant_3  dev3(clk, we, wa, wd, ra, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    we=1; ra=0; wd=0;\n    for (addr=0;addr<8;addr=addr+1) begin\n      wa=addr; #5 clk=1; #5 clk=0;\n    end\n    we=1'd0; wa=3'd1; wd=8'd0; ra=3'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd1; wa=3'd4; wd=8'd3; ra=3'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd0; wa=3'd4; wd=8'd2; ra=3'd4;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd1; wa=3'd0; wd=8'd1; ra=3'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-ram",
+    "project": "ram",
+    "commit": "d5a1ee7f30d06dfbb910a0aea5444253d8471245",
+    "sha": "782356e75f0ec6aa3ef43ec052f0a7868310ecc6fbd78e41c652f434247ae2c1",
+    "simulatedAt": "2026-12-29T16:41:28+00:00",
+    "signature": "d53c63278d9aeb187d2febfdfde2f48a2fd134c35ec049f16edd8f93691b09d4",
+    "reduced": {
+      "keep": [
+        2,
+        3
+      ],
+      "trials": 8,
+      "replay": {
+        "vectors": [
+          [
+            1,
+            4,
+            3,
+            0
+          ],
+          [
+            0,
+            4,
+            2,
+            4
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            2,
+            2
+          ]
+        ],
+        "first": [
+          1,
+          2,
+          2
+        ],
+        "sample0": 86,
+        "bins": [
+          [
+            "禁止写入",
+            [
+              2
+            ]
+          ],
+          [
+            "同址写读",
+            []
+          ],
+          [
+            "只差最高位",
+            [
+              1
+            ]
+          ],
+          [
+            "写入奇数",
+            [
+              1
+            ]
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 86 0 3 0 0\nSAMPLE 2 96 3 3 2 2\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 8 ! fault_c [7:0] $end\n$var wire 8 \" fault_b [7:0] $end\n$var wire 8 # fault_a [7:0] $end\n$var wire 8 $ baseline [7:0] $end\n$var reg 1 % clk $end\n$var reg 3 & ra [2:0] $end\n$var reg 3 ' wa [2:0] $end\n$var reg 8 ( wd [7:0] $end\n$var reg 1 ) we $end\n$var integer 32 * addr [31:0] $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\nb0 *\n1)\nb0 (\nb0 '\nb0 &\n0%\nbx $\nbx #\nbx \"\nbx !\n$end\n#5000\nb0 $\nb0 #\nb0 \"\nb0 !\n1%\n#10000\nb1 '\nb1 *\n0%\n#15000\n1%\n#20000\nb10 '\nb10 *\n0%\n#25000\n1%\n#30000\nb11 '\nb11 *\n0%\n#35000\n1%\n#40000\nb100 '\nb100 *\n0%\n#45000\n1%\n#50000\nb101 '\nb101 *\n0%\n#55000\n1%\n#60000\nb110 '\nb110 *\n0%\n#65000\n1%\n#70000\nb111 '\nb111 *\n0%\n#75000\n1%\n#80000\nb11 (\nb100 '\nb1000 *\n0%\n#85000\nb11 #\n1%\n#90000\nb11 $\nb11 \"\nb10 !\nb100 &\nb10 (\n0)\n0%\n#95000\nb10 \"\n1%\n#100000\n0%\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  integer addr;\n  reg [0:0] we;\n  reg [2:0] wa;\n  reg [7:0] wd;\n  reg [2:0] ra;\n  wire [7:0] baseline, fault_a, fault_b, fault_c;\n  variant_0  dev0(clk, we, wa, wd, ra, baseline);\n  variant_1  dev1(clk, we, wa, wd, ra, fault_a);\n  variant_2  dev2(clk, we, wa, wd, ra, fault_b);\n  variant_3  dev3(clk, we, wa, wd, ra, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    we=1; ra=0; wd=0;\n    for (addr=0;addr<8;addr=addr+1) begin\n      wa=addr; #5 clk=1; #5 clk=0;\n    end\n    we=1'd1; wa=3'd4; wd=8'd3; ra=3'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    we=1'd0; wa=3'd4; wd=8'd2; ra=3'd4;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-rr-starter": {
+    "vectors": [
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "trace": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        2
+      ],
+      [
+        4,
+        1,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "first": [
+      2,
+      null,
+      null
+    ],
+    "sample0": 14,
+    "bins": [
+      [
+        "空闲",
+        []
+      ],
+      [
+        "单路成交",
+        []
+      ],
+      [
+        "多路成交",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        "下游停顿",
+        []
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 14 1 1 1 1\nSAMPLE 2 24 2 1 2 2\nSAMPLE 3 34 4 1 4 4\nSAMPLE 4 44 1 1 1 1\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 3 ! fault_c [2:0] $end\n$var wire 3 \" fault_b [2:0] $end\n$var wire 3 # fault_a [2:0] $end\n$var wire 3 $ baseline [2:0] $end\n$var reg 1 % accept $end\n$var reg 1 & clk $end\n$var reg 3 ' req [2:0] $end\n$var reg 1 ( rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0(\nb0 '\n0&\n0%\nb0 $\nb0 #\nb0 \"\nb0 !\n$end\n#5000\n1&\n#10000\nb1 $\nb1 #\nb1 \"\nb1 !\n1%\nb111 '\n1(\n0&\n#15000\nb10 $\nb10 \"\nb10 !\n1&\n#20000\n0&\n#25000\nb100 !\nb100 \"\nb100 $\n1&\n#30000\n0&\n#35000\nb1 $\nb1 \"\nb1 !\n1&\n#40000\n0&\n#45000\nb10 !\nb10 \"\nb10 $\n1&\n#50000\n0&\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [2:0] req;\n  reg [0:0] accept;\n  wire [2:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(3)) dev0(clk, rst_n, req, accept, baseline);\n  variant_1 #(.WIDTH(3)) dev1(clk, rst_n, req, accept, fault_a);\n  variant_2 #(.WIDTH(3)) dev2(clk, rst_n, req, accept, fault_b);\n  variant_3 #(.WIDTH(3)) dev3(clk, rst_n, req, accept, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    req=0; accept=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-rr",
+    "project": "rr",
+    "commit": "9d136e7edb72b26904a9c33c0ea7717c208abf70",
+    "sha": "b1a0274319a1edf40f9b8b0f08f3a14c144b627f3541346ee92f1ad83b6cd007",
+    "simulatedAt": "2026-12-29T16:41:28+00:00",
+    "signature": "2ab44723eb42b1d6a04bd74d886bc2c482be37e8a03ccc320e6fab2d728a0afc",
+    "reduced": {
+      "keep": [
+        1,
+        2
+      ],
+      "trials": 5,
+      "replay": {
+        "vectors": [
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2,
+            2
+          ]
+        ],
+        "first": [
+          2,
+          null,
+          null
+        ],
+        "sample0": 14,
+        "bins": [
+          [
+            "空闲",
+            []
+          ],
+          [
+            "单路成交",
+            []
+          ],
+          [
+            "多路成交",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "下游停顿",
+            []
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 14 1 1 1 1\nSAMPLE 2 24 2 1 2 2\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 3 ! fault_c [2:0] $end\n$var wire 3 \" fault_b [2:0] $end\n$var wire 3 # fault_a [2:0] $end\n$var wire 3 $ baseline [2:0] $end\n$var reg 1 % accept $end\n$var reg 1 & clk $end\n$var reg 3 ' req [2:0] $end\n$var reg 1 ( rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0(\nb0 '\n0&\n0%\nb0 $\nb0 #\nb0 \"\nb0 !\n$end\n#5000\n1&\n#10000\nb1 $\nb1 #\nb1 \"\nb1 !\n1%\nb111 '\n1(\n0&\n#15000\nb10 $\nb10 \"\nb10 !\n1&\n#20000\n0&\n#25000\nb100 !\nb100 \"\nb100 $\n1&\n#30000\n0&\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [2:0] req;\n  reg [0:0] accept;\n  wire [2:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(3)) dev0(clk, rst_n, req, accept, baseline);\n  variant_1 #(.WIDTH(3)) dev1(clk, rst_n, req, accept, fault_a);\n  variant_2 #(.WIDTH(3)) dev2(clk, rst_n, req, accept, fault_b);\n  variant_3 #(.WIDTH(3)) dev3(clk, rst_n, req, accept, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    req=0; accept=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-rr-directed": {
+    "vectors": [
+      [
+        7,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "trace": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        1,
+        4,
+        2
+      ],
+      [
+        4,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        4
+      ],
+      [
+        2,
+        1,
+        4,
+        1
+      ]
+    ],
+    "first": [
+      3,
+      4,
+      3
+    ],
+    "sample0": 14,
+    "bins": [
+      [
+        "空闲",
+        []
+      ],
+      [
+        "单路成交",
+        [
+          2
+        ]
+      ],
+      [
+        "多路成交",
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        "下游停顿",
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 14 1 1 1 1\nSAMPLE 2 24 2 2 2 2\nSAMPLE 3 34 4 1 4 2\nSAMPLE 4 44 4 1 1 2\nSAMPLE 5 54 1 1 2 4\nSAMPLE 6 64 2 1 4 1\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 3 ! fault_c [2:0] $end\n$var wire 3 \" fault_b [2:0] $end\n$var wire 3 # fault_a [2:0] $end\n$var wire 3 $ baseline [2:0] $end\n$var reg 1 % accept $end\n$var reg 1 & clk $end\n$var reg 3 ' req [2:0] $end\n$var reg 1 ( rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0(\nb0 '\n0&\n0%\nb0 $\nb0 #\nb0 \"\nb0 !\n$end\n#5000\n1&\n#10000\nb1 $\nb1 #\nb1 \"\nb1 !\nb111 '\n1(\n0&\n#15000\nb10 \"\n1&\n#20000\nb10 $\nb10 #\nb10 \"\nb10 !\n1%\nb10 '\n0&\n#25000\nb10 !\nb10 \"\nb10 $\n1&\n#30000\nb100 $\nb1 #\nb100 \"\nb10 !\n0%\nb111 '\n0&\n#35000\nb1 \"\n1&\n#40000\n1%\n0&\n#45000\nb100 !\nb10 \"\nb1 $\n1&\n#50000\n0&\n#55000\nb10 $\nb100 \"\nb1 !\n1&\n#60000\n0&\n#65000\nb10 !\nb1 \"\nb100 $\n1&\n#70000\n0&\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [2:0] req;\n  reg [0:0] accept;\n  wire [2:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(3)) dev0(clk, rst_n, req, accept, baseline);\n  variant_1 #(.WIDTH(3)) dev1(clk, rst_n, req, accept, fault_a);\n  variant_2 #(.WIDTH(3)) dev2(clk, rst_n, req, accept, fault_b);\n  variant_3 #(.WIDTH(3)) dev3(clk, rst_n, req, accept, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    req=0; accept=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    req=3'd7; accept=1'd0;\n    #4 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd2; accept=1'd1;\n    #4 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd0;\n    #4 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 6 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-rr",
+    "project": "rr",
+    "commit": "9d136e7edb72b26904a9c33c0ea7717c208abf70",
+    "sha": "b1a0274319a1edf40f9b8b0f08f3a14c144b627f3541346ee92f1ad83b6cd007",
+    "simulatedAt": "2026-12-29T16:41:28+00:00",
+    "signature": "380fd12d020371510b8909a4ab48e0d680d966c6386b685a14243771a8034ba2",
+    "reduced": {
+      "keep": [
+        2,
+        3,
+        4
+      ],
+      "trials": 32,
+      "replay": {
+        "vectors": [
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "trace": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            1,
+            4,
+            2
+          ],
+          [
+            4,
+            1,
+            1,
+            2
+          ]
+        ],
+        "first": [
+          2,
+          3,
+          2
+        ],
+        "sample0": 14,
+        "bins": [
+          [
+            "空闲",
+            []
+          ],
+          [
+            "单路成交",
+            [
+              1
+            ]
+          ],
+          [
+            "多路成交",
+            [
+              3
+            ]
+          ],
+          [
+            "下游停顿",
+            [
+              2
+            ]
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 14 2 2 2 2\nSAMPLE 2 24 4 1 4 2\nSAMPLE 3 34 4 1 1 2\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:28 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 3 ! fault_c [2:0] $end\n$var wire 3 \" fault_b [2:0] $end\n$var wire 3 # fault_a [2:0] $end\n$var wire 3 $ baseline [2:0] $end\n$var reg 1 % accept $end\n$var reg 1 & clk $end\n$var reg 3 ' req [2:0] $end\n$var reg 1 ( rst_n $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n0(\nb0 '\n0&\n0%\nb0 $\nb0 #\nb0 \"\nb0 !\n$end\n#5000\n1&\n#10000\nb10 $\nb10 #\nb10 \"\nb10 !\n1%\nb10 '\n1(\n0&\n#15000\nb10 $\nb10 \"\nb10 !\n1&\n#20000\nb100 $\nb1 #\nb100 \"\nb10 !\n0%\nb111 '\n0&\n#25000\nb1 \"\n1&\n#30000\n1%\n0&\n#35000\nb1 $\nb10 \"\nb100 !\n1&\n#40000\n0&\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg rst_n;\n  reg [2:0] req;\n  reg [0:0] accept;\n  wire [2:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(3)) dev0(clk, rst_n, req, accept, baseline);\n  variant_1 #(.WIDTH(3)) dev1(clk, rst_n, req, accept, fault_a);\n  variant_2 #(.WIDTH(3)) dev2(clk, rst_n, req, accept, fault_b);\n  variant_3 #(.WIDTH(3)) dev3(clk, rst_n, req, accept, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    req=0; accept=0; rst_n=0; #5 clk=1; #5 clk=0; rst_n=1;\n    req=3'd2; accept=1'd1;\n    #4 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd0;\n    #4 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    req=3'd7; accept=1'd1;\n    #4 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #1 clk=1; #5 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-pwm-starter": {
+    "vectors": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "first": [
+      4,
+      null,
+      null
+    ],
+    "sample0": 16,
+    "bins": [
+      [
+        "复位",
+        [
+          1
+        ]
+      ],
+      [
+        "周期起点",
+        [
+          2
+        ]
+      ],
+      [
+        "边界前设定不同",
+        []
+      ],
+      [
+        "周期末拍",
+        [
+          5
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 1 1 1 1\nSAMPLE 3 36 1 1 1 1\nSAMPLE 4 46 0 1 0 0\nSAMPLE 5 56 0 0 0 0\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:29 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 2 & duty [1:0] $end\n$var reg 1 ' reset $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n1'\nb0 &\n0%\nx$\nx#\nx\"\nx!\n$end\n#5000\n0$\n0#\n0\"\n0!\n1%\n#10000\nb10 &\n0%\n#15000\n1%\n#20000\n0'\n0%\n#25000\n1$\n1#\n1\"\n1!\n1%\n#30000\n0%\n#35000\n1%\n#40000\n0%\n#45000\n0$\n0\"\n0!\n1%\n#50000\n0%\n#55000\n0#\n1%\n#60000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg [0:0] reset;\n  reg [1:0] duty;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(2)) dev0(clk, reset, duty, baseline);\n  variant_1 #(.WIDTH(2)) dev1(clk, reset, duty, fault_a);\n  variant_2 #(.WIDTH(2)) dev2(clk, reset, duty, fault_b);\n  variant_3 #(.WIDTH(2)) dev3(clk, reset, duty, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    reset=1; duty=0; #5 clk=1; #5 clk=0;\n    reset=1'd1; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-pwm",
+    "project": "pwm",
+    "commit": "e10085df7149e3ac4cc342e7f480bc15eadd289c",
+    "sha": "01953d5dd45e79af0302208922017e215ae4c61d57a37c8e309e98f4b0ee2bb1",
+    "simulatedAt": "2026-12-29T16:41:29+00:00",
+    "signature": "480c6d55b1eb3fbe38c8580de7743c937dfebec01438fb3437d1da6e92b4c31a",
+    "reduced": {
+      "keep": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trials": 26,
+      "replay": {
+        "vectors": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "first": [
+          4,
+          null,
+          null
+        ],
+        "sample0": 16,
+        "bins": [
+          [
+            "复位",
+            [
+              1
+            ]
+          ],
+          [
+            "周期起点",
+            [
+              2
+            ]
+          ],
+          [
+            "边界前设定不同",
+            []
+          ],
+          [
+            "周期末拍",
+            []
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 0 0 0\nSAMPLE 2 26 1 1 1 1\nSAMPLE 3 36 1 1 1 1\nSAMPLE 4 46 0 1 0 0\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:29 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 2 & duty [1:0] $end\n$var reg 1 ' reset $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n1'\nb0 &\n0%\nx$\nx#\nx\"\nx!\n$end\n#5000\n0$\n0#\n0\"\n0!\n1%\n#10000\nb10 &\n0%\n#15000\n1%\n#20000\n0'\n0%\n#25000\n1$\n1#\n1\"\n1!\n1%\n#30000\n0%\n#35000\n1%\n#40000\n0%\n#45000\n0$\n0\"\n0!\n1%\n#50000\n0%\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg [0:0] reset;\n  reg [1:0] duty;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(2)) dev0(clk, reset, duty, baseline);\n  variant_1 #(.WIDTH(2)) dev1(clk, reset, duty, fault_a);\n  variant_2 #(.WIDTH(2)) dev2(clk, reset, duty, fault_b);\n  variant_3 #(.WIDTH(2)) dev3(clk, reset, duty, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    reset=1; duty=0; #5 clk=1; #5 clk=0;\n    reset=1'd1; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  },
+  "drive-pwm-directed": {
+    "vectors": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "trace": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "first": [
+      1,
+      1,
+      5
+    ],
+    "sample0": 16,
+    "bins": [
+      [
+        "复位",
+        []
+      ],
+      [
+        "周期起点",
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "边界前设定不同",
+        [
+          1
+        ]
+      ],
+      [
+        "周期末拍",
+        [
+          4
+        ]
+      ]
+    ],
+    "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 1 1 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 0 0 0\nSAMPLE 4 46 0 0 0 0\nSAMPLE 5 56 1 1 1 0\nSAMPLE 6 66 1 1 1 0\nEND_STIMULUS\n",
+    "tool": "Icarus Verilog version 11.0 (stable) ()",
+    "vcd": "$date\n\tWed Dec 30 00:41:29 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 2 & duty [1:0] $end\n$var reg 1 ' reset $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n1'\nb0 &\n0%\nx$\nx#\nx\"\nx!\n$end\n#5000\n0$\n0#\n0\"\n0!\n1%\n#10000\nb1 &\n0'\n0%\n#15000\n1\"\n1#\n1%\n#20000\nb0 &\n0%\n#25000\n0#\n0\"\n1%\n#30000\n0%\n#35000\n1%\n#40000\nb10 &\n0%\n#45000\n1%\n#50000\n0%\n#55000\n1\"\n1#\n1$\n1%\n#60000\n0%\n#65000\n1%\n#70000\n0%\n",
+    "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg [0:0] reset;\n  reg [1:0] duty;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(2)) dev0(clk, reset, duty, baseline);\n  variant_1 #(.WIDTH(2)) dev1(clk, reset, duty, fault_a);\n  variant_2 #(.WIDTH(2)) dev2(clk, reset, duty, fault_b);\n  variant_3 #(.WIDTH(2)) dev3(clk, reset, duty, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    reset=1; duty=0; #5 clk=1; #5 clk=0;\n    reset=1'd0; duty=2'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 6 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n",
+    "id": "drive-pwm",
+    "project": "pwm",
+    "commit": "e10085df7149e3ac4cc342e7f480bc15eadd289c",
+    "sha": "01953d5dd45e79af0302208922017e215ae4c61d57a37c8e309e98f4b0ee2bb1",
+    "simulatedAt": "2026-12-29T16:41:29+00:00",
+    "signature": "b80b125d395c38bcbe485fad29e419ba2092f31ba558c56ad2ec94b91ea622ce",
+    "reduced": {
+      "keep": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "trials": 57,
+      "replay": {
+        "vectors": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "trace": [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "first": [
+          1,
+          1,
+          5
+        ],
+        "sample0": 16,
+        "bins": [
+          [
+            "复位",
+            []
+          ],
+          [
+            "周期起点",
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            "边界前设定不同",
+            [
+              1
+            ]
+          ],
+          [
+            "周期末拍",
+            [
+              4
+            ]
+          ]
+        ],
+        "transcript": "VCD info: dumpfile trace.vcd opened for output.\nSAMPLE 1 16 0 1 1 0\nSAMPLE 2 26 0 0 0 0\nSAMPLE 3 36 0 0 0 0\nSAMPLE 4 46 0 0 0 0\nSAMPLE 5 56 1 1 1 0\nEND_STIMULUS\n",
+        "tool": "Icarus Verilog version 11.0 (stable) ()",
+        "vcd": "$date\n\tWed Dec 30 00:41:29 2026\n$end\n$version\n\tIcarus Verilog\n$end\n$timescale\n\t1ps\n$end\n$scope module stimulus_tb $end\n$var wire 1 ! fault_c $end\n$var wire 1 \" fault_b $end\n$var wire 1 # fault_a $end\n$var wire 1 $ baseline $end\n$var reg 1 % clk $end\n$var reg 2 & duty [1:0] $end\n$var reg 1 ' reset $end\n$upscope $end\n$enddefinitions $end\n#0\n$dumpvars\n1'\nb0 &\n0%\nx$\nx#\nx\"\nx!\n$end\n#5000\n0$\n0#\n0\"\n0!\n1%\n#10000\nb1 &\n0'\n0%\n#15000\n1\"\n1#\n1%\n#20000\nb0 &\n0%\n#25000\n0#\n0\"\n1%\n#30000\n0%\n#35000\n1%\n#40000\nb10 &\n0%\n#45000\n1%\n#50000\n0%\n#55000\n1\"\n1#\n1$\n1%\n#60000\n0%\n",
+        "tb": "`timescale 1ns/1ps\nmodule stimulus_tb;\n  reg clk;\n  reg [0:0] reset;\n  reg [1:0] duty;\n  wire [0:0] baseline, fault_a, fault_b, fault_c;\n  variant_0 #(.WIDTH(2)) dev0(clk, reset, duty, baseline);\n  variant_1 #(.WIDTH(2)) dev1(clk, reset, duty, fault_a);\n  variant_2 #(.WIDTH(2)) dev2(clk, reset, duty, fault_b);\n  variant_3 #(.WIDTH(2)) dev3(clk, reset, duty, fault_c);\n  initial begin\n    clk=0;\n    $dumpfile(\"trace.vcd\");\n    $dumpvars(1, stimulus_tb);\n    reset=1; duty=0; #5 clk=1; #5 clk=0;\n    reset=1'd0; duty=2'd1;\n    #5 clk=1; #1 $display(\"SAMPLE 1 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 2 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd0;\n    #5 clk=1; #1 $display(\"SAMPLE 3 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 4 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    reset=1'd0; duty=2'd2;\n    #5 clk=1; #1 $display(\"SAMPLE 5 %0d %0d %0d %0d %0d\", $time, baseline, fault_a, fault_b, fault_c);\n    #4 clk=0;\n    $display(\"END_STIMULUS\");\n    $finish;\n  end\nendmodule\n"
+      }
+    }
+  }
+}

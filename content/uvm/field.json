@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-field-compare",
+    "title": "地址不同，为什么 compare 还会通过",
+    "subtitle": "从 uvm_field_int 的操作标志查找漏判，再核对 1.2 和 2020.3.1 的默认行为",
+    "minutes": 23,
+    "file": "core/src/macros/uvm_object_defines.svh",
+    "line": 826,
+    "end": 859,
+    "body": [
+      {
+        "title": "从两笔命令开始",
+        "text": "写地址 2、数据 A5，与写地址 5、数据 A5，哪怕数据完全相同，也可能改到不同寄存器。打开 SPI 工程的 spi_sequence_item.sv 第 5–13 行。write、address、value 分别宽 1、3、8 位。三个 uvm_field_int 宏都使用 UVM_DEFAULT，让库为字段生成比较等操作。"
+      },
+      {
+        "title": "先写规则，再看宏",
+        "text": "课堂加了一个 8 位本地标记 stamp。命令相等要求方向、地址和数据都相同，允许标记不同。fixture.sv 第 19–29 行，三个命令字段保留默认值，stamp 使用 UVM_DEFAULT 与若干排除项按位或。这里的 | 用于把不同位置的标志位合并。排除某个操作不等于把字段从对象里删除。"
+      },
+      {
+        "title": "第 826–831 行，分别问两个问题",
+        "text": "把 OP 换成 COMPARE。在未启用旧版兼容开关的精读版中，第 829 行要求包含 UVM_COMPARE，第 830 行要求没有 UVM_NOCOMPARE。uvm_object_globals.svh 第 262–273、284–289 行列出标志，UVM_DEFAULT 包含比较等正向操作。即使正向位仍在，只要有排除位，这个操作也会跳过这个字段。"
+      },
+      {
+        "title": "第 852–859 行，看看究竟漏了谁",
+        "text": "COPY 与 COMPARE 各有自己的入口。fld-compare 误在 address 上加了 UVM_NOCOMPARE。第 3 组只改地址，独立检查要求 want=0，compare 却返回 equal=1。后两组改 value 和 write 都能正确判为不同，所以只拿数据错误练习会漏掉这个问题。"
+      },
+      {
+        "title": "只写排除项的旧代码",
+        "text": "SPI 的 irq_item.sv 第 12 行只给 time_val 传 UVM_NOCOMPARE。课堂另用 8 位探针在 XSim 预编译 UVM 1.2 比较 5A 与 CC，FLD_LEGACY 记录 equal=1、打包 8 位、复制后为 5A。精读版第 797–808 行说明，只写排除项可能触发 UVM/FIELDS/NO_FLAG 提醒。没有 UVM_LEGACY_FIELD_MACRO_SEMANTICS 时，未启用的正向操作不会自动补上。若目标是只排除比较，可显式写 UVM_DEFAULT | UVM_NOCOMPARE。"
+      }
+    ],
+    "pitfall": "自动比较跳过 time_val 后，工程的 irq_item.do_compare 仍会检查时间差。字段宏只说明自动分支的行为。课堂探针的结果来自 XSim 1.2，不能据此宣称新版库也会复制该字段。",
+    "exercise": "打开 fld-compare，先翻到第 2 组，只看 stamp 变化时 want 和 got。再翻到第 3 组，对照 FLD_INPUT 和 FLD_CHECK。写出恢复地址比较所需的那一行宏，并说明为何第 4 组不能单独证明修复有效。",
+    "quiz": {
+      "q": "在精读版默认设置下，给一个整数使用 UVM_DEFAULT | UVM_NOCOMPARE。没有额外手写规则，哪个判断成立？",
+      "options": [
+        "自动复制和自动比较都跳过它",
+        "自动复制保留它，自动比较跳过它",
+        "自动比较仍会执行，因为默认位包含比较"
+      ],
+      "answer": 1,
+      "why": "COPY 没有被排除。COMPARE 的正向位虽已打开，第 830 行仍会检查对应的排除位。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/macros/uvm_object_defines.svh#L826-L859"
+  },
+  {
+    "id": "uvm-field-print",
+    "title": "把两行打印当作判据，会漏掉什么",
+    "subtitle": "追踪 sprint、print_object 和 do_print，区分调试显示与比较规则",
+    "minutes": 18,
+    "file": "core/src/base/uvm_printer.svh",
+    "line": 1226,
+    "end": 1258,
+    "body": [
+      {
+        "title": "先把实验条件固定",
+        "text": "同一份数据换了对象名或引用号，打印文本也可能变化。为了只观察字段，课堂让两个对象都叫 tx，并在 XSim 1.2 的行打印器里关闭引用号、类型名和宽度信息。基准对象与候选对象仍是两个不同句柄。"
+      },
+      {
+        "title": "从 sprint 找到本页入口",
+        "text": "精读版 uvm_object.svh 第 900–919 行选择打印器。顶层打印先清空打印器，确定对象名，再调用 print_object 和 emit 返回文本。第 925–927 行的 convert2string 是另一个可重写函数。SPI 工程 irq_item.sv 第 19–25 行就手写了它，直接列出时间等字段。"
+      },
+      {
+        "title": "第 1233–1242 行，何时只看见标题",
+        "text": "对象为空、策略仅显示引用，或达到最大深度时，只会打印对象头。若嵌套事务少了一整层，先查打印策略。课堂候选是非空、可展开的顶层对象，故障恰好只少地址一项。"
+      },
+      {
+        "title": "第 1244–1252 行，自动显示和手写显示",
+        "text": "打印器把操作设为 UVM_PRINT，交给对象执行。宏定义文件第 873–875 行负责整数的自动打印。允许用户钩子时，还会调用 do_print。因此，给字段加 UVM_NOPRINT 能关掉自动显示，手写打印仍可能将它写出。"
+      },
+      {
+        "title": "核对 fld-print 第 3 组",
+        "text": "故障版给 address 加 UVM_NOPRINT。第 0 条基准打印和第 3 条候选打印只剩方向与数据，看上去相同。FLD_INPUT 显示地址已经从 2 变成 5，FLD_VIEW 的 text_equal=1、equal=0。真正的比较发现了差异，误用文本的检查却放过了它。"
+      }
+    ],
+    "pitfall": "打印器省略的字段可能仍参与比较。需要核对字段时，查看原始采样与相等规则。不要通过修改打印样式来修复检查器。",
+    "exercise": "打开 fld-print，分别摘录正常组和故障组第 3 次的对象文本、equal 与 text_equal。解释为什么发生误判。再阅读 irq_item.convert2string，指出时间值从哪条语句进入调试文本。",
+    "quiz": {
+      "q": "去掉地址的自动打印后，手写 do_print 又显式打印了地址。观察到地址仍出现，先检查哪一处？",
+      "options": [
+        "确认打印器是否还会调用用户钩子",
+        "把地址的 UVM_NOCOMPARE 也打开",
+        "认定打印器误读了比较结果"
+      ],
+      "answer": 0,
+      "why": "第 1247–1249 行保留 do_print 路径。自动显示的排除项不能阻止手写代码再次输出该字段。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_printer.svh#L1226-L1258"
+  },
+  {
+    "id": "uvm-field-pack",
+    "title": "比较已忽略时间戳，位串为什么还在变",
+    "subtitle": "从 UVM_PACK 分发查出多出的一个字节，分清宽度变化与首次误判",
+    "minutes": 21,
+    "file": "core/src/base/uvm_packer.svh",
+    "line": 517,
+    "end": 538,
+    "body": [
+      {
+        "title": "给本地字段单独定规则",
+        "text": "调试标记可以留在对象里，但本练习规定它不能进入命令位串。fld-pack 只从 stamp 的标志中删去 UVM_NOPACK，仍保留 UVM_NOCOMPARE 和 UVM_NOPRINT。方向、地址和数据均按默认策略处理。"
+      },
+      {
+        "title": "第 517–528 行，先看对象头",
+        "text": "精读版 uvm_object.svh 第 1068–1091 行由 pack 进入 m_pack，再调用本页的 pack_object。遇到空对象先写四位 0 并返回，非空对象先写四位 F。这里的四位属于该库的对象编码。"
+      },
+      {
+        "title": "第 529–537 行，定位自动打包",
+        "text": "打包器发起 UVM_PACK 操作，调用 do_execute_op。uvm_object_defines.svh 第 860–865 行对 PACK 和 UNPACK 分别处理。比较或打印的排除项都不能替代打包排除项。第 533–535 行还可能执行用户自己的 do_pack，手写部分也要单独评审。"
+      },
+      {
+        "title": "两次看出不同问题",
+        "text": "课堂用 XSim 1.2，显式设 big_endian=1。第 1 组未改字段，故障位串在原 12 位后多出十六进制 11，宽度已变成 20。两边都带相同标记，位串仍相等。第 2 组只把标记变成十六进制 22，末字节从 00010001 变成 00100010，比较仍通过，位串却不等。于是首次判等错误在第 2 组。"
+      },
+      {
+        "title": "回到真实引脚前先看驱动器",
+        "text": "本课观察的是对象内部表示。实际 spi_driver.sv 第 30 行在 MOSI 上发送 ~req.write，第 35–47 行按高位在先发送地址与数据。课堂内部位串首位直接保存 write，没有执行取反。精读版第 415–446 行还区分游标之差与含保留区的数组长度。课堂实测的 12、20 不能照搬到其他库或硬件协议。"
+      }
+    ],
+    "pitfall": "只检查两份位串是否相等，无法排除它们都多出相同字节的可能。还要另外核对规定的长度、字段及顺序。",
+    "exercise": "打开 fld-pack，写下两条故障记录中相同的前 12 位和不同的后 8 位。给第 1 组补一条宽度检查，再指出应在何处恢复打包排除项。",
+    "quiz": {
+      "q": "两份对象都多打包了相同的八位调试值。什么检查能在调试值尚未改变时抓住问题？",
+      "options": [
+        "只执行一次 compare",
+        "只核对两份位串是否相同",
+        "另按内部命令格式检查打包宽度"
+      ],
+      "answer": 2,
+      "why": "两边同时多出相同内容，位串仍可相等。独立规定的位宽在第一次打包时就能发现额外字段。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_packer.svh#L517-L538"
+  }
+]

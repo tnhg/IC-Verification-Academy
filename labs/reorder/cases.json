@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cross-id",
+    "title": "跨 ID 先回，算插队吗",
+    "summary": "同一 ID 有两笔请求在等，另一个 ID 的响应先到。",
+    "events": [
+      ["req", 0, 11],
+      ["req", 1, 21],
+      ["req", 0, 12],
+      ["rsp", 1, 21],
+      ["rsp", 0, 11],
+      ["rsp", 0, 12]
+    ],
+    "expected": 0,
+    "fifoExpected": 4,
+    "explanation": "第 4 步的 ID 1 可以先返回 21。ID 0 的两笔仍按 11、12 的顺序返回。全局 FIFO 第 4 步坚持先等 ID 0，给出了误报。",
+    "tip": "画两列队列。响应到达时，只检查相同 ID 那一列的队首。",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/cross-id.log"
+  },
+  {
+    "id": "same-id",
+    "title": "同一 ID 的两笔交换了",
+    "summary": "数据都回来了，顺序却和请求不同。",
+    "events": [
+      ["req", 2, 41],
+      ["req", 2, 42],
+      ["rsp", 2, 42],
+      ["rsp", 2, 41]
+    ],
+    "expected": 3,
+    "fifoExpected": 3,
+    "explanation": "第 3 步 ID 2 的队首应为 41，实收 42。两种检查器都会报数据不符。第 4 步又收到 41，符合两笔交换的故障特征。单看第一处不符无法断言根因。",
+    "tip": "不要在整条队列里搜索相等的数据。想想这样会漏掉哪种错误。",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/same-id.log"
+  },
+  {
+    "id": "unexpected",
+    "title": "数据相同，ID 从哪来",
+    "summary": "一条响应携带了正确的数据，却用了没有请求的 ID。",
+    "events": [
+      ["req", 1, 13],
+      ["rsp", 3, 13],
+      ["rsp", 1, 13]
+    ],
+    "expected": 2,
+    "fifoExpected": 2,
+    "explanation": "第 2 步 ID 3 没有待响应请求，即使数据同为 13 也不能拿走 ID 1 的期望值。第 3 步 ID 1 仍能完成匹配。全局 FIFO 已在第 2 步消耗了原有队首。",
+    "tip": "先检查 ID 对应的队列是否为空，再考虑数据是否相等。",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/unexpected.log"
+  },
+  {
+    "id": "duplicate",
+    "title": "同一笔响应回了两次",
+    "summary": "第一笔请求已经正常完成，另一个 ID 仍有待返回的数据。",
+    "events": [
+      ["req", 0, 8],
+      ["req", 1, 9],
+      ["rsp", 0, 8],
+      ["rsp", 0, 8],
+      ["rsp", 1, 9]
+    ],
+    "expected": 4,
+    "fifoExpected": 4,
+    "explanation": "第 3 步已经取走 ID 0 的唯一一笔期望值。第 4 步再次收到 ID 0 的 8，按 ID 的检查器会报告意外响应。结合历史可怀疑重复返回。第 5 步 ID 1 仍应匹配。",
+    "tip": "和上一例对照。两者都报 UNEXPECTED，查看此前是否存在已经匹配的同 ID 请求。",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/duplicate.log"
+  },
+  {
+    "id": "missing",
+    "title": "最后一笔一直没回来",
+    "summary": "已收到的响应都能匹配。测试计划声明响应窗口结束时，还要再做一次检查。",
+    "events": [
+      ["req", 0, 40],
+      ["req", 3, 77],
+      ["req", 0, 41],
+      ["rsp", 3, 77],
+      ["rsp", 0, 40]
+    ],
+    "expected": 6,
+    "fifoExpected": 4,
+    "explanation": "第 4 步 ID 3 先返回是合法的，全局 FIFO 在这里误报。第 5 步只能消掉 ID 0 的 40。第 6 步检查队列，发现 ID 0 的 41 仍未返回。",
+    "tip": "最后一条事件与响应窗口结束是两个判断点。只在有响应到达时比较会漏检什么？",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/missing.log"
+  },
+  {
+    "id": "bad-data",
+    "title": "合法乱序后出现一位差错",
+    "summary": "先来的跨 ID 响应没有问题，下一笔读数才发生变化。",
+    "events": [
+      ["req", 1, 60],
+      ["req", 0, 55],
+      ["rsp", 0, 55],
+      ["rsp", 1, 61]
+    ],
+    "expected": 4,
+    "fifoExpected": 3,
+    "explanation": "第 3 步 ID 0 的 55 正确，全局 FIFO 提前误报。第 4 步 ID 1 应返回 60，却收到了 61。二者异或为 1，表明最低位不同。队列最后为空也不能抹去这次失配。",
+    "tip": "先写出 60 和 61 的八位二进制，再区分哪一步是误报、哪一步是真错误。",
+    "source": "labs/reorder/scoreboard.sv",
+    "log": "labs/reorder/logs/bad-data.log"
+  }
+]

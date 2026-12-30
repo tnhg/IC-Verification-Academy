@@ -1,0 +1,3 @@
+src/*.sv text eol=lf
+logs/*.log text eol=lf
+vendor/** -text

@@ -1,0 +1,233 @@
+SHA256 7b1ab9727ee093893913ee981fd2a597c606581f7b7f78e72dabb620b2463026 sync_fifo.v
+SHA256 6f7f25d04a5a97823ca4c1d3aa20b36a5887e4b2c1853a24d12d31d234eab4fd probe.sv
+$ xvlog -sv sync_fifo.v probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "sync_fifo.v" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module probe
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off probe -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off probe -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_fifo(DEPTH=2)
+Compiling module work.probe
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PIN h=2 mask=0 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=2 mask=0 n=1 count=0 full=0 empty=1
+PIN h=2 mask=0 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=2 mask=0 n=2 count=0 full=0 empty=1
+PIN h=2 mask=1 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=2 mask=1 n=1 count=0 full=0 empty=1
+PIN h=2 mask=1 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=2 mask=1 n=2 count=1 full=0 empty=0
+PIN h=2 mask=2 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=2 mask=2 n=1 count=1 full=0 empty=0
+PIN h=2 mask=2 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=2 mask=2 n=2 count=1 full=0 empty=0
+PIN h=2 mask=3 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=2 mask=3 n=1 count=1 full=0 empty=0
+PIN h=2 mask=3 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=2 mask=3 n=2 count=2 full=1 empty=0
+PIN h=3 mask=0 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=0 n=1 count=0 full=0 empty=1
+PIN h=3 mask=0 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=0 n=2 count=0 full=0 empty=1
+PIN h=3 mask=0 n=3 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=0 n=3 count=0 full=0 empty=1
+PIN h=3 mask=1 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=1 n=1 count=0 full=0 empty=1
+PIN h=3 mask=1 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=1 n=2 count=0 full=0 empty=1
+PIN h=3 mask=1 n=3 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=1 n=3 count=1 full=0 empty=0
+PIN h=3 mask=2 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=2 n=1 count=0 full=0 empty=1
+PIN h=3 mask=2 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=2 n=2 count=1 full=0 empty=0
+PIN h=3 mask=2 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=3 mask=2 n=3 count=1 full=0 empty=0
+PIN h=3 mask=3 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=3 mask=3 n=1 count=0 full=0 empty=1
+PIN h=3 mask=3 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=3 n=2 count=1 full=0 empty=0
+PIN h=3 mask=3 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=3 mask=3 n=3 count=2 full=1 empty=0
+PIN h=3 mask=4 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=4 n=1 count=1 full=0 empty=0
+PIN h=3 mask=4 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=3 mask=4 n=2 count=1 full=0 empty=0
+PIN h=3 mask=4 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=3 mask=4 n=3 count=1 full=0 empty=0
+PIN h=3 mask=5 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=5 n=1 count=1 full=0 empty=0
+PIN h=3 mask=5 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=3 mask=5 n=2 count=1 full=0 empty=0
+PIN h=3 mask=5 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=3 mask=5 n=3 count=2 full=1 empty=0
+PIN h=3 mask=6 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=6 n=1 count=1 full=0 empty=0
+PIN h=3 mask=6 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=3 mask=6 n=2 count=2 full=1 empty=0
+PIN h=3 mask=6 n=3 wr=0 count=2 full=1 empty=0
+AFTER h=3 mask=6 n=3 count=2 full=1 empty=0
+PIN h=3 mask=7 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=3 mask=7 n=1 count=1 full=0 empty=0
+PIN h=3 mask=7 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=3 mask=7 n=2 count=2 full=1 empty=0
+PIN h=3 mask=7 n=3 wr=1 count=2 full=1 empty=0
+AFTER h=3 mask=7 n=3 count=2 full=1 empty=0
+PIN h=4 mask=0 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=0 n=1 count=0 full=0 empty=1
+PIN h=4 mask=0 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=0 n=2 count=0 full=0 empty=1
+PIN h=4 mask=0 n=3 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=0 n=3 count=0 full=0 empty=1
+PIN h=4 mask=0 n=4 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=0 n=4 count=0 full=0 empty=1
+PIN h=4 mask=1 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=1 n=1 count=0 full=0 empty=1
+PIN h=4 mask=1 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=1 n=2 count=0 full=0 empty=1
+PIN h=4 mask=1 n=3 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=1 n=3 count=0 full=0 empty=1
+PIN h=4 mask=1 n=4 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=1 n=4 count=1 full=0 empty=0
+PIN h=4 mask=2 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=2 n=1 count=0 full=0 empty=1
+PIN h=4 mask=2 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=2 n=2 count=0 full=0 empty=1
+PIN h=4 mask=2 n=3 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=2 n=3 count=1 full=0 empty=0
+PIN h=4 mask=2 n=4 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=2 n=4 count=1 full=0 empty=0
+PIN h=4 mask=3 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=3 n=1 count=0 full=0 empty=1
+PIN h=4 mask=3 n=2 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=3 n=2 count=0 full=0 empty=1
+PIN h=4 mask=3 n=3 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=3 n=3 count=1 full=0 empty=0
+PIN h=4 mask=3 n=4 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=3 n=4 count=2 full=1 empty=0
+PIN h=4 mask=4 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=4 n=1 count=0 full=0 empty=1
+PIN h=4 mask=4 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=4 n=2 count=1 full=0 empty=0
+PIN h=4 mask=4 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=4 n=3 count=1 full=0 empty=0
+PIN h=4 mask=4 n=4 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=4 n=4 count=1 full=0 empty=0
+PIN h=4 mask=5 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=5 n=1 count=0 full=0 empty=1
+PIN h=4 mask=5 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=5 n=2 count=1 full=0 empty=0
+PIN h=4 mask=5 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=5 n=3 count=1 full=0 empty=0
+PIN h=4 mask=5 n=4 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=5 n=4 count=2 full=1 empty=0
+PIN h=4 mask=6 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=6 n=1 count=0 full=0 empty=1
+PIN h=4 mask=6 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=6 n=2 count=1 full=0 empty=0
+PIN h=4 mask=6 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=6 n=3 count=2 full=1 empty=0
+PIN h=4 mask=6 n=4 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=6 n=4 count=2 full=1 empty=0
+PIN h=4 mask=7 n=1 wr=0 count=0 full=0 empty=1
+AFTER h=4 mask=7 n=1 count=0 full=0 empty=1
+PIN h=4 mask=7 n=2 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=7 n=2 count=1 full=0 empty=0
+PIN h=4 mask=7 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=7 n=3 count=2 full=1 empty=0
+PIN h=4 mask=7 n=4 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=7 n=4 count=2 full=1 empty=0
+PIN h=4 mask=8 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=8 n=1 count=1 full=0 empty=0
+PIN h=4 mask=8 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=8 n=2 count=1 full=0 empty=0
+PIN h=4 mask=8 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=8 n=3 count=1 full=0 empty=0
+PIN h=4 mask=8 n=4 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=8 n=4 count=1 full=0 empty=0
+PIN h=4 mask=9 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=9 n=1 count=1 full=0 empty=0
+PIN h=4 mask=9 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=9 n=2 count=1 full=0 empty=0
+PIN h=4 mask=9 n=3 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=9 n=3 count=1 full=0 empty=0
+PIN h=4 mask=9 n=4 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=9 n=4 count=2 full=1 empty=0
+PIN h=4 mask=10 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=10 n=1 count=1 full=0 empty=0
+PIN h=4 mask=10 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=10 n=2 count=1 full=0 empty=0
+PIN h=4 mask=10 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=10 n=3 count=2 full=1 empty=0
+PIN h=4 mask=10 n=4 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=10 n=4 count=2 full=1 empty=0
+PIN h=4 mask=11 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=11 n=1 count=1 full=0 empty=0
+PIN h=4 mask=11 n=2 wr=0 count=1 full=0 empty=0
+AFTER h=4 mask=11 n=2 count=1 full=0 empty=0
+PIN h=4 mask=11 n=3 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=11 n=3 count=2 full=1 empty=0
+PIN h=4 mask=11 n=4 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=11 n=4 count=2 full=1 empty=0
+PIN h=4 mask=12 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=12 n=1 count=1 full=0 empty=0
+PIN h=4 mask=12 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=12 n=2 count=2 full=1 empty=0
+PIN h=4 mask=12 n=3 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=12 n=3 count=2 full=1 empty=0
+PIN h=4 mask=12 n=4 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=12 n=4 count=2 full=1 empty=0
+PIN h=4 mask=13 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=13 n=1 count=1 full=0 empty=0
+PIN h=4 mask=13 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=13 n=2 count=2 full=1 empty=0
+PIN h=4 mask=13 n=3 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=13 n=3 count=2 full=1 empty=0
+PIN h=4 mask=13 n=4 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=13 n=4 count=2 full=1 empty=0
+PIN h=4 mask=14 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=14 n=1 count=1 full=0 empty=0
+PIN h=4 mask=14 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=14 n=2 count=2 full=1 empty=0
+PIN h=4 mask=14 n=3 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=14 n=3 count=2 full=1 empty=0
+PIN h=4 mask=14 n=4 wr=0 count=2 full=1 empty=0
+AFTER h=4 mask=14 n=4 count=2 full=1 empty=0
+PIN h=4 mask=15 n=1 wr=1 count=0 full=0 empty=1
+AFTER h=4 mask=15 n=1 count=1 full=0 empty=0
+PIN h=4 mask=15 n=2 wr=1 count=1 full=0 empty=0
+AFTER h=4 mask=15 n=2 count=2 full=1 empty=0
+PIN h=4 mask=15 n=3 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=15 n=3 count=2 full=1 empty=0
+PIN h=4 mask=15 n=4 wr=1 count=2 full=1 empty=0
+AFTER h=4 mask=15 n=4 count=2 full=1 empty=0
+$finish called at time : 1240 ns : File "probe.sv" Line 31
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 06:29:20 2026...
+EXIT 0

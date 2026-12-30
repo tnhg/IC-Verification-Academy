@@ -1,0 +1,56 @@
+[
+  {
+    "id": "tap-route",
+    "title": "数据比对全对，输出分析 FIFO 也一定收到了吗",
+    "lesson": "uvm-tap-route",
+    "file": "src/tap-route.sv",
+    "log": "logs/tap-route.log",
+    "faultLog": "logs/tap-route-fault.log",
+    "question": "输入和输出各有一个分析端口。正常时每个端口都连一个计数回调和一个分析 FIFO。课堂三个采样沿共发布两笔输入、两笔输出，FIFO 都没有读者。若只漏接输出 FIFO，直接采样的比较器不受影响，最后会看到什么？",
+    "options": [
+      "两个输出订阅者全都收不到，比较器也没有配对",
+      "输出回调计数 2，输出 FIFO 深度 0，直接比较仍配对 2 笔",
+      "输出回调和输出 FIFO 都收到 2 笔，因为 write 会自动发现订阅者"
+    ],
+    "answer": 1,
+    "why": "out_ap 的 size() 从 2 变成 1。仍在连接的 side_out 两次进入 write_link，out_seen 仍为 2。没有连接的 out_fifo 一笔也收不到。课堂的直接比较器读的是原始采样值，不能替这条观察路径作证。",
+    "result": "RESULT ticks=3 route_bad=0 order_bad=0 reset_bad=0 end_ns=26",
+    "faultResult": "RESULT ticks=3 route_bad=1 order_bad=0 reset_bad=0 end_ns=26"
+  },
+  {
+    "id": "tap-order",
+    "title": "谁把刚进来的数据当成了旧响应",
+    "lesson": "uvm-tap-order",
+    "file": "src/tap-order.sv",
+    "log": "logs/tap-order.log",
+    "faultLog": "logs/tap-order-fault.log",
+    "question": "课堂规定空队列不能同拍直通。前三拍收发结束，队列已空。第 4 拍故意同时给出相同的输入和输出。故障组让输入回调先执行，再执行输出回调。直接采样始终先查旧输出，结果会怎样？",
+    "options": [
+      "两边都能看出多余输出，且各留一笔",
+      "直接采样多配对一笔，回调多记一次意外输出",
+      "回调累计配对 3 笔，无多余且队列空。直接采样只配对 2 笔，另有 1 笔多余和 1 笔待回"
+    ],
+    "answer": 2,
+    "why": "第 4 拍之前已完成两次配对。输入先发布会把新值放进空队列，随后同值输出取走它，掩盖了这笔输出本来没有旧请求可以解释。直接采样先记一次多余，再登记新请求。两组都刻意给出违规输入，正常组正确识别这次违规。",
+    "result": "RESULT ticks=4 route_bad=0 order_bad=0 reset_bad=0 end_ns=36",
+    "faultResult": "RESULT ticks=4 route_bad=0 order_bad=1 reset_bad=0 end_ns=36"
+  },
+  {
+    "id": "tap-reset",
+    "title": "两个 FIFO 都清空了，复位前的数据还会被比较吗",
+    "lesson": "uvm-tap-reset",
+    "file": "src/tap-reset.sv",
+    "log": "logs/tap-reset.log",
+    "faultLog": "logs/tap-reset-fault.log",
+    "question": "第 1 拍的 A 已由 get 取到预取槽，第 2 拍的 B 还在输入 FIFO。第 3 拍复位时调用两个 FIFO 的 flush，故障组保留预取槽有效标志。第 4 拍又收到同值 A，第 5 拍输出新 A，比较后会自动预取下一笔。最后会怎样？",
+    "options": [
+      "旧 A 错配新响应，数值相同。新 A 留在预取槽，两 FIFO 仍为空",
+      "flush 已经撤回旧 A，所以只会比较新的 A",
+      "FIFO 中的 B 先配到新响应，数据比较必然失败"
+    ],
+    "answer": 0,
+    "why": "flush 清掉仍在 FIFO 中的 B，无法修改已经交给消费者的旧 A。第 5 拍旧 A 与新响应数值相同，但复位代号不同。cross 增至 1，随后新 A 被取到预取槽，留下 held=1。只看两个 FIFO 的深度会漏掉这次错配。",
+    "result": "RESULT ticks=5 route_bad=0 order_bad=0 reset_bad=0 end_ns=46",
+    "faultResult": "RESULT ticks=5 route_bad=0 order_bad=0 reset_bad=1 end_ns=46"
+  }
+]

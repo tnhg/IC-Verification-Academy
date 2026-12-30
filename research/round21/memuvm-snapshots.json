@@ -1,0 +1,1151 @@
+{
+  "round": "round21",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/12yuuuu/axi-cdc-uvm",
+      "commit": "8c56b2b011ba33b98413564afc8b1e0b46ec3532",
+      "files": 81,
+      "archive_sha256": "232d1c3b2e89783104d4f2df70d948fecf5ad025b92906b8369848607f7a1fa9",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+      "commit": "1a4f80c16784cfbb55142d9632e53ff0a26244bc",
+      "files": 38,
+      "archive_sha256": "f1135c28418d65e9bb43bbdf879cae956c707272643fbb032b78659669209cda",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Abdulbaasiterinkitola/UART",
+      "commit": "329af02e011074d2c9c085a6ae1dc2d334178f75",
+      "files": 6,
+      "archive_sha256": "499f5a87b3961fefe76129342b2f166bce248b24af35ee15fdc8fffec7055599",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Acharysshubham/Advanced-Verification-of-an-APB-Counter-IP-using-UVM",
+      "commit": "8d063f3a374aa32e698c399d8720e225856e03a8",
+      "files": 18,
+      "archive_sha256": "f466897fd9a1e739fed70c518aefd59b8aeae15cc39ca4964956b549c6a3b673",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aditya-arunmenon/i2c-master-slave-uvm-verification",
+      "commit": "768f3fded69ff83098efabc3b27a7e1304d60342",
+      "files": 33,
+      "archive_sha256": "c51e8d21582be6c910b168c0f250a10fe31cb432896192587281f6ed37de251a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Aditya315/amba_apb_subordinate_uvm",
+      "commit": "a0d75400a862b38fa38f521cd7513fb8a95436f8",
+      "files": 30,
+      "archive_sha256": "4a8f86596ab94006abec63785293b8e58d6743a786f495812063030ea46fa4a5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aelms/evm_utils",
+      "commit": "5cacdd3a00678bcf2904cb80510570e2089ddd6d",
+      "files": 47,
+      "archive_sha256": "717ce195768edf498707b92fea0dd857092f2f7b3dc6df25df7ac82c2289dd4f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AFEI1100/AMBA_APB_SRAM",
+      "commit": "790f42549185dcdf5d4f303e7c438c98935d39ab",
+      "files": 43,
+      "archive_sha256": "3c3bf6025ccaa2c0f26deb4581f37cf1a1cd31bdfdade494de022ea3ff1cc01a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Akcthecoder200/TVIP-AXI-UVM-Verification",
+      "commit": "44fd2a9a65b8b8b630355b2d1f268f86ef8e509b",
+      "files": 60,
+      "archive_sha256": "144136c9116f496eacd3b1cef76c9d12c3e72fe59b57cabc3a51111a7d5d5b4f",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/akira-nishiyama/simple_axi_uvm",
+      "commit": "1cec386d12fa9326f561d113318c1e4c8c8562e8",
+      "files": 18,
+      "archive_sha256": "a54048b43996f990f04a5796757b272944c9031b912bb5561e5567214637424d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/akira-nishiyama/simple_ics_uvm",
+      "commit": "8de97fee3eae1bdea6181081b863fb5f3e77d42f",
+      "files": 21,
+      "archive_sha256": "43fac21dd3df3157ff09260fbe6375724e9e509877f8f61d6272247b971bbc90",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/akira-nishiyama/simple_urat_uvm",
+      "commit": "2844ba656d5cb3b8c527366a0fe5c8dfcaf61558",
+      "files": 18,
+      "archive_sha256": "473c89a89a7174f8c71eee7c6220e1a1afba5aec5e3702f69abe76d2147abd7c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AlanGabriel-CS/Network-on-Chip",
+      "commit": "2c0073d2dae3fee84caaab2fad38b8045bd92143",
+      "files": 39,
+      "archive_sha256": "af0b406edd677c256f186a9b3d06449c2f019e1cf6837187339feceba09832d2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aleena-ahmad424/SPI_Verification",
+      "commit": "f9a2af6290d444da838ae62b26d413e1ed8ee0ba",
+      "files": 33,
+      "archive_sha256": "c87bf09e6b22a39e1330fa48f8fb5e7922bf1df48ac9fdc0860c4ed4f0bc7424",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/anisettisathvik/rtl-fifo-uart",
+      "commit": "c500df68247201e19fef194b482a83cdd579f88f",
+      "files": 37,
+      "archive_sha256": "fa5683fef9012c6fcc772845f85db15099012c47d04da20f925e0365f12b0450",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/anssikan/uart-rtl-uvm",
+      "commit": "50683e254bf7343b66e43d21e01af3f6e87b4d8c",
+      "files": 42,
+      "archive_sha256": "045bf3d4c0d749ea916ca8e2087690beb03251d937f035da7b39c0d87ddae069",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/antmicro/GettingVerilatorStartedWithUVM",
+      "commit": "e0489169229800930f17c194216b7e51e5f254c3",
+      "files": 34,
+      "archive_sha256": "986c39737701e10b082389fe88494e1a85444f486cd299f7b3d4e802bc5d0e30",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/antmicro/verilator-uvm-example",
+      "commit": "e2c9b49ab9a99298190dd1fb580bd59e2c0a7dd8",
+      "files": 16,
+      "archive_sha256": "9d87a0d904e5f0d50ca1892660a4a37e63f4afbf653b253506a6d6305d4aa870",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/anubhav666/UART-UVM-Verification",
+      "commit": "7fa7a393ebb91f61447230c9a069070fd2436a6f",
+      "files": 26,
+      "archive_sha256": "6cd4dc6d451c9c60053bee833af8fd7f2927dca682644779ac195a9daebce26b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/archanal156/APB_Slave_Verification_UVM",
+      "commit": "ced536c0c4c4046f2a2f4c3fbb18825498f8c33d",
+      "files": 19,
+      "archive_sha256": "dcd7189fd263cf4a40c58b1b5bb8a95d7ae529090d18bc2c4d9cd0f66e5a0bff",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/archanal156/Ethernet-GMII_MAC-_UVM_Verification_Environment",
+      "commit": "962d6d019090de32a5747d11f0f96581b33cb06f",
+      "files": 16,
+      "archive_sha256": "1bf5ff6f1e34cb3fde0610cfda143e2e6f0dc24d39c4e83fff356990f12d044c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/archanal156/RAM_Verification_using-UVM_RAL",
+      "commit": "ab584c8d5016d6a60d8b5638eccd4bfc64123676",
+      "files": 25,
+      "archive_sha256": "c31266175703f842ed505a969304e0ca054724362474617ce3ce7667bb46dc16",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AsFigo/af_vlt_uvm",
+      "commit": "becccf69b1b0ea0a9004d124f5a340867406abec",
+      "files": 195,
+      "archive_sha256": "29b679a224f39e8ba3a9482e1354570e5716ab1d7f481db32f8fd12845ce75ed",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/ahb-lite-uvm-verification",
+      "commit": "a8d32161e119762b6b394f4b45a9d0c62f42c866",
+      "files": 15,
+      "archive_sha256": "13fc0bf0032cfc6e098f8c4c4954e32587b193c41f0fc2693dc6ac4817cc255d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/axi4-lite-uvm-verification",
+      "commit": "5610933bda3880383b16992668fff0dc13f0ef58",
+      "files": 15,
+      "archive_sha256": "acba69ba9e5b36f6df19e7976aac550ad49270dc145edf067f8a55f8ae8ef6e5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/i2c-master-uvm-verification",
+      "commit": "6bd7c84e317cba964abc1abe6864d6c9384bf4ff",
+      "files": 16,
+      "archive_sha256": "bdae2ac0d40dc3e7ad030649dd3cf78293526712690ed8f775ce04677bb9db79",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/spi-master-uvm-verification",
+      "commit": "f07761fe334162863c5c2aeffe5dc82765fb3a08",
+      "files": 15,
+      "archive_sha256": "8e2101f7eed2ae2861fa3a8466d9ae9323268ae8d9bb66683b30c4ade5ac2825",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/uart-uvm-verification",
+      "commit": "e51707f80f8f10033bd0c157e5a57c69c2ecb08c",
+      "files": 15,
+      "archive_sha256": "75c79f89aa40cdea6f150707d7367c2453c578d53e02077c5c96dc7098b3ef12",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aukhalid/apb-peripheral-suite",
+      "commit": "8e4edb9842038bc46ded36d27bf5b2377b18d9b9",
+      "files": 39,
+      "archive_sha256": "62c05c748aaa388006bacc249036be83a6b6de1ca483640b7c099d7bbf877b6c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/avinashkollu-git/rv32-emu-verif",
+      "commit": "683919df5423bc6cfb4d8b760e75fa8fafb739b9",
+      "files": 35,
+      "archive_sha256": "638cd30150488428fa4d8b4d8e7b297fc7bbc389bcf3ac69524a478026f2906f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aviralsaksena12-maker/UART_with_UVM",
+      "commit": "17ed77829847764e9bb723ed076fc93386208e86",
+      "files": 17,
+      "archive_sha256": "23f5eac30cc22b9bcedd704e6202a35beef2a5f756019890f13127206de0e3b5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/bharathposina60-rgb/uvm-fifo-apb-lab",
+      "commit": "363501d118b9f813f062f605e572b93ece4a373f",
+      "files": 38,
+      "archive_sha256": "fd6a73049efae022fa97cbb50bcf1089d2aa25ad291b29287da44f23966b5069",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/chanum/uvm-verilator-tbs",
+      "commit": "bbc3551cb34dc97c5d1f07e25a655ff9f075c8d2",
+      "files": 50,
+      "archive_sha256": "f34207ce6c936e2530094497a9ab40f0f77cedd8bb373dd6caacdc3f8e3d4e7b",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Charan2435/riscv-uvm-verification",
+      "commit": "14c17b025108981d4431af57c5688664192b1027",
+      "files": 13,
+      "archive_sha256": "6dafdb784e4b2f11091c7c60234ebb3015e0a0e51fbf7ee68aca3b673cb5a481",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/cirofabianbermudez/pyralgen",
+      "commit": "5bbce7be18327953cf5f30f3eb9efade08a096e4",
+      "files": 17,
+      "archive_sha256": "f4e89730131e9b92d22d5198899173ca0f96df3139517c576bef2b519fdb691c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/cirofabianbermudez/pyuvcgen",
+      "commit": "1cc5e656c4ffeeaecea18f6e321d9aadfa857fb0",
+      "files": 69,
+      "archive_sha256": "bb1c38e6e44561792bb705ded4d88e83c22e48879cae23e8242a765dec30bf1e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/courageheart/AMBA_APB_SRAM",
+      "commit": "790f42549185dcdf5d4f303e7c438c98935d39ab",
+      "files": 43,
+      "archive_sha256": "3c3bf6025ccaa2c0f26deb4581f37cf1a1cd31bdfdade494de022ea3ff1cc01a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CraftedByDavid/uart16550-uvm-verification",
+      "commit": "eb3c05d9750d26a6f89f7b54c665388342ea6c49",
+      "files": 23,
+      "archive_sha256": "cf34089f4acc3d45b8c0a0ee1a5f1cab66abcb906dbf8a34f1f6b684879da2fc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CraftedByDavid/uvm-multibank-ram-verification",
+      "commit": "dea6ca8d51c32c3af7c224e0e56106fa225a15c9",
+      "files": 34,
+      "archive_sha256": "1b8e6547520f9cf858022b4f2d972cc122bf9ed7a11bc61063186c5c9acdea76",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Daniyal-Tahsildar/AHB_UVC_LITE_UVM",
+      "commit": "2910911cd7c6a15fefd437eb007f18ba8c30e602",
+      "files": 21,
+      "archive_sha256": "00cdec1d71be985a399fe53a72d38f789153ed79c27aff0ee8cf83586394d62c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/designsolver/ahb3_uvm_tb",
+      "commit": "7e4f2425e67b12f6c2b2e4ef4af5adbf23114e26",
+      "files": 47,
+      "archive_sha256": "8c6566d1a3ae47ce62694d99835f706d2cfed206a9b6d31573b7dec3bad09f80",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/dighrasker/MultiCore_L2_Cache",
+      "commit": "c9eb32a1cd28a2489767b8ec8934461f925b13fa",
+      "files": 34,
+      "archive_sha256": "ddcb5fa7e5ae0692c48a83a342a14afd91cf2723678988a943d6d8af0511e69b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/duytan1412/AXI4_Lite_APB_UVM_Verification_Platform",
+      "commit": "52a073f5631121257f040699e80907668261b7a9",
+      "files": 53,
+      "archive_sha256": "8a61340a90f75833ce4c02dc0df03c38e109f507fb78c9cb3834a7f7554d6069",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/forrest3444/APB3-SPI-Master-Controller-IP-Design-UVM-Verification",
+      "commit": "92cac90ccc407e6d0e2aea7fc1d85ea3b116599b",
+      "files": 100,
+      "archive_sha256": "e8b91d046f6d7222e53131ee5c11cd36bb32482bd6dded31e9032cca215b5889",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Foxywort/soc-counter-flag",
+      "commit": "f3c861c7f61eac4e7874618b39c36a52a0d9209b",
+      "files": 9,
+      "archive_sha256": "37f55afc3e8a274fffec1a260103cdb87f003af09afd7f4c8c10c934f22b8db5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/frhnbadar/watchdog_timer",
+      "commit": "d598b8fb6b3f34c897c1340618cc6dbf7a9d6cc3",
+      "files": 6,
+      "archive_sha256": "5d0cdb5d757d0103b26a97d6518958e0c4505219970d374fb6b0032088b5cfeb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/gchinna/ahb_pkg",
+      "commit": "73b7be7e0f01fe7ee8d428be2ec8077eda807fdc",
+      "files": 21,
+      "archive_sha256": "db5d3448cf173474e6380d7ae9f13517c746257eac5ab0016dca8accbd5c1dd8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Go2pel/apb-spi-uvm",
+      "commit": "7a705df24c67a050aab9a6a878e4b6488c857ef2",
+      "files": 14,
+      "archive_sha256": "ca0aa071c28660cb0a248dab55f3ef02ea4e43d451ea930ad1899dffd17a1a5c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Harshil1995/I2C_UVM_APB",
+      "commit": "d6f9f99beff357631ff9040d7e1e9fb2e9572feb",
+      "files": 12,
+      "archive_sha256": "276a54003c4fc6421b3307c26f521ecbedbf3968e7cc0d027c00af91851e347a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/axi4-xbar-uvm-deadlock",
+      "commit": "ff45cb5f91e0992e9a5b0665cdc5808bb49668f5",
+      "files": 27,
+      "archive_sha256": "0c52c2ab6ba24d943d586cb5792dea9f438f755b4d1431c357a0b367f81cc78a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/pcie-tlp-uvm-verif",
+      "commit": "50cd84cd92ed6c205dd249cff10185105e93cd7a",
+      "files": 19,
+      "archive_sha256": "e1c5405487ece116efcde494d6dabded22658bb3a9ad9eabf0f8750350ff2f4c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/riscv-uvm-pipeline",
+      "commit": "5cf5c3f571b54710ba5d9d6979237daaf5de86ed",
+      "files": 50,
+      "archive_sha256": "2c03daf0b9370db83a45a16794a640c533f8e1dcb451b2899d2124c5025b7979",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+      "commit": "c867662acc41554c9e3e3d46c6b3362a71cbac19",
+      "files": 45,
+      "archive_sha256": "50f027d6f259c6008d9fa05ae830121b318effc89787022c23971787897a06df",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/iamavolk/UVM_3.1_Testbench",
+      "commit": "f6afd72589ca4fb7bcdc39d34edab8faf99dc748",
+      "files": 36,
+      "archive_sha256": "826c526d2b346c9fcf5e6aa8da459ebc628ea080fef00fbe99b52e0d1775542b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/idanzaguri/ovip",
+      "commit": "f1344ec4aec47f189bfb7981a3873d69ca9fc125",
+      "files": 144,
+      "archive_sha256": "32ea79eca12b9429ff40655485f8253df458d634011441f9ca39641c7ef3b1c2",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/irsyadinexus/i2c-smbus-3.0-controller",
+      "commit": "82ae08b5c32df7e38fa0a9831689dad4317ec95e",
+      "files": 42,
+      "archive_sha256": "160dd7a6e4eaf0a5d9e73a6cc9d47733250444f2724d2482679ec129dcab72df",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JaishyamReddivari/systolic_array_dv",
+      "commit": "d0f6218aa68eb52fbaaf7c1e3c14dee0e1cdc046",
+      "files": 44,
+      "archive_sha256": "a1e72110a9cf3ed0a7858635881b84c35f1e6d9d1da36e95d6fb743d2ab9fa75",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JardaniJ0vonovich/AXI-interconnect-verification",
+      "commit": "49c95cf56941b7a51eeb49438129bf92380d5b52",
+      "files": 34,
+      "archive_sha256": "5118f4b5070985c6e3e6ab71dd44efa4d0a27334b855d9d30170508b19c89539",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/jaya1240/apb-to-axi4-lite-bridge-uvm",
+      "commit": "053b603b308499afdb57a8fbf9314ec6e0be2f46",
+      "files": 27,
+      "archive_sha256": "7d29d3a19d28a95f88ee7bbf13010d9a8c6f4fc1a0a7b85830630ada9e8ff406",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jaya1240/AXI4-Lite-SoC-subsystem",
+      "commit": "1836155cfcea57eb1bee28edadb756a19a04c0eb",
+      "files": 21,
+      "archive_sha256": "c1b422a8b7f86b6a7f0b1997a9e0e5a9df330b2a9beec4f2e7da7d6c4f6b50e4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jissjoseph1997/spi_uvm",
+      "commit": "d9b9980c4bcb621a6052b75e8216dda2099cd553",
+      "files": 3,
+      "archive_sha256": "023b5dba29f5540d3e3b10457231461eaed9794ce62bf512d2c683d86fcfb3c0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JoseIuri/UVM-APB_RAL",
+      "commit": "3bbce8799916a1da65284831fb9395b2ddc0ee6f",
+      "files": 27,
+      "archive_sha256": "dc19d29defb123b26310f940567602b7330f03b300fa1ec83bdfeac881bdd5a3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Josuehmj/spi_reg_slave_uvm",
+      "commit": "a4091e84e1480132a2f30662f0b0a10c319427d1",
+      "files": 12,
+      "archive_sha256": "215b47296a9f7fa2d0f82a9b9b997960425f044e1f98259cc7d3707dd8673005",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jsphtkn/uvm-amba-axi4-vip",
+      "commit": "6c484cd54e25963453a9f8d99a525ff9b354df54",
+      "files": 36,
+      "archive_sha256": "1db918de899c101ecb34f329497211704766a8d8be8296f18b3ddaa75ac79846",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jsphtkn/uvm-uart-verification",
+      "commit": "2f7fa9d8c94a18d81628de46ce6d078d57fb5d46",
+      "files": 22,
+      "archive_sha256": "5fb9cebedd826085d1ef312de566151a343c2ff67060fbbc98b5aead169513b7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jtrejoss/axis-fcs-uvm",
+      "commit": "69b5977b1b0a804724947e4215ee8bb40d63b205",
+      "files": 35,
+      "archive_sha256": "071e7a8f77bfcb210c42d1bb7ce438a171cd20d0b749413cc7aa7dd6ea4eae47",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Karan-nevage/AXI-UVC",
+      "commit": "a64dc5925e408e44de36e063fcac6dd932a2e8a6",
+      "files": 177,
+      "archive_sha256": "dc7967863ba52b4038a92274a7f551cd4591ea2467bb91f173733c1254c526df",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Karan-nevage/D-Flip-Flop-Design-Verification-Using-UVM",
+      "commit": "af6a066ea6c6925154bf353b4a7d59648429ce67",
+      "files": 18,
+      "archive_sha256": "4b2a7c53bf34bcc0d16c7eee4800cce58c70402f7ffd615e4bba085b653f896b",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Karan-nevage/Memory-UVM-Verification",
+      "commit": "9f8deca35a3f43713d824d92c90d55ef6cc29eec",
+      "files": 19,
+      "archive_sha256": "67ce592c43355f9cd43bf8339f6e232360d3e0877d818b88a0f5f09fee0ccbdc",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/kaushikvelapareddy-vlsi/axi2apb_vip",
+      "commit": "10d6c733859cf68a12728caae0e873329d9a1b64",
+      "files": 30,
+      "archive_sha256": "56d9ca7789f5b09d739480f48146cf2e1a08a46aea07a58fc690b3a093298d46",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/KhoaLe-IC/uvm_memory",
+      "commit": "1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+      "files": 24,
+      "archive_sha256": "b3f273332f9702b0eda625a6884beea8623d1bcbbf76569b7007b4caa1e114b8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Kiran-Gorajanal07/I2C-UVM-Verification",
+      "commit": "ea0e62dd7ebfa3011298f0fb4b4a40f2864320ec",
+      "files": 19,
+      "archive_sha256": "a629d879d073924f96dc436d03dddaa273ca27dd1b6fe8203a7612bbc4da0874",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Kiran-Gorajanal07/UART_UVM_Based_verifiction",
+      "commit": "e4b75c7b48ff446d8684c6045d5e5edcb9006017",
+      "files": 22,
+      "archive_sha256": "2edbf713c7e8030f78a7359dc331de047c7c4cba6ce4bd1bbd77a8a364f8a193",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kkenshin1/AXI-Ethernet-UVM",
+      "commit": "5b2d71f0da4e25118f9672f275e66756b1d02354",
+      "files": 87,
+      "archive_sha256": "6ca4861d7dfe1daf6553a0d9f076b42f59e8966b9d5c3fe08f58b491ac6344fe",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/krisha1805/APB-Verification-Methodologies",
+      "commit": "a161bccf804a9f5651257728a624a8b58d4f143a",
+      "files": 35,
+      "archive_sha256": "2e6630d34c8c5b988ac594a5869b19960d78a4ded5496ee0ae9184a22788f2b3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Krishnachaitanya-422/AHB-APB-Bridge-UVM-Verification-project",
+      "commit": "9a2081c861c9e82321714e89a5e65ba0325cabea",
+      "files": 28,
+      "archive_sha256": "9a5786d02405f3153cc62c370bc7cbf8377bdfca1fd79c8c8b115d1c5888fc20",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kumarrishav14/AMBA_APB",
+      "commit": "0a01e3fb79a7597a0d8cda316a840688b9d8e5f3",
+      "files": 35,
+      "archive_sha256": "b789680c0f258b9af6e0f518e602f2edc8d497c825e35aaa5e1aba7e5eb0ddf8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kwe777/axi-matrix-uvm-windows",
+      "commit": "bf71f184e05f91c536c12b056a1dc788fa2af5d4",
+      "files": 48,
+      "archive_sha256": "cf1fd514be191c77dacb920cb01ddf0079ec998dd853d92444f0a504c3223f6e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/lookwhoistalkinguvm/iic_uvm_tb",
+      "commit": "4afb62e781ca39c88fa05ce729a42b12d4f0083b",
+      "files": 125,
+      "archive_sha256": "bc3465a377110369d5c9fffe6ac429572e1480dc8f285ef09dfdf7f13cb2ff35",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Luis9705/risc_v_core",
+      "commit": "10a63f2fbde75ecd3ad63d287c07750318eb07ac",
+      "files": 84,
+      "archive_sha256": "8414857b8e3a564d66c3317408dfc8f567c993bb9a9a67b2fb9df44b1de9cf03",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Madhujya1/uart16550a_uvm_vip",
+      "commit": "a62869db49701bd4d61d66717768fb155657bf2b",
+      "files": 20,
+      "archive_sha256": "4b4543af9257821650cce5c8e944b36333e559329b0b81b25170741166c77eb5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MaduDayal/APB-SPI-Verification",
+      "commit": "a178b529736ed1e34246b7b98868e4b66f1eac0a",
+      "files": 36,
+      "archive_sha256": "71ebec80890daa54758f43505c5de43b576122a82912e855fb410639a958cc6c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Mahi031/Ethernet-Physical-Layer-Submodule",
+      "commit": "7490e877049f4a17a8eb6ed10121ce95ab1f234b",
+      "files": 11,
+      "archive_sha256": "ac0cb2f3310c064ba8d0442f5f058cbb28bef9099e2a1d5d72a7510141a352d2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mahmoudhussein1227/I2C_slave-Verification",
+      "commit": "040eac0c7789baac6a310d24d317302c1905af8d",
+      "files": 68,
+      "archive_sha256": "34f5ee6f21bbba328b5c68eda2b9acf71977ced9c70bea8fe256bcb9a6ce20e5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MameMame777/UVM_BRIDGE_TEMPLATE",
+      "commit": "4c1beb632c4cbf4940ca27106d26bd5d0cc00851",
+      "files": 83,
+      "archive_sha256": "f3e91a1fd5f97e783b003b62462a241eab7a1e13a6b52ea81f43ef9c31398dcb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Melon-Lord5/apb_spi_uvm_dv",
+      "commit": "5a5a9d0e078c17a8c8da53fa28804be012b64bad",
+      "files": 60,
+      "archive_sha256": "5a8674ef3d24eb0aab2d34acf5a5df7b9816c7a1e57cea850d6d4d4acee3e366",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mikaildemirtas4-hue/spi-uart-uvm-vip",
+      "commit": "733b00e26bf921afde544dcf0a942101b4d6665f",
+      "files": 86,
+      "archive_sha256": "9db91ee43702eceac39fef699c9b3c5958d1ec3a4adc9cb06b524f35780753a3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/mikaildemirtas4-hue/uvm-ral-burst",
+      "commit": "145ba03283a667096afc9df671d932be2bb12919",
+      "files": 4,
+      "archive_sha256": "ab9c97c38894c49bb1028a30f8b573b84a7ce3d7321fc118631cfea41fa27c8f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Mmccqqcookie/xvc_ahb",
+      "commit": "8431853ded71844c7b3c4200d7b4b91f7344edc2",
+      "files": 121,
+      "archive_sha256": "42a00507a726dbc606cf755953e8df06f2af5a8a067935e7366be21051646e60",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mo1234-bit/SPI-UVM",
+      "commit": "a24f6251ec33117ea5fb9c3abc9ade3b9a1e253e",
+      "files": 71,
+      "archive_sha256": "cbdd0ebf1fe0eb7eced1ca5f80a029ee9f6d01dde47055e2c7ba33159526e383",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Nachiket497/apb-uvm-testbench",
+      "commit": "2764af003da497a040308543fb8c4715204a9a8e",
+      "files": 17,
+      "archive_sha256": "d80a5ce6006e8a0328cb5df40327c216a3311595947cbfb8880d4f03145345b7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-apb-peripherals",
+      "commit": "ac5b57ef25b7c2d5488e508cb1a2c366709c4e66",
+      "files": 234,
+      "archive_sha256": "7794c81f5202094fcb21f8e28c90216cdb0e067fc84ae11e510eaec8cd45f48e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-bus-bridges",
+      "commit": "03d17bee618bbeacdc5987b3233463190180bb5d",
+      "files": 104,
+      "archive_sha256": "5a62a533d0a47f4b0258cf2e8cf50689dc3bf74cba16de61f31f7a6705f6338f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-serial-comm",
+      "commit": "8750266b438bd40291b8fba434ce73de0b155a6e",
+      "files": 238,
+      "archive_sha256": "d81b3fa27d601cd7ea47a56847272381fed414346526c79c7982dcbb762cac44",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nithishkanna637/i2c-uvm-verification",
+      "commit": "1c2db0ad6f35fc05b3c5c955dee5edb944800767",
+      "files": 16,
+      "archive_sha256": "9e5040a13ff3843ff161983415613837e1d3160333d1d6e64fc55dbfe2fb4395",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller",
+      "commit": "b6d4cb556a940161a22473daed8e38642ed09981",
+      "files": 16,
+      "archive_sha256": "eebb7a46eced02d527e0f73cf025194dd6a820dc01d5a790a2528cc7ab30b63b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+      "commit": "1796d2b9fa573109841f16db7107477d987db118",
+      "files": 36,
+      "archive_sha256": "a16dac80e84983c5390ef77ed571fd95b20969cacd8a17094970c616524c0621",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+      "commit": "5cba1877db30b62471ee965368bc3669678afe51",
+      "files": 45,
+      "archive_sha256": "3ac6d237707f7ef4e3ba6fba4aefc9e4980d98a0083887be003956ddac5a73e7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/niumuzhi2004/alu-uvc",
+      "commit": "3b721fcc9d2b5c52444ed2968735e03492f5017c",
+      "files": 21,
+      "archive_sha256": "b85a925aa8457ac37d0c89a5d1dcb75351cc0615989d3ca283e07d7f7847463d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/niumuzhi2004/risc-v-uvc",
+      "commit": "269c0ebc4af5727aa7b86d76838b8a898c326c0b",
+      "files": 88,
+      "archive_sha256": "55b089b66d523b53cc2bb2edc699ec77095f9c066a93edd81e62fcdcc217a672",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/pavansaichimma/UART-UVM-Verification",
+      "commit": "637991f3800a30516982eab342225cf117ab1333",
+      "files": 20,
+      "archive_sha256": "30fa7fa6c0fc2ccb2033393a98566f705e45596543a60083b6fcdb806fc06216",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/pranavbal/riscv32",
+      "commit": "27dbaa0225f6f106df4b17310fc752e7ace100be",
+      "files": 104,
+      "archive_sha256": "6a0fd9908d4997e52044a3b355056a6b962107a87777347a14ee07edf4b990bd",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/PushpalathaVallepu/csr_memory_model_ral_uvm_tb",
+      "commit": "990aaa1d66ebd7eda3840def4372f56ebb3465dc",
+      "files": 39,
+      "archive_sha256": "09e80428ae7e94a53d3ab79305cdca59dccddcda949fa5901c5ce1fb5c25e42d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/PushpalathaVallepu/usb_host_device_uvm_tb",
+      "commit": "dc28ef7ab282b7c9b776e2029fa687262ab637c3",
+      "files": 29,
+      "archive_sha256": "14ec8571a9ea312c1fc1f019be9dc998c46d34d9e364e8b90e101fd099d657af",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rafacerete23/uvm-uart-verification-guide",
+      "commit": "87c535c19171899ffd56ea44cd2599c1e5b26df3",
+      "files": 28,
+      "archive_sha256": "9b0afc57b5e047e35153f1218f2a3b08e4a823b0abfd498465393a9c577a7c2d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/RahulGowdaEL/dual_port_ram_design_n_verification",
+      "commit": "032ed20e05c33a6881663f79c62730334b95c6cc",
+      "files": 18,
+      "archive_sha256": "6635d737eb0f961b288e980b9c266123e3fc4e1549d4104c34f053bd9503eb65",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Raushan-kumar0/apb-uvm-verification",
+      "commit": "35d3b2fd76f5f7cc5d4e43575f4c3642378b8874",
+      "files": 29,
+      "archive_sha256": "9182acf93aee2c069fa34f9e9b60d57aa96adc55f7798682f61f8ded37bfc0ec",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ravi31495/uvm-ahb-apb-bridge",
+      "commit": "1dd546a49796489ce1f42e413f9a83377f8373e9",
+      "files": 17,
+      "archive_sha256": "4aa059a3370487f63f32fec110cebb7756c7a4ec8479de5c517a90afcc9d56d1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Reyad07/you_art-uart",
+      "commit": "a3e68132b6fd48251834e9561db83e20cdfd27b2",
+      "files": 28,
+      "archive_sha256": "5d68dc5a29a7528de11cbbd224f4b7a767223cf0950ba3c7b6ea21e71d1b9b4e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/robbiewei0618/axi4-uvm-vip",
+      "commit": "b8fd88da7f9e7fc0939eb8c255daea678e7a25c9",
+      "files": 45,
+      "archive_sha256": "5e346b117ac95d36af1e969c05af737754131a9032f6888f0e19461b73162d60",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/robbiewei0618/fp32-axi4lite-uvm",
+      "commit": "6f1b96104166eec45c1c3c09a9ee40a4e18bab72",
+      "files": 43,
+      "archive_sha256": "5c96b76fa3ca2739b4a729b30e3da9220dc12ef7b4b1bbddd8df314a46eb5995",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rohitpatil-27-08/apb-uvm-verification",
+      "commit": "d98bfafcfa2a543229757ae006b5d1c125963264",
+      "files": 33,
+      "archive_sha256": "4ac2362106edde9fec40d69223e6fbf5abf5194b0552038b4f8ba3016ffca8ca",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/roi-ri/RISC-V_RTL_Verification",
+      "commit": "5da24e2d6068477a8cbce778c603c41956f0809e",
+      "files": 70,
+      "archive_sha256": "ca4aae5c40c9da369b3380cad1310c30fc69610e294c4ad4d8fb85c8dfbcc352",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sajjadAtlas/SPI-Slave-UVC",
+      "commit": "1d4c073651333d1c91d6ae381a554afd1353cc06",
+      "files": 5,
+      "archive_sha256": "63cfee6ec6d0a6be8eb2c8aa8850a3f20659a98765e03b5f408af6a78158e113",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sandeep-bhardwaj/wddr-lpddr4-uvm-tb",
+      "commit": "cd02638c70778e3d612947cbaa156874d29f353b",
+      "files": 238,
+      "archive_sha256": "51a2d4508630e380391d573a219a8e7328de247b0f76800060f38747e425aab5",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/saravana-kumar-T-J-A/APB-AHB-Bus-Protocol-Checker",
+      "commit": "c59b70a029506963f22f7c4b27257cb87c198ffb",
+      "files": 15,
+      "archive_sha256": "16c39d794b107a6b3015e54c4992e1d75ed7693f0553fa22c3baeeb97bd45ed9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SatyajitPatra06/rv32-soc",
+      "commit": "12ceb9c46417fb3eb913df1779ad64eaf0a02073",
+      "files": 68,
+      "archive_sha256": "698bb6d84342e246a790cd1ba2db3abd5b36a7e3dcdfbeeee01858e937b736a3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/saxaboomcc/MultiCore_L2_Cache",
+      "commit": "3a71e9b67c7104c57e62364128c58d77e0e781d3",
+      "files": 21,
+      "archive_sha256": "054ee271fc78705be53c0e4df40bcfd51ed7680fe6f9043eb99dd2ca95e20115",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/saxaboomcc/verilator_uvm",
+      "commit": "13777455a92226445e7fa42434c814f3fd479196",
+      "files": 269,
+      "archive_sha256": "8de44c7f0c9f7b01753624fef5f73d9dc0bd54d9f48b37b91174e39a6aa84021",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/seabeam/yuu_ahb",
+      "commit": "af96e0fce142441801ba53cc1724f61205957575",
+      "files": 121,
+      "archive_sha256": "f4379c4123d0ba4e2c03a6f3db1a9e77da5f5a8dab81d1b2624b4803d5180954",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sgeleri/uvc-generator",
+      "commit": "c87d0049756c5a2ee267038c8a7e010a85f61408",
+      "files": 14,
+      "archive_sha256": "2859c10ac8a0013add6cc0822da0ca269fcb1968f3d19c36e0a4f72eabe92a03",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sindhugd6472/apb-uvm-ral",
+      "commit": "e3b01da8712d5716253bdb4db662afadb6f789e9",
+      "files": 22,
+      "archive_sha256": "4f4b9dc1b1575d38058e93d1767f17a1c84c233539178e248ca76dc4d07c49bb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sindhugd6472/APB_UVM_Verification",
+      "commit": "b4a4a5fdcce468c7730c00d8b01d465e322c121b",
+      "files": 16,
+      "archive_sha256": "a47fab0cfb424b36564c3c6f8e114dfc7ee574ac55c858735d89f3de95a7e683",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/AXI4-Lite-UVM-Verification",
+      "commit": "21ecd04d6430c0dff8ff4810eae4e696c5ea810c",
+      "files": 59,
+      "archive_sha256": "728c12cdd134ee9935cdd7a3699f96d57d5eac11fa17372ee21f2719ba162420",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/dv-regression-framework",
+      "commit": "41a696a3beeb853850d736493bb1e63cc2480681",
+      "files": 84,
+      "archive_sha256": "b91a5848c0a9f3217d870183c3cd82f498e8ea61e7734103cda600555572473e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+      "commit": "ed22541d930e458360e0c55c86df7bb06794ec3f",
+      "files": 20,
+      "archive_sha256": "c74eb82ab77c5d75745409131b170c303c011e1b8ad38bd799b068730b14cb7d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/srushtipatil2108-ship-it/axi4lite-slave-uvm",
+      "commit": "97e2cb9fac1c4a600113f2ef887036e1f6760eb2",
+      "files": 5,
+      "archive_sha256": "055a2e4455ed85a0993d3a2e5ab56befab308cdc50c8dfaf388927387f81eea4",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor",
+      "commit": "ea7f55845119450a722cda9f3f121739ef232a05",
+      "files": 132,
+      "archive_sha256": "2bf8fd44c308145613722382df63ca241942f75c805c18a07380eb05dcdb6c8c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/taichi-ishitani/tnoc",
+      "commit": "7e9841ff775ea22fba3f222f7bdfe35668345e00",
+      "files": 192,
+      "archive_sha256": "5f7940b0b0b491b5a881cba58a5ee451ad60b5eda9b00d551d6d2d482c55c468",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/taichi-ishitani/tvip-axi",
+      "commit": "955ca0f1be5265614859e7e187a6e93f41523361",
+      "files": 61,
+      "archive_sha256": "5143c7d45f7583214825fc353e2307901130c6c832100bd5e4e0f478d8ccb351",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/tarang727/uvm-async-fifo",
+      "commit": "c64019fad212183d38c6383cd8fe5a252cb66bc8",
+      "files": 49,
+      "archive_sha256": "f748303d819852848ffd4ea3261bda2b6d6b794fd953eb67ec49f1d2f1646018",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tawfeek202/Memory-UVM-Verification-Environment",
+      "commit": "5c424feb8e20813c27931cd1d0cad0895df1224a",
+      "files": 19,
+      "archive_sha256": "f5762918e172aef55150e0bffb8e7ca1b9bc85034511016e516056ff8c13cb88",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Thirumavalavasethurayar/Automated-Sequence-Item-Generation-for-Different-Serial-Communication-Protocols",
+      "commit": "44bd71e4d546717d292a16f0a428ebafb0aa5f4c",
+      "files": 80,
+      "archive_sha256": "050e08d4624f5c21e7b6b4273bdba9ec191fd631d1a6e67ad82f61cad9736fa0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tymonx/logic",
+      "commit": "13a3382381bafd625d5e74435c20a385a7968af7",
+      "files": 379,
+      "archive_sha256": "fd4d7a704a692951b0a35bd05fdf9a1c6db536abb2acfaa26d31a5449a45fd1f",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/uncle-lyosha/uart_uvm_verification",
+      "commit": "1f0082ace2451ab996dfa45701123354f8406b90",
+      "files": 23,
+      "archive_sha256": "e24b102923b663e4a3bc277ae7978b990d09fb3becad4f2b13083707a06e8bcf",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/universal-verification-methodology/AMBA_APB_SRAM",
+      "commit": "790f42549185dcdf5d4f303e7c438c98935d39ab",
+      "files": 43,
+      "archive_sha256": "3c3bf6025ccaa2c0f26deb4581f37cf1a1cd31bdfdade494de022ea3ff1cc01a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC",
+      "commit": "8cce26571168bfe367134e3e6b0b5f5cf63448b7",
+      "files": 8,
+      "archive_sha256": "799222079c9f307b60106dbd932e3448465bfe76f8d9a2da11daa73b487dc69f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vi535/AHB---to---APB---Bridge---Verification",
+      "commit": "982fd8a352205937e37633b4e2ded7ce0d69c404",
+      "files": 31,
+      "archive_sha256": "14603051253b4b8b8a283819f44ba7981cd3d938c3b8dd14782c7db8e1ea3a03",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VishalAyyappan/riscv32i-5stage-uvm",
+      "commit": "d47c9f36f2393572b8d84072d0108359d8056249",
+      "files": 25,
+      "archive_sha256": "d2e5f4b91fae5bc8a04b1ef5cb4b1e887343875aac64c9c6f63ea2e3c524f65b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VisheshG1/APB-Protocol-Verification-using-UVM",
+      "commit": "5704bb856a21872fe6a33f2d1b59b819b2f4e6f0",
+      "files": 18,
+      "archive_sha256": "4b818acb6bd7db1fd5c0b2f4bc0f2c682d12f86c9791f99562b76d9cdb211d0b",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/VISWASHTUGITI/ahb_uvm_verification",
+      "commit": "8be44cfa16827624508394f661af8a1621ac8914",
+      "files": 23,
+      "archive_sha256": "7244e39aeaa6b52e0eb6ff206c8f521a27bcac2fd4f80b679f71044cb9d416aa",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Vraj1026/apb-uart-uvm",
+      "commit": "02c1402ac6a9e4b3cdd68b0562cbe74b846d4f77",
+      "files": 21,
+      "archive_sha256": "22250456aef1fd14972cf2443ec0eed10827a38eda6b83983f5f73fdf281badb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vyom-elan/Dual_Port_RAM_Verification",
+      "commit": "7ab550960f351fe8921e4e6ae856b2ecb44fada4",
+      "files": 15,
+      "archive_sha256": "030a8783ec47843a605799c79bba2e80cf367ad1f34b2fea7290343cf6ef91d3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Wafer0/uart-uvm-verification",
+      "commit": "63bedeb16fe0ec8d6172dba634eb5c21981731a4",
+      "files": 37,
+      "archive_sha256": "016272195a982296f8fae26e2519e1496f46045ff8d16b890853bb8c460567cc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yash-agrawal20/axi4lite-apb3-bridge-dv",
+      "commit": "4de099a2a6721a93857d0b1a2e13a2efc53a8dee",
+      "files": 150,
+      "archive_sha256": "60ac9f6e324a1efb682a18cf6c449b6cb37254dea86b6497f77f8ebe35786de2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Yashas2801/Grey_counter_verification_uvm",
+      "commit": "5532cbe53ded1971b8e38befd996770634216c89",
+      "files": 17,
+      "archive_sha256": "e7b130b721cbc06288c823a63df8252df65bf4663e105ddac199488abc48955d",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/yogheee/AMBA-APB4-UART-UVM-Verification",
+      "commit": "18519ddedaa741251733c978172608f52eaf7ddb",
+      "files": 8,
+      "archive_sha256": "72b77a2d7fbaf829937b042b4a997fc523ac0d85e7692ddb83bc68911f4a50d7",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "UVM Verilator",
+      "names": []
+    },
+    {
+      "query": "UVM XSim",
+      "names": []
+    },
+    {
+      "query": "UVM Vivado",
+      "names": [
+        "parzival3/uvm_example"
+      ]
+    },
+    {
+      "query": "UVM RAM",
+      "names": [
+        "school_uvm/programacion_estructurada_c_cpp",
+        "DavSanchez/uvm-framework-4-way-cache-memory",
+        "gb-code/design-verification-projects/uvm-verification-of-single-port-ram"
+      ]
+    },
+    {
+      "query": "UVM memory",
+      "names": [
+        "DavSanchez/uvm-framework-4-way-cache-memory"
+      ]
+    },
+    {
+      "query": "UVM AHB",
+      "names": []
+    },
+    {
+      "query": "UVM I2S",
+      "names": []
+    },
+    {
+      "query": "UVM I2C",
+      "names": []
+    },
+    {
+      "query": "UVM Wishbone",
+      "names": []
+    },
+    {
+      "query": "UVM DMA",
+      "names": [
+        "k20057/axi4_full_dma_uvm"
+      ]
+    },
+    {
+      "query": "UVM scoreboard",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/gb-code/design-verification-projects/uvm-verification-of-single-port-ram",
+      "license": null,
+      "commit": "b2006db2b07f8723779624999f01b4b7be9fe4cf",
+      "entries": 20,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/DavSanchez/uvm-framework-4-way-cache-memory",
+      "license": null,
+      "commit": "3460bfdb3588f55a99bd44cd2728ddd08443d71e",
+      "entries": 100,
+      "limit_reached": true
+    },
+    {
+      "repo": "https://gitlab.com/k20057/axi4_full_dma_uvm",
+      "license": null,
+      "commit": "48b63ed19832de02737eb83d80591befcff27dc9",
+      "entries": 25,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/parzival3/uvm_example",
+      "license": null,
+      "commit": "4d5f4a72938e60fab6c022d23775d782e6e0944d",
+      "entries": 52,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [],
+  "unavailable": [
+    {
+      "platform": "GitLab",
+      "query": "UVM verification",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "UVM Verilator",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Gitee",
+      "query": "UVM 验证",
+      "status": "HTTP 403"
+    },
+    {
+      "platform": "Gitee",
+      "query": "UVM AHB",
+      "status": "HTTP 403"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/KhoaLe-IC/uvm_memory",
+    "commit": "1136d6a60fa5af10bf1f68e56295c76fc62ff179",
+    "license": "MIT",
+    "archive_sha256": "c8e14de8eaa6e567f981de5e34ccfec3b00e912defbbcd8586eae2a43dc1cb95"
+  }
+}

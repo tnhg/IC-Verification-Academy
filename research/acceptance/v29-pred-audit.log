@@ -1,0 +1,8 @@
+PASS local spec, fixture and two Accellera 2020.3.1 source blobs (inspection only)
+PASS installed 2023.2 xlnx_uvm_package.sv (inspection only)
+PASS normal published=7 stale_at=[] alarm_lines=[]
+PASS busy published=7 stale_at=[6] alarm_lines=[99]
+PASS quiet published=7 stale_at=[6] alarm_lines=[]
+PASS alias published=6 stale_at=[2] alarm_lines=[81]
+PASS reset published=7 stale_at=[9] alarm_lines=[113]
+PASS job-pred-review and transfer quiz, 50 accesses, 2 verbatim records

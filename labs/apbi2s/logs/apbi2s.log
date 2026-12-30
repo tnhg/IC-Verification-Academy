@@ -1,0 +1,168 @@
+https://github.com/Arvern-Silicon/arvern-ips @ 6ec96869c094f97edbe229ecf536540741a1a7c3
+2026-12-30T00:41:21.766096+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ cd apb_i2s/sim/rtl_sim/run && ./run tx_formats -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             tx_formats
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+--- FORMAT 0x02
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x03
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x08
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x09
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x00
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x01
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0c
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0d
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x04
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x05
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x12
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x13
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x1a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x1b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x10
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x11
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x18
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x19
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x22
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x23
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x2a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x2b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x32
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x33
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x3a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x3b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0e
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0f
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x06
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x07
+PASS:  TX -- 6 frames from frame 0
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: fmt_lj
+COVERAGE HIT: fmt_rj
+COVERAGE HIT: fmt_dsp_a
+COVERAGE HIT: fmt_dsp_b
+COVERAGE HIT: bclk_inv
+COVERAGE HIT: slot16
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 90681250 (100ps)
+EXIT 0
+$ cd apb_i2s/sim/rtl_sim/run && ./run tx_underrun -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             tx_underrun
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+PASS:  TX -- 1 frames from frame 4
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+$ cd . && iverilog -g2012 -s apbi2s_probe -o probe.vvp apb_i2s/rtl/verilog/apb_i2s.v apb_i2s/rtl/verilog/apb_i2s_core.v apb_i2s/rtl/verilog/apb_i2s_fifo.v arv_primitives/rtl/verilog/arv_and.v arv_primitives/rtl/verilog/arv_cgate.v arv_primitives/rtl/verilog/arv_ipdff.v arv_primitives/rtl/verilog/arv_ipdff_sinit.v arv_primitives/rtl/verilog/arv_or.v arv_primitives/rtl/verilog/arv_osc_ctrl.v arv_primitives/rtl/verilog/arv_reset_gen.v arv_primitives/rtl/verilog/arv_synchronizer.v probe.sv
+EXIT 0
+$ cd . && vvp -N probe.vvp
+APB step=1 tick=10 wr=0 addr=28 strb=0 data=00000002 irq_pre=0 irq_post=0
+APB step=2 tick=13 wr=0 addr=18 strb=0 data=00000001 irq_pre=0 irq_post=0
+APB step=3 tick=16 wr=1 addr=14 strb=f data=00000001 irq_pre=0 irq_post=1
+APB step=4 tick=19 wr=1 addr=1c strb=3 data=feed0001 irq_pre=1 irq_post=1
+APB step=5 tick=22 wr=0 addr=0c strb=0 data=00000000 irq_pre=1 irq_post=1
+APB step=6 tick=25 wr=1 addr=10 strb=f data=00000001 irq_pre=1 irq_post=1
+APB step=7 tick=28 wr=1 addr=1c strb=f data=a55a8001 irq_pre=1 irq_post=1
+APB step=8 tick=31 wr=0 addr=0c strb=0 data=00000001 irq_pre=1 irq_post=1
+APB step=9 tick=34 wr=1 addr=1c strb=f data=7e811234 irq_pre=1 irq_post=0
+APB step=10 tick=37 wr=0 addr=0c strb=0 data=00000002 irq_pre=0 irq_post=0
+APB step=11 tick=40 wr=1 addr=04 strb=f data=00000003 irq_pre=0 irq_post=0
+APB step=12 tick=43 wr=0 addr=0c strb=0 data=c0000001 irq_pre=1 irq_post=1
+APB step=13 tick=46 wr=1 addr=28 strb=f data=00000008 irq_pre=1 irq_post=1
+APB step=14 tick=49 wr=0 addr=28 strb=0 data=00000002 irq_pre=1 irq_post=1
+APB step=15 tick=52 wr=1 addr=18 strb=1 data=00000001 irq_pre=1 irq_post=1
+APB step=16 tick=55 wr=1 addr=14 strb=1 data=00000004 irq_pre=1 irq_post=0
+APB step=17 tick=58 wr=0 addr=18 strb=0 data=00000001 irq_pre=0 irq_post=0
+FRAME index=1 first=45 last=549 left=8001 right=a55a word=a55a8001
+APB step=18 tick=556 wr=0 addr=0c strb=0 data=c0000000 irq_pre=0 irq_post=0
+APB step=19 tick=559 wr=0 addr=18 strb=0 data=00000001 irq_pre=0 irq_post=0
+FRAME index=2 first=557 last=1061 left=1234 right=7e81 word=7e811234
+APB step=20 tick=1065 wr=1 addr=18 strb=1 data=00000004 irq_pre=0 irq_post=1
+APB step=21 tick=1068 wr=0 addr=18 strb=0 data=00000005 irq_pre=1 irq_post=1
+APB step=22 tick=1071 wr=1 addr=18 strb=1 data=00000004 irq_pre=1 irq_post=0
+APB step=23 tick=1074 wr=0 addr=18 strb=0 data=00000001 irq_pre=0 irq_post=0
+APB step=24 tick=1077 wr=1 addr=04 strb=f data=00000000 irq_pre=0 irq_post=0
+FRAME index=3 first=1069 last=1573 left=0000 right=0000 word=00000000
+APB step=25 tick=1596 wr=0 addr=0c strb=0 data=00000000 irq_pre=0 irq_post=0
+FINAL start=41 transactions=25 frames=3 samples=193 errors=0
+PASS apbi2s_probe
+probe.sv:129: $finish called at 15960000 (1ps)
+EXIT 0
+PASS apbi2s | upstream=2 | probe=25 APB, 3 frames, 193 samples | event wins at tick=1065

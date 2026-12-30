@@ -1,0 +1,13 @@
+Verified expected classroom outcome: gate-build
+Verified expected classroom outcome: gate-fixed
+Verified expected classroom outcome: count-a
+Verified expected classroom outcome: count-b
+Verified expected classroom outcome: count-c
+Verified expected classroom outcome: count-d
+Verified expected classroom outcome: count-e
+Verified expected classroom outcome: fix-counter-b
+Verified expected classroom outcome: fix-counter-c
+Verified expected classroom outcome: fix-counter-d
+Verified expected classroom outcome: fix-monitor-d
+Verified expected classroom outcome: fix-enable-e
+PASS 12 classroom records: compile failure, repaired gate, five counter trials, five controls

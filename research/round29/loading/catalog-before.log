@@ -1,0 +1,31 @@
+build=786.3ms, JSON=10.8ms, bytes=1541547, files=1010
+build=768.5ms, JSON=10.2ms, bytes=1541547, files=1010
+build=826.6ms, JSON=16.5ms, bytes=1541547, files=1010
+         273847 function calls (273842 primitive calls) in 0.881 seconds
+
+   Ordered by: cumulative time
+   List reduced from 209 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003    0.881    0.881 server.py:51(library)
+     1161    0.007    0.000    0.602    0.001 server.py:108(register)
+     2322    0.005    0.000    0.408    0.000 server.py:104(canonical)
+     1087    0.003    0.000    0.385    0.000 pathlib.py:1064(resolve)
+     1087    0.007    0.000    0.362    0.000 ntpath.py:667(realpath)
+     2826    0.330    0.000    0.335    0.000 {built-in method nt.stat}
+     2174    0.326    0.000    0.326    0.000 {built-in method nt._getfinalpathname}
+        1    0.000    0.000    0.192    0.192 {built-in method builtins.all}
+        4    0.000    0.000    0.192    0.048 server.py:54(<genexpr>)
+        3    0.002    0.001    0.192    0.064 shutil.py:1432(which)
+     1437    0.001    0.000    0.179    0.000 shutil.py:1427(_access_check)
+     1437    0.002    0.000    0.178    0.000 genericpath.py:16(exists)
+     1386    0.001    0.000    0.160    0.000 pathlib.py:1092(stat)
+     1308    0.003    0.000    0.155    0.000 pathlib.py:1316(is_file)
+      147    0.001    0.000    0.060    0.000 server.py:40(read)
+     3892    0.008    0.000    0.049    0.000 pathlib.py:569(_parse_args)
+     3893    0.022    0.000    0.039    0.000 pathlib.py:56(parse_parts)
+      148    0.001    0.000    0.033    0.000 pathlib.py:1129(read_text)
+     1161    0.002    0.000    0.028    0.000 pathlib.py:824(is_relative_to)
+     1229    0.005    0.000    0.027    0.000 pathlib.py:791(relative_to)
+
+

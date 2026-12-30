@@ -1,0 +1,106 @@
+[
+  {
+    "id": "nec",
+    "title": "NEC 红外发送器 · 同样长的帧也会错",
+    "subtitle": "量一段静默，还原一位数据。对照两次发送，查清忙时改地址会影响哪一帧。",
+    "level": "进阶",
+    "tags": [
+      "NEC",
+      "脉冲间距",
+      "cocotb",
+      "记分板"
+    ],
+    "minutes": 65,
+    "repo": "https://github.com/matthewpoh-ops/ttgf-ir-remote",
+    "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+    "license": "Apache-2.0",
+    "tool": "Icarus Verilog 12.0 · cocotb 2.1.0",
+    "command": "python labs/nec/run.py nec",
+    "log": "logs/nec.log",
+    "passed": 4,
+    "summary": "完整通过上游 4 项 RTL 自检。FST 强制重建和 VCD 导出复跑同一组测试，各通过 4 项，只计一次。另用引脚检查器逐拍核对 432,054 个采样点，包含两帧与一次帧中复位。故障副本把地址反码发成原地址，总时长仍是 108 ms，第 56,250 拍首次偏离。仅验证数字 RTL。门级模式依赖外部制版网表和 GF180MCU 库，本次未运行。",
+    "files": [
+      {
+        "path": "vendor/nec/src/project.v",
+        "note": "第 59–75 行附近看按键同步。第 95 行选择本位是否取反。继续读地址和命令在哪个上升沿锁存。"
+      },
+      {
+        "path": "vendor/nec/test/test.py",
+        "note": "沿着 record_frame 和 decode_nec，查看接收端如何用 67 段时长重建 32 位数据。"
+      },
+      {
+        "path": "vendor/nec/test/tb.v",
+        "note": "上游顶层连线，busy、envelope、ir_out 直接来自 3 个输出引脚。"
+      },
+      {
+        "path": "vendor/nec/docs/info.md",
+        "note": "发送格式、2 MHz 时钟、按键顺序和每帧 108 ms 的来源。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "平台探针。只驱动输入、读取输出。下降沿改变激励，上升沿后 1 ns 采样，首次不符后继续留证。"
+      },
+      {
+        "path": "model.py",
+        "note": "从字段顺序和持续时间拼出每拍期望值，原版与注错共用同一份健康参考。"
+      },
+      {
+        "path": "logs/nec.fault.log",
+        "note": "故障实测。搜索 tick=56250 和 PIN_MISMATCH，区分首次偏离与最终报错。"
+      },
+      {
+        "path": "logs/ci.xml",
+        "note": "原版四个测试的 xUnit 结果。主机名统一替换为 local。"
+      },
+      {
+        "path": "logs/formats.log",
+        "note": "按文档重建默认 FST、再在副本导出 VCD。每次单独检查四个测试和输出文件。"
+      },
+      {
+        "path": "vendor/nec/test/Makefile",
+        "note": "默认目标使用源 RTL。可选 GATES=yes 还要求制版网表和工艺库。"
+      },
+      {
+        "path": "vendor/nec/LICENSE",
+        "note": "原始 Apache-2.0 许可证。"
+      },
+      {
+        "path": "README.md",
+        "note": "依赖、复跑命令、三种时间单位、压缩记录与验证边界。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "从一个单位开始",
+        "text": "2 MHz 时钟的一拍用时 0.5 µs。1,125 拍组成一个时间单位。先看引导段，包络为高 16 个单位，然后为低 8 个单位。"
+      },
+      {
+        "title": "从边沿重建第 0 位",
+        "text": "第一帧地址是 A5。第 27,000 拍开始第 0 位，一段高电平后跟着 3 个单位的静默，表示 1。再看第 1 位的短静默。"
+      },
+      {
+        "title": "检查地址反码",
+        "text": "字节内最低位先发。第 8 位属于地址反码的最低位。若地址为 A5，反码为 5A，这一位的静默应缩短到 1 个单位。"
+      },
+      {
+        "title": "跳到首次偏离",
+        "text": "对照第 56,250 拍。原版包络回到 1，故障版继续保持 0。两版 BUSY 都会准时落下，单看 108 ms 会漏检。"
+      },
+      {
+        "title": "检查忙期请求",
+        "text": "第 2,002 拍装入下一地址 5A。第 6,002 拍的发送请求被忽略。第 216,000 拍先看沿前是否忙，再判断这次请求会不会启动新帧。"
+      }
+    ],
+    "challenge": "先猜第二帧的四个字节，再跳到第 216,010 拍核对。试着解释为什么第 432,020 拍开始的传输不能按完整帧评分。",
+    "quiz": {
+      "q": "地址字节 A5 被错误地原样复制进反码字段。为什么两帧仍同样长？",
+      "options": [
+        "反码字段没有传到输出",
+        "A5 和 5A 各有四个 1，长短静默的总数相同",
+        "每位数据的长短都一样"
+      ],
+      "answer": 1,
+      "why": "静默长度由该位的值决定。两个字节都有四个 1 和四个 0，各段顺序变了，总长度保持不变。"
+    }
+  }
+]

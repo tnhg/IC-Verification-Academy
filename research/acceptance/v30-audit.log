@@ -1,0 +1,425 @@
+PASS portfolio: 12 assignments, 60 sessions, 49 evidence ranges, 26 verified files and 12 quizzes
+PASS 3 test plans, 7 test points, 35 evidence ranges, 37 design and review choices
+PASS normal RESULT case=normal sent=4 samples=4 compared=4 errors=0 end_ns=47
+DETECTED unwired MISSING_LINK RESULT case=unwired sent=4 samples=4 compared=0 errors=0 end_ns=47
+DETECTED early READ_MISMATCH RESULT case=early sent=4 samples=4 compared=4 errors=2 end_ns=47
+DETECTED drop MISSING_SAMPLE RESULT case=drop sent=4 samples=3 compared=3 errors=0 end_ns=40
+PASS firstuvm 4 archives, 9 component spans, 12 teaching steps, 674 corruptions rejected
+PASS 7 malformed case IDs and 4 invalid CLI argument sets rejected without simulation
+PASS aluprobe: 6 builds, 12 test transcripts, 2 original ALU logs
+PASS aluprobe evidence: 18 new transcripts, 2 historical ALU logs, 4580 damaged records or pairings rejected
+PASS concurrent metadata reuse, manifest edit, refresh, missing input and recovery
+PASS six GETs on one socket, identical live catalog and evidence, refused POST closed, new connection healthy
+PASS fir4-board rejected 18/18 record mutations after updating their individual hashes
+OK fir-floor | original RTL, source, measurements and answer | rejected 21 corruptions
+OK fir-rails | original RTL, source, measurements and answer | rejected 21 corruptions
+PASS FIR predictions | 2 XSim archives | 524281 weights + 262144 transfers | 42 negative checks
+DETECTED fir-floor at 2 ns Wrong conversion w=-262143 xsim return code 0, no RESULT
+DETECTED fir-rails at 65 ns Gain path v=-32768 xsim return code 0, no RESULT
+PASS Icarus 11.0 measured 2128 individual rows, 256 truth tables and 10 extra drafts
+original.vcd
+FRAME 1 accept=86 tx=c1 samples=122,154,186,218,250,282,314,346 bits=11000001 dv=346 rx=c1
+FRAME 2 accept=354 tx=be samples=390,422,454,486,518,550,582,614 bits=10111110 dv=614 rx=be
+FRAME 3 accept=622 tx=ef samples=658,690,722,754,786,818,850,882 bits=11101111 dv=882 rx=ef
+label.vcd
+FRAME 1 accept=86 tx=41 samples=122,154,186,218,250,282,314,346 bits=01000001 dv=346 rx=41
+FRAME 2 accept=354 tx=be samples=390,422,454,486,518,550,582,614 bits=10111110 dv=614 rx=be
+FRAME 3 accept=622 tx=ef samples=658,690,722,754,786,818,850,882 bits=11101111 dv=882 rx=ef
+PASS 1024 frames, 16384 serial edges, 8192 samples, 6 mode-3 VCD frames, 1 stale label
+Checked 1024 unique frames, independent pin, timing and RX checks passed
+all.log L49 BYTE mode=3 tx=00 accept=85 edge1=135 pins=0000000000000000 sample1=175 bits=00000000 last=735 dv=735 rx=00
+all.log L306 BYTE mode=0 tx=41 accept=43635 edge1=43685 pins=0110000000000110 sample1=43685 bits=01000001 last=44245 dv=44245 rx=41
+all.log L307 BYTE mode=1 tx=41 accept=43635 edge1=43685 pins=0011000000000011 sample1=43725 bits=01000001 last=44285 dv=44285 rx=41
+all.log L308 BYTE mode=2 tx=41 accept=43635 edge1=43685 pins=0110000000000110 sample1=43685 bits=01000001 last=44245 dv=44245 rx=41
+all.log L309 BYTE mode=3 tx=41 accept=43635 edge1=43685 pins=0011000000000011 sample1=43725 bits=01000001 last=44285 dv=44285 rx=41
+all.log L565 BYTE mode=3 tx=81 accept=86515 edge1=86565 pins=1100000000000011 sample1=86605 bits=10000001 last=87165 dv=87165 rx=81
+all.log L817 BYTE mode=3 tx=c0 accept=128725 edge1=128775 pins=1111000000000000 sample1=128815 bits=11000000 last=129375 dv=129375 rx=c0
+all.log L821 BYTE mode=3 tx=c1 accept=129395 edge1=129445 pins=1111000000000011 sample1=129485 bits=11000001 last=130045 dv=130045 rx=c1
+original.log L38 Sent out 0xC1, Received 0xc1 | original.vcd TX 0xc1 accepted at 86 ns, first/last rising edge 122/346 ns, MOSI 11000001, RX_DV at 346 ns
+label.log L38 Sent out 0xC1, Received 0x41 | label.vcd TX 0x41 accepted at 86 ns, first/last rising edge 122/346 ns, MOSI 01000001, RX_DV at 346 ns
+socket1 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 3 shared True requests/trial 312 ports [6] ms 1113 1111 1126
+fresh11 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 1 shared False requests/trial 104 ports [7, 6, 6] ms 898 891 1147
+pages 3 shared False requests/trial 312 ports [18, 18, 18] ms 1020 984 1045
+pages 3 shared True requests/trial 312 ports [6, 6, 6] ms 1046 1012 1093
+warm11 b2e3c6e486401aba4da29b7ab606defe824ffc41092945ee2002330f87b8096c server 1c4ef65370a3869edb418d0ab8cf36645c8e361817a7c5b4e80ac58eaf024840
+changed from fresh.json ['server.py']
+pages 1 shared False requests/trial 104 ports [6, 6, 6] ms 281 268 283
+pages 3 shared False requests/trial 312 ports [17, 17, 17] ms 547 492 567
+pages 3 shared True requests/trial 312 ports [6, 6, 6] ms 388 262 531
+PASS normal | APB=10 published=7 stale_reads=0 UVM_ERROR=0 final=00000000
+PASS busy | APB=10 published=7 stale_reads=1 UVM_ERROR=1 final=00000000
+PASS quiet | APB=10 published=7 stale_reads=1 UVM_ERROR=0 final=00000000
+PASS alias | APB=10 published=6 stale_reads=1 UVM_ERROR=1 final=00000000
+PASS reset | APB=10 published=7 stale_reads=1 UVM_ERROR=1 final=00000000
+PASS predlab | 5 runs | 1 unchanged build | 10 common transfers | 4 stale reads, 3 reported
+PASS predlab | 5 sealed traces | 631 malformed traces rejected by the semantic checker
+PASS 200 seeds x 3000 decisions, 10 counters per seed, time 1.7
+{'checks': 3430103, 'ops': 77862, 'start_ok': 78735, 'start_err_en': 60452, 'start_err_busy': 6337, 'ignored_busy': 23914, 'setclr_done': 1449, 'reset_busy': 873, 'pslverr': 59537, 'rdata_reads': 13017}
+No reset while busy: [76]
+PASS apbsram | 676 corrupted samples rejected
+OK miso-release | source, RTL, trace and answer | rejected 15 corruptions
+OK miso-share | source, RTL, trace and answer | rejected 15 corruptions
+OK SPI monitor predictions | 2 archives | 30 negative checks
+PASS edge: 12 damaged traces rejected
+PASS edge: archive 16 vectors, 64 edges, 32 transitions
+PASS SPI two Vivado runs, five matched inputs, routed timing reports, bitstream receipts; external I/O excluded
+reset PASS 0
+free PASS 0
+decode PASS 0
+eq_reset UNKNOWN 4
+eq_free FAIL 2
+guard PASS 0
+witness PASS 0
+broken_decode PASS 0
+decode2 PASS 0
+broken_decode2 FAIL 2
+Screening only. P7 cannot fire, decoder mutation missed with depth 1.
+lint default and 12 parameter sets
+Verilator 301 pass, 24 not applicable, 26 waiver entries verified
+regression 138 pass, 12 not applicable
+sweep 301 pass, 24 not applicable, 48/48 bins
+PASS 475 different seeds across two suites, same per-pair outcome
+PASS normal | BASH 12W/12R UVM_ERROR=0 | DIRECT MATCH read=00000004
+PASS stuck | BASH 12W/12R UVM_ERROR=2 | DIRECT DETECTED read=00000000
+PASS masked | BASH 10W/10R UVM_ERROR=0 | DIRECT DETECTED read=00000000
+PASS preload | BASH 10W/10R UVM_ERROR=0 | DIRECT MATCH read=00000004
+PASS resource | BASH 0W/0R UVM_ERROR=0 | DIRECT DETECTED read=00000000
+PASS bashlab | sealed logs=5 | original=2 mutant=3 | BASH pairs=44 | all APB accesses=100
+PASS bashlab | 5 valid | 317 corrupted logs rejected by semantic checks
+DEFAULT raw=25 padded=[               25000] compact=[25000] real=[25000] literal=[25000 ns]
+NS raw=25 padded=[    25.00 ns] compact=[25.00 ns] real=[25.00 ns] literal=[25.00 ns ns]
+PS raw=25 padded=[    25000 ps] compact=[25000 ps] real=[25000 ps] literal=[25000 ps ns]
+BARE raw=25 padded=[25000] compact=[25000] real=[25000] literal=[25000 ns]
+SCOPE_MATCH raw=25 padded=[25] compact=[25] real=[25] literal=[25 ns]
+RESULT raw=25
+PASS archive
+PASS 325 databases 275 pairs 50 without a point, no waiver on line 314; source 2/2, instance 6/8
+{'apb_i2s_core': [[1116132, 21], [7586775, 175]], 'apb_i2s_core__A0': [[859426, 6], [4876801, 50]], 'apb_i2s_core__Tz3': [[0, 0], [4876801, 25]], 'apb_i2s_core__Tz4': [[0, 0], [4876801, 25]]}
+OK apbi2s 35 semantic corruption checks
+OK scrub | original SECDED | normal 42 | blind 7/8/9 | stale 27/28/29 | steal 34/34/35
+OK scrub matrix | 2304 conflict windows | 144 cancelled | 2160 repaired | 11856 double errors blocked
+OK scrub | original SECDED | normal 42 | blind 7/8/9 | stale 27/28/29 | steal 34/34/35
+OK scrub matrix | 2304 conflict windows | 144 cancelled | 2160 repaired | 11856 double errors blocked
+REJECT normal 23
+REJECT matrix 12
+REJECT blind 28
+REJECT stale 28
+REJECT steal 28
+PASS scrub transcript checker rejected 119 alterations
+BASELINE full upstream + sweep + synthesis + both timelines verified
+REJECT wrong-language | Unexpected transcript line 15
+REJECT unexpected-warning | Unexpected transcript line 16
+REJECT upstream-failure | Unexpected transcript line 21
+REJECT missing-row-count | Unexpected transcript line 40
+REJECT disabled-control-count | Unexpected transcript line 40
+REJECT reverse-read-count | Unexpected transcript line 40
+REJECT wrong-sample-time | Unexpected transcript line 64
+REJECT premature-writeback | Unexpected transcript line 54
+REJECT missing-reset | Unexpected transcript line 66
+REJECT wrong-operation | Unexpected transcript line 57
+REJECT upstream-status | Unexpected transcript line 14
+REJECT swallowed-make-error | Unexpected transcript line 17
+REJECT false-flag-defect | Unexpected transcript line 39
+REJECT swallowed-vvp-error | Unexpected transcript line 41
+REJECT unearned-continuation | Extra or missing transcript lines
+REJECT wrong-storage | Sweep line 2384
+REJECT lost-correction | Sweep line 3
+REJECT double-as-single | Sweep line 42
+REJECT repeated-mask | Sweep line 4
+REJECT no-header | Sweep size
+REJECT changed-warning | Unexpected synthesis warning
+REJECT failed-check | Synthesis checks
+REJECT wrong-cell-count | Cell count
+REJECT wrong-register-count | Cell distribution
+REJECT wrong-pass | Unexpected Yosys report
+PASS secded gate 25 deliberate defects rejected below manifest layer
+PASS flagbridge: 5 builds, 15 normal + 15 detected, 150 V22 rows, 180 stamp and 120 IRQ records; 2 original lint rejections.
+PASS flagbridge: rejected 148 mutations independently of archived log hashes.
+PASS field argument controls: both explicit defaults accepted, omission rejected in xvlog and accepted in Verilator lint, zero simulations.
+PASS broadcast-alias: rejected 78 damaged records independently of the archive digests.
+PASS 2 shared class examples, 4 simulator runs, 2 intermediate differences, identical final values
+PASS pulsewin | enabled 420001 holds 1260003 | 525 rows 96 low each | 1050 mismatches | first at 656
+PASS xsim-v.log BOOT 10/40/80/120ns | 80 ns first=ff
+PASS xsim-sv.log BOOT 10/40/80/120ns | 80 ns first=ff
+PASS T12 16 workloads x 2 modes x 32 clients | 15 paired inputs | hot_bank addresses differ
+PASS bank_mapper RESULT locations=2560 distinct=2560 aliases=0
+DETECTED BUG_MAP_ALIAS RESULT locations=2560 distinct=2048 aliases=512
+PASS bank map fault=0 rejected 102 damaged transcripts
+PASS bank map fault=1 rejected 102 damaged transcripts
+PASS irq boundary: +/- 1 ps around 2 us, 13 inputs x 4 calls per run, mutation caught on rows 3 and 6
+PASS IRQ evidence: 2 originals and 4 project timestamps verified, 737 corruptions rejected
+PASS 192 snapshot files, 91 source anchors and quizzes.
+PASS original 28 paths, 96 active edges, 192 pin snapshots, witnesses=[('111', 3), ('0111', 4), ('1011', 4), ('1101', 4), ('1110', 3), ('1111', 3)], failures=[]
+PASS BUG_1 28 paths, 96 active edges, 192 pin snapshots, witnesses=[('111', 3), ('0111', 4), ('1011', 4), ('1101', 4), ('1110', 3), ('1111', 3)], failures=[('1110', 4), ('1111', 4)]
+PASS XSim vs Icarus normal: N=2..4, 28 paths, 96 matching edges, wr/pre/full/after
+PASS XSim vs Icarus BUG_1: N=2..4, 28 paths, 96 matching edges, wr/pre/full/after
+PASS input guards 212 rejections, canonical previews and complete four-part assembly
+PASS review alternative first None passed 74
+PASS review partial first 49 passed 73
+PASS evidence guards 46 altered inputs, reports, score summaries and identities rejected
+PASS creditbridge source paths=4 original reset test accepted=11 sent=10 pending=0
+INFERRED from queue replay cancel=1 data=a0000002 input_t=45 reset_t=55
+PASS vseqlab evidence: 6 originals accepted, 724 damaged transcripts/pairings rejected
+PASS fieldlab evidence: 6 originals accepted, 1699 damaged transcripts/pairings rejected
+PASS barrierlab evidence: 6 originals accepted, 681 damaged transcripts/pairings rejected
+PASS uvm-bar-count 77 100 6b095a6f4ba0de33fdb7cedbe644e301c1ea8bf4
+PASS uvm-bar-reuse 133 148 6b095a6f4ba0de33fdb7cedbe644e301c1ea8bf4
+PASS uvm-bar-reset 103 130 6b095a6f4ba0de33fdb7cedbe644e301c1ea8bf4
+PASS LICENSE 8af36f6fb1e06a2e3333906f3720fb452b0848b50db95968f7e7df8d08883db1
+PASS req_ack_sync.sv 1b8e34a3e352880f3462e6ff60278d093d5bc0c6e72c922f63cbbb8eacd724fd
+PASS twoflop_sync.sv abb88c8b8acf771d1073c218a3cf39b959cbb85bc139a1aef6d688ca8b020703
+PASS cdcbus.log L287 tick=0 15 ns -> BAR_SRC 16 ns round=1
+PASS cdcbus.log L301 tick=7 44 ns -> BAR_DST 45 ns round=1
+PASS cdcbus.log L331 tick=22 99 ns -> BAR_IDLE 100 ns round=1
+PASS cdcbus.log L335 tick=24 105 ns -> BAR_SRC 106 ns round=2
+PASS cdcbus.log L349 tick=31 134 ns -> BAR_DST 135 ns round=2
+PASS cdcbus.log L379 tick=46 189 ns -> BAR_IDLE 190 ns round=2
+PASS hardware control - busy prematurely drops at 57 ns, delivery check fails at 84 ns
+PASS taplab evidence: 6 originals accepted, 1429 damaged transcripts/pairings rejected
+OK add_test verified 10000 values and latencies
+OK random_test verified 10000 values and latencies
+OK axi_to_apb_base_test 34 verified, 2 injected errors mapped, 90 wait cycles
+OK fifo_random_test 297 matched, 203 blocked writes, 5 ignored reads
+OK fifo_full_test 87 matched, 413 blocked writes, 3 ignored reads
+OK fifo_empty_test 500 matched, 0 blocked writes, 2914 ignored reads
+OK tb_fifo_directed writes = reads = 905
+OK base_test smoke only, no bus stimulus
+OK basic_test 7 frames, 4 reads, 3 writes, 1 IRQ clears
+OK gpio_in_test 14 frames, 13 reads, 1 writes, 0 IRQ clears
+OK gpio_out_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK gpio_out_RAL_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK uart: 6 tests, 17 upstream files
+OK wishbone: 19 tests, 52 upstream files
+OK i2c: 9 tests, 34 upstream files
+OK lfsr: 63 tests, 52 upstream files
+OK UART bit-flip negative control (excluded from test totals)
+OK MUX repeated 50 times, VVP exit 0 with non-empty traces (excluded from test totals)
+PASS nibble-order  RESULT original=10110110 swapped=01101011
+PASS edge-count  RESULT transfers=2
+PASS four-state  RESULT logical=x case_eq=0 bits=1001
+PASS carry-width  RESULT narrow=6 wide=262 late=6
+PASS clock-step  RESULT a=7 b=2
+PASS queue-order  RESULT first=33 last=22 remaining=11
+PASS task-args  RESULT original=3 total=18
+PASS port-view  RESULT waiting=0 ready=73
+PASS handle-copy  RESULT a=9 alias=9 saved=6
+PASS aligned-addr  RESULT addr=0x14
+PASS score-drain  RESULT accepted=3 matched=2 mismatches=0 pending=1
+PASS cross-bins  RESULT full=100% write=100% cross=75%
+PASS line-mask  RESULT hit=1 miss=0 unsure=x other=1
+PASS point-weight  RESULT flag=100% pos=50% group=75%
+PASS typed-slot  RESULT ok=1 s=go n=37
+PASS parity-fold  RESULT raw=x bit_copy=0 strict_pass=0
+PASS enable-delay  RESULT direct=00 delayed=01
+PASS mask-expand  RESULT be=0101 mask=00ff00ff merged=11ad33ef
+PASS toggle-write  RESULT once=b5 twice=a6 accepted=1 published=2
+PASS coin-cap  RESULT full=65550 wrapped=14 credited=65535 change=65485 gap=15
+PASS bcd-read  RESULT bcd=65485 raw=414853 value=65485
+PASS frame-tail  RESULT bits=12 storage=16 first=5a6 last=a60
+PASS hit-union  RESULT total=10 unique=8 trusted=6 missing=c0
+PASS opposite-ends  RESULT front_diff=2 returned_diff=0
+PASS due-cycle  RESULT compared=3 first=0,4,4,6,7
+PASS full-witness  RESULT seen=0,1,5 pending=0,1,3 good=2 caught=2
+PASS env-filter  RESULT seen=5,0,1,1 pending=3,0,1,0 caught=2,0,0,1
+PASS past-valid  RESULT raw_hit=1 raw_fail=1 guarded_hit=1 guarded_fail=0
+PASS bank-width  RESULT B=0 raw=2 guarded=1 bank=0 row=13
+PASS bank-stride  RESULT linear4=1 xor4=4 linear5=4 xor5=1
+PASS time-round  RESULT first_ns=2 first_ps=1600 second_ns=2 elapsed_ps=400
+PASS time-label  RESULT old=[25000 ns] fixed=[25.00 ns] now=[35.00 ns] gap_ns=10
+PASS pulse-window  RESULT low_a=3 low_b=3 diffs=2 first=2
+PASS pixel-enable  RESULT sampled=1 now=0 issued=2 x=1
+PASS handle-input  RESULT a=9 old_a=9 b=17 old_b=9
+PASS handle-inout  RESULT a=12 b=12 saved_a=8 saved_b=8
+PASS serial-window  RESULT words=12 correct=12 early_misses=10 late_misses=10
+PASS shift-cast  RESULT slice=42 cast_before=c2 cast_after=42
+PASS miso-release  RESULT loose=0 binary=1 strict=2
+PASS miso-share  RESULT overlap=4 wrong=2 binary=1
+PASS fir-floor  RESULT w=-9 shift=-2 div=-1 misses=229376
+PASS fir-rails  RESULT y=-16385 wide=-32770 late=32766 sat=-32768 wrong=32768
+PASS apbi2s time | APB=1000 ns | injected error=78376 ns | native %t unit=100ps | same outcomes
+PASS apbi2s time replay | 51+111 invocations | 605+1409 APB readings | same other simulation output
+regression 138 pass, 12 not applicable
+sweep 301 pass, 24 not applicable, 48/48 bins
+lint default and 12 parameter sets
+Verilator 301 pass, 24 not applicable, 26 waiver entries verified
+OK apbi2s | 70 upstream files | 2 default tests | 25 APB, 3 frames | W1C priority detected step=20 tick=1065
+OK apbscore | 29 originals | 50 normal + 10 seeded runs | 31 bins | 46732 transfers | bad data 8 -> 9
+PASS apbsram | upstream=2 | probe=48 | seeds=200 checks=3430103 | mutants=22 directed+22 random
+OK apbtimer: 20 originals, 669 APB transfers, 6 exact plots, 4 probes, 2 synthesis jobs, wrong reload detected on tick 14
+OK RR: 47 pinned files, 15 upstream configurations + 3 checks, starvation and sparse grant detected
+PASS same-cycle ap_same first violation at cycle 4
+PASS next-cycle ap_next first violation at cycle 7
+PASS backpressure ap_hold first violation at cycle 4
+PASS reset-guard ap_reset first violation at cycle 8
+PASS assertions: 8 logs, 22 completed checks, 4 intended violations, 76 invalid transcripts rejected
+OK axigpio: 9 original files, 9 upstream scenarios, 856 checks, 3 probes, W1C fault caught twice, upstream lint + synth + wave + clean
+OK axiswide: 53 original files, 1255 simulator receipts, 68 lint sets, 4 independent probes, masked tail fault detected on transfer
+OK banks | MIT 56 files | 15 smoke | 1520 matrix | 9 mutations | 23 coverage | 7 formal | FST + plot + synth | 5266 cycles | C0 tick 5
+PASS bar-count RESULT sent=1 seen=1 cancelled=0 committed=1 early=0 stale=0 end_ns=100 negative_control=detected
+PASS bar-reuse RESULT sent=2 seen=2 cancelled=0 committed=2 early=0 stale=0 end_ns=190 negative_control=detected
+PASS bar-reset RESULT sent=2 seen=1 cancelled=1 committed=1 early=0 stale=0 end_ns=118 negative_control=detected
+OK PWM: 7 pinned source files, 8 upstream + 3 independent checks, delayed pulse detected
+PASS 8 XSim coverage runs, counts and steps, 104 invalid logs rejected
+OK CORDIC: 8 pinned source files, 9 upstream + 2 directed tests, one negative control
+PASS broadcast-alias: XSim UVM 1.2, 4 normal + 4 detected, 16 publications, 32 synchronous callbacks, 8 READ_ONLY errors.
+PASS byt-mask RESULT writes=1 predictions=1 errors=0 end_ns=16 negative_control=detected
+PASS byt-field RESULT writes=3 predictions=3 errors=0 end_ns=36 negative_control=detected
+PASS byt-repeat RESULT writes=1 predictions=1 errors=0 end_ns=16 negative_control=detected
+OK cachewb | 11 originals | 4 original configurations | 12 geometries | 16 masks | writeback detected at 17
+OK cdcbus | 13 source files | make test 25/25 | 12 positive checks | 280 repeats | 44 handshake + 48 Gray | EARLY_IDLE and DELIVERY
+PASS close-r0 normal + negative control
+PASS close-w3 normal + negative control
+PASS close-r2 normal + negative control
+PASS close-w4 normal + negative control
+PASS close-r8 normal + negative control
+PASS close-w0 normal + negative control
+PASS close-r4 normal + negative control
+BASELINE 34 samples 8/12 cells | WITH DIRECTED TESTS 12/12 cells
+MINIMUM close-r0 close-w3 close-w4 close-r8
+MINIMUM close-r0 close-w3 close-w4 close-r4
+OK rv32i: 13 pinned files, lint, 12 CI tests (3997 retires), 3 SV checks, baseline and SRAI fault
+PASS cfg-route RESULT hits0=1 hits1=1 last0=a5 last1=3c negative_control=detected
+PASS cfg-type RESULT hits0=0 hits1=1 last0=00 last1=3c negative_control=detected
+PASS cfg-handle RESULT hits0=1 hits1=0 last0=72 last1=00 negative_control=detected
+PASS cfg-refresh RESULT hits0=1 hits1=1 last0=a5 last1=3c negative_control=detected
+OK constraint addr-set starter domain 256 goal 4 allowed 16 observed 11 remaining 4
+OK constraint addr-set reference domain 256 goal 4 allowed 4 observed 4 remaining 0
+OK constraint byte-range starter domain 256 goal 89 allowed 83 observed 16 remaining 66
+OK constraint byte-range reference domain 256 goal 89 allowed 89 observed 13 remaining 75
+OK constraint timer-mask starter domain 128 goal 21 allowed 64 observed 12 remaining 51
+OK constraint timer-mask reference domain 128 goal 21 allowed 21 observed 6 remaining 14
+OK constraint fifo-legal starter domain 32 goal 11 allowed 0 observed 0 remaining 0
+OK constraint fifo-legal reference domain 32 goal 11 allowed 11 observed 5 remaining 5
+OK credit | 54 files | 14 directed | 180328 cycles | UVM 11 seeds | 27 databases | covergroup 52/52 | 10 detections
+OK divider: 4 upstream files, 6 tests, 65532 independent pairs, raw comparison and fault
+PASS drn-path RESULT sent=1 compared=1 pending=0 wrong=0 end_ns=12 negative_control=detected
+PASS drn-overlap RESULT sent=2 compared=2 pending=0 wrong=0 end_ns=16 negative_control=detected
+PASS drn-rearm RESULT sent=2 compared=2 pending=0 wrong=0 end_ns=18 negative_control=detected
+PASS evt-slice RESULT pulses=2 wakes=1 reads=1 first=a5 last=a5 overdue=0 end_ns=16 negative_control=detected
+PASS evt-data RESULT pulses=2 wakes=0 reads=2 first=a5 last=3c overdue=0 end_ns=22 negative_control=detected
+PASS evt-reset RESULT pulses=2 wakes=1 reads=1 first=3c last=3c overdue=0 end_ns=17 negative_control=detected
+PASS fac-type RESULT ctrl=2 left=9 right=9 end_ns=15 negative_control=detected
+PASS fac-path RESULT ctrl=9 left=18 right=9 end_ns=15 negative_control=detected
+PASS fac-order RESULT ctrl=9 left=18 right=5 end_ns=15 negative_control=detected
+PASS fld-compare RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fld-print RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fld-pack RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5 negative_control=detected
+PASS fir4 | 64 blobs + root tree | 3 quick targets | 47719 probe cycles | fault 3/7/8 | full regression, math SAT, protocol BMC/induction and ROM
+PASS lck-pair RESULT beats=3 reads=1 data=a5 errors=0 end_ns=37 negative_control=detected
+PASS lck-child RESULT beats=2 reads=1 data=a5 errors=0 end_ns=28 negative_control=detected
+PASS lck-grab RESULT beats=3 reads=1 data=a5 errors=0 end_ns=37 negative_control=detected
+OK manchester | 20 originals | 5 rates | 4096 bits | 32 pairs | 4096 schedules | 3241 injections | 2 timelines
+OK memuvm | 24 files | 3 upstream seeds | UVM 414 ops | 32768 vectors | RDATA + HOLD
+OK mesi | 11 files | 4 formal tasks | 2 k-inductions | 3+19 original covers | 36 antecedents | 177 edges | P2/P8 and NEXT_STATE
+PASS write-copy starter 4 / 8 first 2
+PASS write-copy solution 8 / 8 first None
+PASS write-compare starter 8 / 12 first 2
+PASS write-compare solution 12 / 12 first None
+PASS write-keep starter 0 / 6 first 1
+PASS write-keep solution 6 / 6 first None
+PASS write-reply starter 0 / 6 first 1
+PASS write-reply solution 6 / 6 first None
+OK nec | 22 Apache-2.0 files | 4 upstream RTL tests | CI, FST, VCD | 432054 clocks | first fault 56250
+OK systolic: 14 source files, 6 upstream + 2 SV tests, model self-check and stall detection
+OK nmea: 20 source files, 13 bound assertions, 19 coverage reports, 26 probe ticks, changed byte detected at tick 5
+PASS object-snapshot RESULT archived=11 first=11 second=22 end_ns=2 negative_control=detected
+PASS pck-order RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130 negative_control=detected
+PASS pck-align RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130 negative_control=detected
+PASS pck-swap RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130 negative_control=detected
+OK RAM: upstream CI, 640 enable/address combinations, alias 4 -> 0 detected
+OK power | 11 upstream files | 651 cells | 81 deadlines | 1280 transitions | 6 assertions
+OK SVA writing | 8 XSim builds, 16 waveforms, 4 expected assertion sites, 120 bad records rejected
+PASS reset-kinds RESULT hard=12 before=ab/9a soft=34/34 negative_control=detected
+PASS reset-fields RESULT desired=b3 mirrored=a3 hi_get_reset=b needs_update=1 negative_control=detected
+PASS reset-check RESULT model_only=3c/a5 after_pin=3c status=UVM_IS_OK final_mirror=3c negative_control=detected
+PASS rnd-guard RESULT taken=1 invalid=0 hits=1 last=34 end_ns=16 negative_control=detected
+PASS rnd-macro RESULT taken=1 invalid=0 hits=1 last=3c end_ns=16 negative_control=detected
+PASS rnd-hook RESULT taken=1 invalid=0 hits=1 last=52 end_ns=16 negative_control=detected
+PASS cross-id by_id_first=0 fifo_first=4 events=6
+PASS same-id by_id_first=3 fifo_first=3 events=4
+PASS unexpected by_id_first=2 fifo_first=2 events=3
+PASS duplicate by_id_first=4 fifo_first=4 events=5
+PASS missing by_id_first=6 fifo_first=4 events=5
+PASS bad-data by_id_first=4 fifo_first=3 events=4
+PASS report-filter RESULT checked=3 matched=3 mismatched=0 detail_count=1 negative_control=detected
+PASS report-action RESULT id_count=3 info_delta=3 quit=1 negative_control=detected
+PASS report-catcher RESULT demoted=1 caught=1 id_count=1 errors=0 quit=0 negative_control=detected
+OK rle | 11 upstream files | 398 cells | 4 probes | 1401 frames decoded | early tail detected
+PASS router2 audit | 12 upstream files | 6 seeds | 3 probes | 1 expected fault
+PASS score-fire starter 59/74 first=3
+PASS score-fire solution 74/74 first=None
+PASS score-predict starter 51/74 first=5
+PASS score-predict solution 74/74 first=None
+PASS score-match starter 57/74 first=6
+PASS score-match solution 74/74 first=None
+PASS score-close starter 67/74 first=18
+PASS score-close solution 74/74 first=None
+PASS score-all starter 64/74 first=5
+PASS score-all solution 74/74 first=None
+OK secded | 12 MIT files | upstream 1 test / 5 checks | 3537 cells | 12496 masks | flag fault at tick 13
+PASS seq-arb RESULT first=90 second=10 end_ns=12 negative_control=detected
+PASS seq-done RESULT finish_ns=40 accept_ns=35 seen_at_return=1 negative_control=detected
+PASS seq-id RESULT first=11/a1 second=22/a2 end_ns=8 negative_control=detected
+OK SEQDET: 8 pinned files, 4 corrected cocotb + 4 sweeps (40960 bits), mutant at sample 32 / bit 5, 3 original false rejections excluded
+PASS ALU signoff: 6 XSim runs, 45 output samples, 44 comparison records, 5 controls and 1 accepted run
+OK spislave | 10 MIT files | 1 upstream test / 144 checks | lint, wave | 7303 frames | 845 ticks | first fault 270
+PASS drive-pattern-starter first [4, None, None] keep [2, 3, 4]
+PASS drive-pattern-directed first [7, 9, 6] keep [2, 3, 4, 5, 6, 7, 8, 9]
+PASS drive-ram-starter first [None, None, None] keep None
+PASS drive-ram-directed first [2, 3, 3] keep [2, 3]
+PASS drive-rr-starter first [2, None, None] keep [1, 2]
+PASS drive-rr-directed first [3, 4, 3] keep [2, 3, 4]
+PASS drive-pwm-starter first [4, None, None] keep [1, 2, 3, 4]
+PASS drive-pwm-directed first [1, 1, 5] keep [1, 2, 3, 4, 5]
+OK syncfifo | 13 originals | 10 groups | 4 mutations | 16807 histories | 320 positions | BUG_4 at tick 9 | 1280 witness edges
+PASS tap-route RESULT ticks=3 route_bad=0 order_bad=0 reset_bad=0 end_ns=26 negative_control=detected
+PASS tap-order RESULT ticks=4 route_bad=0 order_bad=0 reset_bad=0 end_ns=36 negative_control=detected
+PASS tap-reset RESULT ticks=5 route_bad=0 order_bad=0 reset_bad=0 end_ns=46 negative_control=detected
+PASS tlm-peek RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=22 negative_control=detected
+PASS tlm-snapshot RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=22 negative_control=detected
+PASS tlm-full RESULT accepted=2 reads=2 taken=2 pending=0 first=a5 second=3c end_ns=23 negative_control=detected
+OK FIRST CHECK: 4 RTL runs, 28 samples, all 32 alarm results
+OK TRAFFIC: 14 pinned files, upstream TB plus 5 sweeps, 80 restart positions, fault detected twice at 77 ns, matching VCD and PNG evidence
+PASS 12 classroom records: compile failure, repaired gate, five counter trials, five controls
+SCAN boards=5478 anchors=219120 moves=175296 idle=10956 clear=10956 both=10956 reset=10956 recovery=219120 checks=679274
+occupied_check_removed directed=4 random=329
+square_8_rejected directed=6 random=213
+moves_after_game_over directed=2 random=114
+draw_winner_wrong directed=2 random=0
+draw_never_detected directed=2 random=0
+turn_flips_after_x_win directed=4 random=42
+new_game_keeps_turn directed=31 random=266
+anti_diagonal_missed directed=1 random=0
+illegal_not_flagged_after_game_over directed=3 random=163
+OK TTT 18 source files, 4 UVM tests + SV sanity + board scan, 18 mutation counts, 8 parser negatives
+OK uartvote | 19 originals | 5 configurations | 4 probes | 320 sample combinations | first wrong vote at 296
+OK vending | 12 originals | 56 checks | 6 independent probes | 128 rows | first wrong denial at 21
+OK vga | 12 MIT files | 1 test / 8 patterns | 16 PPM files | 1260000 slots | RGB fault | Verilog 2005
+PASS vsq-ready RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250 negative_control=detected
+PASS vsq-join RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250 negative_control=detected
+PASS vsq-stop RESULT write=1 read=1 ignored=0 matched=1 pending=0 bad=0 end_ns=250 negative_control=detected
+PASS reading aids in 34 lessons, 128 in text, 53 in code
+PASS regression triage 7 records and 6 actions
+PASS 12 daily topics, 326 ordered entries and 153 transfer questions
+PASS 272 lessons, 44 projects, 1700 normal cases, 41 fault cases, 93 exercises, 514 terms, 12 weeks.
+PASS 4 SVA pairs and 6 scoreboard traces
+PASS 4 SVA writing labs, 3 event pairs, 41 verified tickets
+PASS 4 cross coverage labs, 3 TLM pairs and sync FIFO replay
+PASS 3 factory pairs, ALU operation evidence and UART voting
+PASS 3 drain pairs, async FIFO shutdown evidence and Manchester replay
+PASS 3 byte-prediction pairs, SPI and AXI GPIO masks and cache writeback
+PASS 3 sequencer lock pairs, grant timing and bridge readback evidence
+PASS 3 virtual sequence pairs, notifications and actual readback
+PASS 3 field automation pairs and SPI IRQ tolerance source
+PASS 3 UVM barrier pairs and dual-clock completion
+PASS 3 UVM observation pairs, credit transfer and cancellation
+PASS 3 pack pairs and SPI bit order, frame length and decoding
+PASS 7 directed bridge pairs on a 34 transaction baseline
+PASS 6 checker exercises, templates and lesson links
+PASS 4 stimulus plans, 4 constraint labs, 4 UVM coding labs, 5 scoreboard tasks, 6 verdicts, 147 classroom exercises
+PASS 93 stylesheets delivered in order
+PASS local HTTP checks

@@ -1,0 +1,38 @@
+#weekBridge{margin:16px 0;min-width:0;overflow-wrap:anywhere;color:var(--body);font-size:14px;line-height:1.65}
+#weekBridge details{padding:0;margin:0}
+#weekBridge #wbGuide{border:1px solid var(--border);border-radius:12px;padding:0 14px;background:var(--card)}
+#weekBridge summary{cursor:pointer;font-size:14px;line-height:1.6;min-height:44px;color:var(--text);padding:12px 0}
+#weekBridge summary::marker{color:var(--blue)}
+#weekBridge small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+#weekBridge summary small{margin-top:4px}
+#weekBridge strong{font-size:15px;color:var(--text)}
+#weekBridge p{font-size:14px;color:var(--body);margin:6px 0 10px;line-height:1.75}
+#weekBridge .wbTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:12px;scroll-margin-top:82px}
+#weekBridge .wbTabs button,#weekBridge .wbOption{display:flex;align-items:center;gap:6px;color:var(--body);min-height:44px;line-height:1.5;border:1px solid var(--border);background:var(--card);border-radius:9px}
+#weekBridge .wbTabs button{padding:6px 2px;justify-content:center;font-size:13px}
+#weekBridge .wbOption{text-align:left;margin:7px 0;width:100%;font-size:14px;padding:8px 10px}
+#weekBridge .wbOption b{color:var(--muted);font:600 13px/1.5 Consolas,monospace;min-width:15px}
+#weekBridge button[aria-pressed="true"]{background:var(--tint);color:var(--blue);border-color:var(--blue)}
+#weekBridge button:hover,#weekBridge button:focus-visible{border-color:var(--blue)}
+#wbFeedback:not(:empty){background:var(--soft);border-left:3px solid var(--muted);border-radius:5px;padding:10px 12px;margin:12px 0 3px}
+#weekBridge #wbFeedback[data-result="right"]{border-color:var(--blue)}
+#weekBridge #wbFeedback[data-result="right"] strong{color:var(--blue)}
+#weekBridge #wbEvidence{border-bottom:1px solid var(--border);margin-bottom:10px}
+#weekBridge #wbEvidence summary{color:var(--blue);font-weight:600}
+#weekBridge .wbPiece{margin-bottom:14px;font-size:13px;overflow-wrap:anywhere}
+#weekBridge .wbPiece small{font-family:Consolas,monospace;margin-bottom:6px}
+#weekBridge .wbPiece>div{display:grid;grid-template-columns:40px minmax(0,1fr);padding:5px 0;border-top:1px dashed var(--border)}
+#weekBridge .wbPiece i,#weekBridge .wbPiece code{padding:0;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:none;color:var(--text)}
+#weekBridge .wbPiece i{color:var(--blue)}
+#weekBridge .wbFoot{display:flex;gap:5px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+#weekBridge .wbFoot a{margin:0;padding:8px 0;font-size:14px;min-height:40px}
+#weekBridge .primary{min-height:44px;white-space:normal}
+@media(max-width:520px){
+ #weekBridge #wbGuide{padding:0 10px}
+ #weekBridge .wbTabs button{gap:2px;font-size:12px}
+ #weekBridge .wbPiece>div{display:block}
+ #weekBridge .wbPiece code{display:block;font-size:12px;white-space:pre-line}
+ #weekBridge .wbPiece small{font-size:12px}
+ #weekBridge .primary{width:100%}
+ #weekBridge #wbGuide>summary strong{font-size:14px}
+}

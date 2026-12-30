@@ -1,0 +1,22 @@
+python -B -u -X utf8 .work\v26-time-gate\verify.py --live
+time-label.log 4d8fd1af0c999665f14887d60d1c480c31571c8921e9b52bd02d8553b5ababb7
+REJECT 'raw=25 scaled=25000' => 'raw=25 scaled=25'
+REJECT 'scaled=25000 tag=[25000 ns]' => 'scaled=25000 tag=[25000 ps]'
+REJECT 'twice=[25.00 ns ns]' => 'twice=[25.00 ns]'
+REJECT 'SAME n=3' => 'SAME n=4'
+REJECT 'gap_ns=10' => 'gap_ns=10000'
+REJECT '$finish called at time : 35 ns' => '$finish called at time : 25 ns'
+REJECT 'Exiting xsim at' => 'no exit'
+REJECT 'SHA256 ' => 'source '
+time-label.log c29aa558ea569bd5998d9f6b5b765db287c070de062d5da885847ace8c7545b6
+MATCH 3 simulation rows
+PASS time-label
+format-probe.log 442fad5d85563e03b3b9b404ce6fb12fd63f16113f24f635e91bcd099ddc895d
+REJECT 'PS raw=25' => 'PS raw=25000'
+REJECT 'padded=[               25000]' => 'padded=[ 25000]'
+REJECT 'literal=[25000 ps ns]' => 'literal=[25000 ps]'
+REJECT 'SCOPE_MATCH raw=25' => 'SCOPE_MATCH raw=24'
+REJECT 'RESULT raw=25' => 'RESULT raw=25000'
+MATCH 6 simulation rows
+PASS format-probe
+EXIT 0

@@ -1,0 +1,76 @@
+EXPERIMENT bin-twice SHA256 1ddae19881931fbb267b20409cbb69547eb19f380aa8883152e5feeb9cf483fa
+$ xvlog -sv cover.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "cover.sv" into library work
+INFO: [VRFC 10-311] analyzing module explore
+INFO: [VRFC 10-311] analyzing module sync_fifo
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off explore -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off explore -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_fifo(DEPTH=4)
+Compiling module work.explore
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+FIFO t=1 rd=0 wr=1 pre=0 pop=0 push=1 post=1 out=0
+CHECK n=1 key=0 take=0 pct=0.000000
+CHECK n=2 key=3 take=1 pct=0.000000
+FIFO t=2 rd=0 wr=1 pre=1 pop=0 push=1 post=2 out=0
+CHECK n=3 key=1 take=0 pct=0.000000
+CHECK n=4 key=4 take=1 pct=0.000000
+FIFO t=3 rd=0 wr=1 pre=2 pop=0 push=1 post=3 out=0
+CHECK n=5 key=1 take=0 pct=0.000000
+CHECK n=6 key=4 take=1 pct=25.000000
+FIFO t=4 rd=0 wr=1 pre=3 pop=0 push=1 post=4 out=0
+CHECK n=7 key=1 take=0 pct=25.000000
+CHECK n=8 key=4 take=1 pct=25.000000
+FIFO t=5 rd=1 wr=0 pre=4 pop=1 push=0 post=3 out=1
+CHECK n=9 key=2 take=1 pct=25.000000
+CHECK n=10 key=5 take=0 pct=25.000000
+FIFO t=6 rd=0 wr=1 pre=3 pop=0 push=1 post=4 out=1
+CHECK n=11 key=1 take=0 pct=25.000000
+CHECK n=12 key=4 take=1 pct=25.000000
+FIFO t=7 rd=1 wr=0 pre=4 pop=1 push=0 post=3 out=2
+CHECK n=13 key=2 take=1 pct=50.000000
+CHECK n=14 key=5 take=0 pct=50.000000
+FIFO t=8 rd=1 wr=0 pre=3 pop=1 push=0 post=2 out=3
+CHECK n=15 key=1 take=1 pct=50.000000
+CHECK n=16 key=4 take=0 pct=50.000000
+FIFO t=9 rd=1 wr=0 pre=2 pop=1 push=0 post=1 out=4
+CHECK n=17 key=1 take=1 pct=75.000000
+CHECK n=18 key=4 take=0 pct=75.000000
+FIFO t=10 rd=1 wr=0 pre=1 pop=1 push=0 post=0 out=6
+CHECK n=19 key=1 take=1 pct=75.000000
+CHECK n=20 key=4 take=0 pct=75.000000
+FIFO t=11 rd=0 wr=1 pre=0 pop=0 push=1 post=1 out=6
+CHECK n=21 key=0 take=0 pct=75.000000
+CHECK n=22 key=3 take=1 pct=100.000000
+FIFO t=12 rd=1 wr=1 pre=1 pop=1 push=1 post=1 out=11
+CHECK n=23 key=1 take=1 pct=100.000000
+CHECK n=24 key=4 take=1 pct=100.000000
+DONE pct=100.000000
+$finish called at time : 126 ns : File "cover.sv" Line 69
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:41:31 2026...
+EXIT 0

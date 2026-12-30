@@ -1,0 +1,5 @@
+PASS source line references, deadline matrix, lesson and debug evidence
+1440 PASS 27 normal + 6 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+360 PASS 27 normal + 6 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+320 PASS 27 normal + 6 fault ticks, signals, counts, predictions, source lines + project, lessons, debug
+Malformed, swapped or missing log pairs rejected: 41

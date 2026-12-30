@@ -1,0 +1,141 @@
+UPSTREAM https://github.com/avanikumar/apb-uvm-verification 912776f10e228f856ac2572d1f51f7df73307798
+SOURCE apb_regs.sv SHA256 7b49ddad2f1f38e3540afe77a77811f4d1223b089e53f2eb35ca5a5a76936670
+SOURCE apb_top.sv SHA256 c8705fbcb448a7f16f918e630cdb41c8191d14841b1428109dc132dcd953d7dc
+SOURCE sram_ctrl.sv SHA256 246762525b79eb94beea7ecbe939987dd2dbb32764d0df59b16cfa477c1f725b
+SOURCE fixture.sv SHA256 703a4573e63ba5437cc2f000113e846652c7e38c088cc4dbd3789c68cdbdebb4
+$ xvlog -sv -L uvm apb_regs.sv apb_top.sv sram_ctrl.sv fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "apb_regs.sv" into library work
+INFO: [VRFC 10-311] analyzing module apb_regs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "apb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module apb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "sram_ctrl.sv" into library work
+INFO: [VRFC 10-311] analyzing module sram_ctrl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module pred_top
+EXIT 0
+$ xelab -L uvm pred_top -s pred_wdata -mt 2 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm pred_top -s pred_wdata -mt 2 -timescale 1ns/1ps 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.apb_regs
+Compiling module work.sram_ctrl
+Compiling module work.apb_top
+Compiling module work.pred_top
+Built simulation snapshot pred_wdata
+EXIT 0
+case.args
+-testplusarg CASE=alias
+$ xsim pred_wdata -R -f case.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/pred_wdata/xsim_script.tcl
+# xsim {pred_wdata} -testplusarg CASE=alias -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test prediction_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+PRED_START case=alias normalize=0 guard=1 check=1 sync=1
+PRED_RESET ns=2 index=1 sync=1 before=00000000 after=00000000
+PRED_PIN ns=45 n=1 wr=1 addr=0f data=11223344 ready=1 err=0 busy=0 before=00000000 stale=0
+PRED_MAP n=1 addr=0f data=11223344
+PRED_AFTER n=1 published=0 after=00000000
+PRED_PIN ns=65 n=2 wr=0 addr=0c data=11223344 ready=1 err=0 busy=0 before=00000000 stale=1
+PRED_MAP n=2 addr=0c data=11223344
+UVM_ERROR <uvm>/xlnx_uvm_package.sv(30835) @ 65000: reporter [RegModel] Register "sram.wdata" value read from DUT (0x0000000011223344) does not match mirrored value (0x0000000000000000)
+UVM_INFO <uvm>/xlnx_uvm_package.sv(30846) @ 65000: reporter [RegModel] Field payload (sram.wdata[31:0]) mismatch read=32'h11223344 mirrored=32'h0 
+PRED_HOOK n=2 raw=11223344 keep=0 value=11223344 before=00000000
+PRED_PUB n=2 wr=0 value=11223344 mirror=11223344
+PRED_AFTER n=2 published=1 after=11223344
+PRED_PIN ns=85 n=3 wr=1 addr=00 data=00000001 ready=1 err=0 busy=0 before=11223344 stale=0
+PRED_MAP n=3 addr=00 data=00000001
+PRED_AFTER n=3 published=0 after=11223344
+PRED_PIN ns=105 n=4 wr=1 addr=00 data=00000007 ready=1 err=0 busy=0 before=11223344 stale=0
+PRED_MAP n=4 addr=00 data=00000007
+PRED_AFTER n=4 published=0 after=11223344
+PRED_PIN ns=125 n=5 wr=1 addr=0c data=feedface ready=1 err=0 busy=1 before=11223344 stale=0
+PRED_MAP n=5 addr=0c data=feedface
+PRED_HOOK n=5 raw=feedface keep=1 value=11223344 before=11223344
+PRED_PUB n=5 wr=1 value=11223344 mirror=11223344
+PRED_AFTER n=5 published=1 after=11223344
+PRED_PIN ns=145 n=6 wr=0 addr=0c data=11223344 ready=1 err=0 busy=0 before=11223344 stale=0
+PRED_MAP n=6 addr=0c data=11223344
+PRED_HOOK n=6 raw=11223344 keep=0 value=11223344 before=11223344
+PRED_PUB n=6 wr=0 value=11223344 mirror=11223344
+PRED_AFTER n=6 published=1 after=11223344
+PRED_PIN ns=165 n=7 wr=1 addr=0c data=55667788 ready=1 err=0 busy=0 before=11223344 stale=0
+PRED_MAP n=7 addr=0c data=55667788
+PRED_HOOK n=7 raw=55667788 keep=0 value=55667788 before=11223344
+PRED_PUB n=7 wr=1 value=55667788 mirror=55667788
+PRED_AFTER n=7 published=1 after=55667788
+PRED_PIN ns=185 n=8 wr=1 addr=00 data=00000007 ready=1 err=0 busy=0 before=55667788 stale=0
+PRED_MAP n=8 addr=00 data=00000007
+PRED_AFTER n=8 published=0 after=55667788
+PRED_RESET ns=188 index=2 sync=1 before=55667788 after=00000000
+PRED_PIN ns=225 n=9 wr=0 addr=0c data=00000000 ready=1 err=0 busy=0 before=00000000 stale=0
+PRED_MAP n=9 addr=0c data=00000000
+PRED_HOOK n=9 raw=00000000 keep=0 value=00000000 before=00000000
+PRED_PUB n=9 wr=0 value=00000000 mirror=00000000
+PRED_AFTER n=9 published=1 after=00000000
+PRED_PIN ns=245 n=10 wr=0 addr=0c data=00000000 ready=1 err=0 busy=0 before=00000000 stale=0
+PRED_MAP n=10 addr=0c data=00000000
+PRED_HOOK n=10 raw=00000000 keep=0 value=00000000 before=00000000
+PRED_PUB n=10 wr=0 value=00000000 mirror=00000000
+PRED_AFTER n=10 published=1 after=00000000
+PRED_END pins=10 hooks=6 published=6 stale_reads=1 errors=1 final=00000000
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 246000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 246000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    5
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[RegModel]     2
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 246 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:53:24 2026...
+EXIT 0

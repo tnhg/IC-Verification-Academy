@@ -1,0 +1,94 @@
+[
+  {
+    "id": "uartvote",
+    "title": "UART 三点采样与偶校验",
+    "subtitle": "给 D3 加一个短脉冲，逐位观察接收器如何判决、组字和报告错误。",
+    "level": "入门",
+    "tags": [
+      "UART",
+      "过采样",
+      "多数投票",
+      "奇偶校验"
+    ],
+    "minutes": 70,
+    "repo": "https://github.com/Aleksandar1567/uart-receiver-verilog",
+    "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Verilator 5.020 · Python 3",
+    "command": "python labs/uartvote/run.py uartvote",
+    "passed": 9,
+    "log": "logs/uartvote.log",
+    "summary": "上游 5 种帧配置共核对 1,238 个接收字，全部通过。另有 4 组独立检查，覆盖 1,024 种引脚帧的奇偶校验、4 种主机读取时机、320 组三点采样组合及 11 个符号的逐位记录。3 组 lint 无告警，两幅再生波形与原件相同。范围限数字仿真。",
+    "files": [
+      {
+        "path": "vendor/uartvote/rtl/uart_rx.v",
+        "note": "第 95–103 行是两级同步，第 119–129 行做判决和校验，第 186–219 行组字并交付。"
+      },
+      {
+        "path": "vendor/uartvote/rtl/baud_gen.v",
+        "note": "第 18 行起按时钟、波特率和采样倍率确定分频值。"
+      },
+      {
+        "path": "vendor/uartvote/tb/tb_uart_rx.v",
+        "note": "先读记分板和行为发端，再对照 T9 噪声与 T10 过载场景。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "从原始引脚施加一个周期的干扰。第 49 行在完整字发布时核对结果。"
+      },
+      {
+        "path": "logs/uartvote.fault.log",
+        "note": "第 35 行的判决第一次出错。第 66 行发布错误字节，第 67 行自检报错。"
+      },
+      {
+        "path": "logs/samples.txt",
+        "note": "320 种实测组合。列依次为采样倍率、发送字节、符号编号、三点样本、接收字节、噪声、校验错误、停止位错误。"
+      },
+      {
+        "path": "samples.sv",
+        "note": "在 8 倍与 16 倍过采样下逐个位置改变三点电平。"
+      },
+      {
+        "path": "formats.sv",
+        "note": "所有 8 位数据分别配上两种校验位和停止位，送两个接收器同时核对。"
+      },
+      {
+        "path": "host.sv",
+        "note": "比较读取发生在第二个字节完成前、同时、之后以及暂不读取四种情况。"
+      },
+      {
+        "path": "checks.py",
+        "note": "用三点中值还原原版结果，检查采样组合、主机行为与逐位日志。"
+      },
+      {
+        "path": "README.md",
+        "note": "工具准备、完整复跑命令、计数口径和验证边界。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先从右向左写出 96 的数据位",
+        "text": "在 1001 0110 的最右边找到 D0。按 D0 到 D7 顺序逐个写下来。核对回放中起始位、八个数据位、偶校验位和停止位各在什么位置。"
+      },
+      {
+        "title": "区分输入干扰和错误判决",
+        "text": "查看 D3 的三次采样，比较引脚电平 wire 和同步电平 synced。试算 010 的多数值。分别停在 D3 和停止位，看 acc 和 noise 何时置位。"
+      },
+      {
+        "title": "让检查器说明失败原因",
+        "text": "按 README 复跑完整回归，再执行 python labs/uartvote/run.py uartvote --fault。比较原版第 225 行与注错版第 35 行，解释为何到 cycle=680 才报告 WORD_MISMATCH。"
+      }
+    ],
+    "challenge": "找出组合表中开头为 16 96 4 的八行。哪几行既能保持 96 又会报告噪声？再找一个无噪声却校验失败的例子，解释原因。",
+    "quiz": {
+      "q": "8E1 发送 96，D3 的三个同步样本是 010，其余位正常。原版在停止位后应给出什么？",
+      "options": [
+        "数据 96，噪声为 1，偶校验错误为 0",
+        "数据 9E，噪声为 1，偶校验错误为 1",
+        "数据 96，噪声和偶校验错误都是 0"
+      ],
+      "answer": 0,
+      "why": "两个 0 占多数，D3 仍为 0。三个样本不一致，因此噪声标志置位。数据和校验位都正确，奇偶校验通过。"
+    }
+  }
+]

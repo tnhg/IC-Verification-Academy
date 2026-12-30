@@ -1,0 +1,4 @@
+PASS project/banks 1440 px, 19 frames x 16 answers, sample points, stall and reset
+PASS lesson/banks-contend 390 px, 19 frames x 16 answers, sample points, stall and reset
+PASS lesson/banks-response 320 px, 19 frames x 16 answers, sample points, stall and reset
+PASS six corruptions rejected, restored, zero post requests

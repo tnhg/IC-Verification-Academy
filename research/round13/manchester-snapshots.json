@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub ZIP of the default branch, a separate fixed ZIP for the selected repository. License labels for other repositories are discovery hints only. GitLab and Gitee queries request the first 50 results per phrase. GitLab trees request 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/7supriyo/4-Bit-Universal-Shift-Register-in-Verilog",
+      "commit": "135803183ad4c26728f18f3d7de50440ddc6eba0",
+      "files": 8,
+      "archive_sha256": "7990da8b13b819dcb849bb3f8b085b113c75bd043053396454b65177d730bf14",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/a-lalit/jpe23-hardcaml-asic",
+      "commit": "7597186aa98039d92ea1ddf848f17fdb17177502",
+      "files": 35,
+      "archive_sha256": "0f458a90d04ed14ebf31a6618d3101cd884e66f60af71ea66e8ee6a4ff3ff232",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/a-lalit/jpe30-hardcaml-asic",
+      "commit": "c6c0f7428a49825320498a434fcbe39c253364ad",
+      "files": 46,
+      "archive_sha256": "bd23505be858648591577e35b8e2abab9d148276ac4538e244b39cb17907e640",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/aadams2006/PinSeq",
+      "commit": "54862f72f4afb84b0e7e6fcf0165138e0263faf1",
+      "files": 40,
+      "archive_sha256": "85f9667ab34a489aba82e49b8044cb740081c8a706950f8977b716f6f877e36d",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/akifgulsoy/rtl-beginner-examples",
+      "commit": "ebef768fdb07cf318ae5e18cd05e6a54944c4133",
+      "files": 152,
+      "archive_sha256": "53dfb46ffb1efe5893add68cfe02f92c442d41bf73920b5218bda75be8003868",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/alex-hatzi/TTO-PS2-Keyboard",
+      "commit": "180b9db47bbdfe211cdfa8bebe19e85b406a2277",
+      "files": 22,
+      "archive_sha256": "51cf62fb8faa2b6f54da9683bf3dfa0c3ebf9b308aaac1e87d6b5b2b7ead6078",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/AlnetharyT/ps2-interface",
+      "commit": "0b1cfe553933c97501a4785ff23fab94cfe10790",
+      "files": 38,
+      "archive_sha256": "4d122c8b01c4598ca0268c7a8bbfe632ef4f70c1ce85050edd34177f1c9d7984",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/alxlcv/differential_manchester",
+      "commit": "bf75a6b67a990c48af306f868bec42ab00910042",
+      "files": 10,
+      "archive_sha256": "fac4a2bff32c3f88c03aa24930f50ee88a8b0ccb2e3334023297752f915ad34f",
+      "license": "GPL-3.0"
+    },
+    {
+      "repo": "https://github.com/ArkaKhorchidian/tt-protocol-emulator",
+      "commit": "4c3a6215d628e818ea51a9752243a1308f0fc875",
+      "files": 49,
+      "archive_sha256": "c997ae9f4de2721cb6338e81baa11dc52993a0f8ed1aa311c314c70c924e20dc",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ArmishRehan/PS-2-port",
+      "commit": "6ba91a35d947542c34d1d8cbb6ae78cb5e16a955",
+      "files": 5,
+      "archive_sha256": "27031b1b30adec649727bdc060095fb77ad1cf85f1eb9c76660d65c7bdf6e1e7",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Baungarten-CINVESTAV/RTLChallenge_FIMPES",
+      "commit": "236958a54f8e6fe10b1ffa2b5d52f31582f958fc",
+      "files": 1253,
+      "archive_sha256": "796e18891407f02efd316f0e3d3bdd1eebbd22845e9d47d08e3ea3844d158b10",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/benpayne/tt07_ps2_decoder",
+      "commit": "b55a541d8773bd300bf9255ef50cc2235942f1c9",
+      "files": 19,
+      "archive_sha256": "57a4b66afb8ce9903a2acd3a3987313227c78dc2dbfc3db20ef6c7231eed140b",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/benpayne/tt08-ps2-68k",
+      "commit": "a1691c78f5e5c58e79b57d67b1867b62f78c7867",
+      "files": 22,
+      "archive_sha256": "96478c422e6d464c08aea79589274f5fe6b7486fcea7cd8dc247ca1bceb68ea8",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/byte-me404/jku-tt06-ps2-morse-encoder",
+      "commit": "fb406bfaf96f54959c61deb36feb2c6f3ed56635",
+      "files": 23,
+      "archive_sha256": "774841fcf66159b77e51c1eeb20d23434119be9d43384a88bb558fe076f636e6",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Dom0Nom/js-asic-protocol-emulator",
+      "commit": "b7b6a37e6e0eb35ecdc53b58bbfb9be9629311b2",
+      "files": 142,
+      "archive_sha256": "5adc99abb296ffe513f7fd8b552c7eb8655f12cfaa2c4f6c9137792b9726c4db",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/fadhelhdz/viterbi-codec",
+      "commit": "6f4d3c3b133685e7a76714b10a0ed2bcbc97ff7a",
+      "files": 11,
+      "archive_sha256": "1f055966a4f8737704a5312bf3e6cfeb7321885a6027b1f141e08dc1c7628007",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/feipenghhq/PS2_controller",
+      "commit": "97c4e77c1b828995fed89bcb0fe86b2b25c12398",
+      "files": 26,
+      "archive_sha256": "03d5d12b2d7f8b724611df9be45d3268e0cd0c4628a1b414930b2007b138aac4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/freecores/ps2_host_controller",
+      "commit": "4707b69862d7760b360363c2f52b9fbc754946bd",
+      "files": 8,
+      "archive_sha256": "fe24ca652b20f3abda8689c3f72cee9274470fc6508f247d29f1a07d07a7a947",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/hashinisraq/chameleon-asic",
+      "commit": "1442cab232b92c1df9643e1a98f2cc804f79ca0b",
+      "files": 119,
+      "archive_sha256": "fbf3f3689c5b8e0c0e09d11a9b68861cad44358a13a6b66b00d5dd90a0ca31cc",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/JPflat/ps2_keyboard_controller",
+      "commit": "f7f464990efc59c82bc31ae240dc801d76d6b641",
+      "files": 8,
+      "archive_sha256": "ba96671c7a646ad7779044e42b2400d3ddcbe08ac2adfac4a95d4df9a96ea95a",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/kaikino/core-asic",
+      "commit": "00e5951dbe5b5ec29ebcbf44adaed7978a6d2185",
+      "files": 79,
+      "archive_sha256": "9ce5a73a8cf43078ffb794ba77a62536b3df50528556d18c1753b31a14c3be12",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Kalache-abdesattar/PS-2-to-LCD-Display-Controller",
+      "commit": "e072c32e685e17b0f90e3d775c4128c9720b03d9",
+      "files": 13,
+      "archive_sha256": "c2a52d3a84bb88ed61b0d4849a4b58994ff7ccf6f8872998a26037650f3b27bc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kashif/jane-street-protocol-emulator",
+      "commit": "f4247517b1be4fed958b1b0a2ac67f0d867e6862",
+      "files": 104,
+      "archive_sha256": "f315a23c5068c0f5f3965c2ebc553ed8901806589ffd9233510669ce4fa70835",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/KienDepZaiOk/Jane-Street-ASIC",
+      "commit": "f0e3b7baf7d4991d6a3a9cab8f69eb9178ad3117",
+      "files": 42,
+      "archive_sha256": "931d4bc7984c77b9f27f854b1cab0c336f9f503a5056f372131e31c22e19b8ff",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/kitune-san/KFPS2IRKB",
+      "commit": "5812164f5eb1112488ab4d4632fdec78f176af56",
+      "files": 9,
+      "archive_sha256": "38cb82825abe2e388a170fa52459afd38b695e8865cbe028ab01ab7fc8135ac7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/LispEngineer/symbolics-console-kbdm",
+      "commit": "f1cefb221d50d065a224333586de50549272f9d1",
+      "files": 24,
+      "archive_sha256": "599b8273afe78bcdfc4eaacce5db24fe54b68016a6261e3406d50703020cd7cb",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/maniekx86/kbc_8042_vhdl",
+      "commit": "9d14edb4424e871c0a399d3502f9fd47febd7e71",
+      "files": 5,
+      "archive_sha256": "91f67f99023479ed4622df99a1f5e539a0fb9da124749b20b1cb4d37b8f0f4f1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nish-karsh/huffman-codec-verilog",
+      "commit": "5b02880d86055bb2a6ed44f04dedc5d7d7cca5c7",
+      "files": 14,
+      "archive_sha256": "0a1fa5cb6523ced7570b0af92288a1e5bbc532538a68914072c5e065fc6579e8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/okfatma/FPGA-ALTERA-DE2-70-PS2-Application",
+      "commit": "05ec115c1e3fbac22533cad4ea0d4d718530b381",
+      "files": 116,
+      "archive_sha256": "51994c3c7ffd0637688977802532bbc33d417b53884f60706805212fe3f6044d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/openecos-projects/apb4-ps2-keyboard-controller",
+      "commit": "14a7ec0e17ac676b9b130fdd0479ac4cff78c936",
+      "files": 53,
+      "archive_sha256": "533237ffd72f37d5fc7bef806f1793a9fab809eb03f281b856dc51b750ba43fd",
+      "license": "MulanPSL-2.0"
+    },
+    {
+      "repo": "https://github.com/porzell/PS2_Keyboard",
+      "commit": "a1c62e631b5540b92cd9cdf1c8df2926ba0e6a76",
+      "files": 3,
+      "archive_sha256": "463a0fbbb0cf9ed12e337180bdc2698f1cd4bbab7024885ceea2751b2fdc236f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/qong022/ttihp-protocol-emulator",
+      "commit": "6fcb0f452c3274022eacfa22d992840f3dc50cea",
+      "files": 48,
+      "archive_sha256": "2b65406f6add4aed2711522cdbd3359061e89b136d2f37eeb6e7738aa6612663",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/raghuavy/protocol-emulator-asic",
+      "commit": "f800aecd16e660a7287f46e9f306762f8c1dc491",
+      "files": 44,
+      "archive_sha256": "4c51f3a2d73d7a6abab4f12a8bb40ab97b24000b59078b35b38f7d7fe7109b69",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/retroSoC/ps2",
+      "commit": "2097a0d41b07573ff0453d65ba9a1670b3df7b9c",
+      "files": 39,
+      "archive_sha256": "1ed6f96777ea2c3a953a654a0406631b9b24f183b08d7f9a1d76b4c582d382e1",
+      "license": "MulanPSL-2.0"
+    },
+    {
+      "repo": "https://github.com/sadman-uddin-ahmed/fpga-ps2-keyboard-host-controller",
+      "commit": "55cf6cda45cc670d31e1f4047f82d4eded6fe5e8",
+      "files": 14,
+      "archive_sha256": "61a900d8e25a2895babe74e1f0da236bef9daf5a7c13a3cf867d526c4cc3f878",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/snehulmistry/PISO",
+      "commit": "e7058dec3598daeef3eb0c0cd9f03afc7506b052",
+      "files": 8,
+      "archive_sha256": "5335a12ae18715290246b0e10e26544a9e5a84ed4c1c3d2c0abf5937da46fa62",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tallenintegsys/ps2ctrlr",
+      "commit": "efe7acdacaf0e6e7d01a2fe63dc63887a76a123d",
+      "files": 7,
+      "archive_sha256": "2e07b27184cd3adc84b9ef1f926b209afeaad264220f1121e75b2849312feb7f",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Tejasswat/manchester-communication-system",
+      "commit": "d60d9da4b10e9f68664d842893e4c5c0ace2d75d",
+      "files": 7,
+      "archive_sha256": "e89b7b034923cde00e0d0ff823e3a7a700a2f022fb4af799dd8fd0b7bc9e4d88",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/vahidiarsalan-star/systolic-array-asic",
+      "commit": "5dd6fab921fc2a985f6e32db09eeb3ed12953f5e",
+      "files": 32,
+      "archive_sha256": "8a8fec44d7682f83b023b3b94785cefece289a7f6f72f4769f8367d6ad89b7fe",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vaishnave-m113/Manchester-_encoder_-decoder",
+      "commit": "ef38766d1ab2cabc942089507c378ee656356936",
+      "files": 13,
+      "archive_sha256": "11fc00d8a365093b3bef1a94bc685e3fb9b2548ee8c14db58c5475d90fc3f0c4",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/VaishnaviMudaliar/ccsds-telemetry",
+      "commit": "e1c9277f2cd5fd67df5145be20ce2fb768cd7347",
+      "files": 4,
+      "archive_sha256": "483e3af8c21616aa1c1df9e432290b03bf12fd64d1dcd58cd571195cd059b6f5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vishrutsharma777/manchester-encoding",
+      "commit": "303153ed639a060edf928f36cc238112378adfd7",
+      "files": 20,
+      "archive_sha256": "cf34eb015b7d33107ad2d2bc62cebc9814d50720f5f7626ce9dd06815700f61e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/WayneHsieh9/Jane-Street-Protocol-Emulator",
+      "commit": "8f4be9f8ad53a8f05eef51af815984e4b022f6f0",
+      "files": 102,
+      "archive_sha256": "c060f421aadeb42aef5161b2eab0a8bbc5be8e1e6e0f65d2ca3295ab66da400f",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/z04061/manchester-codec",
+      "commit": "cdee410cf189092dc1dd95b5d7ce60be69cad5da",
+      "files": 3,
+      "archive_sha256": "dd6b034355a1215d48f51d4ba02f9a8e3c4e41b4304b547ca3d08357f9cc566d",
+      "license": null
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "ps2 controller",
+      "names": [
+        "nalostta/fpga101",
+        "dhustkoder/avrshock2",
+        "stickteo/ps2joystick"
+      ]
+    },
+    {
+      "query": "ps2 keyboard",
+      "names": [
+        "teamknox/gbckeyboard",
+        "JZJisawesome/stm32basic",
+        "PositiverHeld/mac-plus-ps2",
+        "SayidHosseini/DE2-115_VHDL_PS2-CLCD",
+        "MaximilienLIX/Arduino-PS2Keyboard",
+        "amirrassafi/PS2-keyboard-vhdl"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [],
+  "gitee": [
+    {
+      "query": "PS2控制器",
+      "names": []
+    },
+    {
+      "query": "PS2键盘",
+      "names": []
+    },
+    {
+      "query": "串并转换器",
+      "names": []
+    },
+    {
+      "query": "曼彻斯特编码",
+      "names": []
+    },
+    {
+      "query": "曼彻斯特译码",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "ps2 keyboard",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "ps2 host",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "PS/2 keyboard",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/vishrutsharma777/manchester-encoding",
+    "commit": "303153ed639a060edf928f36cc238112378adfd7",
+    "license": "MIT",
+    "archive_sha256": "4300e459b064e34e794e46f367dcbff9c868ab589e1b18788b4ee28395577088"
+  }
+}

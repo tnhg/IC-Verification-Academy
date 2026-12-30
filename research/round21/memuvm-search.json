@@ -1,0 +1,548 @@
+{
+  "round": "round21",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector. Up to 30 hits per query. Discovery only.",
+  "results": [
+    {
+      "query": "UVM XSim language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "VladimirB5/uvm_vivado_test",
+        "jsphtkn/uvm-amba-axi4-vip",
+        "Mahendr99ar/async-fifo-uvm",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification"
+      ]
+    },
+    {
+      "query": "UVM Vivado language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "VladimirB5/uvm_vivado_test",
+        "jsphtkn/uvm-amba-axi4-vip",
+        "akira-nishiyama/simple_ics_uvm",
+        "akira-nishiyama/simple_axi_uvm",
+        "akira-nishiyama/simple_urat_uvm",
+        "Mahendr99ar/async-fifo-uvm",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "pranavbal/riscv32",
+        "anisettisathvik/rtl-fifo-uart"
+      ]
+    },
+    {
+      "query": "UVM Verilator language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "KhoaLe-IC/uvm_memory",
+        "Fergarl/aes-axil-uvm",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "tarang727/uvm-async-fifo",
+        "bharathposina60-rgb/uvm-fifo-apb-lab",
+        "robbiewei0618/axi4-uvm-vip",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "kwe777/axi-matrix-uvm-windows",
+        "Sindhugd6472/apb-uvm-ral",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "iamavolk/UVM_3.1_Testbench",
+        "hjsanjana/riscv-uvm-pipeline",
+        "robbiewei0618/fp32-axi4lite-uvm",
+        "duytan1412/AXI4_Lite_APB_UVM_Verification_Platform",
+        "hjsanjana/pcie-tlp-uvm-verif",
+        "JaishyamReddivari/systolic_array_dv",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+        "AlanGabriel-CS/Network-on-Chip",
+        "avinashkollu-git/rv32-emu-verif",
+        "yash-agrawal20/dram-controller-dv",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "adibis/repair-and-continue"
+      ]
+    },
+    {
+      "query": "UVM verilator verilog language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "duytan1412/AXI4_Lite_APB_UVM_Verification_Platform",
+        "hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+        "AlanGabriel-CS/Network-on-Chip"
+      ]
+    },
+    {
+      "query": "UVM AHB language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "seabeam/yuu_ahb",
+        "designsolver/ahb3_uvm_tb",
+        "gchinna/ahb_pkg",
+        "universal-verification-methodology/yuu_ahb",
+        "vi535/AHB---to---APB---Bridge---Verification",
+        "Daniyal-Tahsildar/AHB_UVC_LITE_UVM",
+        "VISWASHTUGITI/ahb_uvm_verification",
+        "ashishkommineni/ahb-lite-uvm-verification",
+        "hfyfpga/yuu_ahb",
+        "Ravi31495/uvm-ahb-apb-bridge",
+        "yuandongbo123/yuu_ahb",
+        "chandanpalai/yuu_ahb",
+        "LitchiKnight/yuu_ahb",
+        "starforaugust/yuu_ahb",
+        "zhpku/yuu_ahb",
+        "nguyentrungduong/yuu_ahb",
+        "WT77777/yuu_ahb",
+        "LjBLincoln/yuu_ahb",
+        "Tim-X963/yuu_ahb",
+        "muneebullashariff/yuu_ahb",
+        "Lianghaifeng1/yuu_ahb",
+        "MonetRX19/yuu_ahb",
+        "Lenv12138/yuu_ahb",
+        "yyhfut/yuu_ahb",
+        "sepia-gx/yuu_ahb",
+        "ZK-li/yuu_ahb",
+        "wwait/yuu_ahb",
+        "Mmccqqcookie/xvc_ahb",
+        "vlsiprime/yuu_ahb",
+        "Krishnachaitanya-422/AHB-APB-Bridge-UVM-Verification-project"
+      ]
+    },
+    {
+      "query": "UVM I2S language:SystemVerilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM I2C language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "Harshil1995/I2C_UVM_APB",
+        "lookwhoistalkinguvm/iic_uvm_tb",
+        "universal-verification-methodology/I2C_UVM_APB",
+        "nithishkanna637/i2c-uvm-verification",
+        "Kiran-Gorajanal07/I2C-UVM-Verification",
+        "ashishkommineni/i2c-master-uvm-verification",
+        "aditya-arunmenon/i2c-master-slave-uvm-verification",
+        "NguyenDinhNhatNguyen/uvm-serial-comm",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "troyguo/iic_uvm_tb",
+        "Shakthi079/iic_uvm_tb",
+        "mahmoudhussein1227/I2C_slave-Verification",
+        "Algo-Goer/I2C_UVM_APB",
+        "5ky9uy/I2C_UVM_APB",
+        "aukhalid/apb-peripheral-suite"
+      ]
+    },
+    {
+      "query": "UVM Wishbone language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "NguyenDinhNhatNguyen/uvm-bus-bridges"
+      ]
+    },
+    {
+      "query": "UVM interrupt language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "seabeam/yuu_int",
+        "LitchiKnight/yuu_int",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals"
+      ]
+    },
+    {
+      "query": "UVM scoreboard RAM language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "CraftedByDavid/uvm-multibank-ram-verification"
+      ]
+    },
+    {
+      "query": "UVM scoreboard APB language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "vi535/AHB---to---APB---Bridge---Verification",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals",
+        "NguyenDinhNhatNguyen/uvm-bus-bridges",
+        "Raushan-kumar0/apb-uvm-verification",
+        "archanal156/APB_Slave_Verification_UVM",
+        "CraftedByDavid/uart16550-uvm-verification",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "VisheshG1/APB-Protocol-Verification-using-UVM",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "saravana-kumar-T-J-A/APB-AHB-Bus-Protocol-Checker",
+        "kaushikvelapareddy-vlsi/axi2apb_vip",
+        "jtrejoss/axis-fcs-uvm",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC"
+      ]
+    },
+    {
+      "query": "UVM Ethernet language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "kkenshin1/AXI-Ethernet-UVM",
+        "archanal156/Ethernet-GMII_MAC-_UVM_Verification_Environment",
+        "nightgrass/AXI-Ethernet-UVM",
+        "njithjw/AXI-Ethernet-UVM",
+        "Artityagi123456789/AXI-Ethernet-UVM",
+        "lzh12347/AXI-Ethernet-UVM",
+        "MonetRX19/AXI-Ethernet-UVM",
+        "Mahi031/Ethernet-Physical-Layer-Submodule",
+        "jtrejoss/axis-fcs-uvm"
+      ]
+    },
+    {
+      "query": "UVM CSR language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "PushpalathaVallepu/csr_memory_model_ral_uvm_tb"
+      ]
+    },
+    {
+      "query": "UVM SPI language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "forrest3444/APB3-SPI-Master-Controller-IP-Design-UVM-Verification",
+        "jissjoseph1997/spi_uvm",
+        "Josuehmj/spi_reg_slave_uvm",
+        "Go2pel/apb-spi-uvm",
+        "aleena-ahmad424/SPI_Verification",
+        "Melon-Lord5/apb_spi_uvm_dv",
+        "ashishkommineni/spi-master-uvm-verification",
+        "NguyenDinhNhatNguyen/uvm-serial-comm",
+        "sajjadAtlas/SPI-Slave-UVC",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "MaduDayal/APB-SPI-Verification",
+        "aukhalid/apb-peripheral-suite",
+        "sinjinigupta01/dv-regression-framework",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC"
+      ]
+    },
+    {
+      "query": "UVM DMA language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller",
+        "amosjebastin-j/systolic-array-dv"
+      ]
+    },
+    {
+      "query": "UVM watchdog language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals",
+        "frhnbadar/watchdog_timer"
+      ]
+    },
+    {
+      "query": "UVM counter language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "Yashas2801/Grey_counter_verification_uvm",
+        "Foxywort/soc-counter-flag",
+        "Acharysshubham/Advanced-Verification-of-an-APB-Counter-IP-using-UVM",
+        "sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor"
+      ]
+    },
+    {
+      "query": "UVM Avalon language:SystemVerilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM USB language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "PushpalathaVallepu/usb_host_device_uvm_tb"
+      ]
+    },
+    {
+      "query": "UVM UART language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "CraftedByDavid/uart16550-uvm-verification",
+        "jsphtkn/uvm-uart-verification",
+        "Madhujya1/uart16550a_uvm_vip",
+        "anssikan/uart-rtl-uvm",
+        "aviralsaksena12-maker/UART_with_UVM",
+        "pavansaichimma/UART-UVM-Verification",
+        "ashishkommineni/uart-uvm-verification",
+        "anubhav666/UART-UVM-Verification",
+        "Vraj1026/apb-uart-uvm",
+        "uncle-lyosha/uart_uvm_verification",
+        "Wafer0/uart-uvm-verification",
+        "Abdulbaasiterinkitola/UART",
+        "rafacerete23/uvm-uart-verification-guide",
+        "Kiran-Gorajanal07/UART_UVM_Based_verifiction",
+        "akira-nishiyama/simple_urat_uvm",
+        "yogheee/AMBA-APB4-UART-UVM-Verification",
+        "Reyad07/you_art-uart",
+        "anisettisathvik/rtl-fifo-uart",
+        "NguyenDinhNhatNguyen/uvm-vip",
+        "MameMame777/UVM_BRIDGE_TEMPLATE",
+        "NguyenDinhNhatNguyen/uvm-serial-comm",
+        "aukhalid/apb-peripheral-suite",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC",
+        "jaya1240/AXI4-Lite-SoC-subsystem"
+      ]
+    },
+    {
+      "query": "UVM gearbox language:SystemVerilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM AHBLite language:SystemVerilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM UVC language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "sgeleri/uvc-generator",
+        "niumuzhi2004/alu-uvc",
+        "niumuzhi2004/sync-fifo-uvc",
+        "Daniyal-Tahsildar/AHB_UVC_LITE_UVM",
+        "niumuzhi2004/risc-v-uvc",
+        "sajjadAtlas/SPI-Slave-UVC",
+        "cirofabianbermudez/pyuvcgen",
+        "Thirumavalavasethurayar/Automated-Sequence-Item-Generation-for-Different-Serial-Communication-Protocols"
+      ]
+    },
+    {
+      "query": "UVM AMBA language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "designsolver/ahb3_uvm_tb",
+        "courageheart/AMBA_APB_SRAM",
+        "kumarrishav14/AMBA_APB",
+        "seabeam/yuu_amba",
+        "forrest3444/APB3-SPI-Master-Controller-IP-Design-UVM-Verification",
+        "AFEI1100/AMBA_APB_SRAM",
+        "jsphtkn/uvm-amba-axi4-vip",
+        "Nachiket497/apb-uvm-testbench",
+        "Sindhugd6472/APB_UVM_Verification",
+        "zhpku/yuu_amba",
+        "hfyfpga/yuu_amba",
+        "Aditya315/amba_apb_subordinate_uvm",
+        "sinjinigupta01/AXI4-Lite-UVM-Verification",
+        "vlsiuser/ahb3_uvm_tb",
+        "vlsiprime/ahb3_uvm_tb",
+        "zhouzaixin/ahb3_uvm_tb",
+        "mrkchandu/ahb3_uvm_tb",
+        "panwar422/ahb3_uvm_tb",
+        "venkatasairamt/ahb3_uvm_tb",
+        "bedros/ahb3_uvm_tb",
+        "Artityagi123456789/ahb3_uvm_tb",
+        "saxaboomcc/ahb3_uvm_tb",
+        "akiki19950827/ahb3_uvm_tb",
+        "crgales/ahb3_uvm_tb",
+        "zhouheng07/ahb3_uvm_tb",
+        "yogheee/AMBA-APB4-UART-UVM-Verification",
+        "rohitpatil-27-08/apb-uvm-verification",
+        "Sindhugd6472/apb-uvm-ral",
+        "universal-verification-methodology/AMBA_APB_SRAM",
+        "krisha1805/APB-Verification-Methodologies"
+      ]
+    },
+    {
+      "query": "UVM AHB-Lite language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "ashishkommineni/ahb-lite-uvm-verification",
+        "Daniyal-Tahsildar/AHB_UVC_LITE_UVM",
+        "NguyenDinhNhatNguyen/uvm-bus-bridges"
+      ]
+    },
+    {
+      "query": "UVM RAL language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "JoseIuri/UVM-APB_RAL",
+        "rggen/rggen-sv-ral",
+        "universal-verification-methodology/UVM-APB_RAL",
+        "aelms/evm_utils",
+        "archanal156/RAM_Verification_using-UVM_RAL",
+        "mikaildemirtas4-hue/uvm-ral-burst",
+        "Sindhugd6472/apb-uvm-ral",
+        "MameMame777/UVM_BRIDGE_TEMPLATE",
+        "mfkiwl/rggen-sv-ral",
+        "cirofabianbermudez/pyralgen",
+        "PushpalathaVallepu/csr_memory_model_ral_uvm_tb",
+        "revanthkumarbandari047/UVM-APB_RAL",
+        "psumesh/UVM-APB_RAL",
+        "ziqiangt/UVM-APB_RAL",
+        "lakelim19/UVM-APB_RAL",
+        "Yasky7/UVM-APB_RAL",
+        "jissjoseph1997/UVM-APB_RAL",
+        "chrsue/UVM-APB_RAL",
+        "keterbasary1/UVM-APB_RAL",
+        "Xyxsean/UVM-APB_RAL",
+        "Alfa172020/UVM-APB_RAL",
+        "xiaofei2019/UVM-APB_RAL",
+        "htnitrkl712-max/UVM-APB_RAL",
+        "benjstark/UVM-APB_RAL",
+        "saxaboomcc/UVM-APB_RAL",
+        "doudouli12/UVM-APB_RAL",
+        "5ky9uy/UVM-APB_RAL",
+        "matandalmeida/UVM-APB_RAL",
+        "natu4u/UVM-APB_RAL",
+        "unlim-int-soumya/UVM-APB_RAL"
+      ]
+    },
+    {
+      "query": "UVM RISC-V language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "shiktr1785/cdac_project_group-6_risc-v",
+        "m7md5303/UVM_VeeR",
+        "dighrasker/MultiCore_L2_Cache",
+        "VishalAyyappan/riscv32i-5stage-uvm",
+        "niumuzhi2004/risc-v-uvc",
+        "Charan2435/riscv-uvm-verification",
+        "Luis9705/risc_v_core",
+        "Tanishh34/Pipelined_RISC-V_with_Systolic_Array_and_Hazard_Unit",
+        "SatyajitPatra06/rv32-soc",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+        "AlenSojan/cdac_project_group-6_risc-v",
+        "Ritik-Kalmegh/cdac_project_group-6_risc-v",
+        "PrithwinPrakash/cdac_project_group-6_risc-v",
+        "VMOnGit/cdac_project_group-6_risc-v",
+        "roi-ri/RISC-V_RTL_Verification",
+        "avinashkollu-git/rv32-emu-verif",
+        "saxaboomcc/MultiCore_L2_Cache"
+      ]
+    },
+    {
+      "query": "UVM fifo language:SystemVerilog license:mit size:<1200",
+      "names": [
+        "dadongshangu/async_FIFO",
+        "akzare/Async_FIFO_Verification",
+        "ishfaqahmed29/FIFO_UVM_Verification",
+        "imjp2020/UVM_FIFO_TB",
+        "7antal/Asynchronous-FIFO-uvm-tb",
+        "universal-verification-methodology/async_FIFO",
+        "AyaTarekS/FIFO_UVM",
+        "Vaten0x/FIFO-UVM",
+        "Ibrahiiiiim/asynchronous_fifo_uvm",
+        "universal-verification-methodology/Async_FIFO_Verification",
+        "bucky075/UVM-Verification-of-Synchronous-FIFO",
+        "patel-om/sync-fifo-uvm",
+        "preetham-s7/fifo-uvm-verification",
+        "tarang727/uvm-async-fifo",
+        "aditya-arunmenon/uvm-fifo-verification",
+        "Nikhilpjinan/fifo_uvm_verification",
+        "Mahendr99ar/async-fifo-uvm",
+        "Eng-AbdallahSabah/FIFO_UVM_Verification",
+        "Barak-Katzir/FIFO_UVM_Verification",
+        "niumuzhi2004/sync-fifo-uvc",
+        "adelwael982/Sync-FIFO-UVM-Verification",
+        "ayushc2506/UVM-Asynchronous-FIFO-project",
+        "Bhavin-umatiya/async-fifo-uvm-verification",
+        "ashishkommineni/asynchronous-fifo-uvm-verification",
+        "PRADEEPCHANGAL/Async-FIFO-Verification-Using-UVM",
+        "rafacerete23/uvm-fifo-verification-guide",
+        "abhaygupta1905/FIFO-Verification-using-UVM",
+        "ashishkommineni/synchronous-fifo-uvm-verification",
+        "bharathposina60-rgb/uvm-fifo-apb-lab",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM"
+      ]
+    },
+    {
+      "query": "UVM XSim language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "Sandeep-bhardwaj/wddr-lpddr4-uvm-tb"
+      ]
+    },
+    {
+      "query": "UVM Verilator language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "antmicro/verilator-uvm-example",
+        "MikeCovrado/GettingVerilatorStartedWithUVM",
+        "tymonx/logic",
+        "universal-verification-methodology/verilator-uvm-example",
+        "chanum/uvm-verilator-tbs",
+        "saxaboomcc/verilator_uvm",
+        "AsFigo/af_vlt_uvm",
+        "5GApp/uvm",
+        "wangfeng012316/uvm",
+        "wizaac/uvm",
+        "dorofeevv/uvm",
+        "RV-AT/uvm",
+        "haojiangwang/verilator-uvm-example",
+        "VoskenAI/verilator-uvm-example",
+        "Datum-Technology-Corporation/verilator-uvm-example",
+        "gkamendje/verilator-uvm-example",
+        "open-tronics/verilator-uvm-example",
+        "kazt81/verilator-uvm-example",
+        "kerimturak/verilator-uvm-example",
+        "MikeOpenHWGroup/verilator-uvm-example",
+        "arikorhun/verilator-uvm-example",
+        "aionhw/GettingVerilatorStartedWithUVM",
+        "antmicro/GettingVerilatorStartedWithUVM",
+        "Datum-Technology-Corporation/GettingVerilatorStartedWithUVM",
+        "5ky9uy/GettingVerilatorStartedWithUVM",
+        "YilouWang/GettingVerilatorStartedWithUVM",
+        "diju-ms/GettingVerilatorStartedWithUVM",
+        "open-tronics/GettingVerilatorStartedWithUVM",
+        "yusefkarim/GettingVerilatorStartedWithUVM",
+        "d4u-b/GettingVerilatorStartedWithUVM"
+      ]
+    },
+    {
+      "query": "UVM AXI language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "taichi-ishitani/tvip-axi",
+        "taichi-ishitani/tnoc",
+        "idanzaguri/ovip",
+        "Karan-nevage/AXI-UVC",
+        "JardaniJ0vonovich/AXI-interconnect-verification",
+        "12yuuuu/axi-cdc-uvm",
+        "srushtipatil2108-ship-it/axi4lite-slave-uvm",
+        "Akcthecoder200/TVIP-AXI-UVM-Verification"
+      ]
+    },
+    {
+      "query": "UVM UART language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "mikaildemirtas4-hue/spi-uart-uvm-vip",
+        "amrelbatarny/Sub-System-Level_UVM_Env_for_AES_APB_UART_Bridge"
+      ]
+    },
+    {
+      "query": "UVM timer language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM register-file language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM RAM language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "mo1234-bit/SPI-UVM",
+        "RahulGowdaEL/dual_port_ram_design_n_verification",
+        "vyom-elan/Dual_Port_RAM_Verification",
+        "12yuuuu/axi-cdc-uvm",
+        "tawfeek202/Memory-UVM-Verification-Environment",
+        "Karan-nevage/Memory-UVM-Verification",
+        "MikeCovrado/SPI-UVM"
+      ]
+    },
+    {
+      "query": "UVM wishbone language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM GPIO language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM overview language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM scoreboard language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": [
+        "Karan-nevage/AXI-UVC",
+        "Karan-nevage/D-Flip-Flop-Design-Verification-Using-UVM",
+        "laibarehmann/UVM_BASE_VERIFICATION_OF_RV32I_5_STAGE_PIPELINE_CORE-",
+        "uzair-77/UVM_BASE_VERIFICATION_OF_RV32I_5_STAGE_PIPELINE_CORE-",
+        "khg1/AsyncFIFO"
+      ]
+    },
+    {
+      "query": "UVM packet switch language:SystemVerilog license:apache-2.0 size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM MIPI language:SystemVerilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM SPI language:SystemVerilog license:bsd-3-clause size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM controller language:SystemVerilog license:bsd-3-clause size:<1200",
+      "names": []
+    },
+    {
+      "query": "UVM intro language:SystemVerilog license:bsd-3-clause size:<1200",
+      "names": []
+    }
+  ]
+}

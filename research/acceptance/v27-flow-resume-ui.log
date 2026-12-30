@@ -1,0 +1,5 @@
+PASS 320 primary 30 min
+PASS 390 reading bookmark 15 min
+PASS 1440 supplement and term note
+PASS 320 nested supplements, refresh and closed tab
+PASS 390 plain lesson and reset

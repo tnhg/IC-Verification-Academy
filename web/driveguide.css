@@ -1,0 +1,46 @@
+#driveGuide{
+  container-type:inline-size;
+  margin:0 0 18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  font-size:14px;
+  color:var(--body)
+}
+#driveGuide summary{
+  display:flex;align-items:center;gap:9px;min-height:48px;padding:11px 17px;
+  list-style:none;cursor:pointer;font-weight:600;color:var(--text);border-radius:inherit
+}
+#driveGuide summary::-webkit-details-marker{display:none}
+#driveGuide summary .ic:first-child,#driveGuide summary:hover,#driveGuide[open] summary{color:var(--blue)}
+#driveGuide summary .ic:last-child{margin-left:auto}
+#driveGuide[open] summary .ic:last-child{transform:rotate(180deg)}
+#driveGuide summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#driveGuide .dgBody{display:grid;gap:13px;padding:0 17px 14px}
+#driveGuide p{margin:0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+#driveGuide ol{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  border-radius:10px;margin:0;padding:14px;background:var(--soft);list-style:none
+}
+#driveGuide li+li{border-left:1px solid var(--border);padding-left:16px}
+#driveGuide li b{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--text);margin-bottom:6px}
+#driveGuide li b span{
+  display:grid;place-items:center;background:var(--tint);color:var(--blue);
+  font:600 13px/1 Consolas,monospace;width:22px;height:22px;border-radius:50%
+}
+#driveGuide .dgFoot,#driveGuide .dgFoot>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#driveGuide .dgFoot p{flex:1 1 350px;font-size:13px}
+#driveGuide .dgFoot a{display:inline-flex;align-items:center;min-height:32px;color:var(--blue);font-size:13px;font-weight:550}
+#driveGuide .dgFoot a:hover{text-decoration:underline;text-underline-offset:4px}
+@container (max-width:720px){
+  #driveGuide ol{grid-template-columns:minmax(0,1fr);gap:10px}
+  #driveGuide li+li{border-left:0;padding:10px 0 0;border-top:1px solid var(--border)}
+  #driveGuide .dgFoot{gap:5px}
+}
+@container (max-width:450px){
+  #driveGuide summary{padding:10px 12px;gap:6px;font-size:13px}
+  #driveGuide .dgBody{padding:0 12px 9px;gap:10px}
+  #driveGuide p{font-size:13px}
+  #driveGuide ol{padding:11px}
+  #driveGuide .dgFoot a{min-height:38px}
+}

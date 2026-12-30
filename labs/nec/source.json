@@ -1,0 +1,31 @@
+{
+  "repo": "https://github.com/matthewpoh-ops/ttgf-ir-remote",
+  "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+  "license": "Apache-2.0",
+  "archive": "https://codeload.github.com/matthewpoh-ops/ttgf-ir-remote/zip/3d07f7c786021c629152b09ce5c33f3676368fc2",
+  "archive_sha256": "b0c051347ba31f9488ae009b231b403de112d61629c04410690625f546090e1c",
+  "files": {
+    ".devcontainer/Dockerfile": "95cc0ccd5da74897c101ba90c7203cf390aebe4f7906f1d2b354fdcf4cf4fe7f",
+    ".devcontainer/copy_tt_support_tools.sh": "1955f567349cca921a961947ac0bee27942077b4cdbd0d72f99a49a4c0ec3435",
+    ".devcontainer/devcontainer.json": "893f821c045fc7e465fac185e9ea591882ebaaad68fe05fc53036c92e3b5d69b",
+    ".github/workflows/docs.yaml": "cc59b5299a353bde77573332b3fb534e819450754cec58e61088b2926ed5cdbd",
+    ".github/workflows/fpga.yaml": "b5aa88c4176a580d1b275b2c1a8d21ed54396acd5d3d5cb9d078c3a8f692da5d",
+    ".github/workflows/gds.yaml": "ebb1fcaf0de94ec4a539190922818968e48b790892dcd0ed3247710925ce0931",
+    ".github/workflows/test.yaml": "3a990054d61598ffbfdc89384cb4692979a99f54c22099364dd20d0a6ecd7bf2",
+    ".gitignore": "2604093bf2d60943f1fd178db7bcb89a188c53a61260659db4b583fa88c92287",
+    ".vscode/extensions.json": "660e9bafc4970b9d5333abc7920c16f7ffd037c92eae3a98a2502eee309faf52",
+    ".vscode/settings.json": "7e8716faf75d190bd27b428aec68d5ce3e5390b6029f92625fb988688063e48a",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "28a33da24adda974f5e76fdb2ff66d3f31e929fedaa9aa22c017e4239d672ddd",
+    "docs/info.md": "9891d64df64e1ca76ca9a9d41fc1f4e924260e6a0ee00dbb09dac03f6b17e44b",
+    "info.yaml": "b7a854a5dd579237bcb3c8fb2df7cc36dd964e86c80cc50f0c6f5c3cf870a48c",
+    "src/config.json": "7032c827932d2e3a038ddf0b562652df688a22fb32d90cc58e2019ba230d67d0",
+    "src/project.v": "b8ff30d43b0e7e007c36e95dc3576685069919b9385c323fae874b36364d6752",
+    "test/Makefile": "0e0989070645b206d553e84bde05195ab500e61751b5b9de08cade3b6de181cf",
+    "test/README.md": "725c04fcc2293d2ac2b3bdca4faad1125a424ee7fcebc8fd66276d87bf30a6e6",
+    "test/requirements.txt": "c1ba8e1b931e68c3ff600bb849f20975435fedbb7e5f83932095a05d2dca1372",
+    "test/tb.gtkw": "aad62770ad1b98dc6151569c325fdb6101e5fd74e3412e2a0ccb7fbab08c4ba6",
+    "test/tb.v": "c92c08624ea6773b077eb24a3e78d18b6f01089dd1bec561bc33dae54edb10e0",
+    "test/test.py": "bdf4088174b6f7293d8dcda7d2a05b79afbfb06729d0b97542927dc7a48fea22"
+  }
+}

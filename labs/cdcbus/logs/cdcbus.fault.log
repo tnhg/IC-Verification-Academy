@@ -1,0 +1,52 @@
+https://github.com/SarahLakzit/cdc-toolkit @ 76e466de9ced798251e98cc456a55c2b1005b24a
+2026-12-29T22:09:37.264284+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+MUTATION EARLY_IDLE sha256=3280e6a61e4c6df07962fab576677d4bee00dddb57bb4196dd604f5fd30e12a9
+BEGIN RUN
+$ iverilog -g2012 -s probe -o probe.vvp rtl/twoflop_sync.sv rtl/req_ack_sync.sv probe.sv
+EXIT 0
+$ vvp probe.vvp +sp=6 +dp=10 +phase=4 +words=2 +trace
+TRACE tick=0 ns=15 edge=S send=1 din=a1 busy=0 req=0 q1=0 q2=0 hold=00 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=0 ns=15 edge=S send=1 din=a1 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=1 ns=21 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=1 ns=21 edge=S send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=2 ns=24 edge=D send=0 din=00 busy=1 req=1 q1=0 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=2 ns=24 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=3 ns=27 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=3 ns=27 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=4 ns=33 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=4 ns=33 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=5 ns=34 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=0 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=5 ns=34 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=6 ns=39 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=6 ns=39 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+TRACE tick=7 ns=44 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=00 ack=0 a1=0 a2=0
+AFTER tick=7 ns=44 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=0 a2=0
+TRACE tick=8 ns=45 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=0 a2=0
+AFTER tick=8 ns=45 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=0
+TRACE tick=9 ns=51 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=0
+AFTER tick=9 ns=51 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=10 ns=54 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=1 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=10 ns=54 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=11 ns=57 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=11 ns=57 edge=S send=0 din=00 busy=0 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+FLAG EARLY_IDLE tick=11 ns=57 expected=1 busy=0
+TRACE tick=12 ns=63 edge=S send=1 din=b2 busy=0 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=12 ns=63 edge=S send=1 din=b2 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=13 ns=64 edge=D send=1 din=b2 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=13 ns=64 edge=D send=1 din=b2 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=14 ns=69 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=14 ns=69 edge=S send=0 din=00 busy=0 req=0 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=15 ns=74 edge=D send=0 din=00 busy=0 req=0 q1=1 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=15 ns=74 edge=D send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=16 ns=75 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=16 ns=75 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=17 ns=81 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=17 ns=81 edge=S send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+TRACE tick=18 ns=84 edge=D send=0 din=00 busy=0 req=0 q1=0 q2=1 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+AFTER tick=18 ns=84 edge=D send=0 din=00 busy=0 req=0 q1=0 q2=0 hold=b2 recv=0 dout=a1 ack=1 a1=1 a2=1
+FATAL: probe.sv:70: DELIVERY tick=18 ns=84 word=b2 expected=1 recv=0 accepted=2 delivered=1
+       Time: 84100  Scope: probe
+EXIT 1
+DETECTED cdcbus | EARLY_IDLE tick=11 ns=57 | DELIVERY tick=18 ns=84 | accepted=2 delivered=1

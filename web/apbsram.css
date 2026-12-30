@@ -1,0 +1,33 @@
+#apbsramLab{margin:18px 0 24px;container-type:inline-size;color:var(--body);font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+#apbsramLab,#apbsramLab *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#apbsramLab .sramPanel+.sramPanel{border-top:1px solid var(--border);padding-top:20px;margin-top:22px}
+#apbsramLab h3,#apbsramLab b{margin:0;color:var(--text)}
+#apbsramLab p{font-size:14px;line-height:1.7;margin:10px 0 14px}
+#apbsramLab button,#apbsramLab select{font:inherit;font-size:13px;color:var(--body);border:1px solid var(--border);border-radius:8px;background:var(--card);padding:7px 10px;min-height:36px;cursor:pointer;line-height:1.4}
+#apbsramLab button:disabled{opacity:.55;cursor:default}
+#apbsramLab :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#apbsramLab button[aria-pressed=true],#apbsramLab button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#apbsramLab .sramHead,#apbsramLab .sramRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#apbsramLab .sramHead{justify-content:space-between}
+#apbsramLab .sramSteps button{flex:1 1 86px}
+#apbsramLab .sramScrub{margin-top:14px}
+#apbsramRange{display:block;width:100%;accent-color:var(--blue);margin:3px 0 10px;padding:0;height:28px;cursor:pointer}
+#apbsramLab select{display:block;width:100%;margin:6px 0 10px;font-size:15px}
+#apbsramLab .sramValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;font-size:12px}
+#apbsramLab .sramValues>div{border:1px solid var(--border);border-radius:9px;padding:9px}
+#apbsramLab .sramValues b{display:block;font:600 16px/1.6 ui-monospace,Consolas,monospace}
+#apbsramLab small{font-size:12px}
+#apbsramLab #apbsramFault[aria-pressed=true],#apbsramLab .sramValues [data-match=false],#apbsramLab .sramValues [data-match=false] b{color:var(--bad);border-color:currentColor;background:var(--rose)}
+#apbsramCounts>div:nth-child(-n+3),#apbsramEquation{background:var(--tint);color:var(--blue)}
+#apbsramEquation{display:block;font-weight:600;margin:14px 0 4px;padding:9px 12px;border-radius:8px}
+#apbsramLab summary{font-size:14px;color:var(--blue);cursor:pointer}
+#apbsramLab pre{white-space:pre-wrap;word-break:break-word;font:13px/1.65 Consolas,monospace;padding:10px 12px;color:var(--text);background:var(--tint);border-radius:8px;margin:6px 0 10px}
+@container (max-width:430px){
+  #apbsramLab .sramValues{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #apbsramLab .sramValues b{font-size:14px}
+  #apbsramLab .sramValues>div{padding:6px}
+  #apbsramLab button{min-height:40px;padding:7px}
+  #apbsramLab .sramSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #apbsramLab .sramHead h3{width:100%}
+  #apbsramLab .sramScrub{font-size:13px}
+}

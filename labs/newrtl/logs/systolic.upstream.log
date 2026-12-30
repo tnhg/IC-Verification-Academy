@@ -1,0 +1,110 @@
+https://github.com/smitarekar/systolic-mm-accelerator @ 41093bbac7b02faaea26323b4d356cfc314883a3
+2026-12-29T15:49:34.159915+00:00
+
+$ make -C sim unit
+make: Entering directory '/mnt/d/codex_project/20261229-IC/labs/newrtl/.runs/sim-pkwe293q/sim'
+cd .. && iverilog -o sim/tb_pe.vvp rtl/pe.v tb/tb_pe.v && vvp sim/tb_pe.vvp
+PE TB: PASS (9 checks)
+tb/tb_pe.v:102: $finish called at 71000 (1ps)
+cd .. && iverilog -o sim/tb_pe_array.vvp rtl/pe.v rtl/pe_array.v tb/tb_pe_array.v && vvp sim/tb_pe_array.vvp
+PE_ARRAY TB: PASS (11 checks)
+tb/tb_pe_array.v:143: $finish called at 131000 (1ps)
+cd .. && iverilog -o sim/tb_systolic_array.vvp rtl/pe.v rtl/pe_array.v rtl/systolic_array.v tb/tb_systolic_array.v && vvp sim/tb_systolic_array.vvp
+SYSTOLIC_ARRAY TB: PASS (34 checks)
+tb/tb_systolic_array.v:244: $finish called at 300000 (1ps)
+make: Leaving directory '/mnt/d/codex_project/20261229-IC/labs/newrtl/.runs/sim-pkwe293q/sim'
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 -c import sys, cocotb, numpy; print(sys.version.split()[0], cocotb.__version__, numpy.__version__)
+3.11.13 2.0.1 1.26.4
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 model/golden_model.py
+golden_model.py self-check: PASS
+C (Q8.8 raw) =
+[[   256    512   1536  32767]
+ [  1280   1536   3584  32767]
+ [     0      0      0  32767]
+ [     0      0      0 -32768]]
+C (float)    =
+[[   1.            2.            6.          127.99609375]
+ [   5.            6.           14.          127.99609375]
+ [   0.            0.            0.          127.99609375]
+ [   0.            0.            0.         -128.        ]]
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 rounding.py --upstream
+MODEL boundaries=16 negative_ties=0,-1
+Scratch copy only: run_tests.py 'verilog_sources=sources' => 'sources=sources'
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 cocotb/run_tests.py
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 0
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_systolic_array.directed_identity_adjacent (1/3)
+                                                            W = identity except W[1][2]=0.5 -- one cross term, easy to check
+   160.00ns INFO     cocotb.systolic_array              directed_identity_adjacent: PASS, C=
+                                                        [[  256   512  1024  1024]
+                                                         [ 2560  5120 10240 10240]]
+   160.00ns INFO     cocotb.regression                  test_systolic_array.directed_identity_adjacent passed
+   160.00ns INFO     cocotb.regression                  running test_systolic_array.randomized_matmul (2/3)
+                                                            20 trials, each a fresh reset + random weight matrix + a random
+  3910.00ns INFO     cocotb.systolic_array              randomized_matmul: PASS (20/20 trials, all bit-exact)
+  3910.00ns INFO     cocotb.regression                  test_systolic_array.randomized_matmul passed
+  3910.00ns INFO     cocotb.regression                  running test_systolic_array.randomized_saturating (3/3)
+                                                            Same as randomized_matmul but with large-magnitude values so most
+  5610.00ns INFO     cocotb.systolic_array              randomized_saturating: PASS (10/10 trials, all bit-exact)
+  5610.00ns INFO     cocotb.regression                  test_systolic_array.randomized_saturating passed
+  5610.00ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_systolic_array.directed_identity_adjacent   PASS         160.00           0.00      50306.49  **
+                                                        ** test_systolic_array.randomized_matmul            PASS        3750.00           0.06      59020.62  **
+                                                        ** test_systolic_array.randomized_saturating        PASS        1700.00           0.02      93592.13  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                 5610.00           0.09      60016.16  **
+                                                        ********************************************************************************************************
+
+XML results
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="0" />
+    <testcase name="directed_identity_adjacent" classname="test_systolic_array" file="/mnt/d/codex_project/20261229-IC/labs/newrtl/.runs/sim-pkwe293q/cocotb/test_systolic_array.py" lineno="75" time="0.0031805038452148438" sim_time_ns="160.0" ratio_time="50306.49475262369" />
+    <testcase name="randomized_matmul" classname="test_systolic_array" file="/mnt/d/codex_project/20261229-IC/labs/newrtl/.runs/sim-pkwe293q/cocotb/test_systolic_array.py" lineno="99" time="0.0635371208190918" sim_time_ns="3750.0" ratio_time="59020.61584876207" />
+    <testcase name="randomized_saturating" classname="test_systolic_array" file="/mnt/d/codex_project/20261229-IC/labs/newrtl/.runs/sim-pkwe293q/cocotb/test_systolic_array.py" lineno="137" time="0.01816391944885254" sim_time_ns="1700.0000000000005" ratio_time="93592.13493469845" />
+  </testsuite>
+</testsuites>
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/iverilog -B /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl -g2012 -s stream_checks -o checks.vvp rtl/pe.v rtl/pe_array.v rtl/systolic_array.v stream_checks.sv
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/vvp -M /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl checks.vvp
+TRACE tick=7 out=0 ready=0 last=0 data=0301020101010001
+TRACE tick=8 out=0 ready=0 last=0 data=0301020101010001
+TRACE tick=9 out=0 ready=0 last=0 data=0301020101010001
+TRACE tick=10 out=0 ready=0 last=0 data=0301020101010001
+TRACE tick=11 out=0 ready=0 last=0 data=0301020101010001
+TRACE tick=12 out=0 ready=1 last=0 data=0301020101010001
+TRACE tick=13 out=1 ready=1 last=0 data=0302020201020002
+TRACE tick=14 out=2 ready=1 last=0 data=0303020301030003
+TRACE tick=16 out=3 ready=1 last=0 data=0304020401040004
+TRACE tick=17 out=4 ready=1 last=0 data=0305020501050005
+TRACE tick=18 out=5 ready=1 last=0 data=0306020601060006
+TRACE tick=19 out=6 ready=1 last=0 data=0307020701070007
+TRACE tick=20 out=7 ready=1 last=0 data=0308020801080008
+TRACE tick=21 out=8 ready=1 last=0 data=0309020901090009
+TRACE tick=22 out=9 ready=1 last=0 data=030a020a010a000a
+TRACE tick=23 out=10 ready=1 last=0 data=030b020b010b000b
+TRACE tick=24 out=11 ready=0 last=1 data=030c020c010c000c
+TRACE tick=25 out=11 ready=0 last=1 data=030c020c010c000c
+TRACE tick=26 out=11 ready=1 last=1 data=030c020c010c000c
+FREEZE PASS accepted=12 received=12 stalled=7 last_stalled=2
+stream_checks.sv:119: $finish called at 420000 (1ps)
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/vvp -M /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl checks.vvp +ties +observe_upstream
+TRACE tick=7 out=0 ready=1 last=0 data=000000000000ffff
+TRACE tick=8 out=1 ready=1 last=0 data=0002ffff00010001
+TRACE tick=9 out=2 ready=1 last=1 data=00020001fffffffe
+SPEC_MISMATCH wide=-128,-384 expected=-1,-2 observed=0,-1
+stream_checks.sv:119: $finish called at 250000 (1ps)
+OBSERVED systolic | 6 upstream tests passed | 2 out-of-spec negative ties

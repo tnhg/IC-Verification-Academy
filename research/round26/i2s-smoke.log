@@ -1,0 +1,102 @@
+repo Arvern-Silicon/arvern-ips 6ec96869c094f97edbe229ecf536540741a1a7c3
+source 55 pinned files verified
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+$ cd apb_i2s/sim/rtl_sim/run && ./run tx_formats -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             tx_formats
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+--- FORMAT 0x02
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x03
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x08
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x09
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x00
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x01
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0c
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0d
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x04
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x05
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x12
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x13
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x1a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x1b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x10
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x11
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x18
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x19
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x22
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x23
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x2a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x2b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x32
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x33
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x3a
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x3b
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0e
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x0f
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x06
+PASS:  TX -- 6 frames from frame 0
+--- FORMAT 0x07
+PASS:  TX -- 6 frames from frame 0
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: fmt_lj
+COVERAGE HIT: fmt_rj
+COVERAGE HIT: fmt_dsp_a
+COVERAGE HIT: fmt_dsp_b
+COVERAGE HIT: bclk_inv
+COVERAGE HIT: slot16
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: stop_delayed
+<WORK>/apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 90681250 (100ps)
+EXIT 0 TIME 4.524

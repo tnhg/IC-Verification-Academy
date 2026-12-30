@@ -1,0 +1,11 @@
+python -B -u -X utf8 .work\v22-study\tests\bankstudy_ui.py --shots .work\v22-study\shots
+PASS local measured table equals API; reconstructed 16 x 2 x 32 addresses including distinct hot_bank batches
+PASS 320px lesson, project and return, 16 loads x 32 clients x 2 modes, 11 ratios with 11 exports
+PASS 390px lesson, project and return, 16 loads x 32 clients x 2 modes, 11 ratios with 11 exports
+PASS 1440px lesson, project and return, 16 loads x 32 clients x 2 modes, 11 ratios with 11 exports
+PASS rejected truncated and recovered on clean reload
+PASS rejected wrong measured value and recovered on clean reload
+PASS rejected equal peaks but modified addresses and recovered on clean reload
+PASS rejected hot-bank mismatch and recovered on clean reload
+PASS T12 review and evidence integrity; no simulation
+EXIT 0

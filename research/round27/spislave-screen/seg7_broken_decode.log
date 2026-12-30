@@ -1,0 +1,24 @@
+$ sby -f formal/seg7_broken_decode.sby
+SBY  9:16:19 [formal/seg7_broken_decode_broken_decode] Removing directory '/tmp/seg7p-u0gfdsoq/src/formal/seg7_broken_decode_broken_decode'.
+SBY  9:16:19 [formal/seg7_broken_decode_broken_decode] Copy '/tmp/seg7p-u0gfdsoq/src/src/tt_um_kouskos56_seg7.v' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_broken_decode_broken_decode/src/tt_um_kouskos56_seg7.v'.
+SBY  9:16:19 [formal/seg7_broken_decode_broken_decode] Copy '/tmp/seg7p-u0gfdsoq/src/formal/seg7_props.svh' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_broken_decode_broken_decode/src/seg7_props.svh'.
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: smtbmc bitwuzla
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] base: starting process "cd formal/seg7_broken_decode_broken_decode/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] base: finished (returncode=0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] prep: starting process "cd formal/seg7_broken_decode_broken_decode/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] prep: finished (returncode=0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] smt2: starting process "cd formal/seg7_broken_decode_broken_decode/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] smt2: finished (returncode=0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: starting process "cd formal/seg7_broken_decode_broken_decode; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: ##   0:00:00  Status: passed
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: finished (returncode=0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] engine_0: Status returned by engine: pass
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] summary: engine_0 did not produce any traces
+SBY  9:16:20 [formal/seg7_broken_decode_broken_decode] DONE (PASS, rc=0)
+EXIT 0

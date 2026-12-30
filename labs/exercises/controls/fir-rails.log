@@ -1,0 +1,50 @@
+TESTBENCH control fir-rails
+SOURCE 1daeb076cb5bf2d57aaddb7084308c54518d38bd25021b568776942de12d0ea4
+CHANGED f5d8d6c8d2abc47fc2a837075117370f766a81deed6bf7997183c2dec8998280
+DUT https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+RTL 253515f6a9204d61defc447a5c2ca23459438d65ce3df612b23e0fb2633df71c rtl/fir4_pipeline.v
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v30-fixed/.build/controls/fir-rails-g_n_d_p_/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module fir4_pipeline
+INFO: [VRFC 10-311] analyzing module experiment
+
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fir4_pipeline
+Compiling module work.experiment
+Built simulation snapshot sim
+
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+STAGE ns=46 k=3 x=-32768 a=-65536 b=-65536 sum=-262144
+Fatal: Gain path v=-32768
+Time: 65 ns  Iteration: 0  Process: /experiment/Initial34_2  Scope: experiment.Block35_3  File: D:/codex_project/20261229-IC/.work/v30-fixed/.build/controls/fir-rails-g_n_d_p_/exercise.sv Line: 53
+$finish called at time : 65 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 10:30:12 2026...
+
+EXIT 0

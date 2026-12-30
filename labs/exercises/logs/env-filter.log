@@ -1,0 +1,61 @@
+SHA256 bd59252652d8cbd1f19cbc7aa1a774c4a91451acc756b678d33e06c66275516c src/env-filter.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v20-sv/.build/env-filter-ay5v0bsu/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PATH bits=0000 allow=1111 first=0 failed=0
+PATH bits=0001 allow=0111 first=0 failed=0
+PATH bits=0010 allow=1111 first=0 failed=0
+PATH bits=0011 allow=0101 first=0 failed=0
+PATH bits=0100 allow=1111 first=0 failed=0
+PATH bits=0101 allow=0111 first=0 failed=0
+PATH bits=0110 allow=1101 first=0 failed=0
+PATH bits=0111 allow=0101 first=4 failed=0
+PATH bits=1000 allow=1011 first=0 failed=0
+PATH bits=1001 allow=0011 first=0 failed=0
+PATH bits=1010 allow=1011 first=0 failed=0
+PATH bits=1011 allow=0001 first=4 failed=0
+PATH bits=1100 allow=1001 first=0 failed=0
+PATH bits=1101 allow=0001 first=4 failed=0
+PATH bits=1110 allow=1001 first=3 failed=1
+PATH bits=1111 allow=0001 first=3 failed=1
+ENV k=0 kept=16 seen=5 pending=3 caught=2
+ENV k=1 kept=8 seen=0 pending=0 caught=0
+ENV k=2 kept=8 seen=1 pending=1 caught=0
+ENV k=3 kept=8 seen=1 pending=0 caught=1
+RESULT seen=5,0,1,1 pending=3,0,1,0 caught=2,0,0,1
+$finish called at time : 0 fs : File "D:/codex_project/20261229-IC/.work/v20-sv/.build/env-filter-ay5v0bsu/exercise.sv" Line 46
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 06:28:12 2026...
+

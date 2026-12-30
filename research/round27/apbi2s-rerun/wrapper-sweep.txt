@@ -1,0 +1,4 @@
+BEGIN 2026-12-30T08:54:51.5412568+08:00
+$ python -B -X utf8 extended.py sweep
+PASS apbi2s sweep 301 pass, 24 not applicable, 48/48 bins
+END 2026-12-30T09:10:31.7459667+08:00 exit=0 seconds=940.205

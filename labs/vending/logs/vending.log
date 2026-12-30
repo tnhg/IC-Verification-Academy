@@ -1,0 +1,187 @@
+https://github.com/VisVegetal/Vending-Machine @ 42d8df2d908f43f61eb25f438023372c5e2834cf
+2026-12-29T21:05:24.802502+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ make sim
+iverilog -g2012 -Wall -o sim/tb.out src/vending_machine_top.v src/main_controller.v src/change_calculator.v src/bcd_converter.v src/debouncer.v src/price_rom.v src/stock_ram.v sim/tb_vending_machine.v
+cd sim && vvp tb.out
+VCD info: dumpfile tb_vending_machine.vcd opened for output.
+=== TEST 1: successful purchase, complex change (product 13) ===
+PASS [101]
+PASS [102]
+PASS [103]
+PASS [104]
+PASS [105]
+PASS [106]
+PASS [107]
+PASS [108]
+PASS [109]
+PASS [110]
+PASS [111]
+PASS [112]
+PASS [113]
+=== TEST 1b: repeated purchase (product 13) ===
+PASS [121]
+PASS [122]
+PASS [123]
+PASS [124]
+PASS [125]
+PASS [126]
+=== TEST 2: insufficient funds, then purchase (product 0) ===
+PASS [201]
+PASS [202]
+PASS [203]
+PASS [204]
+PASS [205]
+PASS [206]
+PASS [207]
+PASS [208]
+PASS [209]
+=== TEST 3: denied purchase, out of stock (product 3) ===
+PASS [301]
+PASS [302]
+PASS [303]
+PASS [304]
+PASS [305]
+PASS [306]
+PASS [307]
+PASS [308]
+PASS [309]
+PASS [310]
+=== TEST 4: exact payment, no change (product 0) ===
+PASS [401]
+PASS [402]
+PASS [403]
+PASS [404]
+PASS [405]
+PASS [406]
+=== TEST 5: BCD converter unit tests ===
+PASS [501] BCD 0
+PASS [502] BCD 1
+PASS [503] BCD 9
+PASS [504] BCD 10
+PASS [505] BCD 99
+PASS [506] BCD 100
+PASS [507] BCD 255
+PASS [508] BCD 999
+PASS [509] BCD 1000
+PASS [510] BCD 1234
+PASS [511] BCD 9999
+PASS [512] BCD 65535
+----------------------------------------------------------
+RESULT: 56 tests, 0 errors
+ALL TESTS PASSED
+sim/tb_vending_machine.v:294: $finish called at 4167000 (1ps)
+EXIT 0
+VCD body sha256=9438339a50731eb911f4c9469cb0d40802c9abd13215698fcaf520a9d580d8d3
+
+$ make lint
+iverilog -g2012 -Wall -o sim/tb.out src/vending_machine_top.v src/main_controller.v src/change_calculator.v src/bcd_converter.v src/debouncer.v src/price_rom.v src/stock_ram.v sim/tb_vending_machine.v
+EXIT 0
+
+$ make clean
+rm -f sim/tb.out sim/tb_vending_machine.vcd
+EXIT 0
+
+$ iverilog -g2012 -Wall -s amounts -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v amounts.sv
+EXIT 0
+
+$ vvp -N test.vvp
+AMOUNTS PASS values=65536 bcd=65536 change=65536
+amounts.sv:25: $finish called at 65536000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s buttons -Pbuttons.WIDTH=1 -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v buttons.sv
+EXIT 0
+
+$ vvp -N test.vvp
+BUTTONS PASS width=1 masks=4096 clocks=69632 pulses=2454
+buttons.sv:39: $finish called at 737286000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s buttons -Pbuttons.WIDTH=2 -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v buttons.sv
+EXIT 0
+
+$ vvp -N test.vvp
+BUTTONS PASS width=2 masks=4096 clocks=77824 pulses=571
+buttons.sv:39: $finish called at 819206000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s buttons -Pbuttons.WIDTH=3 -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v buttons.sv
+EXIT 0
+
+$ vvp -N test.vvp
+BUTTONS PASS width=3 masks=4096 clocks=94208 pulses=20
+buttons.sv:39: $finish called at 983046000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s sales -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v sales.sv
+EXIT 0
+
+$ vvp -N test.vvp
+SALES PASS rows=128 sold=75 low=15 empty=38 coins=2184 clocks=34681
+sales.sv:133: $finish called at 346826000 (1ps)
+EXIT 0
+VERIFIED sales.txt rows=128 sha256=7bcd357dc69e24ac66747748fa4889bbd7a589d62f94dc6969880a66f23c7ae3
+
+$ iverilog -g2012 -Wall -s timeline -o test.vvp src/bcd_converter.v src/change_calculator.v src/debouncer.v src/main_controller.v src/price_rom.v src/stock_ram.v src/vending_machine_top.v timeline.sv
+EXIT 0
+
+$ vvp -N test.vvp
+TRACE tick=0 rst_n=0 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=0 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=1 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=1 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=2 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=2 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=3 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=3 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=4 rst_n=1 raw1=1 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=4 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=5 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=5 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=6 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=6 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=7 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=7 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=8 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=8 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=9 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=9 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=10 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=10 p1=0 p50=0 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=11 rst_n=1 raw1=0 raw50=1 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=5
+AFTER tick=11 p1=0 p50=1 pc=0 balance=0 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=12 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=1 pc=0 balance=0 stock=5
+AFTER tick=12 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=13 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=13 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=14 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=14 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=15 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=15 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=16 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=16 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=17 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=17 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=18 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=18 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=19 rst_n=1 raw1=0 raw50=0 confirm=1 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=19 p1=0 p50=0 pc=1 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=20 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=1 balance=50 stock=5
+AFTER tick=20 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=21 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=21 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=22 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=22 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=1 decr=1 valid=0 change=0
+TRACE tick=23 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=50 stock=5
+AFTER tick=23 p1=0 p50=0 pc=0 balance=0 price=50 stock=4 low=0 empty=0 dispense=0 decr=0 valid=1 change=0
+TRACE tick=24 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=4
+AFTER tick=24 p1=0 p50=0 pc=0 balance=0 price=50 stock=4 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TRACE tick=25 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=0 balance=0 stock=4
+AFTER tick=25 p1=0 p50=0 pc=0 balance=0 price=50 stock=4 low=0 empty=0 dispense=0 decr=0 valid=0 change=0
+TIMELINE PASS ticks=26 amount=50 price=50 change=0 stock=4
+timeline.sv:42: $finish called at 266000 (1ps)
+EXIT 0
+PASS vending | 56 upstream checks | 6 independent probes | 128 transactions

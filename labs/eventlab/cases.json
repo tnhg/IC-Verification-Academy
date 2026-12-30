@@ -1,0 +1,44 @@
+[
+  {
+    "id": "evt-slice",
+    "title": "同在 5 ns，为什么晚了整整一轮",
+    "lesson": "uvm-event-slice",
+    "file": "src/evt-slice.sv",
+    "log": "logs/evt-slice.log",
+    "faultLog": "logs/evt-slice-fault.log",
+    "question": "5 ns 在同一线程先 trigger(A5) 再等待，15 ns 还有一次 trigger(3C)。正常组调用 wait_ptrigger，故障组改成 wait_trigger。两组分别何时醒来？",
+    "options": ["都在 5 ns", "正常组 5 ns，故障组 15 ns", "正常组 15 ns，故障组 5 ns"],
+    "answer": 1,
+    "why": "wait_ptrigger 能看到当前仿真时刻已经发生的触发，wait_trigger 等待未来的一次。故障组在 9 ns 仍未醒来，15 ns 才被下一次触发唤醒。测试台统一在唤醒后再等 1 ns 读取数据，不能把读数时间当作返回时间。",
+    "result": "RESULT pulses=2 wakes=1 reads=1 first=a5 last=a5 overdue=0 end_ns=16",
+    "faultResult": "RESULT pulses=2 wakes=1 reads=1 first=3c last=3c overdue=1 end_ns=17"
+  },
+  {
+    "id": "evt-data",
+    "title": "读两次，能拿到两条历史通知吗",
+    "lesson": "uvm-event-data",
+    "file": "src/evt-data.sv",
+    "log": "logs/evt-data.log",
+    "faultLog": "logs/evt-data-fault.log",
+    "question": "5 ns 和 15 ns 分别发布携带 A5、3C 的不同对象，消费者到 20 ns 和 21 ns 才取数。故障组没有保存队列，两次直接调用 get_trigger_data。结果是什么？",
+    "options": ["先 A5，再 3C", "先 3C，第二次阻塞", "两次都是 3C"],
+    "answer": 2,
+    "why": "事件保存最近一次触发的数据。读取不会把它取走。15 ns 后没有新的触发，两次读取自然看到相同的 3C。正常组在每次发布之后立即保存字节，迟到的消费者才有两项可以按顺序取走。",
+    "result": "RESULT pulses=2 wakes=0 reads=2 first=a5 last=3c overdue=0 end_ns=22",
+    "faultResult": "RESULT pulses=2 wakes=0 reads=2 first=3c last=3c overdue=0 end_ns=22"
+  },
+  {
+    "id": "evt-reset",
+    "title": "第二轮还没开始，等待怎么就结束了",
+    "lesson": "uvm-event-reset",
+    "file": "src/evt-reset.sv",
+    "log": "logs/evt-reset.log",
+    "faultLog": "logs/evt-reset-fault.log",
+    "question": "第一轮在 5 ns 触发 A5，第二轮计划在 15 ns 触发 3C。正常组在 8 ns 调用事件的 reset，故障组省略。两组都在 10 ns 调用 wait_on。故障组何时返回并读到什么？",
+    "options": ["10 ns 就返回，11 ns 读到 A5", "15 ns 返回，16 ns 读到 3C", "永远不会返回"],
+    "answer": 0,
+    "why": "wait_on 先看事件是否已处于 on 状态。故障组沿用上一轮的状态，10 ns 当场返回。正常组先清状态再等新触发，15 ns 才返回。这里 reset 只作用于测试台的事件对象，不会改变硬件复位引脚。",
+    "result": "RESULT pulses=2 wakes=1 reads=1 first=3c last=3c overdue=0 end_ns=17",
+    "faultResult": "RESULT pulses=2 wakes=1 reads=1 first=a5 last=a5 overdue=0 end_ns=16"
+  }
+]

@@ -1,0 +1,16 @@
+Integrated mount
+PASS 320px search 工厂覆盖 / 类型覆盖 / 实例覆盖 / 工厂替换
+PASS 320px creation, relative path, rule order, ALU inference, direct evidence, predicted practice and progress isolation
+PASS 390px search 工厂覆盖 / 类型覆盖 / 实例覆盖 / 工厂替换
+PASS 390px creation, relative path, rule order, ALU inference, direct evidence, predicted practice and progress isolation
+PASS 1440px search 工厂覆盖 / 类型覆盖 / 实例覆盖 / 工厂替换
+PASS 1440px creation, relative path, rule order, ALU inference, direct evidence, predicted practice and progress isolation
+PASS rejected fixture
+PASS rejected constructor
+PASS rejected actual-type
+PASS rejected instance
+PASS rejected rule-order
+PASS rejected result
+PASS rejected alu-name
+PASS rejected alu-run
+PASS factory repair and lookup; no simulation

@@ -1,0 +1,156 @@
+2026-12-29T16:41:55.275387+00:00
+https://github.com/NDeekshitha25/Sequence-Detector-FSM @ 4eba87a03fdb2d10d22d42835aab565ced476127
+MODE upstream
+RTL S4: next_state = i_data ? S4 : S0; [moore_overlap]
+TB unmodified, baseline only
+TARGET moore_overlap
+SHA256 4ac957e5b34b130c33befacffa81c9048ced04eef05527b43e4b3182241f7076 moore_overlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 4647c1cb5786a0a97a8e693163937e2bd628f2aed583c01095133738f089da25 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv moore_overlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Moore FSM detected with overlapping sequence
+    37.50ns INFO     cocotb                             detected in next cycle
+    38.50ns INFO     cocotb.regression                  test_seq_detect passed
+    38.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   PASS          38.50           0.00      11222.02  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                      38.50           0.10        388.45  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.0034308433532714844" sim_time_ns="38.501" ratio_time="11222.02211980542" />
+  </testsuite>
+</testsuites>
+TARGET moore_nonoverlap
+SHA256 37980b75f63180a869eafb23a8801ff1219faa7f727c05cabbe0557353769e93 moore_nonoverlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 4647c1cb5786a0a97a8e693163937e2bd628f2aed583c01095133738f089da25 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv moore_nonoverlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Moore FSM detected with non-overlapping sequence
+    37.50ns INFO     cocotb                             not detected, data_out = 000000000000000000000000100000100010, data_in = 010011100110111001101111001111111100
+    37.50ns INFO     cocotb.regression                  test_seq_detect failed
+                                                        Traceback (most recent call last):
+                                                          File "test_seq_detector.py", line 60, in test_seq_detect
+                                                            assert False
+                                                        AssertionError: assert False
+    37.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   FAIL          37.50           0.00       9569.30  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                      37.50           0.10        363.32  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.003918886184692383" sim_time_ns="37.501" ratio_time="9569.30062079455">
+      <failure message="Test failed with RANDOM_SEED=73" />
+    </testcase>
+  </testsuite>
+</testsuites>
+TARGET mealy_overlap
+SHA256 5e7ef78572408d4094ab9be00428443bfa8b92d6415b482c75a485e940da7f2f mealy_overlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 4647c1cb5786a0a97a8e693163937e2bd628f2aed583c01095133738f089da25 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv mealy_overlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Mealy FSM detected with overlapping sequence
+    37.50ns INFO     cocotb                             not detected, data_out = 000000000000000000000001000001111100, data_in = 010011100110111001101111001111111100
+    37.50ns INFO     cocotb.regression                  test_seq_detect failed
+                                                        Traceback (most recent call last):
+                                                          File "test_seq_detector.py", line 60, in test_seq_detect
+                                                            assert False
+                                                        AssertionError: assert False
+    37.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   FAIL          37.50           0.00      10897.23  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                      37.50           0.10        371.30  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.003441333770751953" sim_time_ns="37.501" ratio_time="10897.228370791187">
+      <failure message="Test failed with RANDOM_SEED=73" />
+    </testcase>
+  </testsuite>
+</testsuites>
+TARGET mealy_nonoverlap
+SHA256 6fd549a9ba29f02371a7fe8bf8c19fa30d092182d3ea6a0af13ccd4e0d0876c9 mealy_nonoverlap.sv
+SHA256 cb8e6aca13a4cfbf8d0b920efd8a2b71328359227db21dc0d5f3d883f94856c9 units.sv
+SHA256 4647c1cb5786a0a97a8e693163937e2bd628f2aed583c01095133738f089da25 test_seq_detector.py
+SHA256 c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b probe.sv
+$ iverilog -g2012 -DDISABLE_WAVES -s seq_detect -o seq.vvp units.sv mealy_nonoverlap.sv
+EXIT 0
+$ vvp -m libcocotbvpi_icarus seq.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at <venv>/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from <venv>/lib/python3.8/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 73
+     0.00ns INFO     cocotb.regression                  Found test test_seq_detector.test_seq_detect
+     0.00ns INFO     cocotb.regression                  running test_seq_detect (1/1)
+    37.50ns INFO     cocotb                             Hint: Mealy FSM detected with non-overlapping sequence
+    37.50ns INFO     cocotb                             not detected, data_out = 000000000000000000000001000001000100, data_in = 010011100110111001101111001111111100
+    37.50ns INFO     cocotb.regression                  test_seq_detect failed
+                                                        Traceback (most recent call last):
+                                                          File "test_seq_detector.py", line 60, in test_seq_detect
+                                                            assert False
+                                                        AssertionError: assert False
+    37.50ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_seq_detector.test_seq_detect   FAIL          37.50           0.00      10834.18  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                      37.50           0.11        349.45  **
+                                                        *******************************************************************************************
+                                                        
+EXIT 0
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="73" />
+    <testcase name="test_seq_detect" classname="test_seq_detector" file="test_seq_detector.py" lineno="21" time="0.0034613609313964844" sim_time_ns="37.501" ratio_time="10834.177869127978">
+      <failure message="Test failed with RANDOM_SEED=73" />
+    </testcase>
+  </testsuite>
+</testsuites>
+BASELINE seqdet | original cocotb 1 pass, 3 false rejections | excluded from score

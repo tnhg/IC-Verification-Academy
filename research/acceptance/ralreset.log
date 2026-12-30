@@ -1,0 +1,5 @@
+Started 2026-12-29T23:44:06+08:00
+reset-kinds PASS 25.1 s
+reset-fields PASS 24.6 s
+reset-check PASS 25.4 s
+All selected checks passed 2026-12-29T23:45:21+08:00

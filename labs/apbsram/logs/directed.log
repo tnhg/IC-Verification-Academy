@@ -1,0 +1,9 @@
+avanikumar/apb-uvm-verification 912776f10e228f856ac2572d1f51f7df73307798
+Icarus Verilog version 12.0 (stable) ()
+$ iverilog -g2012 -o sim/apb_tb.vvp rtl/*.sv tb/apb_tb.sv
+vvp sim/apb_tb.vvp | tee sim/apb_tb.txt
+grep -q "ALL TESTS PASSED" sim/apb_tb.txt
+1163 checks, 0 errors
+ALL TESTS PASSED
+tb/apb_tb.sv:290: $finish called at 23906000 (1ps)
+EXIT 0

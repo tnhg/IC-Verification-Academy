@@ -1,0 +1,152 @@
+[
+  {
+    "id": "apbscore",
+    "title": "APB4 寄存器组 · 覆盖率满了，为什么还会失败",
+    "subtitle": "跟着监视器记一笔慢读，再用记分板和覆盖表分析三种故障。",
+    "level": "进阶",
+    "minutes": 80,
+    "tags": [
+      "SystemVerilog",
+      "APB4",
+      "记分板",
+      "约束随机",
+      "功能覆盖",
+      "SVA"
+    ],
+    "repo": "https://github.com/manasa-ashwathappa/apb4-regbank-verification",
+    "commit": "2bf99df68f62bf9d1a99c9ada967e57b778ba2b3",
+    "license": "MIT",
+    "tool": "Verilator 5.048 · Z3 4.13.3 · G++ 10.5",
+    "command": "python labs/apbscore/run.py apbscore",
+    "passed": 50,
+    "log": "logs/apbscore.log",
+    "summary": "上游 5 类测试各跑 10 个种子，共 50 次，27,100 笔传输、132,664 项检查。31 个手工功能覆盖桶全部命中。独立探针另外检查 46,732 笔，短回放 13 笔。上游两种故障在种子 1 分别使 3/5、2/5 次测试失败，仍命中 31/31。采用分层 SV 类环境和两态仿真，仅统计原版正常回归次数。",
+    "files": [
+      {
+        "path": "vendor/apbscore/rtl/apb_regbank.sv",
+        "note": "读 DATA 区会插入一拍等待。找 slow_rdata_q 的采样索引。"
+      },
+      {
+        "path": "vendor/apbscore/tb/apb_monitor.sv",
+        "note": "每个上升沿发一份 cycle_obs，只有成交拍才附带 xfer。"
+      },
+      {
+        "path": "vendor/apbscore/tb/scoreboard.sv",
+        "note": "先比较沿前的 IRQ 与读数据，再按顺序更新参考模型。"
+      },
+      {
+        "path": "vendor/apbscore/tb/regbank_model.sv",
+        "note": "参考模型从地址、写使能和事件推导寄存器内容。"
+      },
+      {
+        "path": "vendor/apbscore/tb/coverage_model.sv",
+        "note": "看 31 桶的采样点，区分按拍和按事务的计数。"
+      },
+      {
+        "path": "vendor/apbscore/tb/apb_protocol_checker.sv",
+        "note": "五条协议断言检查 SETUP、等待稳定性和错误响应等。"
+      },
+      {
+        "path": "vendor/apbscore/tb/apb_txn.sv",
+        "note": "传输对象、求解地址的约束和生成字节使能的 pre_randomize。"
+      },
+      {
+        "path": "vendor/apbscore/tb/tests.sv",
+        "note": "对照五类测试的定向段和随机段。"
+      },
+      {
+        "path": "vendor/apbscore/tb/env.sv",
+        "note": "通过 mailbox 连接驱动、监视和检查。"
+      },
+      {
+        "path": "vendor/apbscore/tb/apb_driver.sv",
+        "note": "观察等待时怎样保持请求和确认成交。"
+      },
+      {
+        "path": "vendor/apbscore/tb/tb_top.sv",
+        "note": "顶层选择测试、等待排空、生成检查结果。"
+      },
+      {
+        "path": "vendor/apbscore/docs/verification_plan.md",
+        "note": "上游验证计划和目标。"
+      },
+      {
+        "path": "vendor/apbscore/sim/Makefile",
+        "note": "原始编译、断言与仿真选项。"
+      },
+      {
+        "path": "vendor/apbscore/sim/regress.sh",
+        "note": "遍历测试和种子并合并功能覆盖桶。"
+      },
+      {
+        "path": "logs/coverage.csv",
+        "note": "平台从 60 份实测原版测试日志提取的各桶命中次数与记分板结论。"
+      },
+      {
+        "path": "logs/runs/rand_test_s1.log",
+        "note": "原版随机测试，种子 1。"
+      },
+      {
+        "path": "logs/runs/strb_test_s1_BUG_STRB.log",
+        "note": "上游故障一，DATA 字节掩码失效。"
+      },
+      {
+        "path": "logs/runs/irq_w1c_test_s1_BUG_W1C.log",
+        "note": "上游故障二，错误地写零清除。"
+      },
+      {
+        "path": "oracle.py",
+        "note": "平台按字节生成独立期望，扫描 4096 个地址、16 种掩码和计数器回绕。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台独立检查器和短回放采样点。"
+      },
+      {
+        "path": "logs/apbscore.fault.log",
+        "note": "第三种故障只改临时副本，慢读采到相邻寄存器。"
+      },
+      {
+        "path": "checks.py",
+        "note": "复核仿真退出值、覆盖桶、失败数和时序。"
+      },
+      {
+        "path": "README.md",
+        "note": "运行准备、日志与证据说明、覆盖范围和限制。"
+      },
+      {
+        "path": "vendor/apbscore/LICENSE",
+        "note": "原版 MIT 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "手算一次按字节写入",
+        "text": "第 2 拍把 11223344 写到 DATA0。第 6 拍只打开第 0 和第 2 字节。用 AABBCCDD 的 DD 和 BB 替换原值相应字节，预期得到 11BB33DD。"
+      },
+      {
+        "title": "从沿前信号判断成交",
+        "text": "第 7 拍建立读请求，第 8 拍 PREADY 为 0，只记录等待。第 9 拍选中、使能和就绪同时成立，监视器才应发出第 4 笔完整事务。"
+      },
+      {
+        "title": "把首个差异与报错分开",
+        "text": "切换到注错版。第 8 拍 AFTER 已经出现 55667788。它与第 4 拍写入 DATA1 的值相同。打开 RTL，检查慢读采样用的下标。"
+      },
+      {
+        "title": "复核覆盖与检查结果",
+        "text": "查找种子 1 的三份回归结果。逐项查看 BUG_STRB 和 BUG_W1C 各自击中了哪些测试，再比较合并后命中的桶数和随机测试的失配数。"
+      }
+    ],
+    "challenge": "如果只检查 PSEL、PENABLE、PREADY 和地址稳定性，能发现 DATA0 返回 DATA1 的内容吗？给出一条可复现的最短读写序列，并说明参考模型需要保存什么。",
+    "quiz": {
+      "q": "同一组回归的 31 个功能桶全部命中，记分板报告 43 个不一致。该怎样判定？",
+      "options": [
+        "所有覆盖目标都达成，可以签核",
+        "先判为失败，回溯第一个不一致并重现激励",
+        "用通过的种子覆盖掉失败记录"
+      ],
+      "answer": 1,
+      "why": "覆盖桶回答场景是否出现。记分板比较实际与期望，任何未解释的不一致都需要定位。"
+    }
+  }
+]

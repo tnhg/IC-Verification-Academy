@@ -1,0 +1,27 @@
+#tapLab{font-size:14px;margin:22px 0;border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--body)}
+#tapLab *{min-width:0;overflow-wrap:anywhere}
+#tapLab p{font-size:14px;line-height:1.8;margin:12px 0}
+#tapLab a{color:var(--blue)}
+#tapLab .titleline{flex-wrap:wrap;justify-content:space-between}
+#tapLab h3{margin:0;color:var(--text)}
+#tapLab details summary{font-weight:600;cursor:pointer}
+#tapRaw{font:13px/1.65 Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--soft);color:var(--body);padding:10px;border-radius:8px}
+.tapTrack{display:flex;gap:5px;margin:18px 0}
+.tapTrack button{display:flex;align-items:center;justify-content:center;flex:1;min-height:38px;border:1px solid var(--border);border-radius:7px;color:var(--body);background:var(--card)}
+.tapTrack button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.tapTrack button:disabled{opacity:.42;cursor:default}
+.tapPins{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tapPins span{background:var(--soft);padding:7px 10px;border-radius:7px}
+.tapPins b,.tapTable b{font:600 14px Consolas,monospace}
+.tapTable>div{display:grid;grid-template-columns:1.35fr repeat(2,1fr);gap:6px;align-items:center;border-bottom:1px solid var(--border);padding:7px}
+.tapTable>div>*:not(:first-child){text-align:center}
+.tapDirect{padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px;background:var(--tint)}
+.tapDelta{background:var(--rose)}
+.tapDelta b:last-child{color:var(--bad)}
+@media(max-width:620px){
+ #tapLab{padding:11px}
+ .tapLinks button{flex:1 1 auto;justify-content:center;font-size:13px}
+ .tapTable>div{padding:7px 2px;gap:3px}
+ .tapTable>div>*{font-size:12px}
+ .tapPins span{font-size:12px;padding:6px}
+}

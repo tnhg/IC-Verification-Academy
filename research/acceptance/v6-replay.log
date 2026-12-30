@@ -1,0 +1,11 @@
+PASS /project/traffic run PASS traffic
+PASS simulator before quiz, focus and next recommendation
+PASS /project/pwm fault DETECTED pwm
+PASS /project/pwm run PASS pwm
+PASS /project/systolic fault DETECTED systolic
+PASS /project/systolic run PASS systolic
+PASS /assertions/reset-guard benchRun:normal PASS reset-guard
+PASS /assertions/reset-guard benchRun:fault DETECTED reset-guard
+PASS /reorder/missing benchRun:normal PASS missing
+PASS /practice/reset-check svRun:reset-check negative_control=detected
+PASS browser to local simulator

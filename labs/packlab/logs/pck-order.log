@@ -1,0 +1,101 @@
+SOURCE src/fixture.sv SHA256 92f20870a6fff4a45afa4bc651b993f017785d00bc6e495ecd067529bd60cd8b
+SOURCE src/pck-order.sv SHA256 6c2112e03939ef07e6c5242ccd1e78cc52ebb5b433cdf0c63501965aa51b6a60
+SOURCE src/pck-align.sv SHA256 6c1e1c2a67427ff39a6b2e4ca40cacd50e6047346448789969c1b1e9bfa4c084
+SOURCE src/pck-swap.sv SHA256 02068bb9744af3a0b07f07dbc8c4081128e4a234c4206fc10d28efc2c5f21091
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module shift12
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s pck_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s pck_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.shift12
+Compiling module work.fixture
+Built simulation snapshot pck_lab
+EXIT 0
+test.args
+-testplusarg CASE=pck-order
+$ xsim pck_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/pck_lab/xsim_script.tcl
+# xsim {pck_lab} -testplusarg CASE=pck-order -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test pack_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+PCK_BEGIN ns=6 case=pck-order fault=0 write=1 addr=3 data=96 expected=396
+PCK_STREAM ns=6 big=1 bits=12 raw=396 bytes=2 b0=39 b1=60 clocks=12
+PCK_PIN ns=15 edge=1 got=0 want=0
+PCK_PIN ns=25 edge=2 got=0 want=0
+PCK_PIN ns=35 edge=3 got=1 want=1
+PCK_PIN ns=45 edge=4 got=1 want=1
+PCK_PIN ns=55 edge=5 got=1 want=1
+PCK_PIN ns=65 edge=6 got=0 want=0
+PCK_PIN ns=75 edge=7 got=0 want=0
+PCK_PIN ns=85 edge=8 got=1 want=1
+PCK_PIN ns=95 edge=9 got=0 want=0
+PCK_PIN ns=105 edge=10 got=1 want=1
+PCK_PIN ns=115 edge=11 got=1 want=1
+PCK_PIN ns=125 edge=12 got=0 want=0
+PCK_FRAME ns=130 count=12 first=396 last=396 mismatch=0 bad=0
+PCK_DECODE ns=130 swap=0 used=12 write=1 addr=3 data=96 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 130000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 130000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 130 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:16:29 2026...
+EXIT 0

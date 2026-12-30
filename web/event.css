@@ -1,0 +1,45 @@
+#eventLab{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0;padding:clamp(11px,1.5vw,20px);border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#eventLab p{margin:0;font-size:14px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+#eventLab h3,.evtTitle,.evtNav,.evtHead,.evtTrack{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#eventLab h3,.evtNav b,.evtHead b{color:var(--text)}
+.evtTitle,.evtHead{justify-content:space-between}
+#eventLab h3 .ic,#evtFixture,#evtRaw summary{color:var(--blue)}
+#eventLab button:disabled{cursor:default}
+.evtSteps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.evtSteps button,.evtNav .sub{min-height:38px;font-size:13px;padding:0 4px}
+.evtSteps button{background:var(--soft);border:1px solid transparent;border-radius:8px}
+.evtSteps [aria-pressed=true],.evtSteps button:hover{background:var(--tint);border-color:var(--blue);color:var(--blue);font-weight:600}
+.evtNav .sub{min-width:38px}
+.evtNav b{font-variant-numeric:tabular-nums;text-align:center;min-width:103px}
+#evtRead,#evtDiff,#evtResult{padding:0 11px;color:var(--blue)}
+#evtRead{margin-left:auto}
+.evtStreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.evtBox{background:var(--soft);border-radius:12px;display:flex;flex-direction:column;min-width:0;gap:8px;padding:12px}
+.evtBox[data-changed=true]{background:var(--warm)}
+.evtHead small{font-size:11px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.evtEvents{flex:1;line-height:1.75;overflow-wrap:anywhere}
+.evtEvents>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px}
+.evtEvents small{line-height:24px;font-variant-numeric:tabular-nums}
+.evtEvents :is([data-tag=CHECK]) span{color:var(--bad)}
+.evtTrack{min-height:38px;padding:6px 9px;color:var(--muted);background:var(--card);border-radius:8px;font-size:13px}
+.evtTrack span{padding:3px 7px;border-radius:5px;font:600 13px/1.45 Consolas,monospace;color:var(--body);background:var(--soft)}
+.evtTrack i{font-size:12px;font-style:normal;font-weight:400}
+.evtTrack .evtNew{background:var(--mint);color:var(--green)}
+#eventLab #evtNote{padding:10px 13px;background:var(--tint);border-radius:9px}
+#evtRaw summary{font-weight:600;cursor:pointer}
+#evtRaw>div>div{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+#evtRaw code{display:block;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--body);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
+@container (max-width:565px){
+ .evtStreams{grid-template-columns:1fr}
+ .evtSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .evtBox{padding:10px;gap:5px}
+ .evtNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .evtNav b{grid-column:span 4;min-width:0}
+ #evtRead,#evtDiff,#evtResult{grid-column:span 2;margin:0;padding:0;font-size:12px}
+ .evtTrack{padding:5px 7px;gap:5px}
+ .evtSteps button{font-size:12px;padding:0}
+}
+
+.evtHistory{display:grid;gap:5px}
+.evtTrack[data-track=PULSE] .evtNew{background:var(--tint);color:var(--blue)}
+#eventLab [data-tag=WAKE] span{color:var(--green);font-weight:600}

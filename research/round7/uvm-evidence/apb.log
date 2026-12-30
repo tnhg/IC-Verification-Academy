@@ -1,0 +1,46 @@
+### ja-compile
+ERROR: [XSIM 43-4316] Can not find file: rtl/apb_if.sv
+EXIT 1
+
+### sl-test1
+UVM_INFO @ 0: reporter [RNTST] Running test test1...
+UVM_INFO tb/scoreboard.sv(59) @ 45000: uvm_test_top.env.scb [SCB] WRITE SUCCESS
+UVM_INFO tb/scoreboard.sv(59) @ 105000: uvm_test_top.env.scb [SCB] WRITE SUCCESS
+UVM_INFO tb/scoreboard.sv(41) @ 165000: uvm_test_top.env.scb [SCB] READ MATCH EXP=0 GOT=0
+UVM_INFO tb/scoreboard.sv(59) @ 225000: uvm_test_top.env.scb [SCB] WRITE SUCCESS
+UVM_ERROR tb/scoreboard.sv(47) @ 285000: uvm_test_top.env.scb [SCB] READ DATA MISMATCH
+UVM_INFO tb/scoreboard.sv(59) @ 345000: uvm_test_top.env.scb [SCB] WRITE SUCCESS
+UVM_ERROR tb/scoreboard.sv(47) @ 405000: uvm_test_top.env.scb [SCB] READ DATA MISMATCH
+UVM_ERROR tb/scoreboard.sv(47) @ 465000: uvm_test_top.env.scb [SCB] READ DATA MISMATCH
+UVM_ERROR tb/scoreboard.sv(47) @ 525000: uvm_test_top.env.scb [SCB] READ DATA MISMATCH
+UVM_INFO tb/scoreboard.sv(59) @ 585000: uvm_test_top.env.scb [SCB] WRITE SUCCESS
+UVM_WARNING :    0
+UVM_ERROR :    4
+UVM_FATAL :    0
+EXIT 0
+
+### ap-apb_full_test
+UVM_INFO @ 0: reporter [RNTST] Running test apb_full_test...
+WARNING: File: tb/apb_sequences.sv Line: 23 : randomize failed to meet constraint.
+UVM_FATAL tb/apb_sequences.sv(24) @ 100685000: uvm_test_top.env.agent.sqr@@stb [RAND] read randomization failed
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    1
+EXIT 0
+
+### ap-apb_random_test
+UVM_INFO @ 0: reporter [RNTST] Running test apb_random_test...
+UVM_INFO tb/apb_scoreboard.sv(50) @ 101965000: uvm_test_top.env.sb [SB] checked 2000 writes + 0 reads (2000 error responses), mismatches = 0
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### ap-apb_smoke_test
+UVM_INFO @ 0: reporter [RNTST] Running test apb_smoke_test...
+WARNING: File: tb/apb_sequences.sv Line: 23 : randomize failed to meet constraint.
+UVM_FATAL tb/apb_sequences.sv(24) @ 95000: uvm_test_top.env.agent.sqr@@s [RAND] read randomization failed
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    1
+EXIT 0

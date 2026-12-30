@@ -1,0 +1,10 @@
+PASS 65 invalid inputs, origin and busy responses
+PASS drive-pattern: 8 plans, 5 shorter replays, first=[7, 9, 6], keep=[2, 3, 4, 5, 6, 7, 8, 9]
+PASS drive-ram: 8 plans, 4 shorter replays, first=[2, 3, 3], keep=[2, 3]
+PASS drive-rr: 8 plans, 5 shorter replays, first=[3, 4, 3], keep=[2, 3, 4]
+PASS drive-pwm: 8 plans, 5 shorter replays, first=[2, 2, 6], keep=[2, 3, 4, 5, 6]
+PASS Icarus stimulus API, 12-cycle seeds=(1, 17, 2026), 8 archived runs, 66 corrupted evidence checks
+PASS XSim drive-pattern: 10 samples and VCD
+PASS XSim drive-ram: 4 samples and VCD
+PASS XSim drive-rr: 6 samples and VCD
+PASS XSim drive-pwm: 8 samples and VCD

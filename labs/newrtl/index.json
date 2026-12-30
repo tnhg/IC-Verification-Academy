@@ -1,0 +1,44 @@
+[
+  {
+    "id": "systolic",
+    "title": "矩阵阵列与 AXI4-Stream 反压（修订版）",
+    "subtitle": "跟踪 16 个乘加单元的数据流，找出硬件和参考模型同时漏掉的舍入错误。",
+    "level": "挑战",
+    "tags": ["AXI4-Stream", "SystemVerilog", "cocotb", "定点运算"],
+    "minutes": 100,
+    "repo": "https://github.com/smitarekar/systolic-mm-accelerator",
+    "commit": "41093bbac7b02faaea26323b4d356cfc314883a3",
+    "license": "MIT",
+    "tool": "Icarus 12.0 · cocotb 2.0.1 · NumPy 1.26.4",
+    "command": "python labs/newrtl/run.py systolic",
+    "log": "logs/systolic.log",
+    "passed": 8,
+    "summary": "原版通过上游 6 项测试，但负半单位偏离 README 规格。教学副本分别修正 RTL 和参考模型后重新通过全部上游回归，包括 54 项 Verilog 检查、定向矩阵、20 组随机矩阵和 10 组饱和压力测试。平台新增两个 SystemVerilog 用例，核对 12 行传输时序、12 个舍入值和 4 个饱和边界。模型自检、原版对照和注错实验另列。",
+    "files": [
+      {"path":"vendor/systolic/rtl/pe.v","note":"第 60–65 行定义一个处理单元。装载时权重向下移，运算时输入向右移，乘积与上方的部分和相加。"},
+      {"path":"vendor/systolic/rtl/systolic_array.v","note":"上游原版，修订公式见 run.py 第 96 行起。第 66–77 行找延迟、反压与流水线使能。第 163 行核对舍入公式。第 192–201 行跟踪有效位和末拍标记。"},
+      {"path":"vendor/systolic/model/golden_model.py","note":"上游原版，修订算法见 run.py 第 96 行起。第 34 行起查看定点量化，注意负半单位。第 46 行起计算整行结果，第 76 行起反向排列权重。"},
+      {"path":"vendor/systolic/cocotb/test_systolic_array.py","note":"第 50 行起并行收发矩阵，第 76 行起验证手算样本。第 100 和 138 行起分别使用 1234、5678 两个固定种子。"},
+      {"path":"stream_checks.sv","note":"平台补充检查。第 28–42 行直接写出舍入输入和答案，第 54 行起检查饱和边界，第 86 行起检查上一拍受阻时结果是否保持。"},
+      {"path":"run.py","note":"第 96 行起的 correct_rounding 同时展示了 35 位有符号加法和 Python 绝对值算法。注错在修订副本中另改一处流水线使能。"},
+      {"path":"rounding.py","note":"独立核对模型的 16 个边界值，其中 12 个数与测试台中的输入相同。"},
+      {"path":"logs/systolic.upstream.log","note":"上游原始运算的归档证据。搜索 SPEC_MISMATCH，对照两个负数中点的规格和原版输出。"}
+    ],
+    "steps": [
+      {"title":"把 4×4 矩阵拆成四拍","text":"每拍传 64 位，从最低位起每 16 位一个有符号数。Q8.8 用整数 256 表示 1。先写出单位矩阵的四行原始整数。每次装载都会把旧权重向下推一格，所以先发第 3 行，再依次发第 2、1、0 行。第 0 行带 TLAST 结束权重装载。"},
+      {"title":"从一行手算结果开始","text":"上游 directed_identity_adjacent 把单位矩阵的 W[1][2] 设为 0.5，从 0 开始编号。输入 [1,2,3,4] 时，第 2 列结果为 2×0.5+3=4。整行原始整数应为 [256,512,1024,1024]。到日志中核对这一行，再看 20 组普通随机矩阵和 10 组大数值矩阵如何逐位对比。"},
+      {"title":"区分结果出现和结果成交","text":"在平台 FREEZE 用例中，第 0 拍接收第一行，经过 2×4−1=7 拍，输出有效。检查器只在 VALID 为 1 时打印 TRACE，out 表示从 0 开始计数的输出行号。第 7 至 11 拍下游都未就绪，每行 TRACE 的 out 都是 0，数据保持 0301020101010001。第 12 拍 READY 恢复才真正传出第一行。第 3 拍插入的输入空拍也被推迟了 5 拍，因此第 15 拍没有有效输出。"},
+      {"title":"核对最后一行","text":"搜索 out=11。第 24、25、26 拍都能看到 LAST=1，只有第 26 拍完成握手。把计分板的出队条件写为 VALID 与 READY 同时为 1，再用日志末尾的 accepted=12、received=12、stalled=7 复查。若只看 VALID，会多记 7 笔。"},
+      {"title":"用负半单位发现共同错误","text":"运行 python labs/newrtl/run.py systolic --upstream，搜索 SPEC_MISMATCH。上游 README 第 176 行要求中点远离零。原始硬件和模型都先加 128 再右移 8 位，于是 −128 得到 0，−384 得到 −1。两者相互比较完全一致，却同时偏离规格。"},
+      {"title":"分别修正模型和硬件","text":"运行默认命令。修订版硬件将累加和符号扩展到 35 位，负数加 127，非负数加 128，再算术右移 8 位。模型则先对绝对值做整数舍入，再还原符号。查看 TIES 用例的 12 个手算答案，核对 −128 得到 −1、−384 得到 −2。再看 SATURATION，说明为什么在最大累加值上直接加 128 需要额外一位。"},
+      {"title":"故意让受阻的流水线继续推进","text":"运行 python labs/newrtl/run.py systolic --fault。脚本只在临时副本把流式阶段的 pipe_en 固定为 1。第 7 拍下游还没接收第一行，第 8 拍数据却变成下一行的 0302020201020002。定位 STALL_CHANGED 并说明为什么错误在首笔正式握手之前就能被发现。"}
+    ],
+    "challenge": "画出第 7 至 15 拍的 VALID、READY、输出行号和计分板出队次数。再把第一段反压延长一拍，预测首行成交和第一个输出空拍分别推迟到哪一拍。说明验证环境中哪些固定时序期望也要同步调整。",
+    "quiz": {
+      "q": "第 24、25、26 拍输出均有效，TLAST 持续为 1，READY 依次为 0、0、1。计分板应记录几次末拍传输？",
+      "options": ["三次，每个有效周期都记录","一次，只在第 26 拍记录","两次，分别在第 24 和 26 拍记录"],
+      "answer": 1,
+      "why": "有效且就绪时才发生传输。在前两拍等待期间，最后一行的数据和 TLAST 要一起保持。若仅按有效周期计数，会把同一行重复记账。"
+    }
+  }
+]

@@ -1,0 +1,53 @@
+https://github.com/manasa-ashwathappa/apb4-regbank-verification @ 2bf99df68f62bf9d1a99c9ada967e57b778ba2b3
+2026-12-29T21:23:42.870135+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+
+$ verilator --version
+Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+EXIT 0
+
+$ z3 --version
+Z3 version 4.13.3 - 64 bit
+EXIT 0
+
+$ g++ --version
+x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+EXIT 0
+MUTATION slow_rdata_q <= data_q[data_idx]; -> slow_rdata_q <= data_q[data_idx ^ 2'b01]; sha256=80a3a51ee5b8683c189205393c338c5809aafedf935e4edfed71c6e9d74c162f
+
+$ verilator --binary --assert --timing -j 2 --top-module probe -MAKEFLAGS -s apb_regbank.sv apb_protocol_checker.sv probe.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.048 2026-04-26 rev vUNKNOWN-built20260429
+- Verilator: Built from 0.083 MB sources in 4 modules, into 0.075 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 3.031 s (elab=0.001, cvt=0.005, bld=3.022); cpu 0.010 s on 2 threads; allocated 229.125 MB
+EXIT 0
+VECTORS cycles=30 transfers=13 waits=2 errors=1 events=1 sha256=07d7ca1e86e0cb5f012fae625193de669b5eb9ef03efaa4c5584a2d36856270e
+
+$ ./obj_dir/Vprobe +trace +lines=30
+TRACE tick=0 rstn=0 sel=0 en=0 wr=0 addr=000 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=0
+TRACE tick=1 rstn=1 sel=1 en=0 wr=1 addr=010 data=11223344 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=0
+TRACE tick=2 rstn=1 sel=1 en=1 wr=1 addr=010 data=11223344 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=1
+TRACE tick=3 rstn=1 sel=1 en=0 wr=1 addr=014 data=55667788 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=1
+TRACE tick=4 rstn=1 sel=1 en=1 wr=1 addr=014 data=55667788 strb=1111 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=2
+TRACE tick=5 rstn=1 sel=1 en=0 wr=1 addr=010 data=aabbccdd strb=0101 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=2
+TRACE tick=6 rstn=1 sel=1 en=1 wr=1 addr=010 data=aabbccdd strb=0101 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=3
+TRACE tick=7 rstn=1 sel=1 en=0 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=3
+TRACE tick=8 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=0 err=0 rd=00000000 irq=0 expect=00000000 count=3
+AFTER tick=8 ready=1 rd=55667788
+TRACE tick=9 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=55667788 irq=0 expect=11bb33dd count=4
+[95000] %Fatal: probe.sv:40: Assertion failed in probe: READ_MISMATCH tick=9 addr=010 expected=11bb33dd actual=55667788
+%Error: probe.sv:40: Verilog $stop
+Aborting...
+EXIT 1
+DETECTED apbscore | AFTER tick=8 | READ_MISMATCH tick=9 | expected=11bb33dd actual=55667788

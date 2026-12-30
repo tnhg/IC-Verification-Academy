@@ -1,0 +1,15 @@
+python -B -u -X utf8 .work\v21-learner\identity_ui.py --shots .work\v21-learner\verified-shots
+PASS 320px project/uvm-async: 3 launches, source, topology, counts, reset and progress isolation
+PASS 320px weeks/5: 3 launches, source, topology, counts, reset and progress isolation
+PASS 390px project/uvm-async: 3 launches, source, topology, counts, reset and progress isolation
+PASS 390px weeks/5: 3 launches, source, topology, counts, reset and progress isolation
+PASS 1440px project/uvm-async: 3 launches, source, topology, counts, reset and progress isolation
+PASS 1440px weeks/5: 3 launches, source, topology, counts, reset and progress isolation
+PASS rejected truncated
+PASS rejected mixed
+PASS rejected monitor
+PASS rejected default
+PASS rejected base
+PASS rejected crossed
+PASS FIFO identity without simulations
+EXIT 0

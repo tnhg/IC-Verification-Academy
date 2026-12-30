@@ -1,0 +1,50 @@
+ALU b64fdf16bda2dfb3ab7eff975551c45f1d624c5c base.fault
+SHA256 11f34e55ab82ee0671b5f108cad4bd0b5a4eaa656ff35f69f71e0fafd5b38e7a lab_probe.sv
+SHA256 fc5092535075105d1ffd44cd1edeccf4a89f8ebfcb39c4f58e62f0990783dc97 rtl/alu.sv
+SHA256 751ba35384e80b19b722e363c7beaad050dc1aea542fdc3d4b698b2ae587568c tb/alu_classes/add_test.svh
+SHA256 3065bbe328b66cf993c19dbc1ab3c324b3718140e4c7a41fc7462223ab264672 tb/alu_classes/add_tester.svh
+SHA256 a6612616bf5b7ad084cf4b23cc0b5c0ea5c88658b62887dec00d01448299866f tb/alu_classes/base_tester.svh
+SHA256 d91f23ea2968f2f166ae93a245002b693946ed060ee1d52e60c6d0a0bbc1f912 tb/alu_classes/command_monitor.svh
+SHA256 c94f817f283fc23d62c7b01985c92ae7f7b541c49a6f3cd85c735277f73b65a6 tb/alu_classes/coverage.svh
+SHA256 f657c8b63d979687f812d65a33b1404d32262573dc214e152365e35b5924b354 tb/alu_classes/driver.svh
+SHA256 3b5cc26b7c82b569b471ba7ed307349de17ec05d13a4d31f6590297061616eef tb/alu_classes/env.svh
+SHA256 258e46445690f58590a187600bd4e6736c9a4a6612eedb9ce8dc8a5c348193d4 tb/alu_classes/random_test.svh
+SHA256 9586c7f895ff09ac1a0657659ba01aca90b2996bad8038338f93188065687d84 tb/alu_classes/random_tester.svh
+SHA256 60d17e37ec384a383289c669b96e114177e9b5e673500823c2b9b3009169d6a1 tb/alu_classes/result_monitor.svh
+SHA256 3a4a2536878ad38a2a1be3b33e5af679ca099c1e819bb8d341726fb70ccdf962 tb/alu_classes/scoreboard.svh
+SHA256 3e280572def41cd6245cb4615f2ac1cbfedf275facd7565118f10d2ce1de96be tb/alu_if.sv
+SHA256 d670f90b524afe405e6832bd3a31d4d24137d76df85c8f1d93ec851dc8ab03df tb/alu_pkg.svh
+SHA256 53e8e4e158adcfd208c8956e0953fa880668c351bb2b2766db8d8055772dc34d tb/alu_tb_top.sv
+$ xvlog -sv -L uvm -i tb tb/alu_pkg.svh rtl/alu.sv tb/alu_if.sv tb/alu_tb_top.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/tb/alu_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/rtl/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/tb/alu_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/tb/alu_tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu_tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+EXIT 0
+$ xelab -timescale 1ns/1ps -L uvm alu_tb_top lab_probe -s alu_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -L uvm alu_tb_top lab_probe -s alu_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.alu_pkg
+Compiling module work.cb
+Compiling module work.alu_if
+Compiling module work.alu
+Compiling module work.alu_tb_top
+Compiling module work.lab_probe
+Built simulation snapshot alu_lab
+EXIT 0

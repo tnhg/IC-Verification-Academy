@@ -1,0 +1,57 @@
+SHA256 6b12bd94e205a14e0ec759ad4af4b7bee7fde131351096a7d62d10ddfe0e94dc src/mask-expand.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v14-sv/.build/mask-expand-4fc07s7_/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+MERGE be=0000 mask=00000000 result=11223344
+MERGE be=0001 mask=000000ff result=112233ef
+MERGE be=0010 mask=0000ff00 result=1122be44
+MERGE be=0011 mask=0000ffff result=1122beef
+MERGE be=0100 mask=00ff0000 result=11ad3344
+MERGE be=0101 mask=00ff00ff result=11ad33ef
+RESULT be=0101 mask=00ff00ff merged=11ad33ef
+MERGE be=0110 mask=00ffff00 result=11adbe44
+MERGE be=0111 mask=00ffffff result=11adbeef
+MERGE be=1000 mask=ff000000 result=de223344
+MERGE be=1001 mask=ff0000ff result=de2233ef
+MERGE be=1010 mask=ff00ff00 result=de22be44
+MERGE be=1011 mask=ff00ffff result=de22beef
+MERGE be=1100 mask=ffff0000 result=dead3344
+MERGE be=1101 mask=ffff00ff result=dead33ef
+MERGE be=1110 mask=ffffff00 result=deadbe44
+MERGE be=1111 mask=ffffffff result=deadbeef
+$finish called at time : 0 fs : File "D:/codex_project/20261229-IC/.work/v14-sv/.build/mask-expand-4fc07s7_/exercise.sv" Line 21
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 04:53:02 2026...
+

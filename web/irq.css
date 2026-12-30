@@ -1,0 +1,29 @@
+#irqLab{font-size:14px;margin:20px 0;padding:17px;border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#irqLab *{min-width:0;overflow-wrap:anywhere}
+#irqLab h3{margin:0;color:var(--text)}
+#irqLab .titleline{flex-wrap:wrap;justify-content:space-between}
+#irqLab p{font-size:14px;line-height:1.75;margin:12px 0}
+#irqLab small{display:block;line-height:1.6}
+#irqLab .iqBtns{display:flex;flex-wrap:wrap;gap:6px}
+#irqLab button{font-size:13px;justify-content:center}
+#irqLab button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+#irqLab button:disabled{opacity:.45;cursor:default}
+#irqLab .iqNav{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;margin-bottom:10px}
+#irqLab .iqNav button{padding:0;height:40px}
+#irqCase{background:var(--card);border:1px solid var(--border);border-radius:7px;color:var(--body);padding:6px;width:100%;font-size:14px}
+#irqLab .iqValues,#irqLab .iqDirections{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+#irqLab .iqValues>div{background:var(--soft);padding:10px;border-radius:8px}
+#irqLab .iqValues b,#irqLab .iqDelta b{font:600 15px/1.8 Consolas,monospace}
+#irqLab .iqDelta{margin-top:8px;color:var(--blue)}
+#irqLab .iqTable>div{display:grid;grid-template-columns:1.3fr repeat(2,1fr);align-items:center;padding:7px 2px;border-bottom:1px solid var(--border);font-size:13px;gap:3px}
+#irqLab .iqTable>div>*:not(:first-child){text-align:center}
+#irqLab .iqBad{background:var(--rose)}
+#irqLab .iqBad b:last-child,#irqFeedback[data-ok=false]{color:var(--bad)}
+#irqFeedback[data-ok=true]{color:var(--blue)}
+#irqLab details{margin:12px 0}
+#irqLab details summary{cursor:pointer;font-weight:600}
+#irqRaw{background:var(--soft);color:var(--body);white-space:pre-wrap;word-break:break-all;border-radius:6px;padding:10px;font:13px/1.7 Consolas,monospace}
+#irqLab #irqChallenge{background:var(--soft);padding:10px;border-radius:8px}
+#irqLab #irqFeedback:empty{display:none}
+@media(max-width:800px){#irqLab .iqDirections{grid-template-columns:1fr}}
+@media(max-width:550px){#irqLab{padding:10px}#irqLab .iqBtns button{flex:1 1 auto;padding:9px 8px}#irqLab .iqTable>div,#irqLab .iqTable small{font-size:12px}#irqLab .iqValues{grid-template-columns:1fr}#irqCase{font-size:13px}}

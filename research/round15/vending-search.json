@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"vending machine\" \"self-checking\" language:Verilog license:mit size:<500",
+      "names": [
+        "CircuitSage25/FSM-Design-Collection",
+        "AkshitIIT-Ropar/Vending-Machine-FSM"
+      ]
+    },
+    {
+      "query": "\"vending machine\" \"self-checking\" language:SystemVerilog size:<500",
+      "names": [
+        "SHRESTHAGRAJ05/vending_machine",
+        "DhruvMN/functional-verification-of-a-coffee-vending-machine-controller-using-system-verilog"
+      ]
+    },
+    {
+      "query": "\"vending machine\" \"iverilog\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"vending machine\" \"testbench\" language:Verilog license:mit size:<500",
+      "names": [
+        "Adrofier/Vending-Machine-Controller-using-Verilog",
+        "SiliconSprintX/Verilog_Vending_Machine",
+        "husnainjatoi/vending-machine-fsm",
+        "AkshitIIT-Ropar/Vending-Machine-FSM",
+        "MatheenShaik269/Smart_Bevarage_Vending_Machine_FSM"
+      ]
+    },
+    {
+      "query": "\"vending machine\" \"testbench\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"quadrature\" \"encoder\" license:mit language:Verilog size:<500",
+      "names": [
+        "swaathir0105/quadrature-encoder-fpga"
+      ]
+    },
+    {
+      "query": "\"quadrature\" \"encoder\" license:mit language:SystemVerilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"rotary encoder\" \"testbench\" language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"quadrature encoder\" language:Verilog license:apache-2.0 size:<500",
+      "names": [
+        "adonayreynoso3-dot/ttgf-robotics-motion-coprocessor"
+      ]
+    },
+    {
+      "query": "\"binary to bcd\" language:Verilog license:mit size:<500",
+      "names": [
+        "allenblade-commits/N-bit-Multiplier-with-Binary-to-BCD-Converter"
+      ]
+    },
+    {
+      "query": "\"double dabble\" language:Verilog license:mit size:<500",
+      "names": [
+        "VisVegetal/Vending-Machine"
+      ]
+    },
+    {
+      "query": "\"double dabble\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"binary to bcd\" language:VHDL license:mit size:<500",
+      "names": [
+        "ananyav-26/8-bit-binary-to-bcd",
+        "ananyav-26/4-bit-Binary-to-BCD"
+      ]
+    },
+    {
+      "query": "\"seven segment\" \"self-checking\" license:mit size:<500",
+      "names": [
+        "ParsaFathii/sevenSegment-decoder",
+        "hshamlooh6/fpga-stopwatch-vhdl",
+        "johnkouk469/transmitter-receiver-system-uart",
+        "Boris-Anyu/fpga-calculator",
+        "esthermichelle/vhdl-elevator-controller"
+      ]
+    },
+    {
+      "query": "\"BCD\" \"self-checking\" license:mit size:<500",
+      "names": [
+        "ParsaFathii/sevenSegment-decoder",
+        "asmith-sathya-niranjan/bcd-adder-vlsi-testing",
+        "mohamedAziz-bousbih/fpga-ip-cores-vhdl"
+      ]
+    },
+    {
+      "query": "\"quadrature encoder\" \"self-checking\" size:<500",
+      "names": []
+    },
+    {
+      "query": "\"vending machine\" \"iverilog\" language:Verilog size:<500",
+      "names": [
+        "ani171/Vending_Machine_FSM",
+        "ARADHYA200/Verilog-Vending-Machine-FSM",
+        "yeseo01/Vending-Machine",
+        "JARVIS-28/Iverilog-Vending-Machine-Project",
+        "kashishgargk123-star/Enhanced-FSM-Vending-Machine-Verilog",
+        "unsoph15ticated/vending-machine_verilog"
+      ]
+    },
+    {
+      "query": "\"rotary encoder\" language:VHDL license:mit size:<500",
+      "names": [
+        "enzosidibe02-CPE/fpga-rotary-encoder"
+      ]
+    },
+    {
+      "query": "\"BCD\" \"iverilog\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"vending machine\" \"cocotb\" size:<500",
+      "names": [
+        "verification-explorer/py_news"
+      ]
+    },
+    {
+      "query": "\"quadrature\" \"cocotb\" size:<500",
+      "names": [
+        "jonn26/rp-pulse"
+      ]
+    },
+    {
+      "query": "\"vending machine\" language:Verilog license:mit size:<100",
+      "names": [
+        "BlackDragonF/DigitalCircultCurriculumDesign",
+        "minghust/VendingMachine",
+        "sasikalavemula8-commits/vending-machine",
+        "sailajathappeta2011/vending-machine",
+        "KAZIcodes/Vending-Machine-using-Verilog",
+        "dheeraj283/Vending_Machine",
+        "Nivedya318/Vending-Machine-FSM",
+        "sid211204/Vending-Machine",
+        "Viswanath1729/Vending-Machine",
+        "Kunal88591/vending-machine-verilog",
+        "vermakrish2304-ops/Vending-Machine-FSM",
+        "ankush-aggarwal-vlsi/verilog-design-portfolio",
+        "Muddapu-SriLatha/Vending-Machine-Controller",
+        "Mukil-22BEC0480/Vending-Machine-SystemVerilog",
+        "senhaolai/VendingMachine",
+        "VaradaGovind/rtl-fsm-vending",
+        "isha-girdhar/Vending-Machine-FSM",
+        "SRICHARAN010/FPGA-Based-Vending-Machine",
+        "Bhavika612/Vending_Machine",
+        "SiliconSprintX/Verilog_Vending_Machine",
+        "rahul20092002/Vending-Mechine",
+        "husnainjatoi/vending-machine-fsm",
+        "AkshitIIT-Ropar/Vending-Machine-FSM",
+        "AbdulMatin143/vending-machine",
+        "Sansriti-Shreya/vending_machine",
+        "VisVegetal/Vending-Machine",
+        "singhDnaveen45/Vending_Machine",
+        "sanjugouda/Vending-machine",
+        "yuru0320/Ticket-Vending-Machine",
+        "MatheenShaik269/Smart_Bevarage_Vending_Machine_FSM"
+      ]
+    },
+    {
+      "query": "\"vending machine\" language:SystemVerilog license:mit size:<300",
+      "names": [
+        "huynhtrungkien1803/Vending_machine_controller",
+        "frhnbadar/vending_machine",
+        "johnmarkobura/systemverilog-vendingmachine-fsm",
+        "Atm06/Project_Vending-Machine_verilog",
+        "r800360/fsm-design-sv"
+      ]
+    },
+    {
+      "query": "\"vending machine\" language:Verilog license:apache-2.0 size:<300",
+      "names": [
+        "Jeet-2001/Vending-machine",
+        "KDCastilloR/FSMVENDING",
+        "KDCastilloR/FSMACHINEVENDING",
+        "Ayubi77-ops/Tiny-Tapeout-Vending-Machine-VLSI-Project",
+        "ASHRAF2230/ITVM",
+        "umarcis/VendingMachine",
+        "aveliz1384/tt_um_aveliz_VendingMachine_V2",
+        "Aisaah21/Vending_Machine",
+        "Jeet-2001/vending-machine-fsm-",
+        "mandalaganesh633-ai/tt-vending1",
+        "vishwabharkhada-hash/TTgf180-Vending_Machine",
+        "rafiabhipraya5-arch/tt_fsm_vending_machine",
+        "MrMalro/tt_vending_machine_fsm_buggy",
+        "tirtaaji08/ttsky-vending-machine-grup-j",
+        "Sriraam007/Coffee_Vending_FSM",
+        "MrMalro/tt_vending_machine_fsm",
+        "snahasunny/tt08-verilog-vending_machine"
+      ]
+    },
+    {
+      "query": "\"vending machine\" language:VHDL license:mit size:<300",
+      "names": [
+        "Razzaz/vm",
+        "johnathanlouie/vending-machine",
+        "srivastavahk/VendingMachine",
+        "DevKhanHassam/vm",
+        "dangmatt29/vending-machine-fpga",
+        "joao-tolomelli/vending-machine",
+        "CassOX/Train-Ticket-Vending-Machine-Automat-Bilete-Tren-DSD-PSN-VHDL-Project-UTCN"
+      ]
+    },
+    {
+      "query": "\"display controller\" \"seven\" language:Verilog license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "\"BCD counter\" language:Verilog license:mit size:<300",
+      "names": [
+        "mayakuntlanagaamrutha018/BCD-counter",
+        "sasikalavemula8-commits/BCD-counter1",
+        "debtanu09/fpga_counter_spartan6",
+        "isha-girdhar/BCD-Counter-Verilog",
+        "Sakshipandey04/BCD_Counter-with-Up-Down-counting",
+        "vermakrish2304-ops/HDLBits-12-Hour-Clock",
+        "BGourav05/Digital-Clock-with-Counters",
+        "Shubham-Mahajan-14/Digital-Clock-implementation-using-Verilog"
+      ]
+    },
+    {
+      "query": "\"debouncer\" \"testbench\" language:Verilog license:mit size:<300",
+      "names": [
+        "chibikovalera/verilog-common-modules"
+      ]
+    },
+    {
+      "query": "\"stopwatch\" \"self-checking\" language:Verilog size:<300",
+      "names": [
+        "Mathew-Aziz/Digital-Watch---ASIC-Design"
+      ]
+    },
+    {
+      "query": "\"vending-machine\" \"self-checking\" size:<500",
+      "names": [
+        "pranalinandre29-glitch/Vending-Machine-Controller",
+        "yeseo01/Vending-Machine",
+        "eduardlych/fpga-digital-design",
+        "LamAidan/Verilog-FSM-Vending-Machine",
+        "SHRESTHAGRAJ05/vending_machine",
+        "Kyoko108/Vending-Machine",
+        "dangmatt29/vending-machine-fpga",
+        "CircuitSage25/FSM-Design-Collection",
+        "AkshitIIT-Ropar/Vending-Machine-FSM",
+        "haaris-aftab/vending-machine",
+        "Manoj63666/Vending-machine",
+        "DhruvMN/functional-verification-of-a-coffee-vending-machine-controller-using-system-verilog"
+      ]
+    },
+    {
+      "query": "\"coin\" \"money\" \"FSM\" language:Verilog size:<300",
+      "names": [
+        "NimiShankar-07/Vending-machine-using-FSM",
+        "arpitshuklalsg01-ops/Day-17-Vending-machine-Verilog-challenge"
+      ]
+    }
+  ]
+}

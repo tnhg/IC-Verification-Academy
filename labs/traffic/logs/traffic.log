@@ -1,0 +1,149 @@
+2026-12-29T17:15:13.494271+00:00
+https://github.com/saiv9/Traffic-Light-Controller-Verilog @ 277729f348e749a46e6ce79f2bcaea2b67af4a09
+MODE normal
+SHA256 2b3c375412928c4ca2aeebddd8ed9a6460dc76ea2892d9e21a1f19083243ce30 rtl/traffic_light_controller.v
+SHA256 14c397e77607701f2df47e792cb04437f3eb65cd5d60f9890cdbf005af95f715 tb/tb_traffic_light_controller.v
+SHA256 e4afb7771f5a80d8a20fa1c53562578350daf87d1cdb6e1ee12b2bf32382df92 traffic_probe.sv
+SHA256 8e2a2e3425fc8531675fd38ec8043f43ab2606fff6a35456032b31dde8f9dd9b scripts/run_sim.sh
+SHA256 524255605307a0817bd5051a48f8e38808b1475a63db325a84396ff83922caf1 scripts/render_waveform.py
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Upstream -Wall diagnostic expected only for the untimed RTL module.
+$ iverilog -g2012 -Wall -s tb_traffic_light_controller -o build/traffic_sim rtl/traffic_light_controller.v tb/tb_traffic_light_controller.v
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module traffic_light_controller declared here: rtl/traffic_light_controller.v:3
+EXIT 0
+$ vvp build/traffic_sim
+VCD info: dumpfile build/traffic_light_controller.vcd opened for output.
+PASS: 14 phase checks completed
+tb/tb_traffic_light_controller.v:80: $finish called at 157000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=4 -Ptraffic_probe.Y=2 -Ptraffic_probe.R=1 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=4 yellow=2 all_red=1 period=14
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=001/100 got=001/100
+STEP 3 ns=37 expected=001/100 got=001/100
+STEP 4 ns=47 expected=001/100 got=001/100
+STEP 5 ns=57 expected=010/100 got=010/100
+STEP 6 ns=67 expected=010/100 got=010/100
+STEP 7 ns=77 expected=100/100 got=100/100
+STEP 8 ns=87 expected=100/001 got=100/001
+STEP 9 ns=97 expected=100/001 got=100/001
+STEP 10 ns=107 expected=100/001 got=100/001
+STEP 11 ns=117 expected=100/001 got=100/001
+STEP 12 ns=127 expected=100/010 got=100/010
+STEP 13 ns=137 expected=100/010 got=100/010
+STEP 14 ns=147 expected=100/100 got=100/100
+STEP 15 ns=157 expected=001/100 got=001/100
+CYCLE PASS samples=43 periods=3
+RESET PASS positions=14 green_boundary=4
+traffic_probe.sv:80: $finish called at 2047000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=10 -Ptraffic_probe.Y=3 -Ptraffic_probe.R=1 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=10 yellow=3 all_red=1 period=28
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=001/100 got=001/100
+STEP 3 ns=37 expected=001/100 got=001/100
+STEP 4 ns=47 expected=001/100 got=001/100
+STEP 5 ns=57 expected=001/100 got=001/100
+STEP 6 ns=67 expected=001/100 got=001/100
+STEP 7 ns=77 expected=001/100 got=001/100
+STEP 8 ns=87 expected=001/100 got=001/100
+STEP 9 ns=97 expected=001/100 got=001/100
+STEP 10 ns=107 expected=001/100 got=001/100
+STEP 11 ns=117 expected=010/100 got=010/100
+STEP 12 ns=127 expected=010/100 got=010/100
+STEP 13 ns=137 expected=010/100 got=010/100
+STEP 14 ns=147 expected=100/100 got=100/100
+STEP 15 ns=157 expected=100/001 got=100/001
+STEP 16 ns=167 expected=100/001 got=100/001
+STEP 17 ns=177 expected=100/001 got=100/001
+STEP 18 ns=187 expected=100/001 got=100/001
+STEP 19 ns=197 expected=100/001 got=100/001
+STEP 20 ns=207 expected=100/001 got=100/001
+STEP 21 ns=217 expected=100/001 got=100/001
+STEP 22 ns=227 expected=100/001 got=100/001
+STEP 23 ns=237 expected=100/001 got=100/001
+STEP 24 ns=247 expected=100/001 got=100/001
+STEP 25 ns=257 expected=100/010 got=100/010
+STEP 26 ns=267 expected=100/010 got=100/010
+STEP 27 ns=277 expected=100/010 got=100/010
+STEP 28 ns=287 expected=100/100 got=100/100
+STEP 29 ns=297 expected=001/100 got=001/100
+CYCLE PASS samples=85 periods=3
+RESET PASS positions=28 green_boundary=10
+traffic_probe.sv:80: $finish called at 7717000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=1 -Ptraffic_probe.Y=1 -Ptraffic_probe.R=1 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=1 yellow=1 all_red=1 period=6
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=010/100 got=010/100
+STEP 3 ns=37 expected=100/100 got=100/100
+STEP 4 ns=47 expected=100/001 got=100/001
+STEP 5 ns=57 expected=100/010 got=100/010
+STEP 6 ns=67 expected=100/100 got=100/100
+STEP 7 ns=77 expected=001/100 got=001/100
+CYCLE PASS samples=19 periods=3
+RESET PASS positions=6 green_boundary=1
+traffic_probe.sv:80: $finish called at 467000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=2 -Ptraffic_probe.Y=1 -Ptraffic_probe.R=4 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=2 yellow=1 all_red=4 period=14
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=001/100 got=001/100
+STEP 3 ns=37 expected=010/100 got=010/100
+STEP 4 ns=47 expected=100/100 got=100/100
+STEP 5 ns=57 expected=100/100 got=100/100
+STEP 6 ns=67 expected=100/100 got=100/100
+STEP 7 ns=77 expected=100/100 got=100/100
+STEP 8 ns=87 expected=100/001 got=100/001
+STEP 9 ns=97 expected=100/001 got=100/001
+STEP 10 ns=107 expected=100/010 got=100/010
+STEP 11 ns=117 expected=100/100 got=100/100
+STEP 12 ns=127 expected=100/100 got=100/100
+STEP 13 ns=137 expected=100/100 got=100/100
+STEP 14 ns=147 expected=100/100 got=100/100
+STEP 15 ns=157 expected=001/100 got=001/100
+CYCLE PASS samples=43 periods=3
+RESET PASS positions=14 green_boundary=2
+traffic_probe.sv:80: $finish called at 1767000 (1ps)
+EXIT 0
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=2 -Ptraffic_probe.Y=5 -Ptraffic_probe.R=2 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=2 yellow=5 all_red=2 period=18
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=001/100 got=001/100
+STEP 3 ns=37 expected=010/100 got=010/100
+STEP 4 ns=47 expected=010/100 got=010/100
+STEP 5 ns=57 expected=010/100 got=010/100
+STEP 6 ns=67 expected=010/100 got=010/100
+STEP 7 ns=77 expected=010/100 got=010/100
+STEP 8 ns=87 expected=100/100 got=100/100
+STEP 9 ns=97 expected=100/100 got=100/100
+STEP 10 ns=107 expected=100/001 got=100/001
+STEP 11 ns=117 expected=100/001 got=100/001
+STEP 12 ns=127 expected=100/010 got=100/010
+STEP 13 ns=137 expected=100/010 got=100/010
+STEP 14 ns=147 expected=100/010 got=100/010
+STEP 15 ns=157 expected=100/010 got=100/010
+STEP 16 ns=167 expected=100/010 got=100/010
+STEP 17 ns=177 expected=100/100 got=100/100
+STEP 18 ns=187 expected=100/100 got=100/100
+STEP 19 ns=197 expected=001/100 got=001/100
+CYCLE PASS samples=55 periods=3
+RESET PASS positions=18 green_boundary=2
+traffic_probe.sv:80: $finish called at 2627000 (1ps)
+EXIT 0
+VCD without date SHA256 8df472d0a4b25d3be9968f9ae22b7be36c38783d851bf04724ddeac6e489f2dc
+PASS traffic | 1 upstream test + 5 timing sweeps = 6 tests | 0 failed

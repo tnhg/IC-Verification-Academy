@@ -1,0 +1,6 @@
+logs/** -text
+board/** -text !eol
+vendor/** -text !eol
+source.json -text
+*.py text eol=lf
+*.sv text eol=lf

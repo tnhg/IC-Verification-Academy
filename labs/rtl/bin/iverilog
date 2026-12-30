@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+IVROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.runtime/usr" && pwd)
+exec "$IVROOT/bin/iverilog" -B "$IVROOT/lib/x86_64-linux-gnu/ivl" "$@"

@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/saiv9/Traffic-Light-Controller-Verilog",
+  "commit": "277729f348e749a46e6ce79f2bcaea2b67af4a09",
+  "archive_sha256": "6700074ddf0d7835a190e99ef8511a0a3d3e20ec8d7afbb3d4958bb39c2a8e56",
+  "files": {
+    ".github/workflows/rtl-simulation.yml": "0e436e5f20dbd826e35b7d2063bb061bf2de048d73af4d1e9257fd3859eb13e3",
+    ".gitignore": "6b8cbf2363e3526a56f11d80d567508525b85f714672aae2838496a301845d0b",
+    "LICENSE": "6230ffdded79f1c00812f41cb03d59ceecd78a4c115f4a3b8453ae5e5afa6b01",
+    "README.md": "4ab736b471d85f4e5b29ca4f8427e6531ff5791156d8f6894fb7ae676655f206",
+    "docs/architecture.svg": "8bc9185ca3f41272040cf33951f83fe2fdd6732c5ecb7f59d5b426cb01fbefb8",
+    "docs/verification-plan.md": "a75447869132196ec49ec8e0b3b4affdcf389242c4cf6b6b2962a3e929723828",
+    "docs/waveforms/README.md": "09edf685d498caad9df8812f9c00e44aa8e8f566990b801709638147d75bfd48",
+    "docs/waveforms/simulation.log": "97cf330f9199ea2391b32c797caca4a4cdb28513b1284ae53aa9bf9a3c62e737",
+    "docs/waveforms/traffic_light_controller.png": "19a884e0467ef8b219e0d4db19bb1acf388f81fbd2ea84bdfb508d22e3f2866d",
+    "docs/waveforms/traffic_light_controller.vcd": "d6c05f7332c4faa6b81c0671de5c52f2ffaf34177f70c0e4636c14d90f717b97",
+    "rtl/traffic_light_controller.v": "2b3c375412928c4ca2aeebddd8ed9a6460dc76ea2892d9e21a1f19083243ce30",
+    "scripts/render_waveform.py": "524255605307a0817bd5051a48f8e38808b1475a63db325a84396ff83922caf1",
+    "scripts/run_sim.sh": "8e2a2e3425fc8531675fd38ec8043f43ab2606fff6a35456032b31dde8f9dd9b",
+    "tb/tb_traffic_light_controller.v": "14c397e77607701f2df47e792cb04437f3eb65cd5d60f9890cdbf005af95f715"
+  }
+}

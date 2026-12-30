@@ -1,0 +1,2 @@
+UVM_INFO tb/ttt_pkg.sv(112) @ 40000: uvm_test_top.env.agt.mon [MON] pos=4 new_game=0 | x=000010000 o=000000000 turn=1 over=0 illegal=0 winner=0
+UVM_INFO tb/ttt_pkg.sv(112) @ 60000: uvm_test_top.env.agt.mon [MON] pos=0 new_game=0 | x=000010000 o=000000001 turn=0 over=0 illegal=0 winner=0

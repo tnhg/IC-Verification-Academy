@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench",
+  "commit": "aa13c1b716692e1709f5e1244eec5aa8639d5d86",
+  "archive_sha256": "56b09eab9f28ccc46472d50f183c6eac3af7978c1dcffe358f5df75e96fd69ef",
+  "license": "MIT",
+  "files": {
+    ".gitignore": "36fbf1c7defd023c24e01440518c88f61e30ee5e2649c6b4214d8dbf6f959d0c",
+    "LICENSE": "2b7811d987dc74f7719d18e7041cc8b09f35eaceaa322f7efaab690fefb65253",
+    "Makefile": "ce40ea8724ab10f23ece1d2dc810b80cffd9262f9f61073f70a42ef2dad909ea",
+    "README.md": "5ee51c446d8e0a806ccb10240f2a384d4abffffce70496ba06574cfe8d625dbe",
+    "rtl/axi4l_gpio_timer.v": "f3faff9a92ec88824e4cb00d1e3914a6c837a8db33b1178ba1f2920da0d4418c",
+    "rtl/gpio_core.v": "78a7a3372f95221055b4ad489c5aafcf4f741a5fe6983f518ef060c6c57ab545",
+    "rtl/timer_core.v": "a1b02ebc2b789d5651bcea533f0377512d0669b19ceb6243ff73c17d71de29b5",
+    "tb/axi4l_protocol_checker.sv": "8a90cf71d36fb21436cec5618b120450a9a28e37ab8224851d1eb756b5b149d7",
+    "tb/tb_axi4l_gpio_timer.sv": "7c8c06e6d5e3b5d196cda91b00aa803dedf5392e8fa21a3b996716f4d41ae269"
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "round": "round19",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/16chaurasiaprakhar-stack/async-fifo-systemverilog",
+      "commit": "205d9206d1c8c6948a984b68bf36a7b57f1cbd81",
+      "files": 29,
+      "archive_sha256": "3153b7a16c3fd2c92f8384ab8e415e188dc6020fb75d2ab146d2acfd4d0b947f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/abdallahfaisal-ic-design/UART-IP-Core.",
+      "commit": "67e9f00d4d446aa76b6c4cc4fe82045d3c5687e5",
+      "files": 6,
+      "archive_sha256": "111151e68e3bc5a76904210cc3d8b7cbe6153c3797785a640fdfac7850a8b580",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/adibis/cdc-rdc-tests",
+      "commit": "412886f4f770ee7e0035312c1fb3204eb5d2553b",
+      "files": 744,
+      "archive_sha256": "82fd59dc308c480ffdce04a145901cc764561bead5258d59d47ea10f49f4fe4d",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/afraa786/timer64-rtl-cdc",
+      "commit": "8d66bd5eba6c70cfab3ed9317f8e068b6b0fd47c",
+      "files": 10,
+      "archive_sha256": "04ad7a97688c43c1d2429a4384df5805990d1ad21a0e3cc7526ee7611d4703cf",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Akash-r09/uart-regbridge-cocotb",
+      "commit": "d5432df49013668ed45422199e26c5d5bb2e185d",
+      "files": 26,
+      "archive_sha256": "a7a3fee77567109704296f276a1db436e0809edcd934d50598e166be32f98191",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AmberVats/dma-async-fifo-cdc",
+      "commit": "b52c0c85a04759d987ab3e346bc07ad99ccf0275",
+      "files": 19,
+      "archive_sha256": "e1129ca63b65af69a15fb62212d8b501973608ce5af147729709b603295cc17d",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/ankgoat/cdc-subsystem",
+      "commit": "03d01367e0cd31ac1f96ba2058f5f3f6017d1e7f",
+      "files": 23,
+      "archive_sha256": "428cb19b26948491b22935d68a20cb23aadc2048fbca5aa253e52e1a2a9c9c58",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/arthm1608/SPI-NPU-SoC",
+      "commit": "929bd2912a31372023da3e53bc85e8a5c9711540",
+      "files": 50,
+      "archive_sha256": "b8f2d940bc6d64465ac2a951ef95ca3c0e7ebc31a33c0cd5d70d9b8f939d8853",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/ArushDwivedi11/Asynchronous-FIFO-RTL-Verif",
+      "commit": "06ed6a8263be97bd4ed0bd88dcd40caa73ff3ce4",
+      "files": 26,
+      "archive_sha256": "8a0948b36d77f9e5a1e39a4ac11eccbee34c6f24cfbf8b5a3264aa39494d6a71",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/atw96/three-axis_galvo_laser_controller_demo",
+      "commit": "de3d52e818d198d4b32a12985ec86aead5ae5e6e",
+      "files": 59,
+      "archive_sha256": "aaabec49705a090ece2a3d000a17dde6efe14a393fb11edade128c87c8553a42",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/billdmar/fifo-verification-suite",
+      "commit": "07da90c68d6d43c245d3ead9e5894d8398390f34",
+      "files": 82,
+      "archive_sha256": "25a267b623919dd780ea376be48d6533bce8cca4da0856c461a12252fa7960be",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/birdybro/streaming-rtl",
+      "commit": "eb81818790ca4b0893e270de8a42638663ccc6ac",
+      "files": 92,
+      "archive_sha256": "eeb4d48dfb2847a2a3378531df622f7a23c933d283e5cc93c8926db64d31f307",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/blafr103/fpga-library",
+      "commit": "9f543df05e0d3882b3f66037627477ce10254743",
+      "files": 14,
+      "archive_sha256": "d47f53e0b8353313eaefc7e5754f37562f119734715017bd6bc5c50ff47e675e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CJHtutou/axis_cdc_bridge",
+      "commit": "a1c169a28353b504b1ee4dd8e90bdefd1165eaad",
+      "files": 32,
+      "archive_sha256": "ae26931bae7df2842c7ec9824fb8c8ce5bfbc5988b7278eda2b8b3723a1a184f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/daleshpatle/spi-controller-ip",
+      "commit": "ffd3eb0c75ab97dedba04545e223ebafea06f18f",
+      "files": 28,
+      "archive_sha256": "3ce187995127e234ff648957823413e14563e2e5808b045e18c5164ad20595fd",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/dummani-saisathwik/syncbridge-cdc-uart-spi-ip",
+      "commit": "31262a22f69f5d89a80eb9e76a0f699c618f202a",
+      "files": 51,
+      "archive_sha256": "bf1ac31cacfb69d75cbd183d853f4b2bfb5254c99dfb7a636b2894d24a6ec5ab",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/dviraharoni33/AXI4-Lite-to-APB-Bridge",
+      "commit": "a0da8fb3a23d1eddb03d3b1425754449c0cbf75f",
+      "files": 6,
+      "archive_sha256": "942fc3863ee1a4c645befdc8531529c72c3d021021f5d5e697bf1c574d3827dd",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/ExtractStoat/async_fifo",
+      "commit": "641f8a0fa3f483475dca6003fdbfc31abd0b0e7d",
+      "files": 8,
+      "archive_sha256": "d741c82944e58a82414493d5b49342f34e370d5a5bdd7f105d35056a4a0c3667",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/fpga-professional-association/dma",
+      "commit": "f8851d221b3cc6aae734cd0a31941764143f768d",
+      "files": 56,
+      "archive_sha256": "597b5e60b4c60464ca30be0f772b1fa5169052e2ee8ebc3a459efdb94e3baa5e",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Gaurav101111/dual-clock-asynchronous-fifo",
+      "commit": "71cd6900df10a270096d520ddb45255bb5ecdef0",
+      "files": 23,
+      "archive_sha256": "9da8c4e48ee889e7e1fca396669231fa558b16ec222c8dd05e10db884b0e033c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/gowthamaruthi/axi-stream-cdc-subsystem",
+      "commit": "f5fa1e8c2eeca4013d92a210061f8c2b9bfc496e",
+      "files": 30,
+      "archive_sha256": "8d8753bc8bb62b1159ed393065fd63a66ac800599554ed6e214198a1e88caf94",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/HankEEEN/fifo-rtl-uvm-verification",
+      "commit": "3bf45207d2ba008afe46a859fbf49d9d839b1acc",
+      "files": 21,
+      "archive_sha256": "5c157d4d14307f8ecd5525cd24389a9b74ad8025b938d65267f97ca456c6d16f",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/harshwardhansingh21/Asyn_FIFO",
+      "commit": "f6af64b9e4282e4baffe3d644958037488012b0b",
+      "files": 10,
+      "archive_sha256": "a6bc92372164ad2529d3d424e59637edfedd78d090ff4d8c9d85199a73a8d5be",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hevangel/cdc_primitives",
+      "commit": "82a85ca0b0e510f0b621123ddbe5e8b017986da9",
+      "files": 83,
+      "archive_sha256": "7de4ad26c9c8e49beda9f1294fa337a87d7c06d2b3a087208c8a73ef3b2a8636",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/hjsanjana/cdc-async-fifo-verif",
+      "commit": "be6d85706309d6dcf9999332c0408333e3eb1ea5",
+      "files": 24,
+      "archive_sha256": "5b8f384f7e533685535f896305043b24c74c2783ee42fc92a77d5a206dc0a758",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/power-state-multiclock-verif",
+      "commit": "d9038e4bbc2b3df7df6c6b7e9fd3fc6eddbb6e72",
+      "files": 24,
+      "archive_sha256": "2e5f23a6e3518d496e06508f0615816c296ba4a8b509a2c18e77eb6b8891e353",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/icnet55/dynamic_cdc",
+      "commit": "2572275538a5fdad4058bb1387d9c6d061ec2d9d",
+      "files": 16,
+      "archive_sha256": "9772dfde709cbc23c281598f00d0d0032f393e2a68ee31b816d5e24df0a7f2b5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ikarthikmb/rtl-cookbook",
+      "commit": "c81d05376b4deba73969e793b4933ad88e222042",
+      "files": 275,
+      "archive_sha256": "965d34b9e9f58c1f99dca45ac007e45ae2936031a43913470da8e4cd2e1129e3",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/irsyadinexus/dma_cl",
+      "commit": "8f349b83aa45c4fa75a49270d117a56b3ebc74d3",
+      "files": 48,
+      "archive_sha256": "ff1f26b040ad6a775d9e2c4f34b0e5539632bc44123181ec5581555a788623d9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/irsyadinexus/spi_cl",
+      "commit": "01a9f15113bfe7597cef568287f5f793b69d68fa",
+      "files": 14,
+      "archive_sha256": "cd6b63a0e32a27ddb33665e46c665d4a25bd8660e61b7bb84653d5731ca1a0f5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/irsyadinexus/test-async-fifo",
+      "commit": "f94622645d9d8b9ef715f41ad1a9efea7db4ce25",
+      "files": 21,
+      "archive_sha256": "99a7033da79043b27e96a603c5c5fa7bf372c56b3ae2cec9eb35d550d13eb7ef",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jammy88/axi4-cdc-memory-slave",
+      "commit": "4167bc44da1b621db304099813b98a7e3ed2f48e",
+      "files": 35,
+      "archive_sha256": "5b310c35da88e847a1906a28b7afb80120e82d32ae0c280f0de43771fd4a51df",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+      "commit": "59e6573d878b6189804c4a8bfd9ee9d5e2e33b5c",
+      "files": 7,
+      "archive_sha256": "c31e5f1e5e297cfd952b51ed809d3d5cc57225fa7e00f1de33907477e44e973d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Joydeb123-Bharat/async-fifo-cdc",
+      "commit": "2004db5948fc3e2af42a60d253bbcbb0d7641579",
+      "files": 6,
+      "archive_sha256": "9d1892be13883f0225395f3a27f2d69cdb39f0ea5ddc41c7bcfd3ffa69d7abe1",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/katepallewarprathmesh-sketch/Async-FIFO-verification",
+      "commit": "0d7ea1aff0a5518c47f6b59c83e1126b916f5a90",
+      "files": 11,
+      "archive_sha256": "bdaded1438ac09bcab90a9653fad6c3d17174ed1fec66804c09df81e3497c896",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kurlevivek1-prog/AXI4Lite_PCIe_Style_Link_Layer_Bridge",
+      "commit": "e49ade3c83f6c03711655810aaba92e691bd36a1",
+      "files": 31,
+      "archive_sha256": "2a0304d9fa3e053626acd5d9cc652d1fc3aeacc7f51f43c68f745238c867f31d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Luobao0318/Asynchronous-FIFO",
+      "commit": "9a899b7bc18baca848a3781f21ecb75453dc4aaf",
+      "files": 9,
+      "archive_sha256": "b412b9bf38d4ffee330d5f17811027c25536f7834fc149948614286766f02e9d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/merteray/cdc-safe-async-fifo-sv",
+      "commit": "97e2dffddd414555058062a8d63f3ba3634a1d7b",
+      "files": 16,
+      "archive_sha256": "5d7a54a95415be5487bf76763be7732384d682fecb17d93e0a795a961659f35b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/moaz-kh/cdc_lib",
+      "commit": "0b9571904f9a9628012720d0178c99af391e6b9a",
+      "files": 35,
+      "archive_sha256": "a9f2ef70151c5ee8410ac9ace19ed4f9d5f2830bf03da3f87ff7c4850e51c585",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mvbhuva9-create/Serial-Led-Controller",
+      "commit": "c4133f86a41ce7d457e194273b9a3db8754bccfe",
+      "files": 29,
+      "archive_sha256": "23f1ccb07a4e9b9f13d4fd4537e6af529a139d80b805191dec4d73474a04d860",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/naman777/uart-tx-rx-verilog",
+      "commit": "f504ff19b5bf07a1ad7ca5852ca9ad0855e5bfab",
+      "files": 16,
+      "archive_sha256": "95783d6944490f28be58625fd891021bd0f6dde4ade1a452e05d1bf2a59fa8f5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/navyasairigapu/spi-dual-port-ram-verilog",
+      "commit": "ed8a9f47c90e5a1031042fefb1554dc7f31f6c21",
+      "files": 13,
+      "archive_sha256": "f402e3b06e47ff4bd424a6514f3052dda8a7dc9560af2460c7f910f3a34dcbeb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-cdc-async",
+      "commit": "9253c4e5e8c7bfdd79c196026e21503057223bff",
+      "files": 73,
+      "archive_sha256": "81f5a9d7ed42ab02f1c9b04bf470f72be0ea6e169d12b2c83ea32b437dd960a1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nilaymastaadmi/axi-cdc-uvm",
+      "commit": "f438506052079529e6016e5ce0e9a0de75740fd3",
+      "files": 19,
+      "archive_sha256": "f2b4400a8b444819e6b9637368b20d296fc82db3daee6b34226eb45d50481cf6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ONNYbreh/cdc-handshake-uvm",
+      "commit": "1828725a48a79065b8e7d2ab299690843087aca1",
+      "files": 30,
+      "archive_sha256": "25c0254f30b102f6fea93bcaf56e6da1af3d1a41411a9fedf2462d5695814d20",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/PCChang-CSR/CDC-Safe-Ping-Pong-Buffer",
+      "commit": "59e6573d878b6189804c4a8bfd9ee9d5e2e33b5c",
+      "files": 7,
+      "archive_sha256": "c31e5f1e5e297cfd952b51ed809d3d5cc57225fa7e00f1de33907477e44e973d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Phani-Kode/axi4_dma_uvm_vip",
+      "commit": "a96aa83ca3df4f0e61a1f6aadb05d4a82a8b5dc0",
+      "files": 18,
+      "archive_sha256": "1b8a4c5b6a76e3c45c97354d850b96a99355ac05776abe9914dcc4649285c4af",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/pkittiphopwork-lab/Hardware-Engineering-Roadmap",
+      "commit": "bbb22fbd6e67cd744915cccf9794f06f07a697a3",
+      "files": 3,
+      "archive_sha256": "23f0aa40ce44724c7b603563fc52ab34c6c0c59bc9baa30201eb174ac1d6ea98",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/ranitgorai-hash/Asynchronous_FIFO",
+      "commit": "e866188c60acfe085a5e0cbb9c94d80332596449",
+      "files": 14,
+      "archive_sha256": "6d4a64489db8d2927385790b270b9d12183e7e7bb26a4c758304844e3c24ae0b",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Rehmanmohammed03/Clock-Domain-Crossing-Design-Verification",
+      "commit": "b40f24ecc230807711471d44d79bdb73622c43d1",
+      "files": 12,
+      "archive_sha256": "3e96b6ea15b2042badf3c2521d9dd33f82b53292c72d11243dc5d10a3fdd0b73",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/robocop-soup/uart-cdc-verilog",
+      "commit": "c18b608fa4bc7eefdef82c032df11fa19eb3950e",
+      "files": 10,
+      "archive_sha256": "9fcece7a646e3ac2a8492dab2ecbb5d18a78ef440b4553de15f9b323606c325b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sahana-asic/cdc-clocking-lib",
+      "commit": "1855e92d5798d7ce759cd419a47ceb00462024f6",
+      "files": 15,
+      "archive_sha256": "48080e6e6908a144c3d26eb5f5450bf77eeccc873e0e9894fc909429ba6ebb43",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/saibhanutejaswini/Design-and-verification-of-CDC",
+      "commit": "7fc442f928b21e2fbed7903ebfe1cd68a74a4a05",
+      "files": 4,
+      "archive_sha256": "c0905bf242967b5595c6057d8c38789c8f6a5a378b7dd1294c3ec0abad68f30c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SarahLakzit/cdc-toolkit",
+      "commit": "76e466de9ced798251e98cc456a55c2b1005b24a",
+      "files": 13,
+      "archive_sha256": "8ddc7f7bc05db7af4980ac0e3408e03a3ec6a890aefeac28cd4dbe9494cd67cf",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/semify-eda/dynamic_cdc",
+      "commit": "2572275538a5fdad4058bb1387d9c6d061ec2d9d",
+      "files": 16,
+      "archive_sha256": "9772dfde709cbc23c281598f00d0d0032f393e2a68ee31b816d5e24df0a7f2b5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/shantanu-paul/cdc_fifo_and_tb",
+      "commit": "fa9dc97754997fb905ddb0b297f5c9e7e5321c77",
+      "files": 18,
+      "archive_sha256": "c4b59df11028974e59098faadd5ac56292ebed37c818677018a94720e3207a67",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/snehanjali24/Clock-Domain-Crossing-CDC-Verification",
+      "commit": "944f9574b8a2f2b9cf792688514ba839e8a7569a",
+      "files": 23,
+      "archive_sha256": "9103105f47e6407ef325cc05fffef92d92bbcd3249d76a4ab0fb6259e4858f84",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/soneesh07/Axi4lite-CDC-Bridge",
+      "commit": "52e36a29a858a274149f776455217e3aa0772877",
+      "files": 79,
+      "archive_sha256": "f1e69c4152e56107620ae89cc994188f2132f96f82f9106180cf358098db1507",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/srikarvela/ptp-timestamping-unit",
+      "commit": "a0cb5ebc6380e6b55dfc62a164b09f11d8d31662",
+      "files": 89,
+      "archive_sha256": "b86f150248e2a0a7727f1e121d16c7a70fed0ad04aa0039a574672a051df65d0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sushrutchhatkuli/AXI4-Lite-UART-Peripheral-FIFO-Buffer",
+      "commit": "d72c9992fcde637c8a92b0fef792d5bff6aeefcd",
+      "files": 54,
+      "archive_sha256": "fb501d87ac45a36b5fc48c1a2429a3823af873fc68a9dfb545322c3035eedd43",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-",
+      "commit": "d79a343a8c8c34bddfd52baee94b092db8bbbb23",
+      "files": 7,
+      "archive_sha256": "98e41475610a3e00e53b2b3b4cef77a3c149ad54e2aa11ebfd45cfadc74a4cc1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tarang727/uvm-async-fifo",
+      "commit": "c64019fad212183d38c6383cd8fe5a252cb66bc8",
+      "files": 49,
+      "archive_sha256": "f748303d819852848ffd4ea3261bda2b6d6b794fd953eb67ec49f1d2f1646018",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/TigaLogic/async_FIFO",
+      "commit": "d008ecee2d3da9030534bb72394bf4ad78819543",
+      "files": 139,
+      "archive_sha256": "41a840d30b03a6e85057476a756c49e91b1d21b72fa5dd0a4340735deecfb415",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Tomer-Harari/cdc-verification-lib",
+      "commit": "5f160b65f3116a499af23fff92021c6b4e7128b7",
+      "files": 18,
+      "archive_sha256": "a7b7b88ccaf44fcb1d9ee8509440a123e40feba452e3e80a5b2ec8def0caf6d8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tonmoy197/sv-fifo-verification",
+      "commit": "cb643bd780bc213ce6f3ab4dd73cd62c91c3f505",
+      "files": 23,
+      "archive_sha256": "655ca63bb672df00b42b8fceec5ce58eaf7864e6251b03ac5e858832d4930759",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/troyguo/dynamic_cdc",
+      "commit": "2572275538a5fdad4058bb1387d9c6d061ec2d9d",
+      "files": 16,
+      "archive_sha256": "9772dfde709cbc23c281598f00d0d0032f393e2a68ee31b816d5e24df0a7f2b5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/umutcanaykut/sync-fifo-verification",
+      "commit": "af87a9e34a205353197fc21a2d0c0a4f6924680f",
+      "files": 7,
+      "archive_sha256": "e5145f7aa9f6d992a97d00e76ac3f6f1bb09e8066bc5e526dae4c90c031abcd2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/useless-husband/spikeline",
+      "commit": "0e6bde52b19b43f7f37cb440c60dda92c966fc59",
+      "files": 69,
+      "archive_sha256": "d65045cccefd8cbcc4807e66822a604fd906352e80d5cc6e79c8bae9298ae123",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Vigg07/Asynchronous-FIFO",
+      "commit": "ad28220f47bc7ce6e57b384102e69d8678173d12",
+      "files": 8,
+      "archive_sha256": "cbcad0e51d4304fad99e2d0ff3216b5aa087a5252f6f3db57ca567b396762887",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VineetChadalavada/riscv-cdc-lowpower-soc",
+      "commit": "ebf218417ffc0ff032dfe7d89aa277051019a686",
+      "files": 51,
+      "archive_sha256": "41a06b38630a9e003ef508e402e9cfcc3f0a1c570d35d84e12f36b449f76f46e",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/VishalAyyappan/apb-to-serial-bridge",
+      "commit": "fd8f25fdbdc9f9f33eda08b4c14306a144785525",
+      "files": 19,
+      "archive_sha256": "262cccab86a110af57012853c6a1027078f819ef659a8c474e26e057ba193aef",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VishalAyyappan/sv-axi4-lite-cdc-design",
+      "commit": "d038b79909d5a1bcca56444c231f8b7bc3dc1da9",
+      "files": 9,
+      "archive_sha256": "6850a0bed4659932154739fa951281c68d40b18f199f4134084e6a7d46efb5f4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vivekrai97709/SPI-SLAVE",
+      "commit": "eb73f401514e3f8a89d37259c6c2c65c68dd3147",
+      "files": 9,
+      "archive_sha256": "dced8ea692c542c0964de59b1505c3525846962ac23a031db3de30f21ddc1820",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vohoangnguyennnn/spi-protocol",
+      "commit": "ed77834a0ef8874288c2ad2e17826aa1039ba993",
+      "files": 17,
+      "archive_sha256": "e38235b09c8cf44c28e0d7d6ed910bc736a991fe3e4bf504a644f4d71d485c8d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Vraj1026/async-fifo-cdc",
+      "commit": "a5db5a46d01247dec87b938a05241857b93838a9",
+      "files": 19,
+      "archive_sha256": "8e36aedbadd768e23286475382fedf4ebd6e6f9f48aa987c35d3d46d82a022ef",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/wagahta/fpga-telemetry-trigger",
+      "commit": "679d36cb25077dd03bd6e4a2bb5fa426bb1e1841",
+      "files": 51,
+      "archive_sha256": "8645b8822f5e94c0568c388bb059b413c021bab72dc95317f636d9ca2d2d99e1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ymt1001816-cyber/async-fifo-cdc",
+      "commit": "da0fe77152e3712ff65c45f525d1d0efec18b1f8",
+      "files": 28,
+      "archive_sha256": "bfd4dadb76f0f27c569621790ff7eee344b5b0cb954974e82e59e481907b003d",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/zhaoshengteh/FPGA-CDC-Verification",
+      "commit": "ecf248254f742cdbfbf97ecba66d4b743c209c41",
+      "files": 25,
+      "archive_sha256": "240a7df540f8a38a1169357bba157e6b5e2bdee925d323329e6d59ff4211a97f",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "clock domain crossing",
+      "names": [
+        "ai-village-agents/village/architecture-of-friction-cdc"
+      ]
+    },
+    {
+      "query": "pulse synchronizer",
+      "names": []
+    },
+    {
+      "query": "toggle synchronizer",
+      "names": []
+    },
+    {
+      "query": "CDC handshake",
+      "names": []
+    },
+    {
+      "query": "synchronizer verilog",
+      "names": []
+    },
+    {
+      "query": "dual clock FIFO",
+      "names": [
+        "hoffma/dual-clock-fifo"
+      ]
+    },
+    {
+      "query": "async FIFO",
+      "names": [
+        "Diyar.m/async_fifo",
+        "alikeramatipour/async_fifo"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/hoffma/dual-clock-fifo",
+      "license": "mit",
+      "commit": "ae4b0e95e0a6608122e6cbd0b8dab57d503f0045",
+      "entries": 11,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/Diyar.m/async_fifo",
+      "license": null,
+      "commit": "0f1356918b0f13b5eade2e3912ca19319da68339",
+      "entries": 11,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/alikeramatipour/async_fifo",
+      "license": null,
+      "commit": "545d58acf86bb3147c4bd50956d39e4675856a78",
+      "entries": 23,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "跨时钟域",
+      "names": []
+    },
+    {
+      "query": "脉冲同步",
+      "names": []
+    },
+    {
+      "query": "异步握手",
+      "names": []
+    },
+    {
+      "query": "CDC Verilog",
+      "names": []
+    },
+    {
+      "query": "异步 FIFO",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "clock domain crossing",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/SarahLakzit/cdc-toolkit",
+    "commit": "76e466de9ced798251e98cc456a55c2b1005b24a",
+    "license": "MIT",
+    "archive_sha256": "a6cfbf076d314a63653bfe7e06d07f76119614191d96b5be7fe6de0a69aa18bf"
+  }
+}

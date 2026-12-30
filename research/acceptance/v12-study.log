@@ -1,0 +1,3 @@
+PASS 390 offline daily budget, time jump, repair, 4 intervals, resume, backup, no fabricated credit or POST
+PASS 1440 live-capable daily budget, time jump, repair, 4 intervals, resume, backup, no fabricated credit or POST
+PASS 320 offline daily budget, time jump, repair, 4 intervals, resume, backup, no fabricated credit or POST

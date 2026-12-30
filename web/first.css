@@ -1,0 +1,107 @@
+#firstLab,#trafficLab{scroll-margin-top:calc(var(--bar) + 12px)}
+.fcSteps,.fcLine,.fcPair,.fcPicker,.fcSheet,.fcFind,.fcMatrix,.fcBoard,.fcSwitches,.fcMain{display:grid;gap:10px}
+.fcSteps{list-style:none;margin:0 0 16px;padding:0;grid-template-columns:repeat(4,1fr)}
+.fcSteps li{display:flex;align-items:center;gap:9px;color:var(--muted);padding:0 0 13px;border-bottom:3px solid var(--border);font-weight:600}
+.fcSteps li b{display:grid;place-items:center;background:var(--card);border:1px solid var(--border);border-radius:50%;width:26px;height:26px}
+.fcSteps [aria-current]{color:var(--blue);border-color:var(--blue)}
+.fcSteps .fcDone{color:var(--green);border-color:var(--green)}
+.fcSteps [aria-current] b{background:var(--blue);color:var(--card)}
+.fcSteps .fcDone b{background:var(--mint);border-color:transparent}
+.fcBoard{grid-template-columns:minmax(296px,1fr) minmax(0,1.8fr);gap:var(--gap);align-items:start}
+.fcPane{min-width:0;padding:clamp(16px,1.8vw,28px)}
+.fcMain{grid-template-columns:minmax(0,1fr)}
+.fcMain h2:focus{outline:none}
+.fcJunction{display:block;width:100%;max-width:396px;margin:16px auto;border-radius:12px}
+.fcBoard aside small,.fcPair span{display:flex;align-items:center;gap:6px}
+.fcBoard aside small{margin-top:12px}
+.fcBoard aside p{margin-top:15px}
+.fcPair{grid-template-columns:1fr 1fr;color:var(--body);justify-items:center}
+.fcBulb{display:inline-grid!important;place-items:center;width:25px;height:25px;border-radius:50%;font-size:12px;color:var(--muted);font-weight:600;background:var(--border);line-height:1}
+.fcBulb[data-light="001"]{background:#c1f3df;color:#07583b}
+.fcBulb[data-light="100"]{background:#ffdad7;color:#972823}
+.fcBulb[data-light="010"]{background:#ffe5a1;color:#744700}
+.fcSheet{background:var(--soft);gap:7px;border-radius:12px;padding:13px;margin:4px 0 10px}
+.fcLine{grid-template-columns:42px repeat(7,1fr);gap:1px;align-items:center;text-align:center}
+.fcLine:first-child{color:var(--muted);font-size:13px}
+.fcLine>span:last-child{font-weight:bold;color:var(--blue)}
+.fcPicker{grid-template-columns:42px repeat(3,1fr);align-items:center}
+.fcMain button[data-value]{border:1px solid var(--border);border-radius:9px;min-height:44px}
+.fcMain button[data-value]:hover,.fcMain button[aria-pressed=true]{border-color:var(--blue);background:var(--tint);color:var(--blue)}
+.fcMain button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+.fcActions{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);padding-top:17px}
+.fcFind{gap:6px}
+.fcFind>*{display:grid;grid-template-columns:14% 24% 31% 31%;gap:0;align-items:center;justify-items:center;font-size:14px}
+.fcFind>div{color:var(--muted);font-size:13px}
+.fcFind button>span,.fcMatrix div>span{display:flex;gap:4px}
+.fcSwitches{grid-template-columns:1fr;gap:7px;margin:5px 0 10px}
+.fcSwitches button{justify-content:start;gap:12px;padding:0 16px;font-weight:500}
+.fcSwitches i{display:flex;align-items:center;border-radius:15px;width:30px;height:18px;background:var(--muted);padding:3px}
+.fcSwitches i:after{content:'';border-radius:50%;width:12px;height:12px;background:var(--card)}
+.fcSwitches [aria-pressed=true] i{background:var(--blue);justify-content:end}
+.fcMatrix>div{display:grid;grid-template-columns:1.4fr 1fr 1fr 50px;gap:4px;align-items:center}
+.fcMatrix{background:var(--soft);padding:16px;border-radius:10px}
+.fcMatrix code{color:var(--body)}
+.fcMatrix span:last-child{font-weight:600;justify-content:end}
+.fcPass{color:var(--green)}
+.fcMiss{color:var(--bad)}
+.fcBoard summary,.fcBoard label{cursor:pointer;font-weight:600}
+.fcBoard summary{color:var(--blue)}
+.fcBoard details p{margin:10px 0}
+.fcLog{background:#172238;color:#d2e2fd;padding:12px 16px;border-radius:10px;font-size:14px}
+.fcLog b{display:block;color:#a9bdd9;font-weight:500;margin-bottom:6px}
+.fcLog code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+#fcHint:not(:empty){margin-top:5px;padding:12px;border-radius:10px;background:var(--warm);color:var(--amber)}
+.fcLater{background:var(--soft);border-radius:10px;padding:16px;margin-top:6px}
+.fcLater .row{gap:8px 20px;margin-top:6px}
+.firstLink{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--blue)}
+.firstLink:hover{text-decoration:underline}
+.fcIntro{background:var(--soft);padding:13px 17px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px;border-radius:10px}
+.fcUnder{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.fcNudge{font-size:14px;color:var(--blue);margin-top:10px;line-height:1.7}
+.fcNudge.done{color:var(--green)}
+#finding{scroll-margin-bottom:20px}
+.evidence b{flex:none;white-space:nowrap}
+@media(max-width:1040px){
+ .fcBoard{grid-template-columns:minmax(260px,.85fr) minmax(0,1.6fr)}
+ .fcPane{padding:16px}
+}
+@media(max-width:800px){
+ .fcBoard{grid-template-columns:minmax(0,1fr);gap:12px}
+ .fcBoard aside{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:5px 12px}
+ .fcBoard aside h3{font-size:15px}
+ .fcJunction{grid-area:1/1/3/2;margin:0}
+ .fcBoard aside p,.fcBoard aside small{display:none}
+ .fcPair{justify-items:start;max-width:300px;font-size:13px;gap:6px}
+ .fcSteps{gap:6px}
+ .fcSteps li{gap:5px;font-size:13px}
+ .fcSteps li b{height:22px;width:22px}
+}
+@media(max-width:510px){
+ .fcSteps li{flex-direction:column;gap:4px;padding-bottom:8px}
+ .fcBoard aside{grid-template-columns:28% 1fr;padding:12px}
+ .fcBoard aside h3{font-size:14px}
+ .fcPair>span{gap:3px}
+ .fcPane{padding:14px}
+ .fcSheet{padding:10px 6px}
+ .fcLine{grid-template-columns:33px repeat(7,1fr)}
+ .fcPicker{gap:5px;grid-template-columns:34px repeat(3,1fr)}
+ .fcPicker button{gap:4px;font-size:13px}
+ .fcMatrix{padding:12px 9px;font-size:13px}
+ .fcMatrix>div{grid-template-columns:1.3fr 1fr 1fr 30px}
+ .fcLog{font-size:13px;padding:11px}
+ .fcActions .primary{padding:0 12px}
+ .fcBoard code{font-size:13px}
+ .fcSteps{margin:0 0 12px}
+ .fcBoard p{line-height:1.7}
+ .fcUnder{gap:0 12px}
+ .fcUnder a,.groupTitle .fcUnder .more{font-size:13px}
+}
+@media(max-width:360px){
+ .fcJunction{display:none}
+ .fcBoard aside{display:flex;flex-wrap:wrap}
+ .fcPair{gap:18px}
+ .fcBulb{width:22px;height:22px}
+ .fcMatrix code{font-size:12px}
+ .fcLine{font-size:13px}
+ .fcUnder .ic{display:none}
+}

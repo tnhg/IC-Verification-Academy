@@ -1,0 +1,18 @@
+SHA256 4e9692c703d8734c4c09751ce2c6bcad75b99ffced45d0cfd689178175e4f339 handle-input.sv
+$ verilator --version
+Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+EXIT 0
+$ verilator --binary --timing -j 4 --top-module experiment --timescale 1ns/1ps --Mdir handle-input exercise.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 0.030 MB sources in 4 modules, into 0.034 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 2.012 s (elab=0.001, cvt=0.004, bld=2.002); cpu 0.011 s on 4 threads; allocated 22.000 MB
+EXIT 0
+$ ./handle-input/Vexperiment
+INPUT local=17 caller=9 old=9
+REF local=17 caller=17 old=9
+RESULT a=9 old_a=9 b=17 old_b=9
+- exercise.sv:33: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 0s; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 3 MB
+EXIT 0

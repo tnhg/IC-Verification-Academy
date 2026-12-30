@@ -1,0 +1,36 @@
+#necLab{margin:18px 0 24px;container-type:inline-size;color:var(--body);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+#necLab,#necLab *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#necLab h3,#necLab b{margin:0;color:var(--text)}
+#necLab p{font-size:14px;line-height:1.7;margin:10px 0 14px}
+#necLab button{font-size:13px;font-family:inherit;color:var(--body);border:1px solid var(--border);border-radius:8px;background:var(--card);padding:7px 10px;min-height:36px;cursor:pointer;line-height:1.4}
+#necLab button[aria-pressed=true],#necLab button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#necLab button:disabled{opacity:.55;cursor:default}
+#necLab button:focus-visible,#necRange:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#necLab #necFault[aria-pressed=true],#necLab[data-mode=fault] #necByte1,#necPins [data-match=false]{color:var(--bad);border-color:currentColor;background:var(--rose)}
+#necLab .necRow,#necLab .necRow>div,#necLab .necJump,#necLab .necPulse>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#necLab .necRow,#necLab .necPulse>div{justify-content:space-between}
+#necLab #necFields,#necLab #necBits,#necLab #necCompare,#necLab #necPins{display:grid;gap:6px;margin:9px 0 12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#necLab #necBits{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#necLab #necFields button,#necLab #necBits button{display:grid;gap:3px;padding:6px 1px}
+#necLab #necFields b,#necLab #necBits b,#necLab #necPins b{font:600 16px ui-monospace,Consolas,monospace;color:inherit}
+#necLab small,#necLab #necIntegrity{font-size:12px}
+#necLab[data-mode=fault] #necIntegrity{color:var(--bad)}
+#necLab #necMeasure{font-weight:600;color:var(--text);font-size:14px}
+#necLab #necCompare{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+#necLab .necPulse{font-size:12px;color:var(--blue);padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card)}
+#necLab .necPulse:last-child{color:var(--bad)}
+#necLab .necPulse[data-active=true]{border-color:currentColor;background:var(--tint)}
+#necLab .necPulse:last-child[data-active=true]{background:var(--rose)}
+#necLab .necPulse b{color:inherit;font-size:14px}
+#necLab .necPulse>span{color:var(--body)}
+#necLab .necPulse svg{display:block;width:100%;height:auto;margin:5px 0}
+#necLab .necHint{font-size:12px;margin:0 0 16px}
+#necLab #necRange{width:100%;margin:3px 0 7px;accent-color:var(--blue);height:28px}
+#necLab #necPins{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 6px}
+#necLab #necPins>div{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;background:var(--soft);border-radius:7px;font-size:12px;padding:8px}
+#necLab #necPins [data-match=false]{background:var(--rose)}
+#necLab #necExplain{margin:10px 0 14px}
+#necLab summary{font-size:13px;color:var(--blue);cursor:pointer}
+#necLab #necSource{font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:var(--soft);color:var(--text);border-radius:8px;max-width:100%}
+@container(max-width:475px){#necLab #necCompare{grid-template-columns:1fr}#necLab .necPulse svg{height:35px}#necLab #necPins>div{display:grid;padding:7px 4px;text-align:center;justify-content:stretch;font-size:11px}#necLab #necPins b{font-size:13px}}
+@container(max-width:290px){#necLab #necFields,#necLab #necBits{grid-template-columns:repeat(4,1fr)}#necLab #necFields{grid-template-columns:1fr 1fr}#necLab #necPins{gap:3px}#necLab #necPins>div{font-size:10px;padding:6px 1px}}

@@ -1,0 +1,226 @@
+LAB score-all SHA256 cc7d653d75a232fb53ba161a4004724f213e04ce85b44bb17e0ee25257bf7f59
+$ xvlog -sv -L uvm work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module classroom
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt 4 -L uvm classroom -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt 4 -L uvm classroom -s sim 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.classroom
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test lab_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+PIN 1 5 1 1 0 011 2 1 2 0 0 000000000
+OBS 1 6 0 0 0 0 0 -1 -1 -1
+PIN 2 15 1 0 0 101 0 0 0 0 0 000000000
+OBS 2 16 0 0 0 0 0 -1 -1 -1
+PIN 3 25 1 0 0 110 1 200 100 0 0 000000000
+OBS 3 26 0 0 0 0 0 -1 -1 -1
+PIN 4 35 1 0 0 111 1 200 100 0 0 000000000
+OBS 4 36 1 0 0 0 1 1 300 -1
+PIN 5 45 1 0 0 111 2 9 4 0 0 000000000
+OBS 5 46 2 0 0 0 2 1 300 -1
+PIN 6 55 1 0 0 111 3 255 255 1 1 100101100
+OBS 6 56 3 1 0 0 2 2 13 -1
+PIN 7 65 1 0 0 101 0 0 0 1 2 000001101
+OBS 7 66 3 2 0 0 1 3 510 -1
+PIN 8 75 1 0 1 101 0 0 0 1 3 111111110
+OBS 8 76 3 3 0 0 0 -1 -1 1
+PIN 9 85 2 1 0 111 0 0 0 0 0 000000000
+OBS 9 86 1 0 0 0 1 0 0 -1
+PIN 10 95 2 0 1 101 0 0 0 1 0 000000000
+OBS 10 96 1 1 0 0 0 -1 -1 1
+PIN 11 105 3 1 0 111 1 3 4 0 0 000000000
+OBS 11 106 1 0 0 0 1 1 7 -1
+PIN 12 115 3 0 1 101 0 0 0 1 2 000000111
+OBS 12 116 1 1 1 0 0 -1 -1 0
+PIN 13 125 4 1 0 111 3 5 4 0 0 000000000
+OBS 13 126 1 0 0 0 1 3 9 -1
+PIN 14 135 4 0 1 101 0 0 0 1 3 000001000
+OBS 14 136 1 1 1 0 0 -1 -1 0
+PIN 15 145 5 1 0 111 0 10 2 0 0 000000000
+OBS 15 146 1 0 0 0 1 0 12 -1
+PIN 16 155 5 0 0 111 1 20 4 0 0 000000000
+OBS 16 156 2 0 0 0 2 0 12 -1
+PIN 17 165 5 0 0 101 0 0 0 1 0 000001100
+OBS 17 166 2 1 0 0 1 1 24 -1
+PIN 18 175 5 0 1 101 0 0 0 0 0 000000000
+OBS 18 176 2 1 0 0 1 1 24 0
+PIN 19 185 6 1 0 111 2 1 2 0 0 000000000
+OBS 19 186 1 0 0 0 1 2 3 -1
+PIN 20 195 6 0 0 101 0 0 0 1 2 000000011
+OBS 20 196 1 1 0 0 0 -1 -1 -1
+PIN 21 205 6 0 1 101 0 0 0 1 2 000000011
+OBS 21 206 1 1 0 1 0 -1 -1 0
+PIN 22 215 7 1 0 110 0 7 9 0 0 000000000
+OBS 22 216 0 0 0 0 0 -1 -1 -1
+PIN 23 225 7 0 1 101 0 0 0 0 0 000000000
+OBS 23 226 0 0 0 0 0 -1 -1 0
+PIN 24 235 8 1 0 111 1 1 1 0 0 000000000
+OBS 24 236 1 0 0 0 1 1 2 -1
+PIN 25 245 8 0 1 101 0 0 0 1 1 00000001x
+OBS 25 246 1 1 1 0 0 -1 -1 0
+PIN 26 255 9 1 0 111 2 255 1 0 0 000000000
+OBS 26 256 1 0 0 0 1 2 256 -1
+PIN 27 265 9 0 1 101 0 0 0 1 2 z00000000
+OBS 27 266 1 1 1 0 0 -1 -1 0
+PIN 28 275 10 1 0 111 1 40 8 1 1 000110000
+OBS 28 276 1 0 0 1 1 1 48 -1
+PIN 29 285 10 0 1 101 0 0 0 1 1 000110000
+OBS 29 286 1 1 0 1 0 -1 -1 0
+PIN 30 295 11 1 0 111 1 1 2 0 0 000000000
+OBS 30 296 1 0 0 0 1 1 3 -1
+PIN 31 305 11 0 0 111 2 2 1 0 0 000000000
+OBS 31 306 2 0 0 0 2 1 3 -1
+PIN 32 315 11 0 0 101 0 0 0 1 1 000000011
+OBS 32 316 2 1 0 0 1 2 3 -1
+PIN 33 325 11 0 1 101 0 0 0 1 2 000000011
+OBS 33 326 2 2 0 0 0 -1 -1 1
+PIN 34 335 12 1 0 111 3 15 1 0 0 000000000
+OBS 34 336 1 0 0 0 1 3 16 -1
+PIN 35 345 12 0 0 111 3 15 2 0 0 000000000
+OBS 35 346 2 0 0 0 2 3 16 -1
+PIN 36 355 12 0 0 101 0 0 0 1 3 000010000
+OBS 36 356 2 1 0 0 1 3 17 -1
+PIN 37 365 12 0 1 101 0 0 0 1 3 000010001
+OBS 37 366 2 2 0 0 0 -1 -1 1
+PIN 38 375 13 1 0 1x1 0 4 4 0 0 000000000
+OBS 38 376 0 0 0 0 0 -1 -1 -1
+PIN 39 385 13 0 0 11z 1 2 2 0 0 000000000
+OBS 39 386 0 0 0 0 0 -1 -1 -1
+PIN 40 395 13 0 0 111 2 128 128 0 0 000000000
+OBS 40 396 1 0 0 0 1 2 256 -1
+PIN 41 405 13 0 1 101 0 0 0 1 2 100000000
+OBS 41 406 1 1 0 0 0 -1 -1 1
+PIN 42 415 14 1 0 000 1 42 1 0 0 000000000
+OBS 42 416 0 0 0 0 0 -1 -1 -1
+PIN 43 425 14 0 0 001 1 42 1 0 0 000000000
+OBS 43 426 0 0 0 0 0 -1 -1 -1
+PIN 44 435 14 0 0 010 1 42 1 0 0 000000000
+OBS 44 436 0 0 0 0 0 -1 -1 -1
+PIN 45 445 14 0 0 100 1 42 1 0 0 000000000
+OBS 45 446 0 0 0 0 0 -1 -1 -1
+PIN 46 455 14 0 0 111 2 7 7 0 0 000000000
+OBS 46 456 1 0 0 0 1 2 14 -1
+PIN 47 465 14 0 0 111 0 2 3 0 0 000000000
+OBS 47 466 2 0 0 0 2 2 14 -1
+PIN 48 475 14 0 0 101 0 0 0 1 3 000001111
+OBS 48 476 2 1 1 0 1 0 5 -1
+PIN 49 485 14 0 1 101 0 0 0 1 0 000000101
+OBS 49 486 2 2 1 0 0 -1 -1 0
+PIN 50 495 15 1 0 x11 2 4 1 0 0 000000000
+OBS 50 496 0 0 0 0 0 -1 -1 -1
+PIN 51 505 15 0 0 111 1 6 3 0 0 000000000
+OBS 51 506 1 0 0 0 1 1 9 -1
+PIN 52 515 15 0 1 101 0 0 0 0 0 000000000
+OBS 52 516 1 0 0 0 1 1 9 0
+PIN 53 525 16 1 0 111 0 3 1 0 0 000000000
+OBS 53 526 1 0 0 0 1 0 4 -1
+PIN 54 535 16 0 0 101 0 0 0 1 0 000000100
+OBS 54 536 1 1 0 0 0 -1 -1 -1
+PIN 55 545 16 0 0 101 0 0 0 1 0 000000100
+OBS 55 546 1 1 0 1 0 -1 -1 -1
+PIN 56 555 16 0 0 111 3 8 8 0 0 000000000
+OBS 56 556 2 1 0 1 1 3 16 -1
+PIN 57 565 16 0 1 101 0 0 0 0 0 000000000
+OBS 57 566 2 1 0 1 1 3 16 0
+PIN 58 575 17 1 0 111 0 7 2 0 0 000000000
+OBS 58 576 1 0 0 0 1 0 9 -1
+PIN 59 585 17 0 0 111 1 4 1 0 0 000000000
+OBS 59 586 2 0 0 0 2 0 9 -1
+PIN 60 595 17 0 0 111 2 2 4 0 0 000000000
+OBS 60 596 3 0 0 0 3 0 9 -1
+PIN 61 605 17 0 0 101 0 0 0 1 0 000001001
+OBS 61 606 3 1 0 0 2 1 5 -1
+PIN 62 615 17 0 0 101 0 0 0 1 1 000000101
+OBS 62 616 3 2 0 0 1 2 6 -1
+PIN 63 625 17 0 1 101 0 0 0 0 0 000000000
+OBS 63 626 3 2 0 0 1 2 6 0
+PIN 64 635 18 1 0 111 1 1 1 0 0 000000000
+OBS 64 636 1 0 0 0 1 1 2 -1
+PIN 65 645 18 0 0 111 3 7 1 0 0 000000000
+OBS 65 646 2 0 0 0 2 1 2 -1
+PIN 66 655 18 0 0 101 0 0 0 1 1 000000010
+OBS 66 656 2 1 0 0 1 3 8 -1
+PIN 67 665 18 0 0 101 0 0 0 1 2 000001000
+OBS 67 666 2 2 1 0 0 -1 -1 -1
+PIN 68 675 18 0 1 101 0 0 0 1 2 000001000
+OBS 68 676 2 2 1 1 0 -1 -1 0
+PIN 69 685 19 1 0 z11 0 3 3 0 0 000000000
+OBS 69 686 0 0 0 0 0 -1 -1 -1
+PIN 70 695 19 0 0 1z1 1 1 1 0 0 000000000
+OBS 70 696 0 0 0 0 0 -1 -1 -1
+PIN 71 705 19 0 0 11x 2 2 2 0 0 000000000
+OBS 71 706 0 0 0 0 0 -1 -1 -1
+PIN 72 715 19 0 0 10x 0 1 2 0 0 000000000
+OBS 72 716 0 0 0 0 0 -1 -1 -1
+PIN 73 725 19 0 0 111 3 6 3 0 0 000000000
+OBS 73 726 1 0 0 0 1 3 9 -1
+PIN 74 735 19 0 1 101 0 0 0 1 3 000001001
+OBS 74 736 1 1 0 0 0 -1 -1 1
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 736000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+SUMMARY score-all checks=74 windows=19 mismatches=0 ns=736
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 736000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 736 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:39:40 2026...
+EXIT 0

@@ -1,0 +1,4 @@
+覆盖率收敛 · a723ae 通过 5　检出故障 0　失败 0　未执行 0　中断 0
+PASS 34 real baseline transactions + 4 distinct additions, 12/12 cross, reload and report
+项目回归 · 0cc274 通过 2　检出故障 2　失败 0　未执行 0　中断 0
+PASS RAM and RV32I regression plus both mutations, no quiz bypass, history restored

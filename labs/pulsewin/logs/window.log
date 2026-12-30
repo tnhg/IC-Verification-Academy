@@ -1,0 +1,1388 @@
+SHA256 2c6144a9a7dd7ef029ed573afca735fe9f8925a0387463a4f98e566f1c8782a0 vga_timing.v
+SHA256 6a27db5e4483821ffa3128cfbaef88c5d42ae1fbca8d869accb39768ffed4aa7 window.sv
+$ xvlog vga_timing.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "<work>/vga_timing.v" into library work
+INFO: [VRFC 10-311] analyzing module vga_timing
+EXIT 0
+$ xvlog -sv window.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "<work>/window.sv" into library work
+INFO: [VRFC 10-311] analyzing module window
+EXIT 0
+$ xelab -mt off window -s pulsewin
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -mt off window -s pulsewin 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.vga_timing_default
+Compiling module work.vga_timing(H_FRONT_PORCH=17,H_BA...
+Compiling module work.window
+Built simulation snapshot pulsewin
+EXIT 0
+$ xsim pulsewin -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/pulsewin/xsim_script.tcl
+# xsim {pulsewin} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+COL x=0 de=1 h=11
+COL x=1 de=1 h=11
+COL x=2 de=1 h=11
+COL x=3 de=1 h=11
+COL x=4 de=1 h=11
+COL x=5 de=1 h=11
+COL x=6 de=1 h=11
+COL x=7 de=1 h=11
+COL x=8 de=1 h=11
+COL x=9 de=1 h=11
+COL x=10 de=1 h=11
+COL x=11 de=1 h=11
+COL x=12 de=1 h=11
+COL x=13 de=1 h=11
+COL x=14 de=1 h=11
+COL x=15 de=1 h=11
+COL x=16 de=1 h=11
+COL x=17 de=1 h=11
+COL x=18 de=1 h=11
+COL x=19 de=1 h=11
+COL x=20 de=1 h=11
+COL x=21 de=1 h=11
+COL x=22 de=1 h=11
+COL x=23 de=1 h=11
+COL x=24 de=1 h=11
+COL x=25 de=1 h=11
+COL x=26 de=1 h=11
+COL x=27 de=1 h=11
+COL x=28 de=1 h=11
+COL x=29 de=1 h=11
+COL x=30 de=1 h=11
+COL x=31 de=1 h=11
+COL x=32 de=1 h=11
+COL x=33 de=1 h=11
+COL x=34 de=1 h=11
+COL x=35 de=1 h=11
+COL x=36 de=1 h=11
+COL x=37 de=1 h=11
+COL x=38 de=1 h=11
+COL x=39 de=1 h=11
+COL x=40 de=1 h=11
+COL x=41 de=1 h=11
+COL x=42 de=1 h=11
+COL x=43 de=1 h=11
+COL x=44 de=1 h=11
+COL x=45 de=1 h=11
+COL x=46 de=1 h=11
+COL x=47 de=1 h=11
+COL x=48 de=1 h=11
+COL x=49 de=1 h=11
+COL x=50 de=1 h=11
+COL x=51 de=1 h=11
+COL x=52 de=1 h=11
+COL x=53 de=1 h=11
+COL x=54 de=1 h=11
+COL x=55 de=1 h=11
+COL x=56 de=1 h=11
+COL x=57 de=1 h=11
+COL x=58 de=1 h=11
+COL x=59 de=1 h=11
+COL x=60 de=1 h=11
+COL x=61 de=1 h=11
+COL x=62 de=1 h=11
+COL x=63 de=1 h=11
+COL x=64 de=1 h=11
+COL x=65 de=1 h=11
+COL x=66 de=1 h=11
+COL x=67 de=1 h=11
+COL x=68 de=1 h=11
+COL x=69 de=1 h=11
+COL x=70 de=1 h=11
+COL x=71 de=1 h=11
+COL x=72 de=1 h=11
+COL x=73 de=1 h=11
+COL x=74 de=1 h=11
+COL x=75 de=1 h=11
+COL x=76 de=1 h=11
+COL x=77 de=1 h=11
+COL x=78 de=1 h=11
+COL x=79 de=1 h=11
+COL x=80 de=1 h=11
+COL x=81 de=1 h=11
+COL x=82 de=1 h=11
+COL x=83 de=1 h=11
+COL x=84 de=1 h=11
+COL x=85 de=1 h=11
+COL x=86 de=1 h=11
+COL x=87 de=1 h=11
+COL x=88 de=1 h=11
+COL x=89 de=1 h=11
+COL x=90 de=1 h=11
+COL x=91 de=1 h=11
+COL x=92 de=1 h=11
+COL x=93 de=1 h=11
+COL x=94 de=1 h=11
+COL x=95 de=1 h=11
+COL x=96 de=1 h=11
+COL x=97 de=1 h=11
+COL x=98 de=1 h=11
+COL x=99 de=1 h=11
+COL x=100 de=1 h=11
+COL x=101 de=1 h=11
+COL x=102 de=1 h=11
+COL x=103 de=1 h=11
+COL x=104 de=1 h=11
+COL x=105 de=1 h=11
+COL x=106 de=1 h=11
+COL x=107 de=1 h=11
+COL x=108 de=1 h=11
+COL x=109 de=1 h=11
+COL x=110 de=1 h=11
+COL x=111 de=1 h=11
+COL x=112 de=1 h=11
+COL x=113 de=1 h=11
+COL x=114 de=1 h=11
+COL x=115 de=1 h=11
+COL x=116 de=1 h=11
+COL x=117 de=1 h=11
+COL x=118 de=1 h=11
+COL x=119 de=1 h=11
+COL x=120 de=1 h=11
+COL x=121 de=1 h=11
+COL x=122 de=1 h=11
+COL x=123 de=1 h=11
+COL x=124 de=1 h=11
+COL x=125 de=1 h=11
+COL x=126 de=1 h=11
+COL x=127 de=1 h=11
+COL x=128 de=1 h=11
+COL x=129 de=1 h=11
+COL x=130 de=1 h=11
+COL x=131 de=1 h=11
+COL x=132 de=1 h=11
+COL x=133 de=1 h=11
+COL x=134 de=1 h=11
+COL x=135 de=1 h=11
+COL x=136 de=1 h=11
+COL x=137 de=1 h=11
+COL x=138 de=1 h=11
+COL x=139 de=1 h=11
+COL x=140 de=1 h=11
+COL x=141 de=1 h=11
+COL x=142 de=1 h=11
+COL x=143 de=1 h=11
+COL x=144 de=1 h=11
+COL x=145 de=1 h=11
+COL x=146 de=1 h=11
+COL x=147 de=1 h=11
+COL x=148 de=1 h=11
+COL x=149 de=1 h=11
+COL x=150 de=1 h=11
+COL x=151 de=1 h=11
+COL x=152 de=1 h=11
+COL x=153 de=1 h=11
+COL x=154 de=1 h=11
+COL x=155 de=1 h=11
+COL x=156 de=1 h=11
+COL x=157 de=1 h=11
+COL x=158 de=1 h=11
+COL x=159 de=1 h=11
+COL x=160 de=1 h=11
+COL x=161 de=1 h=11
+COL x=162 de=1 h=11
+COL x=163 de=1 h=11
+COL x=164 de=1 h=11
+COL x=165 de=1 h=11
+COL x=166 de=1 h=11
+COL x=167 de=1 h=11
+COL x=168 de=1 h=11
+COL x=169 de=1 h=11
+COL x=170 de=1 h=11
+COL x=171 de=1 h=11
+COL x=172 de=1 h=11
+COL x=173 de=1 h=11
+COL x=174 de=1 h=11
+COL x=175 de=1 h=11
+COL x=176 de=1 h=11
+COL x=177 de=1 h=11
+COL x=178 de=1 h=11
+COL x=179 de=1 h=11
+COL x=180 de=1 h=11
+COL x=181 de=1 h=11
+COL x=182 de=1 h=11
+COL x=183 de=1 h=11
+COL x=184 de=1 h=11
+COL x=185 de=1 h=11
+COL x=186 de=1 h=11
+COL x=187 de=1 h=11
+COL x=188 de=1 h=11
+COL x=189 de=1 h=11
+COL x=190 de=1 h=11
+COL x=191 de=1 h=11
+COL x=192 de=1 h=11
+COL x=193 de=1 h=11
+COL x=194 de=1 h=11
+COL x=195 de=1 h=11
+COL x=196 de=1 h=11
+COL x=197 de=1 h=11
+COL x=198 de=1 h=11
+COL x=199 de=1 h=11
+COL x=200 de=1 h=11
+COL x=201 de=1 h=11
+COL x=202 de=1 h=11
+COL x=203 de=1 h=11
+COL x=204 de=1 h=11
+COL x=205 de=1 h=11
+COL x=206 de=1 h=11
+COL x=207 de=1 h=11
+COL x=208 de=1 h=11
+COL x=209 de=1 h=11
+COL x=210 de=1 h=11
+COL x=211 de=1 h=11
+COL x=212 de=1 h=11
+COL x=213 de=1 h=11
+COL x=214 de=1 h=11
+COL x=215 de=1 h=11
+COL x=216 de=1 h=11
+COL x=217 de=1 h=11
+COL x=218 de=1 h=11
+COL x=219 de=1 h=11
+COL x=220 de=1 h=11
+COL x=221 de=1 h=11
+COL x=222 de=1 h=11
+COL x=223 de=1 h=11
+COL x=224 de=1 h=11
+COL x=225 de=1 h=11
+COL x=226 de=1 h=11
+COL x=227 de=1 h=11
+COL x=228 de=1 h=11
+COL x=229 de=1 h=11
+COL x=230 de=1 h=11
+COL x=231 de=1 h=11
+COL x=232 de=1 h=11
+COL x=233 de=1 h=11
+COL x=234 de=1 h=11
+COL x=235 de=1 h=11
+COL x=236 de=1 h=11
+COL x=237 de=1 h=11
+COL x=238 de=1 h=11
+COL x=239 de=1 h=11
+COL x=240 de=1 h=11
+COL x=241 de=1 h=11
+COL x=242 de=1 h=11
+COL x=243 de=1 h=11
+COL x=244 de=1 h=11
+COL x=245 de=1 h=11
+COL x=246 de=1 h=11
+COL x=247 de=1 h=11
+COL x=248 de=1 h=11
+COL x=249 de=1 h=11
+COL x=250 de=1 h=11
+COL x=251 de=1 h=11
+COL x=252 de=1 h=11
+COL x=253 de=1 h=11
+COL x=254 de=1 h=11
+COL x=255 de=1 h=11
+COL x=256 de=1 h=11
+COL x=257 de=1 h=11
+COL x=258 de=1 h=11
+COL x=259 de=1 h=11
+COL x=260 de=1 h=11
+COL x=261 de=1 h=11
+COL x=262 de=1 h=11
+COL x=263 de=1 h=11
+COL x=264 de=1 h=11
+COL x=265 de=1 h=11
+COL x=266 de=1 h=11
+COL x=267 de=1 h=11
+COL x=268 de=1 h=11
+COL x=269 de=1 h=11
+COL x=270 de=1 h=11
+COL x=271 de=1 h=11
+COL x=272 de=1 h=11
+COL x=273 de=1 h=11
+COL x=274 de=1 h=11
+COL x=275 de=1 h=11
+COL x=276 de=1 h=11
+COL x=277 de=1 h=11
+COL x=278 de=1 h=11
+COL x=279 de=1 h=11
+COL x=280 de=1 h=11
+COL x=281 de=1 h=11
+COL x=282 de=1 h=11
+COL x=283 de=1 h=11
+COL x=284 de=1 h=11
+COL x=285 de=1 h=11
+COL x=286 de=1 h=11
+COL x=287 de=1 h=11
+COL x=288 de=1 h=11
+COL x=289 de=1 h=11
+COL x=290 de=1 h=11
+COL x=291 de=1 h=11
+COL x=292 de=1 h=11
+COL x=293 de=1 h=11
+COL x=294 de=1 h=11
+COL x=295 de=1 h=11
+COL x=296 de=1 h=11
+COL x=297 de=1 h=11
+COL x=298 de=1 h=11
+COL x=299 de=1 h=11
+COL x=300 de=1 h=11
+COL x=301 de=1 h=11
+COL x=302 de=1 h=11
+COL x=303 de=1 h=11
+COL x=304 de=1 h=11
+COL x=305 de=1 h=11
+COL x=306 de=1 h=11
+COL x=307 de=1 h=11
+COL x=308 de=1 h=11
+COL x=309 de=1 h=11
+COL x=310 de=1 h=11
+COL x=311 de=1 h=11
+COL x=312 de=1 h=11
+COL x=313 de=1 h=11
+COL x=314 de=1 h=11
+COL x=315 de=1 h=11
+COL x=316 de=1 h=11
+COL x=317 de=1 h=11
+COL x=318 de=1 h=11
+COL x=319 de=1 h=11
+COL x=320 de=1 h=11
+COL x=321 de=1 h=11
+COL x=322 de=1 h=11
+COL x=323 de=1 h=11
+COL x=324 de=1 h=11
+COL x=325 de=1 h=11
+COL x=326 de=1 h=11
+COL x=327 de=1 h=11
+COL x=328 de=1 h=11
+COL x=329 de=1 h=11
+COL x=330 de=1 h=11
+COL x=331 de=1 h=11
+COL x=332 de=1 h=11
+COL x=333 de=1 h=11
+COL x=334 de=1 h=11
+COL x=335 de=1 h=11
+COL x=336 de=1 h=11
+COL x=337 de=1 h=11
+COL x=338 de=1 h=11
+COL x=339 de=1 h=11
+COL x=340 de=1 h=11
+COL x=341 de=1 h=11
+COL x=342 de=1 h=11
+COL x=343 de=1 h=11
+COL x=344 de=1 h=11
+COL x=345 de=1 h=11
+COL x=346 de=1 h=11
+COL x=347 de=1 h=11
+COL x=348 de=1 h=11
+COL x=349 de=1 h=11
+COL x=350 de=1 h=11
+COL x=351 de=1 h=11
+COL x=352 de=1 h=11
+COL x=353 de=1 h=11
+COL x=354 de=1 h=11
+COL x=355 de=1 h=11
+COL x=356 de=1 h=11
+COL x=357 de=1 h=11
+COL x=358 de=1 h=11
+COL x=359 de=1 h=11
+COL x=360 de=1 h=11
+COL x=361 de=1 h=11
+COL x=362 de=1 h=11
+COL x=363 de=1 h=11
+COL x=364 de=1 h=11
+COL x=365 de=1 h=11
+COL x=366 de=1 h=11
+COL x=367 de=1 h=11
+COL x=368 de=1 h=11
+COL x=369 de=1 h=11
+COL x=370 de=1 h=11
+COL x=371 de=1 h=11
+COL x=372 de=1 h=11
+COL x=373 de=1 h=11
+COL x=374 de=1 h=11
+COL x=375 de=1 h=11
+COL x=376 de=1 h=11
+COL x=377 de=1 h=11
+COL x=378 de=1 h=11
+COL x=379 de=1 h=11
+COL x=380 de=1 h=11
+COL x=381 de=1 h=11
+COL x=382 de=1 h=11
+COL x=383 de=1 h=11
+COL x=384 de=1 h=11
+COL x=385 de=1 h=11
+COL x=386 de=1 h=11
+COL x=387 de=1 h=11
+COL x=388 de=1 h=11
+COL x=389 de=1 h=11
+COL x=390 de=1 h=11
+COL x=391 de=1 h=11
+COL x=392 de=1 h=11
+COL x=393 de=1 h=11
+COL x=394 de=1 h=11
+COL x=395 de=1 h=11
+COL x=396 de=1 h=11
+COL x=397 de=1 h=11
+COL x=398 de=1 h=11
+COL x=399 de=1 h=11
+COL x=400 de=1 h=11
+COL x=401 de=1 h=11
+COL x=402 de=1 h=11
+COL x=403 de=1 h=11
+COL x=404 de=1 h=11
+COL x=405 de=1 h=11
+COL x=406 de=1 h=11
+COL x=407 de=1 h=11
+COL x=408 de=1 h=11
+COL x=409 de=1 h=11
+COL x=410 de=1 h=11
+COL x=411 de=1 h=11
+COL x=412 de=1 h=11
+COL x=413 de=1 h=11
+COL x=414 de=1 h=11
+COL x=415 de=1 h=11
+COL x=416 de=1 h=11
+COL x=417 de=1 h=11
+COL x=418 de=1 h=11
+COL x=419 de=1 h=11
+COL x=420 de=1 h=11
+COL x=421 de=1 h=11
+COL x=422 de=1 h=11
+COL x=423 de=1 h=11
+COL x=424 de=1 h=11
+COL x=425 de=1 h=11
+COL x=426 de=1 h=11
+COL x=427 de=1 h=11
+COL x=428 de=1 h=11
+COL x=429 de=1 h=11
+COL x=430 de=1 h=11
+COL x=431 de=1 h=11
+COL x=432 de=1 h=11
+COL x=433 de=1 h=11
+COL x=434 de=1 h=11
+COL x=435 de=1 h=11
+COL x=436 de=1 h=11
+COL x=437 de=1 h=11
+COL x=438 de=1 h=11
+COL x=439 de=1 h=11
+COL x=440 de=1 h=11
+COL x=441 de=1 h=11
+COL x=442 de=1 h=11
+COL x=443 de=1 h=11
+COL x=444 de=1 h=11
+COL x=445 de=1 h=11
+COL x=446 de=1 h=11
+COL x=447 de=1 h=11
+COL x=448 de=1 h=11
+COL x=449 de=1 h=11
+COL x=450 de=1 h=11
+COL x=451 de=1 h=11
+COL x=452 de=1 h=11
+COL x=453 de=1 h=11
+COL x=454 de=1 h=11
+COL x=455 de=1 h=11
+COL x=456 de=1 h=11
+COL x=457 de=1 h=11
+COL x=458 de=1 h=11
+COL x=459 de=1 h=11
+COL x=460 de=1 h=11
+COL x=461 de=1 h=11
+COL x=462 de=1 h=11
+COL x=463 de=1 h=11
+COL x=464 de=1 h=11
+COL x=465 de=1 h=11
+COL x=466 de=1 h=11
+COL x=467 de=1 h=11
+COL x=468 de=1 h=11
+COL x=469 de=1 h=11
+COL x=470 de=1 h=11
+COL x=471 de=1 h=11
+COL x=472 de=1 h=11
+COL x=473 de=1 h=11
+COL x=474 de=1 h=11
+COL x=475 de=1 h=11
+COL x=476 de=1 h=11
+COL x=477 de=1 h=11
+COL x=478 de=1 h=11
+COL x=479 de=1 h=11
+COL x=480 de=1 h=11
+COL x=481 de=1 h=11
+COL x=482 de=1 h=11
+COL x=483 de=1 h=11
+COL x=484 de=1 h=11
+COL x=485 de=1 h=11
+COL x=486 de=1 h=11
+COL x=487 de=1 h=11
+COL x=488 de=1 h=11
+COL x=489 de=1 h=11
+COL x=490 de=1 h=11
+COL x=491 de=1 h=11
+COL x=492 de=1 h=11
+COL x=493 de=1 h=11
+COL x=494 de=1 h=11
+COL x=495 de=1 h=11
+COL x=496 de=1 h=11
+COL x=497 de=1 h=11
+COL x=498 de=1 h=11
+COL x=499 de=1 h=11
+COL x=500 de=1 h=11
+COL x=501 de=1 h=11
+COL x=502 de=1 h=11
+COL x=503 de=1 h=11
+COL x=504 de=1 h=11
+COL x=505 de=1 h=11
+COL x=506 de=1 h=11
+COL x=507 de=1 h=11
+COL x=508 de=1 h=11
+COL x=509 de=1 h=11
+COL x=510 de=1 h=11
+COL x=511 de=1 h=11
+COL x=512 de=1 h=11
+COL x=513 de=1 h=11
+COL x=514 de=1 h=11
+COL x=515 de=1 h=11
+COL x=516 de=1 h=11
+COL x=517 de=1 h=11
+COL x=518 de=1 h=11
+COL x=519 de=1 h=11
+COL x=520 de=1 h=11
+COL x=521 de=1 h=11
+COL x=522 de=1 h=11
+COL x=523 de=1 h=11
+COL x=524 de=1 h=11
+COL x=525 de=1 h=11
+COL x=526 de=1 h=11
+COL x=527 de=1 h=11
+COL x=528 de=1 h=11
+COL x=529 de=1 h=11
+COL x=530 de=1 h=11
+COL x=531 de=1 h=11
+COL x=532 de=1 h=11
+COL x=533 de=1 h=11
+COL x=534 de=1 h=11
+COL x=535 de=1 h=11
+COL x=536 de=1 h=11
+COL x=537 de=1 h=11
+COL x=538 de=1 h=11
+COL x=539 de=1 h=11
+COL x=540 de=1 h=11
+COL x=541 de=1 h=11
+COL x=542 de=1 h=11
+COL x=543 de=1 h=11
+COL x=544 de=1 h=11
+COL x=545 de=1 h=11
+COL x=546 de=1 h=11
+COL x=547 de=1 h=11
+COL x=548 de=1 h=11
+COL x=549 de=1 h=11
+COL x=550 de=1 h=11
+COL x=551 de=1 h=11
+COL x=552 de=1 h=11
+COL x=553 de=1 h=11
+COL x=554 de=1 h=11
+COL x=555 de=1 h=11
+COL x=556 de=1 h=11
+COL x=557 de=1 h=11
+COL x=558 de=1 h=11
+COL x=559 de=1 h=11
+COL x=560 de=1 h=11
+COL x=561 de=1 h=11
+COL x=562 de=1 h=11
+COL x=563 de=1 h=11
+COL x=564 de=1 h=11
+COL x=565 de=1 h=11
+COL x=566 de=1 h=11
+COL x=567 de=1 h=11
+COL x=568 de=1 h=11
+COL x=569 de=1 h=11
+COL x=570 de=1 h=11
+COL x=571 de=1 h=11
+COL x=572 de=1 h=11
+COL x=573 de=1 h=11
+COL x=574 de=1 h=11
+COL x=575 de=1 h=11
+COL x=576 de=1 h=11
+COL x=577 de=1 h=11
+COL x=578 de=1 h=11
+COL x=579 de=1 h=11
+COL x=580 de=1 h=11
+COL x=581 de=1 h=11
+COL x=582 de=1 h=11
+COL x=583 de=1 h=11
+COL x=584 de=1 h=11
+COL x=585 de=1 h=11
+COL x=586 de=1 h=11
+COL x=587 de=1 h=11
+COL x=588 de=1 h=11
+COL x=589 de=1 h=11
+COL x=590 de=1 h=11
+COL x=591 de=1 h=11
+COL x=592 de=1 h=11
+COL x=593 de=1 h=11
+COL x=594 de=1 h=11
+COL x=595 de=1 h=11
+COL x=596 de=1 h=11
+COL x=597 de=1 h=11
+COL x=598 de=1 h=11
+COL x=599 de=1 h=11
+COL x=600 de=1 h=11
+COL x=601 de=1 h=11
+COL x=602 de=1 h=11
+COL x=603 de=1 h=11
+COL x=604 de=1 h=11
+COL x=605 de=1 h=11
+COL x=606 de=1 h=11
+COL x=607 de=1 h=11
+COL x=608 de=1 h=11
+COL x=609 de=1 h=11
+COL x=610 de=1 h=11
+COL x=611 de=1 h=11
+COL x=612 de=1 h=11
+COL x=613 de=1 h=11
+COL x=614 de=1 h=11
+COL x=615 de=1 h=11
+COL x=616 de=1 h=11
+COL x=617 de=1 h=11
+COL x=618 de=1 h=11
+COL x=619 de=1 h=11
+COL x=620 de=1 h=11
+COL x=621 de=1 h=11
+COL x=622 de=1 h=11
+COL x=623 de=1 h=11
+COL x=624 de=1 h=11
+COL x=625 de=1 h=11
+COL x=626 de=1 h=11
+COL x=627 de=1 h=11
+COL x=628 de=1 h=11
+COL x=629 de=1 h=11
+COL x=630 de=1 h=11
+COL x=631 de=1 h=11
+COL x=632 de=1 h=11
+COL x=633 de=1 h=11
+COL x=634 de=1 h=11
+COL x=635 de=1 h=11
+COL x=636 de=1 h=11
+COL x=637 de=1 h=11
+COL x=638 de=1 h=11
+COL x=639 de=1 h=11
+COL x=640 de=0 h=11
+COL x=641 de=0 h=11
+COL x=642 de=0 h=11
+COL x=643 de=0 h=11
+COL x=644 de=0 h=11
+COL x=645 de=0 h=11
+COL x=646 de=0 h=11
+COL x=647 de=0 h=11
+COL x=648 de=0 h=11
+COL x=649 de=0 h=11
+COL x=650 de=0 h=11
+COL x=651 de=0 h=11
+COL x=652 de=0 h=11
+COL x=653 de=0 h=11
+EDGE tick=2619 en=1 before=11 after=11 x=654
+COL x=654 de=0 h=11
+EDGE tick=2620 en=0 before=11 after=11 x=654
+EDGE tick=2621 en=0 before=11 after=11 x=654
+EDGE tick=2622 en=0 before=11 after=11 x=654
+EDGE tick=2623 en=1 before=11 after=11 x=655
+COL x=655 de=0 h=11
+EDGE tick=2624 en=0 before=11 after=11 x=655
+EDGE tick=2625 en=0 before=11 after=11 x=655
+EDGE tick=2626 en=0 before=11 after=11 x=655
+EDGE tick=2627 en=1 before=11 after=01 x=656
+COL x=656 de=0 h=01
+EDGE tick=2628 en=0 before=01 after=01 x=656
+EDGE tick=2629 en=0 before=01 after=01 x=656
+EDGE tick=2630 en=0 before=01 after=01 x=656
+EDGE tick=2631 en=1 before=01 after=00 x=657
+COL x=657 de=0 h=00
+EDGE tick=2632 en=0 before=00 after=00 x=657
+EDGE tick=2633 en=0 before=00 after=00 x=657
+EDGE tick=2634 en=0 before=00 after=00 x=657
+EDGE tick=2635 en=1 before=00 after=00 x=658
+COL x=658 de=0 h=00
+COL x=659 de=0 h=00
+COL x=660 de=0 h=00
+COL x=661 de=0 h=00
+COL x=662 de=0 h=00
+COL x=663 de=0 h=00
+COL x=664 de=0 h=00
+COL x=665 de=0 h=00
+COL x=666 de=0 h=00
+COL x=667 de=0 h=00
+COL x=668 de=0 h=00
+COL x=669 de=0 h=00
+COL x=670 de=0 h=00
+COL x=671 de=0 h=00
+COL x=672 de=0 h=00
+COL x=673 de=0 h=00
+COL x=674 de=0 h=00
+COL x=675 de=0 h=00
+COL x=676 de=0 h=00
+COL x=677 de=0 h=00
+COL x=678 de=0 h=00
+COL x=679 de=0 h=00
+COL x=680 de=0 h=00
+COL x=681 de=0 h=00
+COL x=682 de=0 h=00
+COL x=683 de=0 h=00
+COL x=684 de=0 h=00
+COL x=685 de=0 h=00
+COL x=686 de=0 h=00
+COL x=687 de=0 h=00
+COL x=688 de=0 h=00
+COL x=689 de=0 h=00
+COL x=690 de=0 h=00
+COL x=691 de=0 h=00
+COL x=692 de=0 h=00
+COL x=693 de=0 h=00
+COL x=694 de=0 h=00
+COL x=695 de=0 h=00
+COL x=696 de=0 h=00
+COL x=697 de=0 h=00
+COL x=698 de=0 h=00
+COL x=699 de=0 h=00
+COL x=700 de=0 h=00
+COL x=701 de=0 h=00
+COL x=702 de=0 h=00
+COL x=703 de=0 h=00
+COL x=704 de=0 h=00
+COL x=705 de=0 h=00
+COL x=706 de=0 h=00
+COL x=707 de=0 h=00
+COL x=708 de=0 h=00
+COL x=709 de=0 h=00
+COL x=710 de=0 h=00
+COL x=711 de=0 h=00
+COL x=712 de=0 h=00
+COL x=713 de=0 h=00
+COL x=714 de=0 h=00
+COL x=715 de=0 h=00
+COL x=716 de=0 h=00
+COL x=717 de=0 h=00
+COL x=718 de=0 h=00
+COL x=719 de=0 h=00
+COL x=720 de=0 h=00
+COL x=721 de=0 h=00
+COL x=722 de=0 h=00
+COL x=723 de=0 h=00
+COL x=724 de=0 h=00
+COL x=725 de=0 h=00
+COL x=726 de=0 h=00
+COL x=727 de=0 h=00
+COL x=728 de=0 h=00
+COL x=729 de=0 h=00
+COL x=730 de=0 h=00
+COL x=731 de=0 h=00
+COL x=732 de=0 h=00
+COL x=733 de=0 h=00
+COL x=734 de=0 h=00
+COL x=735 de=0 h=00
+COL x=736 de=0 h=00
+COL x=737 de=0 h=00
+COL x=738 de=0 h=00
+COL x=739 de=0 h=00
+COL x=740 de=0 h=00
+COL x=741 de=0 h=00
+COL x=742 de=0 h=00
+COL x=743 de=0 h=00
+COL x=744 de=0 h=00
+COL x=745 de=0 h=00
+COL x=746 de=0 h=00
+COL x=747 de=0 h=00
+COL x=748 de=0 h=00
+COL x=749 de=0 h=00
+COL x=750 de=0 h=00
+COL x=751 de=0 h=00
+COL x=752 de=0 h=10
+COL x=753 de=0 h=11
+COL x=754 de=0 h=11
+COL x=755 de=0 h=11
+COL x=756 de=0 h=11
+COL x=757 de=0 h=11
+COL x=758 de=0 h=11
+COL x=759 de=0 h=11
+COL x=760 de=0 h=11
+COL x=761 de=0 h=11
+COL x=762 de=0 h=11
+COL x=763 de=0 h=11
+COL x=764 de=0 h=11
+COL x=765 de=0 h=11
+COL x=766 de=0 h=11
+COL x=767 de=0 h=11
+COL x=768 de=0 h=11
+COL x=769 de=0 h=11
+COL x=770 de=0 h=11
+COL x=771 de=0 h=11
+COL x=772 de=0 h=11
+COL x=773 de=0 h=11
+COL x=774 de=0 h=11
+COL x=775 de=0 h=11
+COL x=776 de=0 h=11
+COL x=777 de=0 h=11
+COL x=778 de=0 h=11
+COL x=779 de=0 h=11
+COL x=780 de=0 h=11
+COL x=781 de=0 h=11
+COL x=782 de=0 h=11
+COL x=783 de=0 h=11
+COL x=784 de=0 h=11
+COL x=785 de=0 h=11
+COL x=786 de=0 h=11
+COL x=787 de=0 h=11
+COL x=788 de=0 h=11
+COL x=789 de=0 h=11
+COL x=790 de=0 h=11
+COL x=791 de=0 h=11
+COL x=792 de=0 h=11
+COL x=793 de=0 h=11
+COL x=794 de=0 h=11
+COL x=795 de=0 h=11
+COL x=796 de=0 h=11
+COL x=797 de=0 h=11
+COL x=798 de=0 h=11
+COL x=799 de=0 h=11
+LINE y=0 vs=1 base=96 later=96 diffs=2
+LINE y=1 vs=1 base=96 later=96 diffs=4
+LINE y=2 vs=1 base=96 later=96 diffs=6
+LINE y=3 vs=1 base=96 later=96 diffs=8
+LINE y=4 vs=1 base=96 later=96 diffs=10
+LINE y=5 vs=1 base=96 later=96 diffs=12
+LINE y=6 vs=1 base=96 later=96 diffs=14
+LINE y=7 vs=1 base=96 later=96 diffs=16
+LINE y=8 vs=1 base=96 later=96 diffs=18
+LINE y=9 vs=1 base=96 later=96 diffs=20
+LINE y=10 vs=1 base=96 later=96 diffs=22
+LINE y=11 vs=1 base=96 later=96 diffs=24
+LINE y=12 vs=1 base=96 later=96 diffs=26
+LINE y=13 vs=1 base=96 later=96 diffs=28
+LINE y=14 vs=1 base=96 later=96 diffs=30
+LINE y=15 vs=1 base=96 later=96 diffs=32
+LINE y=16 vs=1 base=96 later=96 diffs=34
+LINE y=17 vs=1 base=96 later=96 diffs=36
+LINE y=18 vs=1 base=96 later=96 diffs=38
+LINE y=19 vs=1 base=96 later=96 diffs=40
+LINE y=20 vs=1 base=96 later=96 diffs=42
+LINE y=21 vs=1 base=96 later=96 diffs=44
+LINE y=22 vs=1 base=96 later=96 diffs=46
+LINE y=23 vs=1 base=96 later=96 diffs=48
+LINE y=24 vs=1 base=96 later=96 diffs=50
+LINE y=25 vs=1 base=96 later=96 diffs=52
+LINE y=26 vs=1 base=96 later=96 diffs=54
+LINE y=27 vs=1 base=96 later=96 diffs=56
+LINE y=28 vs=1 base=96 later=96 diffs=58
+LINE y=29 vs=1 base=96 later=96 diffs=60
+LINE y=30 vs=1 base=96 later=96 diffs=62
+LINE y=31 vs=1 base=96 later=96 diffs=64
+LINE y=32 vs=1 base=96 later=96 diffs=66
+LINE y=33 vs=1 base=96 later=96 diffs=68
+LINE y=34 vs=1 base=96 later=96 diffs=70
+LINE y=35 vs=1 base=96 later=96 diffs=72
+LINE y=36 vs=1 base=96 later=96 diffs=74
+LINE y=37 vs=1 base=96 later=96 diffs=76
+LINE y=38 vs=1 base=96 later=96 diffs=78
+LINE y=39 vs=1 base=96 later=96 diffs=80
+LINE y=40 vs=1 base=96 later=96 diffs=82
+LINE y=41 vs=1 base=96 later=96 diffs=84
+LINE y=42 vs=1 base=96 later=96 diffs=86
+LINE y=43 vs=1 base=96 later=96 diffs=88
+LINE y=44 vs=1 base=96 later=96 diffs=90
+LINE y=45 vs=1 base=96 later=96 diffs=92
+LINE y=46 vs=1 base=96 later=96 diffs=94
+LINE y=47 vs=1 base=96 later=96 diffs=96
+LINE y=48 vs=1 base=96 later=96 diffs=98
+LINE y=49 vs=1 base=96 later=96 diffs=100
+LINE y=50 vs=1 base=96 later=96 diffs=102
+LINE y=51 vs=1 base=96 later=96 diffs=104
+LINE y=52 vs=1 base=96 later=96 diffs=106
+LINE y=53 vs=1 base=96 later=96 diffs=108
+LINE y=54 vs=1 base=96 later=96 diffs=110
+LINE y=55 vs=1 base=96 later=96 diffs=112
+LINE y=56 vs=1 base=96 later=96 diffs=114
+LINE y=57 vs=1 base=96 later=96 diffs=116
+LINE y=58 vs=1 base=96 later=96 diffs=118
+LINE y=59 vs=1 base=96 later=96 diffs=120
+LINE y=60 vs=1 base=96 later=96 diffs=122
+LINE y=61 vs=1 base=96 later=96 diffs=124
+LINE y=62 vs=1 base=96 later=96 diffs=126
+LINE y=63 vs=1 base=96 later=96 diffs=128
+LINE y=64 vs=1 base=96 later=96 diffs=130
+LINE y=65 vs=1 base=96 later=96 diffs=132
+LINE y=66 vs=1 base=96 later=96 diffs=134
+LINE y=67 vs=1 base=96 later=96 diffs=136
+LINE y=68 vs=1 base=96 later=96 diffs=138
+LINE y=69 vs=1 base=96 later=96 diffs=140
+LINE y=70 vs=1 base=96 later=96 diffs=142
+LINE y=71 vs=1 base=96 later=96 diffs=144
+LINE y=72 vs=1 base=96 later=96 diffs=146
+LINE y=73 vs=1 base=96 later=96 diffs=148
+LINE y=74 vs=1 base=96 later=96 diffs=150
+LINE y=75 vs=1 base=96 later=96 diffs=152
+LINE y=76 vs=1 base=96 later=96 diffs=154
+LINE y=77 vs=1 base=96 later=96 diffs=156
+LINE y=78 vs=1 base=96 later=96 diffs=158
+LINE y=79 vs=1 base=96 later=96 diffs=160
+LINE y=80 vs=1 base=96 later=96 diffs=162
+LINE y=81 vs=1 base=96 later=96 diffs=164
+LINE y=82 vs=1 base=96 later=96 diffs=166
+LINE y=83 vs=1 base=96 later=96 diffs=168
+LINE y=84 vs=1 base=96 later=96 diffs=170
+LINE y=85 vs=1 base=96 later=96 diffs=172
+LINE y=86 vs=1 base=96 later=96 diffs=174
+LINE y=87 vs=1 base=96 later=96 diffs=176
+LINE y=88 vs=1 base=96 later=96 diffs=178
+LINE y=89 vs=1 base=96 later=96 diffs=180
+LINE y=90 vs=1 base=96 later=96 diffs=182
+LINE y=91 vs=1 base=96 later=96 diffs=184
+LINE y=92 vs=1 base=96 later=96 diffs=186
+LINE y=93 vs=1 base=96 later=96 diffs=188
+LINE y=94 vs=1 base=96 later=96 diffs=190
+LINE y=95 vs=1 base=96 later=96 diffs=192
+LINE y=96 vs=1 base=96 later=96 diffs=194
+LINE y=97 vs=1 base=96 later=96 diffs=196
+LINE y=98 vs=1 base=96 later=96 diffs=198
+LINE y=99 vs=1 base=96 later=96 diffs=200
+LINE y=100 vs=1 base=96 later=96 diffs=202
+LINE y=101 vs=1 base=96 later=96 diffs=204
+LINE y=102 vs=1 base=96 later=96 diffs=206
+LINE y=103 vs=1 base=96 later=96 diffs=208
+LINE y=104 vs=1 base=96 later=96 diffs=210
+LINE y=105 vs=1 base=96 later=96 diffs=212
+LINE y=106 vs=1 base=96 later=96 diffs=214
+LINE y=107 vs=1 base=96 later=96 diffs=216
+LINE y=108 vs=1 base=96 later=96 diffs=218
+LINE y=109 vs=1 base=96 later=96 diffs=220
+LINE y=110 vs=1 base=96 later=96 diffs=222
+LINE y=111 vs=1 base=96 later=96 diffs=224
+LINE y=112 vs=1 base=96 later=96 diffs=226
+LINE y=113 vs=1 base=96 later=96 diffs=228
+LINE y=114 vs=1 base=96 later=96 diffs=230
+LINE y=115 vs=1 base=96 later=96 diffs=232
+LINE y=116 vs=1 base=96 later=96 diffs=234
+LINE y=117 vs=1 base=96 later=96 diffs=236
+LINE y=118 vs=1 base=96 later=96 diffs=238
+LINE y=119 vs=1 base=96 later=96 diffs=240
+LINE y=120 vs=1 base=96 later=96 diffs=242
+LINE y=121 vs=1 base=96 later=96 diffs=244
+LINE y=122 vs=1 base=96 later=96 diffs=246
+LINE y=123 vs=1 base=96 later=96 diffs=248
+LINE y=124 vs=1 base=96 later=96 diffs=250
+LINE y=125 vs=1 base=96 later=96 diffs=252
+LINE y=126 vs=1 base=96 later=96 diffs=254
+LINE y=127 vs=1 base=96 later=96 diffs=256
+LINE y=128 vs=1 base=96 later=96 diffs=258
+LINE y=129 vs=1 base=96 later=96 diffs=260
+LINE y=130 vs=1 base=96 later=96 diffs=262
+LINE y=131 vs=1 base=96 later=96 diffs=264
+LINE y=132 vs=1 base=96 later=96 diffs=266
+LINE y=133 vs=1 base=96 later=96 diffs=268
+LINE y=134 vs=1 base=96 later=96 diffs=270
+LINE y=135 vs=1 base=96 later=96 diffs=272
+LINE y=136 vs=1 base=96 later=96 diffs=274
+LINE y=137 vs=1 base=96 later=96 diffs=276
+LINE y=138 vs=1 base=96 later=96 diffs=278
+LINE y=139 vs=1 base=96 later=96 diffs=280
+LINE y=140 vs=1 base=96 later=96 diffs=282
+LINE y=141 vs=1 base=96 later=96 diffs=284
+LINE y=142 vs=1 base=96 later=96 diffs=286
+LINE y=143 vs=1 base=96 later=96 diffs=288
+LINE y=144 vs=1 base=96 later=96 diffs=290
+LINE y=145 vs=1 base=96 later=96 diffs=292
+LINE y=146 vs=1 base=96 later=96 diffs=294
+LINE y=147 vs=1 base=96 later=96 diffs=296
+LINE y=148 vs=1 base=96 later=96 diffs=298
+LINE y=149 vs=1 base=96 later=96 diffs=300
+LINE y=150 vs=1 base=96 later=96 diffs=302
+LINE y=151 vs=1 base=96 later=96 diffs=304
+LINE y=152 vs=1 base=96 later=96 diffs=306
+LINE y=153 vs=1 base=96 later=96 diffs=308
+LINE y=154 vs=1 base=96 later=96 diffs=310
+LINE y=155 vs=1 base=96 later=96 diffs=312
+LINE y=156 vs=1 base=96 later=96 diffs=314
+LINE y=157 vs=1 base=96 later=96 diffs=316
+LINE y=158 vs=1 base=96 later=96 diffs=318
+LINE y=159 vs=1 base=96 later=96 diffs=320
+LINE y=160 vs=1 base=96 later=96 diffs=322
+LINE y=161 vs=1 base=96 later=96 diffs=324
+LINE y=162 vs=1 base=96 later=96 diffs=326
+LINE y=163 vs=1 base=96 later=96 diffs=328
+LINE y=164 vs=1 base=96 later=96 diffs=330
+LINE y=165 vs=1 base=96 later=96 diffs=332
+LINE y=166 vs=1 base=96 later=96 diffs=334
+LINE y=167 vs=1 base=96 later=96 diffs=336
+LINE y=168 vs=1 base=96 later=96 diffs=338
+LINE y=169 vs=1 base=96 later=96 diffs=340
+LINE y=170 vs=1 base=96 later=96 diffs=342
+LINE y=171 vs=1 base=96 later=96 diffs=344
+LINE y=172 vs=1 base=96 later=96 diffs=346
+LINE y=173 vs=1 base=96 later=96 diffs=348
+LINE y=174 vs=1 base=96 later=96 diffs=350
+LINE y=175 vs=1 base=96 later=96 diffs=352
+LINE y=176 vs=1 base=96 later=96 diffs=354
+LINE y=177 vs=1 base=96 later=96 diffs=356
+LINE y=178 vs=1 base=96 later=96 diffs=358
+LINE y=179 vs=1 base=96 later=96 diffs=360
+LINE y=180 vs=1 base=96 later=96 diffs=362
+LINE y=181 vs=1 base=96 later=96 diffs=364
+LINE y=182 vs=1 base=96 later=96 diffs=366
+LINE y=183 vs=1 base=96 later=96 diffs=368
+LINE y=184 vs=1 base=96 later=96 diffs=370
+LINE y=185 vs=1 base=96 later=96 diffs=372
+LINE y=186 vs=1 base=96 later=96 diffs=374
+LINE y=187 vs=1 base=96 later=96 diffs=376
+LINE y=188 vs=1 base=96 later=96 diffs=378
+LINE y=189 vs=1 base=96 later=96 diffs=380
+LINE y=190 vs=1 base=96 later=96 diffs=382
+LINE y=191 vs=1 base=96 later=96 diffs=384
+LINE y=192 vs=1 base=96 later=96 diffs=386
+LINE y=193 vs=1 base=96 later=96 diffs=388
+LINE y=194 vs=1 base=96 later=96 diffs=390
+LINE y=195 vs=1 base=96 later=96 diffs=392
+LINE y=196 vs=1 base=96 later=96 diffs=394
+LINE y=197 vs=1 base=96 later=96 diffs=396
+LINE y=198 vs=1 base=96 later=96 diffs=398
+LINE y=199 vs=1 base=96 later=96 diffs=400
+LINE y=200 vs=1 base=96 later=96 diffs=402
+LINE y=201 vs=1 base=96 later=96 diffs=404
+LINE y=202 vs=1 base=96 later=96 diffs=406
+LINE y=203 vs=1 base=96 later=96 diffs=408
+LINE y=204 vs=1 base=96 later=96 diffs=410
+LINE y=205 vs=1 base=96 later=96 diffs=412
+LINE y=206 vs=1 base=96 later=96 diffs=414
+LINE y=207 vs=1 base=96 later=96 diffs=416
+LINE y=208 vs=1 base=96 later=96 diffs=418
+LINE y=209 vs=1 base=96 later=96 diffs=420
+LINE y=210 vs=1 base=96 later=96 diffs=422
+LINE y=211 vs=1 base=96 later=96 diffs=424
+LINE y=212 vs=1 base=96 later=96 diffs=426
+LINE y=213 vs=1 base=96 later=96 diffs=428
+LINE y=214 vs=1 base=96 later=96 diffs=430
+LINE y=215 vs=1 base=96 later=96 diffs=432
+LINE y=216 vs=1 base=96 later=96 diffs=434
+LINE y=217 vs=1 base=96 later=96 diffs=436
+LINE y=218 vs=1 base=96 later=96 diffs=438
+LINE y=219 vs=1 base=96 later=96 diffs=440
+LINE y=220 vs=1 base=96 later=96 diffs=442
+LINE y=221 vs=1 base=96 later=96 diffs=444
+LINE y=222 vs=1 base=96 later=96 diffs=446
+LINE y=223 vs=1 base=96 later=96 diffs=448
+LINE y=224 vs=1 base=96 later=96 diffs=450
+LINE y=225 vs=1 base=96 later=96 diffs=452
+LINE y=226 vs=1 base=96 later=96 diffs=454
+LINE y=227 vs=1 base=96 later=96 diffs=456
+LINE y=228 vs=1 base=96 later=96 diffs=458
+LINE y=229 vs=1 base=96 later=96 diffs=460
+LINE y=230 vs=1 base=96 later=96 diffs=462
+LINE y=231 vs=1 base=96 later=96 diffs=464
+LINE y=232 vs=1 base=96 later=96 diffs=466
+LINE y=233 vs=1 base=96 later=96 diffs=468
+LINE y=234 vs=1 base=96 later=96 diffs=470
+LINE y=235 vs=1 base=96 later=96 diffs=472
+LINE y=236 vs=1 base=96 later=96 diffs=474
+LINE y=237 vs=1 base=96 later=96 diffs=476
+LINE y=238 vs=1 base=96 later=96 diffs=478
+LINE y=239 vs=1 base=96 later=96 diffs=480
+LINE y=240 vs=1 base=96 later=96 diffs=482
+LINE y=241 vs=1 base=96 later=96 diffs=484
+LINE y=242 vs=1 base=96 later=96 diffs=486
+LINE y=243 vs=1 base=96 later=96 diffs=488
+LINE y=244 vs=1 base=96 later=96 diffs=490
+LINE y=245 vs=1 base=96 later=96 diffs=492
+LINE y=246 vs=1 base=96 later=96 diffs=494
+LINE y=247 vs=1 base=96 later=96 diffs=496
+LINE y=248 vs=1 base=96 later=96 diffs=498
+LINE y=249 vs=1 base=96 later=96 diffs=500
+LINE y=250 vs=1 base=96 later=96 diffs=502
+LINE y=251 vs=1 base=96 later=96 diffs=504
+LINE y=252 vs=1 base=96 later=96 diffs=506
+LINE y=253 vs=1 base=96 later=96 diffs=508
+LINE y=254 vs=1 base=96 later=96 diffs=510
+LINE y=255 vs=1 base=96 later=96 diffs=512
+LINE y=256 vs=1 base=96 later=96 diffs=514
+LINE y=257 vs=1 base=96 later=96 diffs=516
+LINE y=258 vs=1 base=96 later=96 diffs=518
+LINE y=259 vs=1 base=96 later=96 diffs=520
+LINE y=260 vs=1 base=96 later=96 diffs=522
+LINE y=261 vs=1 base=96 later=96 diffs=524
+LINE y=262 vs=1 base=96 later=96 diffs=526
+LINE y=263 vs=1 base=96 later=96 diffs=528
+LINE y=264 vs=1 base=96 later=96 diffs=530
+LINE y=265 vs=1 base=96 later=96 diffs=532
+LINE y=266 vs=1 base=96 later=96 diffs=534
+LINE y=267 vs=1 base=96 later=96 diffs=536
+LINE y=268 vs=1 base=96 later=96 diffs=538
+LINE y=269 vs=1 base=96 later=96 diffs=540
+LINE y=270 vs=1 base=96 later=96 diffs=542
+LINE y=271 vs=1 base=96 later=96 diffs=544
+LINE y=272 vs=1 base=96 later=96 diffs=546
+LINE y=273 vs=1 base=96 later=96 diffs=548
+LINE y=274 vs=1 base=96 later=96 diffs=550
+LINE y=275 vs=1 base=96 later=96 diffs=552
+LINE y=276 vs=1 base=96 later=96 diffs=554
+LINE y=277 vs=1 base=96 later=96 diffs=556
+LINE y=278 vs=1 base=96 later=96 diffs=558
+LINE y=279 vs=1 base=96 later=96 diffs=560
+LINE y=280 vs=1 base=96 later=96 diffs=562
+LINE y=281 vs=1 base=96 later=96 diffs=564
+LINE y=282 vs=1 base=96 later=96 diffs=566
+LINE y=283 vs=1 base=96 later=96 diffs=568
+LINE y=284 vs=1 base=96 later=96 diffs=570
+LINE y=285 vs=1 base=96 later=96 diffs=572
+LINE y=286 vs=1 base=96 later=96 diffs=574
+LINE y=287 vs=1 base=96 later=96 diffs=576
+LINE y=288 vs=1 base=96 later=96 diffs=578
+LINE y=289 vs=1 base=96 later=96 diffs=580
+LINE y=290 vs=1 base=96 later=96 diffs=582
+LINE y=291 vs=1 base=96 later=96 diffs=584
+LINE y=292 vs=1 base=96 later=96 diffs=586
+LINE y=293 vs=1 base=96 later=96 diffs=588
+LINE y=294 vs=1 base=96 later=96 diffs=590
+LINE y=295 vs=1 base=96 later=96 diffs=592
+LINE y=296 vs=1 base=96 later=96 diffs=594
+LINE y=297 vs=1 base=96 later=96 diffs=596
+LINE y=298 vs=1 base=96 later=96 diffs=598
+LINE y=299 vs=1 base=96 later=96 diffs=600
+LINE y=300 vs=1 base=96 later=96 diffs=602
+LINE y=301 vs=1 base=96 later=96 diffs=604
+LINE y=302 vs=1 base=96 later=96 diffs=606
+LINE y=303 vs=1 base=96 later=96 diffs=608
+LINE y=304 vs=1 base=96 later=96 diffs=610
+LINE y=305 vs=1 base=96 later=96 diffs=612
+LINE y=306 vs=1 base=96 later=96 diffs=614
+LINE y=307 vs=1 base=96 later=96 diffs=616
+LINE y=308 vs=1 base=96 later=96 diffs=618
+LINE y=309 vs=1 base=96 later=96 diffs=620
+LINE y=310 vs=1 base=96 later=96 diffs=622
+LINE y=311 vs=1 base=96 later=96 diffs=624
+LINE y=312 vs=1 base=96 later=96 diffs=626
+LINE y=313 vs=1 base=96 later=96 diffs=628
+LINE y=314 vs=1 base=96 later=96 diffs=630
+LINE y=315 vs=1 base=96 later=96 diffs=632
+LINE y=316 vs=1 base=96 later=96 diffs=634
+LINE y=317 vs=1 base=96 later=96 diffs=636
+LINE y=318 vs=1 base=96 later=96 diffs=638
+LINE y=319 vs=1 base=96 later=96 diffs=640
+LINE y=320 vs=1 base=96 later=96 diffs=642
+LINE y=321 vs=1 base=96 later=96 diffs=644
+LINE y=322 vs=1 base=96 later=96 diffs=646
+LINE y=323 vs=1 base=96 later=96 diffs=648
+LINE y=324 vs=1 base=96 later=96 diffs=650
+LINE y=325 vs=1 base=96 later=96 diffs=652
+LINE y=326 vs=1 base=96 later=96 diffs=654
+LINE y=327 vs=1 base=96 later=96 diffs=656
+LINE y=328 vs=1 base=96 later=96 diffs=658
+LINE y=329 vs=1 base=96 later=96 diffs=660
+LINE y=330 vs=1 base=96 later=96 diffs=662
+LINE y=331 vs=1 base=96 later=96 diffs=664
+LINE y=332 vs=1 base=96 later=96 diffs=666
+LINE y=333 vs=1 base=96 later=96 diffs=668
+LINE y=334 vs=1 base=96 later=96 diffs=670
+LINE y=335 vs=1 base=96 later=96 diffs=672
+LINE y=336 vs=1 base=96 later=96 diffs=674
+LINE y=337 vs=1 base=96 later=96 diffs=676
+LINE y=338 vs=1 base=96 later=96 diffs=678
+LINE y=339 vs=1 base=96 later=96 diffs=680
+LINE y=340 vs=1 base=96 later=96 diffs=682
+LINE y=341 vs=1 base=96 later=96 diffs=684
+LINE y=342 vs=1 base=96 later=96 diffs=686
+LINE y=343 vs=1 base=96 later=96 diffs=688
+LINE y=344 vs=1 base=96 later=96 diffs=690
+LINE y=345 vs=1 base=96 later=96 diffs=692
+LINE y=346 vs=1 base=96 later=96 diffs=694
+LINE y=347 vs=1 base=96 later=96 diffs=696
+LINE y=348 vs=1 base=96 later=96 diffs=698
+LINE y=349 vs=1 base=96 later=96 diffs=700
+LINE y=350 vs=1 base=96 later=96 diffs=702
+LINE y=351 vs=1 base=96 later=96 diffs=704
+LINE y=352 vs=1 base=96 later=96 diffs=706
+LINE y=353 vs=1 base=96 later=96 diffs=708
+LINE y=354 vs=1 base=96 later=96 diffs=710
+LINE y=355 vs=1 base=96 later=96 diffs=712
+LINE y=356 vs=1 base=96 later=96 diffs=714
+LINE y=357 vs=1 base=96 later=96 diffs=716
+LINE y=358 vs=1 base=96 later=96 diffs=718
+LINE y=359 vs=1 base=96 later=96 diffs=720
+LINE y=360 vs=1 base=96 later=96 diffs=722
+LINE y=361 vs=1 base=96 later=96 diffs=724
+LINE y=362 vs=1 base=96 later=96 diffs=726
+LINE y=363 vs=1 base=96 later=96 diffs=728
+LINE y=364 vs=1 base=96 later=96 diffs=730
+LINE y=365 vs=1 base=96 later=96 diffs=732
+LINE y=366 vs=1 base=96 later=96 diffs=734
+LINE y=367 vs=1 base=96 later=96 diffs=736
+LINE y=368 vs=1 base=96 later=96 diffs=738
+LINE y=369 vs=1 base=96 later=96 diffs=740
+LINE y=370 vs=1 base=96 later=96 diffs=742
+LINE y=371 vs=1 base=96 later=96 diffs=744
+LINE y=372 vs=1 base=96 later=96 diffs=746
+LINE y=373 vs=1 base=96 later=96 diffs=748
+LINE y=374 vs=1 base=96 later=96 diffs=750
+LINE y=375 vs=1 base=96 later=96 diffs=752
+LINE y=376 vs=1 base=96 later=96 diffs=754
+LINE y=377 vs=1 base=96 later=96 diffs=756
+LINE y=378 vs=1 base=96 later=96 diffs=758
+LINE y=379 vs=1 base=96 later=96 diffs=760
+LINE y=380 vs=1 base=96 later=96 diffs=762
+LINE y=381 vs=1 base=96 later=96 diffs=764
+LINE y=382 vs=1 base=96 later=96 diffs=766
+LINE y=383 vs=1 base=96 later=96 diffs=768
+LINE y=384 vs=1 base=96 later=96 diffs=770
+LINE y=385 vs=1 base=96 later=96 diffs=772
+LINE y=386 vs=1 base=96 later=96 diffs=774
+LINE y=387 vs=1 base=96 later=96 diffs=776
+LINE y=388 vs=1 base=96 later=96 diffs=778
+LINE y=389 vs=1 base=96 later=96 diffs=780
+LINE y=390 vs=1 base=96 later=96 diffs=782
+LINE y=391 vs=1 base=96 later=96 diffs=784
+LINE y=392 vs=1 base=96 later=96 diffs=786
+LINE y=393 vs=1 base=96 later=96 diffs=788
+LINE y=394 vs=1 base=96 later=96 diffs=790
+LINE y=395 vs=1 base=96 later=96 diffs=792
+LINE y=396 vs=1 base=96 later=96 diffs=794
+LINE y=397 vs=1 base=96 later=96 diffs=796
+LINE y=398 vs=1 base=96 later=96 diffs=798
+LINE y=399 vs=1 base=96 later=96 diffs=800
+LINE y=400 vs=1 base=96 later=96 diffs=802
+LINE y=401 vs=1 base=96 later=96 diffs=804
+LINE y=402 vs=1 base=96 later=96 diffs=806
+LINE y=403 vs=1 base=96 later=96 diffs=808
+LINE y=404 vs=1 base=96 later=96 diffs=810
+LINE y=405 vs=1 base=96 later=96 diffs=812
+LINE y=406 vs=1 base=96 later=96 diffs=814
+LINE y=407 vs=1 base=96 later=96 diffs=816
+LINE y=408 vs=1 base=96 later=96 diffs=818
+LINE y=409 vs=1 base=96 later=96 diffs=820
+LINE y=410 vs=1 base=96 later=96 diffs=822
+LINE y=411 vs=1 base=96 later=96 diffs=824
+LINE y=412 vs=1 base=96 later=96 diffs=826
+LINE y=413 vs=1 base=96 later=96 diffs=828
+LINE y=414 vs=1 base=96 later=96 diffs=830
+LINE y=415 vs=1 base=96 later=96 diffs=832
+LINE y=416 vs=1 base=96 later=96 diffs=834
+LINE y=417 vs=1 base=96 later=96 diffs=836
+LINE y=418 vs=1 base=96 later=96 diffs=838
+LINE y=419 vs=1 base=96 later=96 diffs=840
+LINE y=420 vs=1 base=96 later=96 diffs=842
+LINE y=421 vs=1 base=96 later=96 diffs=844
+LINE y=422 vs=1 base=96 later=96 diffs=846
+LINE y=423 vs=1 base=96 later=96 diffs=848
+LINE y=424 vs=1 base=96 later=96 diffs=850
+LINE y=425 vs=1 base=96 later=96 diffs=852
+LINE y=426 vs=1 base=96 later=96 diffs=854
+LINE y=427 vs=1 base=96 later=96 diffs=856
+LINE y=428 vs=1 base=96 later=96 diffs=858
+LINE y=429 vs=1 base=96 later=96 diffs=860
+LINE y=430 vs=1 base=96 later=96 diffs=862
+LINE y=431 vs=1 base=96 later=96 diffs=864
+LINE y=432 vs=1 base=96 later=96 diffs=866
+LINE y=433 vs=1 base=96 later=96 diffs=868
+LINE y=434 vs=1 base=96 later=96 diffs=870
+LINE y=435 vs=1 base=96 later=96 diffs=872
+LINE y=436 vs=1 base=96 later=96 diffs=874
+LINE y=437 vs=1 base=96 later=96 diffs=876
+LINE y=438 vs=1 base=96 later=96 diffs=878
+LINE y=439 vs=1 base=96 later=96 diffs=880
+LINE y=440 vs=1 base=96 later=96 diffs=882
+LINE y=441 vs=1 base=96 later=96 diffs=884
+LINE y=442 vs=1 base=96 later=96 diffs=886
+LINE y=443 vs=1 base=96 later=96 diffs=888
+LINE y=444 vs=1 base=96 later=96 diffs=890
+LINE y=445 vs=1 base=96 later=96 diffs=892
+LINE y=446 vs=1 base=96 later=96 diffs=894
+LINE y=447 vs=1 base=96 later=96 diffs=896
+LINE y=448 vs=1 base=96 later=96 diffs=898
+LINE y=449 vs=1 base=96 later=96 diffs=900
+LINE y=450 vs=1 base=96 later=96 diffs=902
+LINE y=451 vs=1 base=96 later=96 diffs=904
+LINE y=452 vs=1 base=96 later=96 diffs=906
+LINE y=453 vs=1 base=96 later=96 diffs=908
+LINE y=454 vs=1 base=96 later=96 diffs=910
+LINE y=455 vs=1 base=96 later=96 diffs=912
+LINE y=456 vs=1 base=96 later=96 diffs=914
+LINE y=457 vs=1 base=96 later=96 diffs=916
+LINE y=458 vs=1 base=96 later=96 diffs=918
+LINE y=459 vs=1 base=96 later=96 diffs=920
+LINE y=460 vs=1 base=96 later=96 diffs=922
+LINE y=461 vs=1 base=96 later=96 diffs=924
+LINE y=462 vs=1 base=96 later=96 diffs=926
+LINE y=463 vs=1 base=96 later=96 diffs=928
+LINE y=464 vs=1 base=96 later=96 diffs=930
+LINE y=465 vs=1 base=96 later=96 diffs=932
+LINE y=466 vs=1 base=96 later=96 diffs=934
+LINE y=467 vs=1 base=96 later=96 diffs=936
+LINE y=468 vs=1 base=96 later=96 diffs=938
+LINE y=469 vs=1 base=96 later=96 diffs=940
+LINE y=470 vs=1 base=96 later=96 diffs=942
+LINE y=471 vs=1 base=96 later=96 diffs=944
+LINE y=472 vs=1 base=96 later=96 diffs=946
+LINE y=473 vs=1 base=96 later=96 diffs=948
+LINE y=474 vs=1 base=96 later=96 diffs=950
+LINE y=475 vs=1 base=96 later=96 diffs=952
+LINE y=476 vs=1 base=96 later=96 diffs=954
+LINE y=477 vs=1 base=96 later=96 diffs=956
+LINE y=478 vs=1 base=96 later=96 diffs=958
+LINE y=479 vs=1 base=96 later=96 diffs=960
+LINE y=480 vs=1 base=96 later=96 diffs=962
+LINE y=481 vs=1 base=96 later=96 diffs=964
+LINE y=482 vs=1 base=96 later=96 diffs=966
+LINE y=483 vs=1 base=96 later=96 diffs=968
+LINE y=484 vs=1 base=96 later=96 diffs=970
+LINE y=485 vs=1 base=96 later=96 diffs=972
+LINE y=486 vs=1 base=96 later=96 diffs=974
+LINE y=487 vs=1 base=96 later=96 diffs=976
+LINE y=488 vs=1 base=96 later=96 diffs=978
+LINE y=489 vs=1 base=96 later=96 diffs=980
+LINE y=490 vs=0 base=96 later=96 diffs=982
+LINE y=491 vs=0 base=96 later=96 diffs=984
+LINE y=492 vs=1 base=96 later=96 diffs=986
+LINE y=493 vs=1 base=96 later=96 diffs=988
+LINE y=494 vs=1 base=96 later=96 diffs=990
+LINE y=495 vs=1 base=96 later=96 diffs=992
+LINE y=496 vs=1 base=96 later=96 diffs=994
+LINE y=497 vs=1 base=96 later=96 diffs=996
+LINE y=498 vs=1 base=96 later=96 diffs=998
+LINE y=499 vs=1 base=96 later=96 diffs=1000
+LINE y=500 vs=1 base=96 later=96 diffs=1002
+LINE y=501 vs=1 base=96 later=96 diffs=1004
+LINE y=502 vs=1 base=96 later=96 diffs=1006
+LINE y=503 vs=1 base=96 later=96 diffs=1008
+LINE y=504 vs=1 base=96 later=96 diffs=1010
+LINE y=505 vs=1 base=96 later=96 diffs=1012
+LINE y=506 vs=1 base=96 later=96 diffs=1014
+LINE y=507 vs=1 base=96 later=96 diffs=1016
+LINE y=508 vs=1 base=96 later=96 diffs=1018
+LINE y=509 vs=1 base=96 later=96 diffs=1020
+LINE y=510 vs=1 base=96 later=96 diffs=1022
+LINE y=511 vs=1 base=96 later=96 diffs=1024
+LINE y=512 vs=1 base=96 later=96 diffs=1026
+LINE y=513 vs=1 base=96 later=96 diffs=1028
+LINE y=514 vs=1 base=96 later=96 diffs=1030
+LINE y=515 vs=1 base=96 later=96 diffs=1032
+LINE y=516 vs=1 base=96 later=96 diffs=1034
+LINE y=517 vs=1 base=96 later=96 diffs=1036
+LINE y=518 vs=1 base=96 later=96 diffs=1038
+LINE y=519 vs=1 base=96 later=96 diffs=1040
+LINE y=520 vs=1 base=96 later=96 diffs=1042
+LINE y=521 vs=1 base=96 later=96 diffs=1044
+LINE y=522 vs=1 base=96 later=96 diffs=1046
+LINE y=523 vs=1 base=96 later=96 diffs=1048
+LINE y=524 vs=1 base=96 later=96 diffs=1050
+WRAP x=0 y=0 de=1 h=11 v=1
+RESULT accepted=420001 held=1260003 visible=307200 vs_low=1600 first=656 differences=1050
+$finish called at time : 16800035001 ps : File "<work>/window.sv" Line 65
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:48:54 2026...
+EXIT 0

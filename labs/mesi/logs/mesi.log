@@ -1,0 +1,220 @@
+https://github.com/nimishadeepak10/mesi-cache-coherence-verification @ 2a06a8d2186392b827b8d814404fe2fa47224d5d
+2026-12-29T22:33:47.166051+00:00
+VERIFIED sby.zip 69f1f76173316ac9637b5c5e7c08e07381464310a7ad00223c0462afbe0953fb
+VERIFIED click.whl 63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2
+VERIFIED yices.tar.gz 10bf60dd8f96ac357aa168049697bed526a9bf5904906a8d79087ae150a4b2ef
+DEB yosys c950e58a1f554546a91602e5124eb05019a92040e57b0aaa43cf33b032ee9c40
+DEB yosys-abc f54c92c5ce88959f6aedc71c7b01eaf2b39d6c8c3e5f02784b6ce24736dc50e4
+DEB libtcl8.6 7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB libffi8 0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68
+DEB libreadline8t64 eeadf2b5e755c9f183883feea2d9b5b28560284275d5f54d3e55d0923b1d0967
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+SBY v0.52
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Yices 2.8.0
+Python 3.11.13
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+BEGIN CHECKS
+EVIDENCE formal.log sha256=e39c4a36e75104ce7f34fe79119712c5634ff0cfaf38e141cdcf09315fa4f022
+EVIDENCE formal.zip sha256=5ae16f3c56b19b0ab26d75b61a2e124e33d023bcd3da2740abcc62be330ac787
+FORMAL mesi_line PASS assertions=1 base=0..19 induction=PASS
+FORMAL mesi_line_cover PASS reached=3 witnesses=3
+FORMAL mesi_multi_cache PASS assertions=25 base=0..19 induction=PASS
+FORMAL mesi_multi_cache_cover PASS reached=19 witnesses=17
+FORMAL activation PASS reached=55 witnesses=32
+WAVE ownership.vcd sha256=338e78c7dfe311bf01da5313d4cbce79e1b0485e67bcf757be7c55abcd5acd16
+SMT step=0 rst_n=0 rd=000 wr=000 state=III BusRd=000 BusRdX=000
+SMT step=1 rst_n=1 rd=000 wr=001 state=III BusRd=000 BusRdX=001
+SMT step=2 rst_n=1 rd=010 wr=000 state=MII BusRd=010 BusRdX=000
+SMT step=3 rst_n=1 rd=011 wr=000 state=SSI BusRd=000 BusRdX=000
+SMT step=4 rst_n=0 rd=000 wr=000 state=III BusRd=000 BusRdX=000
+$ iverilog -g2012 -s probe -o probe.vvp rtl/mesi_line.v rtl/mesi_cache_core.v rtl/mesi_multi_cache.v probe.sv
+EXIT 0
+VECTORS LINE sha256=ab0150a1c2f77ecdfb56ceebed5d1bd2d517cfee0934942db75578aec316011c
+$ vvp probe.vvp +rows=108
+PROBE PASS peers=0 trace=0 rows=108 checks=36
+probe.sv:65: $finish called at 1080000 (1ps)
+EXIT 0
+VECTORS PEERS sha256=6022fa3c5e2f588596f012caebbe027453805be7206e953c3c22505326f5d58b
+$ vvp probe.vvp +rows=504 +peers
+EDGE state=III rd=000 wr=000 BusRd=000 BusRdX=000 next=III
+EDGE state=III rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=III rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=III rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=III rd=001 wr=000 BusRd=001 BusRdX=000 next=EII
+EDGE state=III rd=010 wr=000 BusRd=010 BusRdX=000 next=IEI
+EDGE state=III rd=100 wr=000 BusRd=100 BusRdX=000 next=IIE
+EDGE state=MII rd=000 wr=000 BusRd=000 BusRdX=000 next=MII
+EDGE state=MII rd=000 wr=001 BusRd=000 BusRdX=000 next=MII
+EDGE state=MII rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=MII rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=MII rd=001 wr=000 BusRd=000 BusRdX=000 next=MII
+EDGE state=MII rd=001 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=MII rd=001 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=MII rd=010 wr=000 BusRd=010 BusRdX=000 next=SSI
+EDGE state=MII rd=011 wr=000 BusRd=010 BusRdX=000 next=SSI
+EDGE state=MII rd=100 wr=000 BusRd=100 BusRdX=000 next=SIS
+EDGE state=MII rd=101 wr=000 BusRd=100 BusRdX=000 next=SIS
+EDGE state=IMI rd=000 wr=000 BusRd=000 BusRdX=000 next=IMI
+EDGE state=IMI rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IMI rd=000 wr=010 BusRd=000 BusRdX=000 next=IMI
+EDGE state=IMI rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=IMI rd=001 wr=000 BusRd=001 BusRdX=000 next=SSI
+EDGE state=IMI rd=010 wr=000 BusRd=000 BusRdX=000 next=IMI
+EDGE state=IMI rd=010 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IMI rd=010 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=IMI rd=011 wr=000 BusRd=001 BusRdX=000 next=SSI
+EDGE state=IMI rd=100 wr=000 BusRd=100 BusRdX=000 next=ISS
+EDGE state=IMI rd=110 wr=000 BusRd=100 BusRdX=000 next=ISS
+EDGE state=IIM rd=000 wr=000 BusRd=000 BusRdX=000 next=IIM
+EDGE state=IIM rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IIM rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=IIM rd=000 wr=100 BusRd=000 BusRdX=000 next=IIM
+EDGE state=IIM rd=001 wr=000 BusRd=001 BusRdX=000 next=SIS
+EDGE state=IIM rd=010 wr=000 BusRd=010 BusRdX=000 next=ISS
+EDGE state=IIM rd=100 wr=000 BusRd=000 BusRdX=000 next=IIM
+EDGE state=IIM rd=100 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IIM rd=100 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=IIM rd=101 wr=000 BusRd=001 BusRdX=000 next=SIS
+EDGE state=IIM rd=110 wr=000 BusRd=010 BusRdX=000 next=ISS
+EDGE state=EII rd=000 wr=000 BusRd=000 BusRdX=000 next=EII
+EDGE state=EII rd=000 wr=001 BusRd=000 BusRdX=000 next=MII
+EDGE state=EII rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=EII rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=EII rd=001 wr=000 BusRd=000 BusRdX=000 next=EII
+EDGE state=EII rd=001 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=EII rd=001 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=EII rd=010 wr=000 BusRd=010 BusRdX=000 next=SSI
+EDGE state=EII rd=011 wr=000 BusRd=010 BusRdX=000 next=SSI
+EDGE state=EII rd=100 wr=000 BusRd=100 BusRdX=000 next=SIS
+EDGE state=EII rd=101 wr=000 BusRd=100 BusRdX=000 next=SIS
+EDGE state=IEI rd=000 wr=000 BusRd=000 BusRdX=000 next=IEI
+EDGE state=IEI rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IEI rd=000 wr=010 BusRd=000 BusRdX=000 next=IMI
+EDGE state=IEI rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=IEI rd=001 wr=000 BusRd=001 BusRdX=000 next=SSI
+EDGE state=IEI rd=010 wr=000 BusRd=000 BusRdX=000 next=IEI
+EDGE state=IEI rd=010 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IEI rd=010 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=IEI rd=011 wr=000 BusRd=001 BusRdX=000 next=SSI
+EDGE state=IEI rd=100 wr=000 BusRd=100 BusRdX=000 next=ISS
+EDGE state=IEI rd=110 wr=000 BusRd=100 BusRdX=000 next=ISS
+EDGE state=IIE rd=000 wr=000 BusRd=000 BusRdX=000 next=IIE
+EDGE state=IIE rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IIE rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=IIE rd=000 wr=100 BusRd=000 BusRdX=000 next=IIM
+EDGE state=IIE rd=001 wr=000 BusRd=001 BusRdX=000 next=SIS
+EDGE state=IIE rd=010 wr=000 BusRd=010 BusRdX=000 next=ISS
+EDGE state=IIE rd=100 wr=000 BusRd=000 BusRdX=000 next=IIE
+EDGE state=IIE rd=100 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=IIE rd=100 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=IIE rd=101 wr=000 BusRd=001 BusRdX=000 next=SIS
+EDGE state=IIE rd=110 wr=000 BusRd=010 BusRdX=000 next=ISS
+EDGE state=SSI rd=000 wr=000 BusRd=000 BusRdX=000 next=SSI
+EDGE state=SSI rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSI rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSI rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSI rd=001 wr=000 BusRd=000 BusRdX=000 next=SSI
+EDGE state=SSI rd=001 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSI rd=001 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSI rd=010 wr=000 BusRd=000 BusRdX=000 next=SSI
+EDGE state=SSI rd=010 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSI rd=010 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSI rd=011 wr=000 BusRd=000 BusRdX=000 next=SSI
+EDGE state=SSI rd=011 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSI rd=100 wr=000 BusRd=100 BusRdX=000 next=SSS
+EDGE state=SSI rd=101 wr=000 BusRd=100 BusRdX=000 next=SSS
+EDGE state=SSI rd=110 wr=000 BusRd=100 BusRdX=000 next=SSS
+EDGE state=SSI rd=111 wr=000 BusRd=100 BusRdX=000 next=SSS
+EDGE state=SIS rd=000 wr=000 BusRd=000 BusRdX=000 next=SIS
+EDGE state=SIS rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SIS rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SIS rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SIS rd=001 wr=000 BusRd=000 BusRdX=000 next=SIS
+EDGE state=SIS rd=001 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SIS rd=001 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SIS rd=010 wr=000 BusRd=010 BusRdX=000 next=SSS
+EDGE state=SIS rd=011 wr=000 BusRd=010 BusRdX=000 next=SSS
+EDGE state=SIS rd=100 wr=000 BusRd=000 BusRdX=000 next=SIS
+EDGE state=SIS rd=100 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SIS rd=100 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SIS rd=101 wr=000 BusRd=000 BusRdX=000 next=SIS
+EDGE state=SIS rd=101 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SIS rd=110 wr=000 BusRd=010 BusRdX=000 next=SSS
+EDGE state=SIS rd=111 wr=000 BusRd=010 BusRdX=000 next=SSS
+EDGE state=ISS rd=000 wr=000 BusRd=000 BusRdX=000 next=ISS
+EDGE state=ISS rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=ISS rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=ISS rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=ISS rd=001 wr=000 BusRd=001 BusRdX=000 next=SSS
+EDGE state=ISS rd=010 wr=000 BusRd=000 BusRdX=000 next=ISS
+EDGE state=ISS rd=010 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=ISS rd=010 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=ISS rd=011 wr=000 BusRd=001 BusRdX=000 next=SSS
+EDGE state=ISS rd=100 wr=000 BusRd=000 BusRdX=000 next=ISS
+EDGE state=ISS rd=100 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=ISS rd=100 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=ISS rd=101 wr=000 BusRd=001 BusRdX=000 next=SSS
+EDGE state=ISS rd=110 wr=000 BusRd=000 BusRdX=000 next=ISS
+EDGE state=ISS rd=110 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=ISS rd=111 wr=000 BusRd=001 BusRdX=000 next=SSS
+EDGE state=SSS rd=000 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=000 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSS rd=000 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSS rd=000 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSS rd=001 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=001 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSS rd=001 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSS rd=010 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=010 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSS rd=010 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSS rd=011 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=011 wr=100 BusRd=000 BusRdX=100 next=IIM
+EDGE state=SSS rd=100 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=100 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSS rd=100 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSS rd=101 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=101 wr=010 BusRd=000 BusRdX=010 next=IMI
+EDGE state=SSS rd=110 wr=000 BusRd=000 BusRdX=000 next=SSS
+EDGE state=SSS rd=110 wr=001 BusRd=000 BusRdX=001 next=MII
+EDGE state=SSS rd=111 wr=000 BusRd=000 BusRdX=000 next=SSS
+PROBE PASS peers=1 trace=0 rows=504 checks=141
+probe.sv:65: $finish called at 5040000 (1ps)
+EXIT 0
+VECTORS DEMO sha256=1e38951e85c5db125c69d6e8a097c8f0a8be259982c728fdfccf45aedd2cb76a
+$ vvp probe.vvp +rows=14 +peers +trace
+TRACE tick=0 rst_n=0 rd=000 wr=000 state=III BusRd=000 BusRdX=000
+AFTER tick=0 state=III expected=III
+TRACE tick=1 rst_n=1 rd=000 wr=010 state=III BusRd=000 BusRdX=010
+AFTER tick=1 state=IMI expected=IMI
+TRACE tick=2 rst_n=1 rd=110 wr=000 state=IMI BusRd=100 BusRdX=000
+AFTER tick=2 state=ISS expected=ISS
+TRACE tick=3 rst_n=1 rd=100 wr=010 state=ISS BusRd=000 BusRdX=010
+AFTER tick=3 state=IMI expected=IMI
+TRACE tick=4 rst_n=1 rd=001 wr=000 state=IMI BusRd=001 BusRdX=000
+AFTER tick=4 state=SSI expected=SSI
+TRACE tick=5 rst_n=1 rd=100 wr=000 state=SSI BusRd=100 BusRdX=000
+AFTER tick=5 state=SSS expected=SSS
+TRACE tick=6 rst_n=1 rd=111 wr=000 state=SSS BusRd=000 BusRdX=000
+AFTER tick=6 state=SSS expected=SSS
+TRACE tick=7 rst_n=1 rd=000 wr=100 state=SSS BusRd=000 BusRdX=100
+AFTER tick=7 state=IIM expected=IIM
+TRACE tick=8 rst_n=1 rd=001 wr=000 state=IIM BusRd=001 BusRdX=000
+AFTER tick=8 state=SIS expected=SIS
+TRACE tick=9 rst_n=1 rd=000 wr=001 state=SIS BusRd=000 BusRdX=001
+AFTER tick=9 state=MII expected=MII
+TRACE tick=10 rst_n=0 rd=000 wr=000 state=III BusRd=000 BusRdX=000
+AFTER tick=10 state=III expected=III
+TRACE tick=11 rst_n=1 rd=001 wr=000 state=III BusRd=001 BusRdX=000
+AFTER tick=11 state=EII expected=EII
+TRACE tick=12 rst_n=1 rd=000 wr=001 state=EII BusRd=000 BusRdX=000
+AFTER tick=12 state=MII expected=MII
+TRACE tick=13 rst_n=1 rd=000 wr=000 state=MII BusRd=000 BusRdX=000
+AFTER tick=13 state=MII expected=MII
+PROBE PASS peers=1 trace=1 rows=14 checks=12
+probe.sv:65: $finish called at 140000 (1ps)
+EXIT 0
+PASS mesi | upstream=4/4 | k-induction=2 | original cover=3+19 | antecedents=36 | transitions=36+141

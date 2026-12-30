@@ -1,0 +1,22 @@
+https://github.com/omar1405/axis-stream-blocks @ f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1
+2026-12-29T17:23:49.917131+00:00
+Scratch only: rtl/axis_width_converter.v m_keep_r <= pop_keep; => m_keep_r <= {M_BYTES{1'b1}};
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ iverilog -g2012 -Wall -Wno-timescale -s probes -Pprobes.I=4 -Pprobes.O=3 -o probe_4_3.vvp rtl/axis_width_converter.v probes.sv
+EXIT 0
+
+$ vvp -N probe_4_3.vvp +packets
+TRACE tick=0 sv=1 sr=1 sd=44332211 sk=1111 sl=0 mv=0 mr=1 md=000000 mk=000 ml=0
+TRACE tick=1 sv=1 sr=1 sd=deadbe55 sk=0001 sl=1 mv=0 mr=1 md=000000 mk=000 ml=0
+TRACE tick=2 sv=1 sr=1 sd=00a3a2a1 sk=0111 sl=1 mv=1 mr=0 md=332211 mk=111 ml=0
+TRACE tick=3 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=332211 mk=111 ml=0
+TRACE tick=4 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=332211 mk=111 ml=0
+TRACE tick=5 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=111 ml=1
+TRACE tick=6 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=111 ml=1
+TRACE tick=7 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=a15544 mk=111 ml=1
+FATAL: probes.sv:52: KEEP_MISMATCH tick=7 packet=1 expected_keep=011 got_keep=111 data=a15544
+       Time: 115000  Scope: probes.check_transfer
+EXIT 1
+DETECTED axiswide | KEEP_MISMATCH tick=7 packet=1 expected_keep=011 got_keep=111 data=a15544

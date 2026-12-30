@@ -1,0 +1,12 @@
+{
+  "repo": "https://github.com/NDeekshitha25/Sequential-Restoring-Divider",
+  "commit": "6f6ba7d734315738e32ba3e8538aa9f8c6c3bdea",
+  "license": "MIT",
+  "archive_sha256": "55cd404c83f27ec5beb10c35b916430c701cf46bd07b769de5a4d8ad37882265",
+  "files": {
+    "LICENSE": "6b61eafa9f94ee7cad27db0fa10f1ab699152e7a3727574ea926f769f483186b",
+    "README.md": "367cf9ac7c36e0e556ac23feead6b46e694ab51bd81e5b6540e2e589a2f6ad6c",
+    "rtl/divider.sv": "16203c8c6fb7f25160d446dff4b560a165c0ebd7af1df6f9c0e07d69ab32c39a",
+    "tb/test_divider.py": "7df0847c667e4baa70f5584c1b1b9b45ee8e2af6b0919b63da0e4457d2a45fc9"
+  }
+}

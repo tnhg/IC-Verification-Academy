@@ -1,0 +1,692 @@
+repo Arvern-Silicon/arvern-ips 6ec96869c094f97edbe229ecf536540741a1a7c3
+source 55 pinned files verified
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13
+$ cd apb_i2s/sim/rtl_sim/run && ./run_all -sweep
+
+=== config: default  ((defaults))
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: open  (MDELEG_RST=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: sync_rst  (ASYNC_RST_EN=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: tx_only  (RX_EN=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   SKIP
+  loopback                     SKIP
+  rx_timing                    SKIP
+  tx_mono                      PASS
+  rx_mono                      SKIP
+  tx_mono_race                 PASS
+  rx_stop_mono                 SKIP
+  tx_underrun                  PASS
+  rx_overrun                   SKIP
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   SKIP
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: rx_only  (TX_EN=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   SKIP
+  rx_formats                   PASS
+  loopback                     SKIP
+  rx_timing                    PASS
+  tx_mono                      SKIP
+  rx_mono                      PASS
+  tx_mono_race                 SKIP
+  rx_stop_mono                 PASS
+  tx_underrun                  SKIP
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: fifo2  (RX_FIFO_AW=1 TX_FIFO_AW=1)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: fifo256  (RX_FIFO_AW=8 TX_FIFO_AW=8)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: fifo_mixed  (ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: dbg_none  (DBG_MASK=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: dbg_mask10  (DBG_MASK=10)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: mixed  (ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   PASS
+  loopback                     PASS
+  rx_timing                    PASS
+  tx_mono                      PASS
+  rx_mono                      PASS
+  tx_mono_race                 PASS
+  rx_stop_mono                 PASS
+  tx_underrun                  PASS
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: tx_only_sync  (ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   PASS
+  rx_formats                   SKIP
+  loopback                     SKIP
+  rx_timing                    SKIP
+  tx_mono                      PASS
+  rx_mono                      SKIP
+  tx_mono_race                 PASS
+  rx_stop_mono                 SKIP
+  tx_underrun                  PASS
+  rx_overrun                   SKIP
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   SKIP
+  reset_in_operation           PASS
+  random_stress                PASS
+
+=== config: rx_only_open  (MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0)
+  reset_values                 PASS
+  reg_rdwr                     PASS
+  mdeleg_access                PASS
+  pclk_gating                  PASS
+  clk_ratios                   PASS
+  clk_stop                     PASS
+  stop_timing                  PASS
+  tx_formats                   SKIP
+  rx_formats                   PASS
+  loopback                     SKIP
+  rx_timing                    PASS
+  tx_mono                      SKIP
+  rx_mono                      PASS
+  tx_mono_race                 SKIP
+  rx_stop_mono                 PASS
+  tx_underrun                  SKIP
+  rx_overrun                   PASS
+  fifo_errors                  PASS
+  thresholds                   PASS
+  flush                        PASS
+  fifo_walk                    PASS
+  stream_start_stop            PASS
+  dbg_access                   PASS
+  reset_in_operation           PASS
+  random_stress                PASS
+
+====================================================================================================
+  apb_i2s simulation sweep -- 325 (config, test) runs
+====================================================================================================
+CONFIG             TEST                     DEFINES                                        STATUS
+----------------------------------------------------------------------------------------------------
+default            reset_values             (defaults)                                     PASS
+default            reg_rdwr                 (defaults)                                     PASS
+default            mdeleg_access            (defaults)                                     PASS
+default            pclk_gating              (defaults)                                     PASS
+default            clk_ratios               (defaults)                                     PASS
+default            clk_stop                 (defaults)                                     PASS
+default            stop_timing              (defaults)                                     PASS
+default            tx_formats               (defaults)                                     PASS
+default            rx_formats               (defaults)                                     PASS
+default            loopback                 (defaults)                                     PASS
+default            rx_timing                (defaults)                                     PASS
+default            tx_mono                  (defaults)                                     PASS
+default            rx_mono                  (defaults)                                     PASS
+default            tx_mono_race             (defaults)                                     PASS
+default            rx_stop_mono             (defaults)                                     PASS
+default            tx_underrun              (defaults)                                     PASS
+default            rx_overrun               (defaults)                                     PASS
+default            fifo_errors              (defaults)                                     PASS
+default            thresholds               (defaults)                                     PASS
+default            flush                    (defaults)                                     PASS
+default            fifo_walk                (defaults)                                     PASS
+default            stream_start_stop        (defaults)                                     PASS
+default            dbg_access               (defaults)                                     PASS
+default            reset_in_operation       (defaults)                                     PASS
+default            random_stress            (defaults)                                     PASS
+open               reset_values             MDELEG_RST=0                                   PASS
+open               reg_rdwr                 MDELEG_RST=0                                   PASS
+open               mdeleg_access            MDELEG_RST=0                                   PASS
+open               pclk_gating              MDELEG_RST=0                                   PASS
+open               clk_ratios               MDELEG_RST=0                                   PASS
+open               clk_stop                 MDELEG_RST=0                                   PASS
+open               stop_timing              MDELEG_RST=0                                   PASS
+open               tx_formats               MDELEG_RST=0                                   PASS
+open               rx_formats               MDELEG_RST=0                                   PASS
+open               loopback                 MDELEG_RST=0                                   PASS
+open               rx_timing                MDELEG_RST=0                                   PASS
+open               tx_mono                  MDELEG_RST=0                                   PASS
+open               rx_mono                  MDELEG_RST=0                                   PASS
+open               tx_mono_race             MDELEG_RST=0                                   PASS
+open               rx_stop_mono             MDELEG_RST=0                                   PASS
+open               tx_underrun              MDELEG_RST=0                                   PASS
+open               rx_overrun               MDELEG_RST=0                                   PASS
+open               fifo_errors              MDELEG_RST=0                                   PASS
+open               thresholds               MDELEG_RST=0                                   PASS
+open               flush                    MDELEG_RST=0                                   PASS
+open               fifo_walk                MDELEG_RST=0                                   PASS
+open               stream_start_stop        MDELEG_RST=0                                   PASS
+open               dbg_access               MDELEG_RST=0                                   PASS
+open               reset_in_operation       MDELEG_RST=0                                   PASS
+open               random_stress            MDELEG_RST=0                                   PASS
+sync_rst           reset_values             ASYNC_RST_EN=0                                 PASS
+sync_rst           reg_rdwr                 ASYNC_RST_EN=0                                 PASS
+sync_rst           mdeleg_access            ASYNC_RST_EN=0                                 PASS
+sync_rst           pclk_gating              ASYNC_RST_EN=0                                 PASS
+sync_rst           clk_ratios               ASYNC_RST_EN=0                                 PASS
+sync_rst           clk_stop                 ASYNC_RST_EN=0                                 PASS
+sync_rst           stop_timing              ASYNC_RST_EN=0                                 PASS
+sync_rst           tx_formats               ASYNC_RST_EN=0                                 PASS
+sync_rst           rx_formats               ASYNC_RST_EN=0                                 PASS
+sync_rst           loopback                 ASYNC_RST_EN=0                                 PASS
+sync_rst           rx_timing                ASYNC_RST_EN=0                                 PASS
+sync_rst           tx_mono                  ASYNC_RST_EN=0                                 PASS
+sync_rst           rx_mono                  ASYNC_RST_EN=0                                 PASS
+sync_rst           tx_mono_race             ASYNC_RST_EN=0                                 PASS
+sync_rst           rx_stop_mono             ASYNC_RST_EN=0                                 PASS
+sync_rst           tx_underrun              ASYNC_RST_EN=0                                 PASS
+sync_rst           rx_overrun               ASYNC_RST_EN=0                                 PASS
+sync_rst           fifo_errors              ASYNC_RST_EN=0                                 PASS
+sync_rst           thresholds               ASYNC_RST_EN=0                                 PASS
+sync_rst           flush                    ASYNC_RST_EN=0                                 PASS
+sync_rst           fifo_walk                ASYNC_RST_EN=0                                 PASS
+sync_rst           stream_start_stop        ASYNC_RST_EN=0                                 PASS
+sync_rst           dbg_access               ASYNC_RST_EN=0                                 PASS
+sync_rst           reset_in_operation       ASYNC_RST_EN=0                                 PASS
+sync_rst           random_stress            ASYNC_RST_EN=0                                 PASS
+tx_only            reset_values             RX_EN=0                                        PASS
+tx_only            reg_rdwr                 RX_EN=0                                        PASS
+tx_only            mdeleg_access            RX_EN=0                                        PASS
+tx_only            pclk_gating              RX_EN=0                                        PASS
+tx_only            clk_ratios               RX_EN=0                                        PASS
+tx_only            clk_stop                 RX_EN=0                                        PASS
+tx_only            stop_timing              RX_EN=0                                        PASS
+tx_only            tx_formats               RX_EN=0                                        PASS
+tx_only            rx_formats               RX_EN=0                                        SKIP
+tx_only            loopback                 RX_EN=0                                        SKIP
+tx_only            rx_timing                RX_EN=0                                        SKIP
+tx_only            tx_mono                  RX_EN=0                                        PASS
+tx_only            rx_mono                  RX_EN=0                                        SKIP
+tx_only            tx_mono_race             RX_EN=0                                        PASS
+tx_only            rx_stop_mono             RX_EN=0                                        SKIP
+tx_only            tx_underrun              RX_EN=0                                        PASS
+tx_only            rx_overrun               RX_EN=0                                        SKIP
+tx_only            fifo_errors              RX_EN=0                                        PASS
+tx_only            thresholds               RX_EN=0                                        PASS
+tx_only            flush                    RX_EN=0                                        PASS
+tx_only            fifo_walk                RX_EN=0                                        PASS
+tx_only            stream_start_stop        RX_EN=0                                        PASS
+tx_only            dbg_access               RX_EN=0                                        SKIP
+tx_only            reset_in_operation       RX_EN=0                                        PASS
+tx_only            random_stress            RX_EN=0                                        PASS
+rx_only            reset_values             TX_EN=0                                        PASS
+rx_only            reg_rdwr                 TX_EN=0                                        PASS
+rx_only            mdeleg_access            TX_EN=0                                        PASS
+rx_only            pclk_gating              TX_EN=0                                        PASS
+rx_only            clk_ratios               TX_EN=0                                        PASS
+rx_only            clk_stop                 TX_EN=0                                        PASS
+rx_only            stop_timing              TX_EN=0                                        PASS
+rx_only            tx_formats               TX_EN=0                                        SKIP
+rx_only            rx_formats               TX_EN=0                                        PASS
+rx_only            loopback                 TX_EN=0                                        SKIP
+rx_only            rx_timing                TX_EN=0                                        PASS
+rx_only            tx_mono                  TX_EN=0                                        SKIP
+rx_only            rx_mono                  TX_EN=0                                        PASS
+rx_only            tx_mono_race             TX_EN=0                                        SKIP
+rx_only            rx_stop_mono             TX_EN=0                                        PASS
+rx_only            tx_underrun              TX_EN=0                                        SKIP
+rx_only            rx_overrun               TX_EN=0                                        PASS
+rx_only            fifo_errors              TX_EN=0                                        PASS
+rx_only            thresholds               TX_EN=0                                        PASS
+rx_only            flush                    TX_EN=0                                        PASS
+rx_only            fifo_walk                TX_EN=0                                        PASS
+rx_only            stream_start_stop        TX_EN=0                                        PASS
+rx_only            dbg_access               TX_EN=0                                        PASS
+rx_only            reset_in_operation       TX_EN=0                                        PASS
+rx_only            random_stress            TX_EN=0                                        PASS
+fifo2              reset_values             RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              reg_rdwr                 RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              mdeleg_access            RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              pclk_gating              RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              clk_ratios               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              clk_stop                 RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              stop_timing              RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              tx_formats               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              rx_formats               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              loopback                 RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              rx_timing                RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              tx_mono                  RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              rx_mono                  RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              tx_mono_race             RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              rx_stop_mono             RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              tx_underrun              RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              rx_overrun               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              fifo_errors              RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              thresholds               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              flush                    RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              fifo_walk                RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              stream_start_stop        RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              dbg_access               RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              reset_in_operation       RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo2              random_stress            RX_FIFO_AW=1 TX_FIFO_AW=1                      PASS
+fifo256            reset_values             RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            reg_rdwr                 RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            mdeleg_access            RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            pclk_gating              RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            clk_ratios               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            clk_stop                 RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            stop_timing              RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            tx_formats               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            rx_formats               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            loopback                 RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            rx_timing                RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            tx_mono                  RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            rx_mono                  RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            tx_mono_race             RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            rx_stop_mono             RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            tx_underrun              RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            rx_overrun               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            fifo_errors              RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            thresholds               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            flush                    RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            fifo_walk                RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            stream_start_stop        RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            dbg_access               RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            reset_in_operation       RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo256            random_stress            RX_FIFO_AW=8 TX_FIFO_AW=8                      PASS
+fifo_mixed         reset_values             ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         reg_rdwr                 ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         mdeleg_access            ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         pclk_gating              ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         clk_ratios               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         clk_stop                 ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         stop_timing              ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         tx_formats               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         rx_formats               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         loopback                 ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         rx_timing                ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         tx_mono                  ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         rx_mono                  ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         tx_mono_race             ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         rx_stop_mono             ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         tx_underrun              ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         rx_overrun               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         fifo_errors              ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         thresholds               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         flush                    ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         fifo_walk                ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         stream_start_stop        ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         dbg_access               ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         reset_in_operation       ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+fifo_mixed         random_stress            ADDRW=12 RX_FIFO_AW=6 TX_FIFO_AW=3             PASS
+dbg_none           reset_values             DBG_MASK=0                                     PASS
+dbg_none           reg_rdwr                 DBG_MASK=0                                     PASS
+dbg_none           mdeleg_access            DBG_MASK=0                                     PASS
+dbg_none           pclk_gating              DBG_MASK=0                                     PASS
+dbg_none           clk_ratios               DBG_MASK=0                                     PASS
+dbg_none           clk_stop                 DBG_MASK=0                                     PASS
+dbg_none           stop_timing              DBG_MASK=0                                     PASS
+dbg_none           tx_formats               DBG_MASK=0                                     PASS
+dbg_none           rx_formats               DBG_MASK=0                                     PASS
+dbg_none           loopback                 DBG_MASK=0                                     PASS
+dbg_none           rx_timing                DBG_MASK=0                                     PASS
+dbg_none           tx_mono                  DBG_MASK=0                                     PASS
+dbg_none           rx_mono                  DBG_MASK=0                                     PASS
+dbg_none           tx_mono_race             DBG_MASK=0                                     PASS
+dbg_none           rx_stop_mono             DBG_MASK=0                                     PASS
+dbg_none           tx_underrun              DBG_MASK=0                                     PASS
+dbg_none           rx_overrun               DBG_MASK=0                                     PASS
+dbg_none           fifo_errors              DBG_MASK=0                                     PASS
+dbg_none           thresholds               DBG_MASK=0                                     PASS
+dbg_none           flush                    DBG_MASK=0                                     PASS
+dbg_none           fifo_walk                DBG_MASK=0                                     PASS
+dbg_none           stream_start_stop        DBG_MASK=0                                     PASS
+dbg_none           dbg_access               DBG_MASK=0                                     PASS
+dbg_none           reset_in_operation       DBG_MASK=0                                     PASS
+dbg_none           random_stress            DBG_MASK=0                                     PASS
+dbg_mask10         reset_values             DBG_MASK=10                                    PASS
+dbg_mask10         reg_rdwr                 DBG_MASK=10                                    PASS
+dbg_mask10         mdeleg_access            DBG_MASK=10                                    PASS
+dbg_mask10         pclk_gating              DBG_MASK=10                                    PASS
+dbg_mask10         clk_ratios               DBG_MASK=10                                    PASS
+dbg_mask10         clk_stop                 DBG_MASK=10                                    PASS
+dbg_mask10         stop_timing              DBG_MASK=10                                    PASS
+dbg_mask10         tx_formats               DBG_MASK=10                                    PASS
+dbg_mask10         rx_formats               DBG_MASK=10                                    PASS
+dbg_mask10         loopback                 DBG_MASK=10                                    PASS
+dbg_mask10         rx_timing                DBG_MASK=10                                    PASS
+dbg_mask10         tx_mono                  DBG_MASK=10                                    PASS
+dbg_mask10         rx_mono                  DBG_MASK=10                                    PASS
+dbg_mask10         tx_mono_race             DBG_MASK=10                                    PASS
+dbg_mask10         rx_stop_mono             DBG_MASK=10                                    PASS
+dbg_mask10         tx_underrun              DBG_MASK=10                                    PASS
+dbg_mask10         rx_overrun               DBG_MASK=10                                    PASS
+dbg_mask10         fifo_errors              DBG_MASK=10                                    PASS
+dbg_mask10         thresholds               DBG_MASK=10                                    PASS
+dbg_mask10         flush                    DBG_MASK=10                                    PASS
+dbg_mask10         fifo_walk                DBG_MASK=10                                    PASS
+dbg_mask10         stream_start_stop        DBG_MASK=10                                    PASS
+dbg_mask10         dbg_access               DBG_MASK=10                                    PASS
+dbg_mask10         reset_in_operation       DBG_MASK=10                                    PASS
+dbg_mask10         random_stress            DBG_MASK=10                                    PASS
+mixed              reset_values             ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              reg_rdwr                 ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              mdeleg_access            ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              pclk_gating              ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              clk_ratios               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              clk_stop                 ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              stop_timing              ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              tx_formats               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              rx_formats               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              loopback                 ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              rx_timing                ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              tx_mono                  ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              rx_mono                  ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              tx_mono_race             ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              rx_stop_mono             ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              tx_underrun              ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              rx_overrun               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              fifo_errors              ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              thresholds               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              flush                    ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              fifo_walk                ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              stream_start_stop        ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              dbg_access               ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              reset_in_operation       ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+mixed              random_stress            ADDRW=16 ASYNC_RST_EN=0 MDELEG_RST=261 TX_FIFO_AW=2 PASS
+tx_only_sync       reset_values             ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       reg_rdwr                 ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       mdeleg_access            ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       pclk_gating              ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       clk_ratios               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       clk_stop                 ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       stop_timing              ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       tx_formats               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       rx_formats               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       loopback                 ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       rx_timing                ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       tx_mono                  ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       rx_mono                  ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       tx_mono_race             ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       rx_stop_mono             ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       tx_underrun              ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       rx_overrun               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       fifo_errors              ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       thresholds               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       flush                    ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       fifo_walk                ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       stream_start_stop        ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       dbg_access               ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            SKIP
+tx_only_sync       reset_in_operation       ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+tx_only_sync       random_stress            ASYNC_RST_EN=0 RX_EN=0 TX_FIFO_AW=1            PASS
+rx_only_open       reset_values             MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       reg_rdwr                 MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       mdeleg_access            MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       pclk_gating              MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       clk_ratios               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       clk_stop                 MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       stop_timing              MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       tx_formats               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              SKIP
+rx_only_open       rx_formats               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       loopback                 MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              SKIP
+rx_only_open       rx_timing                MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       tx_mono                  MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              SKIP
+rx_only_open       rx_mono                  MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       tx_mono_race             MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              SKIP
+rx_only_open       rx_stop_mono             MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       tx_underrun              MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              SKIP
+rx_only_open       rx_overrun               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       fifo_errors              MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       thresholds               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       flush                    MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       fifo_walk                MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       stream_start_stop        MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       dbg_access               MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       reset_in_operation       MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+rx_only_open       random_stress            MDELEG_RST=0 RX_FIFO_AW=8 TX_EN=0              PASS
+----------------------------------------------------------------------------------------------------
+  total: 325    passed: 301    skipped: 24    failed: 0    compile-fail: 0    inconclusive: 0    missing: 0
+  functional coverage gate -- 48/48 mandatory bins hit
+EXIT 0 TIME 900.147

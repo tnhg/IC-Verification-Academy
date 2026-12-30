@@ -1,0 +1,323 @@
+SOURCE fanout.sv SHA256 7d541a3c466f4e403988ff6598307bac9e459dcd1e594c00f9deaa2204374ef3
+$ xvlog -sv -L uvm fanout.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fanout.sv" into library work
+INFO: [VRFC 10-311] analyzing module fanout
+EXIT 0
+$ xelab -timescale 1ns/1ps -L uvm fanout -s fanout_lab -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -L uvm fanout -s fanout_lab -mt 4
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.fanout
+Built simulation snapshot fanout_lab
+EXIT 0
+$ xsim fanout_lab -sv_seed 1 -runall -testplusarg FAULT
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/fanout_lab/xsim_script.tcl
+# xsim {fanout_lab} -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test fanout_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FAN_LINK fault=1 read_name=0 read_wire=0 edit=aa read=zz size=2 if0=uvm_test_top.aa.sink if1=uvm_test_top.zz.sink
+FAN_SEND ns=5 n=1 action=mutate data=a5
+FAN_IN ns=5 n=1 call=1 role=edit tap=aa same=1 data=a5
+FAN_OUT ns=5 n=1 call=1 role=edit same=1 local=5a published=5a
+FAN_IN ns=5 n=1 call=2 role=read tap=zz same=1 data=5a
+FAN_OUT ns=5 n=1 call=2 role=read same=1 local=5a published=5a
+FAN_RETURN ns=5 n=1 calls=2 data=5a
+FAN_SAVE ns=6 n=1 raw=5a child=5a snap=5a same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=6 n=1 want=a5 got=5a changed=1
+UVM_ERROR fanout.sv(152) @ 6000: uvm_test_top [READ_ONLY] packet 1 changed by subscriber
+FAN_SEND ns=10 n=2 action=mutate_rebind data=3c
+FAN_IN ns=10 n=2 call=1 role=edit tap=aa same=1 data=3c
+FAN_OUT ns=10 n=2 call=1 role=edit same=0 local=e7 published=c3
+FAN_IN ns=10 n=2 call=2 role=read tap=zz same=1 data=c3
+FAN_OUT ns=10 n=2 call=2 role=read same=1 local=c3 published=c3
+FAN_RETURN ns=10 n=2 calls=2 data=c3
+FAN_SAVE ns=11 n=2 raw=c3 child=c3 snap=c3 same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=11 n=2 want=3c got=c3 changed=1
+UVM_ERROR fanout.sv(152) @ 11000: uvm_test_top [READ_ONLY] packet 2 changed by subscriber
+RESULT sent=2 edit=2 read=2 changed=2 first=1 end_ns=11
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 11000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 11000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[READ_ONLY]     2
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 11 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 08:14:09 2026...
+EXIT 0
+$ xsim fanout_lab -sv_seed 1 -runall -testplusarg READ_WIRE -testplusarg FAULT
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/fanout_lab/xsim_script.tcl
+# xsim {fanout_lab} -testplusarg READ_WIRE -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test fanout_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FAN_LINK fault=1 read_name=0 read_wire=1 edit=aa read=zz size=2 if0=uvm_test_top.aa.sink if1=uvm_test_top.zz.sink
+FAN_SEND ns=5 n=1 action=mutate data=a5
+FAN_IN ns=5 n=1 call=1 role=edit tap=aa same=1 data=a5
+FAN_OUT ns=5 n=1 call=1 role=edit same=1 local=5a published=5a
+FAN_IN ns=5 n=1 call=2 role=read tap=zz same=1 data=5a
+FAN_OUT ns=5 n=1 call=2 role=read same=1 local=5a published=5a
+FAN_RETURN ns=5 n=1 calls=2 data=5a
+FAN_SAVE ns=6 n=1 raw=5a child=5a snap=5a same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=6 n=1 want=a5 got=5a changed=1
+UVM_ERROR fanout.sv(152) @ 6000: uvm_test_top [READ_ONLY] packet 1 changed by subscriber
+FAN_SEND ns=10 n=2 action=mutate_rebind data=3c
+FAN_IN ns=10 n=2 call=1 role=edit tap=aa same=1 data=3c
+FAN_OUT ns=10 n=2 call=1 role=edit same=0 local=e7 published=c3
+FAN_IN ns=10 n=2 call=2 role=read tap=zz same=1 data=c3
+FAN_OUT ns=10 n=2 call=2 role=read same=1 local=c3 published=c3
+FAN_RETURN ns=10 n=2 calls=2 data=c3
+FAN_SAVE ns=11 n=2 raw=c3 child=c3 snap=c3 same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=11 n=2 want=3c got=c3 changed=1
+UVM_ERROR fanout.sv(152) @ 11000: uvm_test_top [READ_ONLY] packet 2 changed by subscriber
+RESULT sent=2 edit=2 read=2 changed=2 first=1 end_ns=11
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 11000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 11000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[READ_ONLY]     2
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 11 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 08:14:13 2026...
+EXIT 0
+$ xsim fanout_lab -sv_seed 1 -runall -testplusarg READ_NAME -testplusarg FAULT
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/fanout_lab/xsim_script.tcl
+# xsim {fanout_lab} -testplusarg READ_NAME -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test fanout_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FAN_LINK fault=1 read_name=1 read_wire=0 edit=zz read=aa size=2 if0=uvm_test_top.aa.sink if1=uvm_test_top.zz.sink
+FAN_SEND ns=5 n=1 action=mutate data=a5
+FAN_IN ns=5 n=1 call=1 role=read tap=aa same=1 data=a5
+FAN_OUT ns=5 n=1 call=1 role=read same=1 local=a5 published=a5
+FAN_IN ns=5 n=1 call=2 role=edit tap=zz same=1 data=a5
+FAN_OUT ns=5 n=1 call=2 role=edit same=1 local=5a published=5a
+FAN_RETURN ns=5 n=1 calls=2 data=5a
+FAN_SAVE ns=6 n=1 raw=5a child=5a snap=a5 same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=6 n=1 want=a5 got=5a changed=1
+UVM_ERROR fanout.sv(152) @ 6000: uvm_test_top [READ_ONLY] packet 1 changed by subscriber
+FAN_SEND ns=10 n=2 action=mutate_rebind data=3c
+FAN_IN ns=10 n=2 call=1 role=read tap=aa same=1 data=3c
+FAN_OUT ns=10 n=2 call=1 role=read same=1 local=3c published=3c
+FAN_IN ns=10 n=2 call=2 role=edit tap=zz same=1 data=3c
+FAN_OUT ns=10 n=2 call=2 role=edit same=0 local=e7 published=c3
+FAN_RETURN ns=10 n=2 calls=2 data=c3
+FAN_SAVE ns=11 n=2 raw=c3 child=c3 snap=3c same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=11 n=2 want=3c got=c3 changed=1
+UVM_ERROR fanout.sv(152) @ 11000: uvm_test_top [READ_ONLY] packet 2 changed by subscriber
+RESULT sent=2 edit=2 read=2 changed=2 first=1 end_ns=11
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 11000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 11000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[READ_ONLY]     2
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 11 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 08:14:16 2026...
+EXIT 0
+$ xsim fanout_lab -sv_seed 1 -runall -testplusarg READ_NAME -testplusarg READ_WIRE -testplusarg FAULT
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/fanout_lab/xsim_script.tcl
+# xsim {fanout_lab} -testplusarg READ_NAME -testplusarg READ_WIRE -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test fanout_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FAN_LINK fault=1 read_name=1 read_wire=1 edit=zz read=aa size=2 if0=uvm_test_top.aa.sink if1=uvm_test_top.zz.sink
+FAN_SEND ns=5 n=1 action=mutate data=a5
+FAN_IN ns=5 n=1 call=1 role=read tap=aa same=1 data=a5
+FAN_OUT ns=5 n=1 call=1 role=read same=1 local=a5 published=a5
+FAN_IN ns=5 n=1 call=2 role=edit tap=zz same=1 data=a5
+FAN_OUT ns=5 n=1 call=2 role=edit same=1 local=5a published=5a
+FAN_RETURN ns=5 n=1 calls=2 data=5a
+FAN_SAVE ns=6 n=1 raw=5a child=5a snap=a5 same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=6 n=1 want=a5 got=5a changed=1
+UVM_ERROR fanout.sv(152) @ 6000: uvm_test_top [READ_ONLY] packet 1 changed by subscriber
+FAN_SEND ns=10 n=2 action=mutate_rebind data=3c
+FAN_IN ns=10 n=2 call=1 role=read tap=aa same=1 data=3c
+FAN_OUT ns=10 n=2 call=1 role=read same=1 local=3c published=3c
+FAN_IN ns=10 n=2 call=2 role=edit tap=zz same=1 data=3c
+FAN_OUT ns=10 n=2 call=2 role=edit same=0 local=e7 published=c3
+FAN_RETURN ns=10 n=2 calls=2 data=c3
+FAN_SAVE ns=11 n=2 raw=c3 child=c3 snap=3c same_raw=1 same_child=1 same_snap=0
+FAN_CHECK ns=11 n=2 want=3c got=c3 changed=1
+UVM_ERROR fanout.sv(152) @ 11000: uvm_test_top [READ_ONLY] packet 2 changed by subscriber
+RESULT sent=2 edit=2 read=2 changed=2 first=1 end_ns=11
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 11000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 11000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[READ_ONLY]     2
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 11 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 08:14:20 2026...
+EXIT 0

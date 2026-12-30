@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.sv text eol=lf
+vendor/** -text !eol
+vendor/syncfifo/.gitattributes text eol=lf
+vendor/syncfifo/.gitignore text eol=lf
+vendor/syncfifo/LICENSE text eol=lf
+logs/** -text
+source.json -text

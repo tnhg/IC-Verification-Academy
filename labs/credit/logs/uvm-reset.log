@@ -1,0 +1,67 @@
+UVM_INFO /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_root.svh(457) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.2
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test cb_uvm_reset_test...
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(35) @ 5: uvm_test_top.env.scoreboard [SB_RESET] reset at 5
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(35) @ 15: uvm_test_top.env.scoreboard [SB_RESET] reset at 15
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 25: uvm_test_top.env.scoreboard [SB_INPUT] t=25 data=a0000000 last=0 q=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 35: uvm_test_top.env.scoreboard [SB_INPUT] t=35 data=a0000001 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 35: uvm_test_top.env.scoreboard [SB_OUTPUT] t=35 data=a0000000 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 45: uvm_test_top.env.scoreboard [SB_INPUT] t=45 data=a0000002 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 45: uvm_test_top.env.scoreboard [SB_OUTPUT] t=45 data=a0000001 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(35) @ 55: uvm_test_top.env.scoreboard [SB_RESET] reset at 55
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(35) @ 65: uvm_test_top.env.scoreboard [SB_RESET] reset at 65
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(35) @ 75: uvm_test_top.env.scoreboard [SB_RESET] reset at 75
+UVM_INFO tb/uvm/coverage/cb_coverage.sv(83) @ 85: uvm_test_top.env.coverage [COV_PACKET] t=85 len=1 credits=8 occupancy=0
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 85: uvm_test_top.env.scoreboard [SB_INPUT] t=85 data=a0000003 last=1 q=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 95: uvm_test_top.env.scoreboard [SB_OUTPUT] t=95 data=a0000003 last=1 q=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 195: uvm_test_top.env.scoreboard [SB_INPUT] t=195 data=b0000001 last=0 q=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 205: uvm_test_top.env.scoreboard [SB_INPUT] t=205 data=b0000002 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 205: uvm_test_top.env.scoreboard [SB_OUTPUT] t=205 data=b0000001 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 215: uvm_test_top.env.scoreboard [SB_INPUT] t=215 data=b0000003 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 215: uvm_test_top.env.scoreboard [SB_OUTPUT] t=215 data=b0000002 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 225: uvm_test_top.env.scoreboard [SB_INPUT] t=225 data=b0000004 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 225: uvm_test_top.env.scoreboard [SB_OUTPUT] t=225 data=b0000003 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 235: uvm_test_top.env.scoreboard [SB_INPUT] t=235 data=b0000005 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 235: uvm_test_top.env.scoreboard [SB_OUTPUT] t=235 data=b0000004 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 245: uvm_test_top.env.scoreboard [SB_INPUT] t=245 data=b0000006 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 245: uvm_test_top.env.scoreboard [SB_OUTPUT] t=245 data=b0000005 last=0 q=2
+UVM_INFO tb/uvm/coverage/cb_coverage.sv(83) @ 255: uvm_test_top.env.coverage [COV_PACKET] t=255 len=7 credits=5 occupancy=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(48) @ 255: uvm_test_top.env.scoreboard [SB_INPUT] t=255 data=b0000007 last=1 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 255: uvm_test_top.env.scoreboard [SB_OUTPUT] t=255 data=b0000006 last=0 q=2
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(52) @ 265: uvm_test_top.env.scoreboard [SB_OUTPUT] t=265 data=b0000007 last=1 q=1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(78) @ 275: uvm_test_top.env.scoreboard [SB_ACTIVITY] accepted_inputs=11 observed_outputs=10 pending=0
+UVM_INFO /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_report_server.svh(1009) @ 275: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   31
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[COV_PACKET]     2
+[RNTST]     1
+[SB_ACTIVITY]     1
+[SB_INPUT]    11
+[SB_OUTPUT]    10
+[SB_RESET]     5
+[UVM/RELNOTES]     1
+
+- /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 275ps; walltime 0.511 s; speed 537.677 ps/s
+- Verilator: cpu 0.546 s on 1 threads; allocated 56 MB

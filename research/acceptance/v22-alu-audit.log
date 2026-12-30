@@ -1,0 +1,2 @@
+PASS aluprobe: 6 builds, 12 test transcripts, 2 original ALU logs
+PASS aluprobe evidence: 18 new transcripts, 2 historical ALU logs, 4580 damaged records or pairings rejected

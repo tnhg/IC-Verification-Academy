@@ -1,0 +1,13 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="27" />
+    <testcase name="test_reset_shows_zero" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="45" time="0.0015683174133300781" sim_time_ns="80.0" ratio_time="51010.08209182122" />
+    <testcase name="test_count_up" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="55" time="30.827657222747803" sim_time_ns="15729220.0" ratio_time="510230.79328887083" />
+    <testcase name="test_count_down_wrap" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="67" time="115.29269361495972" sim_time_ns="57673540.0" ratio_time="500235.8622360837" />
+    <testcase name="test_pause_holds_and_dp" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="91" time="53.0030415058136" sim_time_ns="26214820.0" ratio_time="494590.8622456062" />
+    <testcase name="test_ena_gates_counting" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="113" time="30.436663389205933" sim_time_ns="15728740.0" ratio_time="516769.52229849366" />
+    <testcase name="test_slowest_speed_no_early_tick" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="125" time="18.005947589874268" sim_time_ns="10485860.0" ratio_time="582355.3549548691" />
+    <testcase name="test_uio_pins_contention_free" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="136" time="11.575357675552368" sim_time_ns="5243140.0" ratio_time="452957.06162702234" />
+    <testcase name="test_speed_increase_not_skipped" classname="test" file="/tmp/seg7v27-0trovz0f/src/test/test.py" lineno="150" time="39.46766185760498" sim_time_ns="20971660.0" ratio_time="531363.121424914" />
+  </testsuite>
+</testsuites>

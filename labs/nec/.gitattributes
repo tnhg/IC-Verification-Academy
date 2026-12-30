@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.sv text eol=lf
+*.sh text eol=lf
+vendor/** -text !eol
+logs/** -text
+source.json -text
+requirements.txt -text
+wheels.json -text

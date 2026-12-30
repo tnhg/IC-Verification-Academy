@@ -1,0 +1,43 @@
+https://github.com/avkcode/verilator-k8s @ cd387daa832be20d74dd8b98b861c3ede8ebf7e9
+2026-12-29T18:46:21.250200+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB verilator-5020 bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca
+DEB libc6-base af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3
+
+$ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+EXIT 0
+
+$ g++ -dumpfullversion
+10.5.0
+EXIT 0
+Scratch only: free_out = (~out_valid) | {2{|out_ready}};
+
+$ verilator -Wall --binary --timing --assert -j 4 --top-module timeline packet_router.sv timeline.sv
+make: Entering directory '/tmp/router2-5qgjzt5l/obj_dir'
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/verilated.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/verilated_timing.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /tmp/router2-5qgjzt5l/noble/usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtimeline.cpp Vtimeline___024root__DepSet_hbad29e80__0.cpp Vtimeline___024root__DepSet_h431184e7__0.cpp Vtimeline__main.cpp Vtimeline___024root__Slow.cpp Vtimeline___024root__DepSet_hbad29e80__0__Slow.cpp Vtimeline___024root__DepSet_h431184e7__0__Slow.cpp Vtimeline__Syms.cpp > Vtimeline__ALL.cpp
+echo "" > Vtimeline__ALL.verilator_deplist.tmp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include -I/tmp/router2-5qgjzt5l/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtimeline__ALL.o Vtimeline__ALL.cpp
+Archive ar -rcs Vtimeline__ALL.a Vtimeline__ALL.o
+g++ -pthread     verilated.o verilated_timing.o verilated_threads.o Vtimeline__ALL.a    -pthread -lpthread -latomic   -o Vtimeline
+rm Vtimeline__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/router2-5qgjzt5l/obj_dir'
+EXIT 0
+
+$ ./obj_dir/Vtimeline
+TRACE tick=0 rst=1 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+TRACE tick=1 rst=0 iv=11 ir=01 dest=00 i0=a001 i1=b001 ov=00 or=11 src=00 o0=0000 o1=0000 take=01 send=00
+TRACE tick=2 rst=0 iv=11 ir=01 dest=01 i0=a002 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+TRACE tick=3 rst=0 iv=10 ir=10 dest=00 i0=0000 i1=b001 ov=11 or=10 src=00 o0=a001 o1=a002 take=10 send=10
+TRACE tick=4 rst=0 iv=01 ir=01 dest=01 i0=a003 i1=0000 ov=01 or=00 src=01 o0=b001 o1=0000 take=01 send=00
+[51] %Fatal: timeline.sv:41: Assertion failed in TOP.timeline.step.unnamedblk1: HOLD_BROKEN tick=4 out=0 expected=a001 got=b001
+%Error: timeline.sv:41: Verilog $stop
+Aborting...
+EXIT -6
+DETECTED router2 | HOLD_BROKEN tick=4 out=0 expected=a001 got=b001

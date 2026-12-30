@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/Tomer-Harari/rv32i-core",
+  "commit": "bde2b790bb6c4c7e750dbd729a6f4361f9a8a3e1",
+  "archive_sha256": "348d92e2f732a17c119c1147ed6a757de536be8c5a4d17b5c3c391c3e96d3c54",
+  "files": {
+    ".github/workflows/ci.yml": "2094c9d07cb54ca6e2405bf458955b9e8841e7578a5d746f9fcb7c5f466a94d2",
+    "LICENSE": "3d7de9ed5d24c6efd3db05276ab9857e5e3023f1f58245ee02d171cd4b2a2ed8",
+    "README.md": "732c6838a1fdd1541cd01074a975b1b5b9d1870960f4c5d68599078abb4eb4a0",
+    "model/asm.py": "9e1bbec5df587623d3851c4f586d49d084ad4880866923c6d3f1c926ce4b9727",
+    "model/genprog.py": "388cc6ba83d5b9837010fb029786174c12dc74255d150753af2ae7e9371c1e37",
+    "model/rv32i_model.py": "ad36544575725ad9d3224791389ae70c3f0d7e3f935ffa34f5ba92f31f609011",
+    "rtl/program.mem": "5035846ee876ca3823891d94ac0660ce0db761f46052f5e964beb54974233291",
+    "rtl/rv32i_core.sv": "9a7f3585495764a312189968669c61619b3191ee56b36d37336393d9beb4f9fc",
+    "rtl/rv32i_soc.sv": "cdba745f33586cb6f6319a5411173041cdef45a2508b6cfea25c254467e4ce11",
+    "tb/run.py": "7764eae7c653331fa3e470e937baf12aa666e772ef26130a543cd7cdf5539591",
+    "tb/tblib.py": "68104a441595fffd40e7e3c2a20fa43fe1a390bcfca034d82d7e8ed297c875a0",
+    "tb/test_core.py": "f34f6119b313703156ae734f08e45b68631ff2ba3778b17b073eb4daec23a2bf",
+    "tools/gen_program.py": "9249ffe1725abc483035169449bdf636e8855ad318a6404133c1a2506e56d9bc"
+  }
+}

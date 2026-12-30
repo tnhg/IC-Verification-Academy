@@ -1,0 +1,10 @@
+PASS write-copy starter: 4/8, wrong=[2, 6, 7, 8], ns=8
+PASS write-copy solution: 8/8, wrong=[], ns=8
+PASS write-compare starter: 8/12, wrong=[2, 7, 8, 10], ns=12
+PASS write-compare solution: 12/12, wrong=[], ns=12
+PASS write-keep starter: 0/6, wrong=[1, 2, 3, 4, 5, 6], ns=7
+PASS write-keep solution: 6/6, wrong=[], ns=7
+PASS write-reply starter: 0/6, wrong=[1, 2, 3, 4, 5, 6], ns=6
+PASS write-reply solution: 6/6, wrong=[], ns=6
+PASS 101 invalid requests, limits, CRLF, independent reads while busy
+PASS 8 damaged HTTP archives and 164 rejected transcript mutations

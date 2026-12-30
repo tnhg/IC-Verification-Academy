@@ -1,0 +1,5 @@
+*.py text eol=lf
+*.sv text eol=lf
+logs/** -text
+vendor/** -text !eol
+source.json -text

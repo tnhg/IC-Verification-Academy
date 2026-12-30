@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per phrase for discovery only.",
+  "results": [
+    {
+      "query": "\"PS/2\" language:Verilog license:mit size:<500",
+      "names": [
+        "smartfoxdata/ps2_ascii",
+        "mayukhmali-das-instruct-sota-v1/Serial-Communication-using-Verilog",
+        "kulp/tappy",
+        "ovictoraurelio/driver-keyboardPS2",
+        "Nico-Smartfox/ps2_ascii",
+        "XiaobuLv0626/ps2_ascii",
+        "fanguoc2len/RISC-V-computer",
+        "odysseas-zachos/E-CAD-",
+        "Dawnmistry/hdlbits-solutions"
+      ]
+    },
+    {
+      "query": "\"PS/2\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "kitune-san/KFPS2IRKB",
+        "AlnetharyT/ps2-interface",
+        "feipenghhq/PS2_controller",
+        "porzell/PS2_Keyboard",
+        "spark2k06/KFPS2IRKB"
+      ]
+    },
+    {
+      "query": "ps2 receiver verilog size:<500",
+      "names": [
+        "shubhamjoshim/ps2-keyboard",
+        "Yash-Gawner/PS2_KEYBORD_INTERFACE-VERILOG-",
+        "sidManthri/ps2-keyboard",
+        "Thisissandy07/ps2-keyboard",
+        "paragj01/ps2-vga-character-display"
+      ]
+    },
+    {
+      "query": "ps2 iverilog size:<500",
+      "names": []
+    },
+    {
+      "query": "ps2 verification language:SystemVerilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"parity\" \"self-checking\" uart license:mit size:<500",
+      "names": [
+        "larianov/uart_vhdl",
+        "Muhad33/verilog-uart",
+        "ArwaKantoush/UART_Transmitter",
+        "harikrishnareddy117/apb-uart-ip",
+        "djennati/verilog-uart-txrx",
+        "Aleksandar1567/uart-receiver-verilog",
+        "amrutbasti/Parameterized-UART-IP",
+        "devnull-star/Design-and-Verification-of-UART-Transmitter-and-Receiver-in-Verilog-",
+        "Dev3885/UART-verilog",
+        "VaradaGovind/uart-16bit-verilog",
+        "huzaifa07mcs/Uart-IP-Core",
+        "Sashinth16/UART-Transceiver",
+        "Keerthiabeestitha/UART-integrated-with-synchronous-fifo"
+      ]
+    },
+    {
+      "query": "\"parity\" \"iverilog\" uart license:mit size:<500",
+      "names": [
+        "Sashinth16/UART-Transceiver"
+      ]
+    },
+    {
+      "query": "\"parity\" \"cocotb\" uart license:mit size:<500",
+      "names": [
+        "Pratham7767/Uart-Core"
+      ]
+    },
+    {
+      "query": "\"parity\" uart language:SystemVerilog license:apache-2.0 size:<500",
+      "names": []
+    },
+    {
+      "query": "\"parity\" uart language:verilog license:mit size:<500",
+      "names": [
+        "rajdeep13-coder/UART-TX_RX-Verilog",
+        "Essam-Elkholy/UART_TX",
+        "AhmedSobhy01/uart-verilog",
+        "viniciuskant/uart",
+        "jeevananthan9507/UART_protocol",
+        "gowtham-t-03/uart_async_serial_protocol_with_parity_check",
+        "SchrodingersCAT2102/uart-rx-verilog",
+        "SchrodingersCAT2102/uart-tx-verilog",
+        "Muhad33/verilog-uart",
+        "ArwaKantoush/UART_Transmitter",
+        "arghyajitkar7-blip/verilog-uart-transceiver",
+        "Kotesh000/UART",
+        "Dimakdrshv/UART_Controller",
+        "djennati/verilog-uart-txrx",
+        "Aleksandar1567/uart-receiver-verilog",
+        "uma-gandlure/UART_with_FIFO_buffer",
+        "Sn9490/UART-with-Fifo-Rtl-Design-",
+        "TanmayGupta749/UART-Verilog",
+        "amrutbasti/Parameterized-UART-IP",
+        "E-yantra-AOT/UART-TX-RX",
+        "MatheenShaik269/UART_WITH_ASYNCHRONOUS_FIFO",
+        "Keerthiabeestitha/UART-integrated-with-synchronous-fifo",
+        "Dev3885/UART-verilog",
+        "Pratham7767/Uart-Core",
+        "ShauryaVermarpr/uart_async_serial_protocol_with_parity_check",
+        "Sashinth16/UART-Transceiver",
+        "VaradaGovind/uart-16bit-verilog",
+        "Haneen-Shahin/UART_TX_Project",
+        "devnull-star/Design-and-Verification-of-UART-Transmitter-and-Receiver-in-Verilog-",
+        "SimNabong/4-Sensored-Brushless-DC-BLDC-Controller-with-UART-"
+      ]
+    },
+    {
+      "query": "\"deserializer\" \"iverilog\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"serializer\" \"self-checking\" license:mit size:<500",
+      "names": [
+        "nish-karsh/huffman-codec-verilog",
+        "YangGao2023/script-writing-skill"
+      ]
+    },
+    {
+      "query": "\"serial\" \"parity\" \"testbench\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "dishak14/Layered-TB-for-SPC"
+      ]
+    },
+    {
+      "query": "\"manchester\" \"self-checking\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"manchester\" language:Verilog license:mit size:<500",
+      "names": [
+        "vishrutsharma777/manchester-encoding",
+        "McCiocco/ssem-simulator"
+      ]
+    },
+    {
+      "query": "\"serial-to-parallel\" \"testbench\" license:mit size:<500",
+      "names": [
+        "Sn9490/UART-with-Fifo-Rtl-Design-"
+      ]
+    },
+    {
+      "query": "\"parity checker\" \"testbench\" license:mit size:<500",
+      "names": [
+        "dishak14/Layered-TB-for-SPC"
+      ]
+    },
+    {
+      "query": "\"NEC decoder\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"I2S\" \"iverilog\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"I2S\" \"testbench\" license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"quadrature decoder\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"quadrature encoder\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"oversampling\" \"iverilog\" UART license:mit size:<500",
+      "names": [
+        "Sashinth16/UART-Transceiver"
+      ]
+    },
+    {
+      "query": "\"framing error\" \"self-checking\" license:mit size:<500",
+      "names": [
+        "larianov/uart_vhdl",
+        "Sashinth16/UART-Transceiver"
+      ]
+    },
+    {
+      "query": "\"serial\" \"self-checking\" parity language:verilog license:apache-2.0 size:<500",
+      "names": []
+    },
+    {
+      "query": "\"biphase\" language:Verilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"uart\" \"parity\" \"iverilog\" language:SystemVerilog license:apache-2.0",
+      "names": []
+    }
+  ]
+}

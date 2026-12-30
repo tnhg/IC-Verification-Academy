@@ -1,0 +1,1141 @@
+[
+  {
+    "title": "把一帧 SPI 写成八个采样位",
+    "goal": "交一张首字节采样表。先写线路上应该出现的八位，再用一行回环记录核对。",
+    "days": [
+      {
+        "title": "读懂一次采样",
+        "ids": [
+          "edge"
+        ],
+        "task": "把波形第 3 拍的 D 改为 0。画一个上升沿，在两边分别填上沿前、更新后的 Q。以后读时序表先注明观察时刻。"
+      },
+      {
+        "title": "拆开十六进制",
+        "ids": [
+          "binary",
+          "nibble-order"
+        ],
+        "task": "先做交换半字节的预测题，核对保存的输出。再把十六进制 0xC1 的 C 和 1 各写成四位，保留前导零。交换半字节和逐位反序分别做一次。"
+      },
+      {
+        "title": "找到真正的第一笔",
+        "ids": [
+          "reset",
+          "spi-master"
+        ],
+        "task": "只读复位和前两次发送。r_Rst_L 为 0 时处于复位，找出变为 1 和首次调用 SendSingleByte 的行号。先别翻运行日志。",
+        "source": {
+          "project": "spi-master",
+          "path": "spi/Verilog/sim/SPI_Master_TB.sv",
+          "start": 69,
+          "end": 79,
+          "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34",
+          "digest": "91b380a0681502ef0d79a56c3237c6bed6782a4b97ffad6e8dd0dc31b200e55d"
+        }
+      },
+      {
+        "title": "沿线路做预测",
+        "ids": [
+          "spi-master"
+        ],
+        "task": "主机从最高位开始发送，输出线 MOSI 接回输入线 MISO。按时间写出八位，重新合成字节并填入预测栏。看看发送任务最后等哪个信号。",
+        "source": {
+          "project": "spi-master",
+          "path": "spi/Verilog/sim/SPI_Master_TB.sv",
+          "start": 53,
+          "end": 60,
+          "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34",
+          "digest": "91b380a0681502ef0d79a56c3237c6bed6782a4b97ffad6e8dd0dc31b200e55d"
+        }
+      },
+      {
+        "title": "核对并口述",
+        "ids": [
+          "spi-master"
+        ],
+        "task": "查看首条 Sent out，补齐实测栏和出处。再看第二行能否用同一方法解释。用半分钟说清一条回环日志能支持什么结论。",
+        "source": {
+          "project": "spi-master",
+          "path": null,
+          "start": 33,
+          "end": 35,
+          "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34",
+          "digest": "1d1c382d9140b88cd7f67d91490b5753fdbafa2c5e13e0cf03a36dc8c2aecb66"
+        }
+      }
+    ],
+    "template": "复位释放与首笔发送行号 ____\n按时间排列的八位 ____\n手算接收 ____　归档接收 ____\n证据行 ____　仍需验证 ____",
+    "criteria": [
+      "指出先释放低有效复位，再调用首笔发送，并给出两处源码行号。",
+      "八位按最高位优先排列，重新合成后得到发送字节。",
+      "引用第一条收发记录，区分自己的预测、平台回环结果与尚未检查的逐沿细节。"
+    ],
+    "pitfall": "把最低位先发的习惯带进这个 SPI 用例，或仅凭回环字节相同就宣称八个采样沿逐个正确。",
+    "example": "源码　SPI_Master_TB.sv 第 72 行释放复位，第 75 行发送 0xC1。\n手算　按时间是 1 1 0 0 0 0 0 1，回环预测为 0xC1。\n归档　基线第 33 行发送 0xC1，接收 0xc1，数值吻合。\n边界　这行记录没有列出每个时钟沿，要确认逐沿时序还得查波形。",
+    "interview": "如果用 0x81 替换首字节，还能从数据看出逐位反序吗？",
+    "quiz": {
+      "q": "下一笔 0xBE 也从最高位开始发送。接线不变，前四次应采到哪四位？",
+      "options": [
+        "1110",
+        "0111",
+        "1011"
+      ],
+      "answer": 2,
+      "why": "B 对应 1011，E 对应 1110。最高位优先时先看到 B 对应的四位。"
+    }
+  },
+  {
+    "title": "找出 UART 收错一位的两个时刻",
+    "goal": "交一张三点采样对照表，分别记录采样判决首次不同和接收字报错的时刻。",
+    "days": [
+      {
+        "title": "从 D0 开始排字节",
+        "ids": [
+          "uart-bits"
+        ],
+        "task": "按本例 1 个起始位、8 个数据位、偶校验、1 个停止位画 11 格。把 0x96 从最低位向上放进 D0 到 D7，圈出 D3，写出偶校验位。"
+      },
+      {
+        "title": "数清三个采样点",
+        "ids": [
+          "uart-noise",
+          "uartvote"
+        ],
+        "task": "tick 从起始位 0 开始编号。读第 4 拍三行 SAMPLE 的 synced，按多数值判决。解释为什么第 292 个周期 wire 和 synced 不同。",
+        "source": {
+          "project": "uartvote",
+          "path": null,
+          "start": 221,
+          "end": 226,
+          "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+          "digest": "a357fe95d0de20f5428bda9aa812173bd0ef51913a3ee283b2ca7d1ddf4009c2"
+        }
+      },
+      {
+        "title": "对照故障判决",
+        "ids": [
+          "uartvote"
+        ],
+        "task": "在注错记录中找相同的三个 synced。对比 DECIDE 的 vote 和 AFTER 的 valid。把第一个错误判决与第一个有效字分开写。",
+        "source": {
+          "project": "uartvote",
+          "path": "logs/uartvote.fault.log",
+          "start": 31,
+          "end": 36,
+          "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+          "digest": "95dd7e6621f73242dcad1f31fe5d5f22bd1a067bcd595a619f6505d128c126a2"
+        }
+      },
+      {
+        "title": "用位权预测错误字",
+        "ids": [
+          "uartvote"
+        ],
+        "task": "先计算仅 D3 从 0 变 1 时，接收值会增加多少。打开正常组停止位的 AFTER，检查 valid、data、noise、error，不把噪声提示当成误码。",
+        "source": {
+          "project": "uartvote",
+          "path": null,
+          "start": 252,
+          "end": 257,
+          "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+          "digest": "a357fe95d0de20f5428bda9aa812173bd0ef51913a3ee283b2ca7d1ddf4009c2"
+        }
+      },
+      {
+        "title": "把报码放回时间线",
+        "ids": [
+          "uartvote"
+        ],
+        "task": "查故障组停止位记录，把周期、实际值和 WORD_MISMATCH 记入第二行。口述为什么检测到干扰仍可能得到正确数据。",
+        "source": {
+          "project": "uartvote",
+          "path": "logs/uartvote.fault.log",
+          "start": 63,
+          "end": 67,
+          "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+          "digest": "95dd7e6621f73242dcad1f31fe5d5f22bd1a067bcd595a619f6505d128c126a2"
+        }
+      }
+    ],
+    "template": "D0 到 D7 ____　偶校验位 ____\n三点采样 ____　两组判决 ____\n首处分歧 tick / cycle ____\n手算故障字 ____　有效字与报错时刻 ____\n能确认的范围 ____",
+    "criteria": [
+      "说明 tick=4 对应 D3，正确读出三个同步后采样值及两种判决。",
+      "按 D3 的位权独立算出故障字，区分 noise 和接收数据错误。",
+      "引用第一个判决分歧和整字报错的两组 tick、cycle，分清 valid 的时刻。"
+    ],
+    "pitfall": "把起始位当 D0，或看到中间点为 1 就断定多数判决也应为 1。",
+    "example": "手算　0x96 按 D0 到 D7 为 0 1 1 0 1 0 0 1，共四个 1，偶校验位为 0。若 D3 翻高，0x96 加 8 得 0x9E。\n归档　正常第 225 行、故障第 35 行在 tick=4、cycle=296 都采到 010，判决分别为 0、1，当时 valid 仍为 0。\n归档　tick=10、cycle=680 正常字 0x96，noise=1、error=0。故障字 0x9E，报 WORD_MISMATCH 和校验错误。\n边界　这里只观察了一种干扰位置。",
+    "interview": "只有 noise=1，能否断定软件读到了错误的数据？还要看哪一行？",
+    "quiz": {
+      "q": "同样的多数规则下，某数据位的三个同步采样为 101。多数判决和只取中点分别是多少？",
+      "options": [
+        "1 和 0",
+        "0 和 1",
+        "1 和 1"
+      ],
+      "answer": 0,
+      "why": "首尾两个 1 占多数。只取中间点会选 0，两种接收策略发生分歧。"
+    }
+  },
+  {
+    "title": "给同步 FIFO 做三拍验收表",
+    "goal": "交一张空、满、非空未满时的同拍读写表。每行写请求、实际接收、沿后占用和有效读值。",
+    "days": [
+      {
+        "title": "分清沿前和沿后",
+        "ids": [
+          "nba",
+          "clock-step"
+        ],
+        "task": "读非阻塞赋值小例子，先预测 EDGE 和 RESULT，再查练习已存输出。用箭头把读取旧值和更新寄存器两个时刻分开。"
+      },
+      {
+        "title": "写出接收规则",
+        "ids": [
+          "fifo-edge"
+        ],
+        "task": "只研究深度 4 的这个同步队列。写请求且沿前未满才入队，读请求且沿前非空才出队。写出下一占用量的加减式。"
+      },
+      {
+        "title": "空时读写同拍",
+        "ids": [
+          "syncfifo"
+        ],
+        "task": "先只看 tick=1 的 TRACE。把 wr、rd 各判一次，再查 AFTER，特别标注这一拍有没有有效读值。顺着后续写入画出初始四格。",
+        "source": {
+          "project": "syncfifo",
+          "path": null,
+          "start": 149,
+          "end": 156,
+          "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+          "digest": "3184ddbe43a6eab7a8c9ef5b66ecda963af8f3b6fd520a61b544878cd96ee5da"
+        }
+      },
+      {
+        "title": "满时读写同拍",
+        "ids": [
+          "syncfifo"
+        ],
+        "task": "追踪 tick=5 到 7，分清被拒绝的 EE 与两次提供的 E5。写出第 6 拍读走的队头，以及 E5 真正入队的拍号。",
+        "source": {
+          "project": "syncfifo",
+          "path": null,
+          "start": 157,
+          "end": 162,
+          "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+          "digest": "3184ddbe43a6eab7a8c9ef5b66ecda963af8f3b6fd520a61b544878cd96ee5da"
+        }
+      },
+      {
+        "title": "两件事抵消了吗",
+        "ids": [
+          "syncfifo"
+        ],
+        "task": "在 tick=8 后先画出逻辑队列，再推第 9 拍的读写和队头。用 AFTER 核对。解释为什么只比较 count 会漏掉次序错误。",
+        "source": {
+          "project": "syncfifo",
+          "path": null,
+          "start": 163,
+          "end": 166,
+          "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+          "digest": "3184ddbe43a6eab7a8c9ef5b66ecda963af8f3b6fd520a61b544878cd96ee5da"
+        }
+      }
+    ],
+    "template": "规则　下一占用量 ____\n拍号 | 沿前占用 | 接受写 / 读 | 沿后占用 | 有效读值\n1 | ____\n6 | ____\n9 | ____\n证据与漏检风险 ____",
+    "criteria": [
+      "三行使用同一条沿前规则，写出占用量加减式。",
+      "第 1 拍不把 dout 的旧值记作出队，第 6 拍分清 E5 提供和接收。",
+      "第 9 拍给出真实读值，并说明为什么占用不变也要比较队头。"
+    ],
+    "pitfall": "先在纸上腾出第 6 拍的读空位，再假设同一拍能把 E5 写进去。这个实现按沿前的满标志判断。",
+    "example": "手算　下一占用量 = 旧占用量 + 接受写 − 接受读。第 1 拍空，仅写入 A1，0 到 1，无有效读值。第 6 拍满，仅读出 A1，4 到 3。E5 第 7 拍才进入。\n归档　基线第 149–150、159–162、165–166 行。第 9 拍写入 F6、读出 C3，3 到 3。\n边界　占用相等也可能读错数据，需核查队头。其他 FIFO 若允许满时替换，要另订规则。",
+    "interview": "若第 9 拍两个请求都被错误拒绝，只盯着 count 能发现吗？",
+    "quiz": {
+      "q": "沿用这个 FIFO 的规则。沿前只有一项 B，同时请求读并写入 C。沿后留下什么？",
+      "options": [
+        "仍是 B，写被拒绝",
+        "只剩 C，读值为 B",
+        "队列为空，新写入的 C 直接被读走"
+      ],
+      "answer": 1,
+      "why": "沿前既不空也不满，两个请求都接受。旧队头 B 先出队，C 成为新的队头。"
+    }
+  },
+  {
+    "title": "用连续计数查出漏掉的重叠命中",
+    "goal": "交一张连续五个 1 的期望表和一条最短检出输入。用独立算法解释为何只测四个 1 会漏报。",
+    "days": [
+      {
+        "title": "划出两个窗口",
+        "ids": [
+          "overlap"
+        ],
+        "task": "目标是连续四个 1，允许窗口重叠。用纸写 11111，分别圈出以第 4、5 位结束的窗口。每输入一位只记一次命中标志。"
+      },
+      {
+        "title": "写独立的预测规则",
+        "ids": [
+          "dut",
+          "seqdet"
+        ],
+        "task": "先用自然语言写连续计数规则，再查 probe.sv 的 run_length 和 want。只看 MOORE=1、OVERLAP=1 这一组，找出它取沿前还是沿后的值比较。",
+        "source": {
+          "project": "seqdet",
+          "path": "probe.sv",
+          "start": 28,
+          "end": 40,
+          "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+          "digest": "c7eae1dc15186c7890172c6607f085fa341bc13121ede6320b9fc3eed659e76b"
+        }
+      },
+      {
+        "title": "先算再查原版",
+        "ids": [
+          "seqdet"
+        ],
+        "task": "按位置 1 至 5 列出连续计数和命中位。再读基线 BIT 行，把 before 和 got 分栏。解释为什么第 4 位更新前后读数不同。",
+        "source": {
+          "project": "seqdet",
+          "path": null,
+          "start": 43,
+          "end": 49,
+          "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+          "digest": "a504dd78dc1c14a4ea4dc9fe4e5660ff1361977115e0252a55a1f970d54971ba"
+        }
+      },
+      {
+        "title": "主动找出变体",
+        "ids": [
+          "mutation",
+          "seqdet"
+        ],
+        "task": "对照故障记录，找第一处 expected 与 got 不同的位置。把输入缩短一位再推演，判断还能不能区分这两个版本。",
+        "source": {
+          "project": "seqdet",
+          "path": "logs/seqdet.fault.log",
+          "start": 50,
+          "end": 56,
+          "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+          "digest": "c7e52b9774234307c92447a84e99ea6348feaf44346d76264fc00aba29890b5a"
+        }
+      },
+      {
+        "title": "加一个打断条件",
+        "ids": [
+          "seqdet"
+        ],
+        "task": "再手算 11101111，写出唯一命中位置。区分自己的推演和归档实际列出的逐位记录。核对十位串的穷举规模并注明教学测试台做过修订。",
+        "source": {
+          "project": "seqdet",
+          "path": null,
+          "start": 50,
+          "end": 55,
+          "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+          "digest": "a504dd78dc1c14a4ea4dc9fe4e5660ff1361977115e0252a55a1f970d54971ba"
+        }
+      }
+    ],
+    "template": "目标与取样时刻 ____\n输入 ____　连续计数 ____\n手算期望 ____　正常 ____　注错 ____\n首次偏差与行号 ____\n打断输入的推演 ____　范围 ____",
+    "criteria": [
+      "说出遇 0 清零、连续 1 达到四个后每拍命中，选择 Moore 沿后值作比较。",
+      "列出五位期望与两组观测，指出前四位为何不能检出漏掉重叠的变体。",
+      "单独给出含 0 的推演，说明归档采用的目标和教学测试台修订范围。"
+    ],
+    "pitfall": "把第一次命中后立即清零的非重叠算法当作参考，或混用不同目标的采样时刻。",
+    "example": "手算　从复位开始输入 11111，计数为 1、2、3、4、5，沿后期望 00011。插入打断位的 11101111 只在第 8 位命中。\n归档　Moore 重叠组基线第 44–48 行为 00011。故障第 51–56 行为 00010，第 5 位首次漏报，前四位完全相同。\n边界　这五位来自独立探针。项目另把上游测试台的固定期望改为按目标选择，四份电路原样保留。",
+    "interview": "为什么不能把另一种合法的非重叠电路直接判成有缺陷？",
+    "quiz": {
+      "q": "同样从复位开始，输入 111111，允许重叠。沿后命中标志为 1 的位置共有几个？",
+      "options": [
+        "3 个",
+        "1 个",
+        "2 个"
+      ],
+      "answer": 0,
+      "why": "末位分别落在第 4、5、6 位的窗口都满足连续四个 1。命中后不清零，继续逐位判断。"
+    }
+  },
+  {
+    "title": "从测试名画出第一棵 UVM 组件树",
+    "goal": "交一张双时钟 FIFO 的启动图。用测试名、两条监视器路径和一处连接证明图中每个名字都可查。",
+    "days": [
+      {
+        "title": "先分工，再读类名",
+        "ids": [
+          "interface",
+          "uvm-driver"
+        ],
+        "task": "只读接口与驱动器的入门段。把验证环境理解成一组各有职责的对象。画两条箭头，一条给电路送输入，另一条从引脚采样。"
+      },
+      {
+        "title": "找到启动入口",
+        "ids": [
+          "uvm-run-test",
+          "uvm-async"
+        ],
+        "task": "在顶层找 vif 和 run_test。vif 让验证组件可以访问接口信号，先登记再启动。抄下源码给出的默认测试名，留一格给这一次真正运行的名字。",
+        "source": {
+          "project": "uvm-async",
+          "path": "async/tb/uvm/tb_top.sv",
+          "start": 46,
+          "end": 49,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "321973586d6fa7919ff1d1c17253fd64b365e991674608d9be7604fe7c28665b"
+        }
+      },
+      {
+        "title": "用日志确认身份",
+        "ids": [
+          "uvm-component",
+          "uvm-async"
+        ],
+        "task": "查看第一条 RNTST 和其后的拓扑。把 Name 当实例名，Type 当类名。从 uvm_test_top 写到读端监视器 mon。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 111,
+          "end": 123,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "给同名组件找父级",
+        "ids": [
+          "uvm-phase",
+          "uvm-async"
+        ],
+        "task": "继续查写端的 mon。根据缩进画出 env 下的读端 ragt、写端 wagt 和计分板 sb，两个 mon 要各自写全路径。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 131,
+          "end": 140,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "把树变成连接图",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "找出创建和连接所在的两个阶段。给两个监视器各画一条指向 sb 的线，标明端口。用 45 秒解释拓扑出现能证明哪些事。",
+        "source": {
+          "project": "uvm-async",
+          "path": "async/tb/uvm/fifo_env.svh",
+          "start": 15,
+          "end": 25,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "014b69265695920f53beada7c6895acf728718ab1b6279572bb6fcbea4ea04aa"
+        }
+      }
+    ],
+    "template": "源码默认 ____　归档实际 ____\n读端完整路径 ____\n写端完整路径 ____\n创建阶段 ____　两条连接 ____\n还需要哪种结果证据 ____",
+    "criteria": [
+      "分别给出 run_test 默认值和首条 RNTST 的实际测试名。",
+      "两个 mon 的路径包含各自父级，能在拓扑中区分实例名与类名。",
+      "用源码核对两条端口连接，并区分环境已建好与数据已比较。"
+    ],
+    "pitfall": "只抄类名 wr_monitor，丢掉层级路径，或者看到拓扑就宣布功能通过。",
+    "example": "归档　首条 RNTST 是 fifo_random_test，与此处默认值一致。读端为 uvm_test_top.env.ragt.mon，写端为 uvm_test_top.env.wagt.mon。\n源码　fifo_env.svh 在 build_phase 创建组件，在 connect_phase 把 ragt.mon.ap 接 sb.rd_imp，把 wagt.mon.ap 接 sb.wr_imp。\n判断　两路观测汇入同一个计分板，数据有没有真的比较还要查计数和队列。",
+    "interview": "同一个顶层也能启动别的测试。你会从哪里证明这次实际运行的类型？",
+    "quiz": {
+      "q": "假设命令行另选了 fifo_full_test，运行日志的 RNTST 也写着 fifo_full_test，顶层默认仍写 fifo_random_test。报告里应填哪次测试？",
+      "options": [
+        "fifo_random_test",
+        "两个测试在同一次启动里同时执行",
+        "fifo_full_test"
+      ],
+      "answer": 2,
+      "why": "当前运行身份由实际选择决定。RNTST 已确认启动的是 fifo_full_test，源码默认值只能说明没有其他选择时的起点。"
+    }
+  },
+  {
+    "title": "给 ALU 的两条命令队列贴标签",
+    "goal": "交一张数据流图，把计划发出的命令、监视器采到的命令、返回结果分别接到正确的位置。",
+    "days": [
+      {
+        "title": "画出驱动通路",
+        "ids": [
+          "uvm-fifo",
+          "uvm-alu"
+        ],
+        "task": "只读课程的驱动通路段，再在 env 中找 cmd_f、tester_h 和 driver_h。把 put 当作放入，get 当作取走，标出哪个队列负责把计划命令送给驱动器。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "alu/tb/alu_classes/env.svh",
+          "start": 16,
+          "end": 23,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "3b5cc26b7c82b569b471ba7ed307349de17ec05d13a4d31f6590297061616eef"
+        }
+      },
+      {
+        "title": "追一份广播",
+        "ids": [
+          "uvm-analysis",
+          "uvm-alu"
+        ],
+        "task": "查 command_monitor_h.ap 的两个接收端。分别写下谁统计命令分布、谁保存待比较的命令。确认 result_monitor_h.ap 另走哪条线。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "alu/tb/alu_classes/env.svh",
+          "start": 26,
+          "end": 33,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "3b5cc26b7c82b569b471ba7ed307349de17ec05d13a4d31f6590297061616eef"
+        }
+      },
+      {
+        "title": "从结果反查命令",
+        "ids": [
+          "uvm-alu"
+        ],
+        "task": "沿 write(result_t t) 读到 try_get 和 res_calc。用两句话写出取不到命令与取到命令却算错结果分别走哪个分支。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "alu/tb/alu_classes/scoreboard.svh",
+          "start": 18,
+          "end": 30,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "3a4a2536878ad38a2a1be3b33e5af679ca099c1e819bb8d341726fb70ccdf962"
+        }
+      },
+      {
+        "title": "模拟队列漏一笔",
+        "ids": [
+          "tlm-peek"
+        ],
+        "task": "只用练习里保存的两份输出。将 A5、3C 排在纸上，先看队首再取一次，分别数读取次数和真正移走的条数。把这张练习纸与 ALU 运行记录分开。"
+      },
+      {
+        "title": "交叉核对两种统计",
+        "ids": [
+          "uvm-alu"
+        ],
+        "task": "抄下加法用例的 Coverage 和 Test PASS 两行。结合自己的数据流图解释二者各自数的是什么，再写出最后一笔没有返回时应加的检查。",
+        "source": {
+          "project": "uvm-alu",
+          "path": null,
+          "start": 99,
+          "end": 101,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "38700b65277f240fdfd4f0cd2c70ec56ba28c475d5b94c473867db8cf3ac6e2f"
+        }
+      }
+    ],
+    "template": "计划命令 ____ → ____ → ____\n实测命令 ____ → ____ 和 ____\n结果 ____ → ____\n取不到命令时 ____　无结果时 ____\n两项统计及来源 ____",
+    "criteria": [
+      "画出 env 中的 cmd_f 和 scoreboard_h.cmd_f 两个不同的队列，标明写入者。",
+      "指出命令监视器的两个订阅端及结果触发比较的入口。",
+      "引用加法用例的两种统计，并提出一条能查出尾部未配对命令的办法。"
+    ],
+    "pitfall": "只看变量叫 cmd_f，就把计划发送和实际观测合成同一条线。两条路径的证据强度不同。",
+    "example": "源码　tester_h → env 中的 cmd_f → driver_h。command_monitor_h.ap 同时送 coverage_h 和 scoreboard_h.cmd_f。result_monitor_h.ap 触发计分板 write，再取命令计算期望。\n归档　加法用例第 100–101 行显示覆盖组 74.50%，计分板通过 10000/10000。\n推演　多出结果时 try_get 失败会报错。若缺少最后结果，write 可能根本不触发，收尾还要查队列剩余和比较数。",
+    "interview": "覆盖收集器已经看到了命令，为什么不能据此确认对应结果比较过？",
+    "quiz": {
+      "q": "计分板已排入三条命令，只收到两个正确结果，每个结果成功取走一条命令。收尾时哪项最有用？",
+      "options": [
+        "两个结果正确即可通过",
+        "检查剩余 1 条命令并报告未完成",
+        "把第三条命令算作已经比较"
+      ],
+      "answer": 1,
+      "why": "第三条命令没有对应结果。仅在结果到达时执行比较，无法自动发现最后一笔未返回。"
+    }
+  },
+  {
+    "title": "交一张能复核的 ALU 缺陷单",
+    "goal": "用同一基线的正常与教学注错档案写一份缺陷单。写清复现条件、最早可见差异、解释和关闭条件。",
+    "days": [
+      {
+        "title": "把版本和责任说清",
+        "ids": [
+          "job-ticket",
+          "uvm-alu"
+        ],
+        "task": "在项目页记下提交短号和工具。标记材料为平台归档。抄录正常运行命令和追加 --fault 的教学命令，不需要执行。",
+        "source": {
+          "project": "uvm-alu",
+          "path": null,
+          "start": 55,
+          "end": 58,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "38700b65277f240fdfd4f0cd2c70ec56ba28c475d5b94c473867db8cf3ac6e2f"
+        }
+      },
+      {
+        "title": "先算正常结果",
+        "ids": [
+          "uvm-alu"
+        ],
+        "task": "找 add_test 第一笔 ALU_TRACE。把两个无符号输入相加，写出十进制和四位十六进制结果。不要提前看故障输出。",
+        "source": {
+          "project": "uvm-alu",
+          "path": null,
+          "start": 92,
+          "end": 98,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "38700b65277f240fdfd4f0cd2c70ec56ba28c475d5b94c473867db8cf3ac6e2f"
+        }
+      },
+      {
+        "title": "核对运行条件",
+        "ids": [
+          "job-reproducer",
+          "uvm-alu"
+        ],
+        "task": "只读课程中关于版本与复现起点的两段。查看注错文件的测试名和 sv_seed，与正常组比较。写下这份档案能否证明你亲自运行过。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "faults/alu.fault.log",
+          "start": 55,
+          "end": 59,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "50af0bde2b4cb9270e6ba474cd949cbc0d9e87f24d8b4d718c4c83352ba44a00"
+        }
+      },
+      {
+        "title": "第一条失败写在哪",
+        "ids": [
+          "uvm-alu"
+        ],
+        "task": "只取最早的 PROBE_FAIL、时间和最终计数。把期望、实得、尚未完成数分栏。先用两个输入做减法，把结论记为候选解释。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "faults/alu.fault.log",
+          "start": 93,
+          "end": 102,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "50af0bde2b4cb9270e6ba474cd949cbc0d9e87f24d8b4d718c4c83352ba44a00"
+        }
+      },
+      {
+        "title": "验证解释并约定关闭条件",
+        "ids": [
+          "uvm-alu"
+        ],
+        "task": "查看教学脚本的替换对，写清哪个版本发生了修改。最后列出基线应通过、注错应被检出的两条复核条件。",
+        "source": {
+          "project": "uvm-alu",
+          "path": "run.py",
+          "start": 38,
+          "end": 39,
+          "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+          "digest": "70c8fdf5584af749f5e7c3644e24f84ba021dc2d5a89159f33daa978e3943ea3"
+        }
+      }
+    ],
+    "template": "标题 ____\n来源与版本 ____　测试与种子 ____\n正常和注错命令 ____\n首差时间 ____　期望 ____　实得 ____\n推断与脚本证据 ____\n关闭条件 ____",
+    "criteria": [
+      "留有提交短号、工具、测试名、种子和两条可复核命令，标明归档来源。",
+      "独立计算正常值，引用教学变体的首个错误值、时间和 pending。",
+      "区分从数值猜测的原因与脚本证据，给出正反两种关闭条件。"
+    ],
+    "pitfall": "把 DETECTED 当作有问题的设计也通过，或者把教学变体的问题提交给上游作者。",
+    "example": "归档身份　uvm-alu，b64fdf16，XSim 2023.2，add_test，种子 1。工作区根目录命令为 python labs/uvm/run.py alu，教学变体在末尾加 --fault，本文未执行。\n首差　正常首笔 206 + 198 = 404，即 0x0194。故障日志第 95–99 行在 55 ns 报实际 0x0008，pending=1。\n核因　206 − 198 恰为 8。run.py 第 38 行确认教学副本把加法改成减法。\n关闭　正常加法组应核对 10000 笔，变体须捕获预定 PROBE_FAIL。",
+    "interview": "如果只有数值 0x0008，没有替换脚本，哪些话仍能写成事实？",
+    "quiz": {
+      "q": "正常组另有一笔 255 + 160。按同一种教学改法做纸上推演，应算出多少？",
+      "options": [
+        "415",
+        "不能表示，因为超过 8 位",
+        "95"
+      ],
+      "answer": 2,
+      "why": "教学变体用减法，255 − 160 = 95。415 是正常的 16 位加法结果。第一笔失败后不能把第二笔推演写成故障日志事实。"
+    }
+  },
+  {
+    "title": "在双路并发中定位一笔被覆盖的包",
+    "goal": "交两行时序证据。第一行定位错误接收，第二行证明被阻塞的旧包遭到覆盖。",
+    "days": [
+      {
+        "title": "把握手画成两个勾",
+        "ids": [
+          "handshake",
+          "edge-count"
+        ],
+        "task": "把 valid 看作有数据，ready 看作能接收。只在两者同为 1 的采样沿记一笔。先做计数题，读已保存结果，再写下等待时应保留什么。"
+      },
+      {
+        "title": "分开两个出口",
+        "ids": [
+          "router-slots",
+          "router2"
+        ],
+        "task": "每个出口各有一个位置。所有两位向量右边是端口 0。看 tick=1 至 3 的来源和目的地，画出 O0 上的 A001 与 O1 上的 A002。",
+        "source": {
+          "project": "router2",
+          "path": null,
+          "start": 152,
+          "end": 154,
+          "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+          "digest": "4d1daedd43b220da05dc60bdacb87e139d21c920b0c9f53643f17e87862296e4"
+        }
+      },
+      {
+        "title": "用旧包约束下一拍",
+        "ids": [
+          "router-hold",
+          "router2"
+        ],
+        "task": "在 tick=3 先看 ov 和 or，再读 take 和 send。or 是出口就绪位。写出第 4 拍 O0 沿前必须保留的来源、数据和有效位，核对基线。",
+        "source": {
+          "project": "router2",
+          "path": null,
+          "start": 154,
+          "end": 156,
+          "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+          "digest": "4d1daedd43b220da05dc60bdacb87e139d21c920b0c9f53643f17e87862296e4"
+        }
+      },
+      {
+        "title": "区分首次异常和首次报警",
+        "ids": [
+          "router2"
+        ],
+        "task": "把故障组第 3、4 拍与基线并排，先圈出 ir 与 take 的变化，再找 HOLD_BROKEN。检查终止发生在第 4 拍的上升沿之前还是之后。",
+        "source": {
+          "project": "router2",
+          "path": "logs/router2.fault.log",
+          "start": 37,
+          "end": 39,
+          "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+          "digest": "d9f52fc8125008141e4e5a0133ee8d7bb607e7040670c9252ae051791b14f93b"
+        }
+      },
+      {
+        "title": "给设计同事一个排查起点",
+        "ids": [
+          "router2"
+        ],
+        "task": "查 free_out 怎么按输入的目的地索引。写一句检查规则，再提一个只交换两个出口角色的补测。明确哪些是计划，哪些已在日志里看到。",
+        "source": {
+          "project": "router2",
+          "path": "vendor/router2/sim/packet_router.sv",
+          "start": 24,
+          "end": 34,
+          "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+          "digest": "2af642e385df154462e928a1dae9e00ff5dd275b02eb1b86b9ac93c06b8398ba"
+        }
+      }
+    ],
+    "template": "正常第 3 拍　出口就绪 ____　应保留 ____\n注错第 3 拍　实际接收 ____\n第 4 拍　期望 ____　实得 ____　证据 ____\n判错规则 ____　补测设想 ____",
+    "criteria": [
+      "根据 or=10 判断哪个出口能交付，哪个必须保持，写出旧包及来源。",
+      "指出第 3 拍错误的输入握手和第 4 拍保持失败，引用具体信号。",
+      "明确报错时第 4 拍尚未成交，提出另一组可查同类问题的端口条件。"
+    ],
+    "pitfall": "把高位的 ready 误当成两个出口都就绪，或见到故障最后一行 take=01 就把它计成已接收。",
+    "example": "基线　第 154–155 行，tick=3 只有 O1 能交付。O0 的来源 0、数据 A001 必须保持，指向 O0 的 I1 应等待。\n教学注错　第 37–39 行，tick=3 的 ir、take 从 00 变为 10，误收 I1。tick=4 沿前 O0 被来源 1 的 B001 覆盖，HOLD_BROKEN 终止，不能再计这一拍成交。\n待测　交换两路角色，让 O1 阻塞、O0 就绪，检查 O1 的有效位、来源和数据。",
+    "interview": "故障组第 4 拍 I1 已经撤回，为什么要先检查第 3 拍的 ready？",
+    "quiz": {
+      "q": "两个出口都有效，ready=01，下一拍才同时就绪。没有复位，哪一路在下一拍采样前必须保留原包？",
+      "options": [
+        "O0",
+        "O1",
+        "都可以换成新包"
+      ],
+      "answer": 1,
+      "why": "左侧位对应 O1，当前为 0。O1 还没完成交付，下一拍即使就绪也必须先交出原来的包。"
+    }
+  },
+  {
+    "title": "用两笔错误响应找出四个覆盖缺口",
+    "goal": "交一张 4 行 3 列的命中表和四笔补测计划。先定义何时采样，再判断哪些格确实没命中。",
+    "days": [
+      {
+        "title": "确定入表条件",
+        "ids": [
+          "sv-sample",
+          "uvm-bridge"
+        ],
+        "task": "在 APB 一侧，只在 PSEL、PENABLE、PREADY 同时为 1 的完成拍读取响应。用检查器源码找等待拍数何时增加，区分准备阶段与访问等待。",
+        "source": {
+          "project": "uvm-bridge",
+          "path": "checks/bridge.sv",
+          "start": 40,
+          "end": 51,
+          "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+          "digest": "cb10f6ec93da9ebc93d0b09d37258cdd6bfef5546d268e97a51a7dddfcb5293d"
+        }
+      },
+      {
+        "title": "画十二格",
+        "ids": [
+          "sv-cross-plan",
+          "bin-waits",
+          "uvm-bridge"
+        ],
+        "task": "只看题面和归档汇总，不需要运行。按读成功、写成功、读错误、写错误画四行，按等待 0、1 至 3、4 至 8 拍画三列。用 3 和 4 验证边界，圈出 BRIDGE_CHECK 的总数与错误数。",
+        "source": {
+          "project": "uvm-bridge",
+          "path": null,
+          "start": 234,
+          "end": 240,
+          "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+          "digest": "f06c04f5f3756c6693a283978addeada6ebb99c34dbae2c7507f32d9b0026198"
+        }
+      },
+      {
+        "title": "只统计基线",
+        "ids": [
+          "job-coverage",
+          "uvm-bridge"
+        ],
+        "task": "只读课中的基线矩阵。对照第 10 至 12 条 BRIDGE_TRACE，write=1 为写，err=1 为从端报错。确认第 12 笔属于哪格，再写下成功行有哪些格命中。",
+        "source": {
+          "project": "uvm-bridge",
+          "path": null,
+          "start": 154,
+          "end": 158,
+          "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+          "digest": "f06c04f5f3756c6693a283978addeada6ebb99c34dbae2c7507f32d9b0026198"
+        }
+      },
+      {
+        "title": "找到第二笔错误",
+        "ids": [
+          "uvm-bridge"
+        ],
+        "task": "找第 27 笔。结合项目基线第 234 行 err=2，确定错误行还有没有其他样本。用勾和空格填完十二格，先写下你的命中比例。",
+        "source": {
+          "project": "uvm-bridge",
+          "path": null,
+          "start": 186,
+          "end": 190,
+          "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+          "digest": "f06c04f5f3756c6693a283978addeada6ebb99c34dbae2c7507f32d9b0026198"
+        }
+      },
+      {
+        "title": "给空格指定激励",
+        "ids": [
+          "uvm-bridge"
+        ],
+        "task": "给每个合法空格指定读写方向和一项具体等待值，让从端在完成拍给错误响应。查桥对外应返回什么，再写明补测仅为计划。",
+        "source": {
+          "project": "uvm-bridge",
+          "path": "checks/bridge.sv",
+          "start": 54,
+          "end": 60,
+          "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+          "digest": "cb10f6ec93da9ebc93d0b09d37258cdd6bfef5546d268e97a51a7dddfcb5293d"
+        }
+      }
+    ],
+    "template": "列顺序　0 / 1–3 / 4–8 拍\n读成功 ____　写成功 ____\n读错误 ____　写错误 ____\n两笔交易号 ____　命中 ____ / 12\n拟补四笔 ____　判据 ____",
+    "criteria": [
+      "说明完成拍采样和等待区间，读写与成功错误两维都未遗漏。",
+      "给出两笔错误的编号、方向、等待值以及基线命中格数。",
+      "四笔补测各填一个不同空格，并写出错误响应的转发判据和计划状态。"
+    ],
+    "pitfall": "读错误已出现，就把所有等待长度下的读错误都打勾。另一个常见误判是把教学重放的合并结果写成原始基线。",
+    "example": "归档　基线第 158、188、234 行。第 12 笔读错误等 1 拍，第 27 笔写错误等 0 拍，共两笔错误响应。\n手算　列按 0、1–3、4–8 排。读成功和写成功均为 ✓✓✓，读错误为 空✓空，写错误为 ✓空空，合计 8/12。\n计划　读错误等 0、4 拍，写错误等 1、4 拍。检查对应 RRESP 或 BRESP 为二进制 10。四笔是补测建议，未计入基线。",
+    "interview": "为什么从端有两笔错误响应，桥的功能检查仍可能通过？",
+    "quiz": {
+      "q": "从这份 8/12 的基线出发，假设另补两笔读错误，分别等待 3 拍和 4 拍。两笔都按预期完成，预计能达到几格？",
+      "options": [
+        "9 格",
+        "10 格",
+        "8 格"
+      ],
+      "answer": 0,
+      "why": "读错误等 3 拍与原来等 1 拍同属短等待，只有等 4 拍新增长等待格。这个数是对补测的推算。"
+    }
+  },
+  {
+    "title": "证明满写断言有机会查出错误",
+    "goal": "交一张断言评审卡。把触发、下一拍要求、复位取消、工具限制和收尾证据分开写。",
+    "days": [
+      {
+        "title": "翻译下一拍规则",
+        "ids": [
+          "sva",
+          "uvm-async"
+        ],
+        "task": "先读 |=> 的含义，再看写时钟断言。找出时钟、复位条件、前件和被检查对象。wbin 是写指针的二进制值，写满时应阻止它前移。",
+        "source": {
+          "project": "uvm-async",
+          "path": "async/tb/uvm/fifo_sva.sv",
+          "start": 23,
+          "end": 26,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "cfe8ada1d5d667ea66c1c6b5b12a47fe7e91d5b227d98069cf3d1bd360b0950c"
+        }
+      },
+      {
+        "title": "手造一对反例",
+        "ids": [
+          "sva-reset",
+          "reset-guard"
+        ],
+        "task": "先做复位取消的浏览器题，再独立画两拍满写。设触发时 wbin=5，分别推演下一采样值仍为 5、变为 6、两拍之间有复位三种情况。不要把练习题的信号当成 FIFO 实测。"
+      },
+      {
+        "title": "读懂工具警告",
+        "ids": [
+          "job-assertions",
+          "uvm-async"
+        ],
+        "task": "只读课程的工具限制段。查看 XSIM 43-4127 指向的四行，区分用于计数的 cover property 和用于判错的 assert property。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 44,
+          "end": 47,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "找独立计数",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "查 checks/async.sv 在什么时钟、复位和信号条件下让 blocked 加一。把它与断言前件逐项比对，再解释 fill 为什么不能替代 blocked。",
+        "source": {
+          "project": "uvm-async",
+          "path": "checks/async.sv",
+          "start": 8,
+          "end": 13,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "c5c0cc467c54b1c4417582c929eda3d5d44f273692208455300357c25559e07c"
+        }
+      },
+      {
+        "title": "给出收尾意见",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "只看 fifo_full_test 的 FIFO_CHECK 和 PASS。分别记录匹配数和满写次数。写一句还缺哪项统计才能知道触发后有多少次检查真正走到下一拍。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 303,
+          "end": 308,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      }
+    ],
+    "template": "时钟 ____　禁用条件 ____\n触发 ____　下一采样要求 ____\n手推通过 / 失败 / 取消 ____\n归档用例 ____　blocked ____　matched ____\n工具限制与待补统计 ____",
+    "criteria": [
+      "写明 wclk 上升沿、低有效复位、满写前件和下一写时钟沿指针必须稳定。",
+      "为稳定、变化和复位取消各给一个明确判断，把纸上反例与已存结果分开。",
+      "引用偏满用例和独立计数代码，说明触发次数与实际完成检查次数的区别。"
+    ],
+    "pitfall": "把满写次数当成成功写入数，或者把 cover property 被忽略解读成同文件里的断言全部失效。",
+    "example": "源码　未复位时在 wclk 上升沿采到 winc && wfull，下一写时钟采样要求 wbin 保持。\n推演　5 到 5 通过，5 到 6 失败，期间 wrst_n 拉低则取消该次检查。\n归档　fifo_full_test 中 blocked=413，matched=87。XSim 忽略四条 cover property，checks/async.sv 第 11 行独立统计满写。\n边界　413 说明前件出现过，仍需核对取消和截止时未完成的检查。",
+    "interview": "如果 blocked=0 且整个用例没有报错，你能接受这条断言的验证证据吗？",
+    "quiz": {
+      "q": "独立纸上例子中共有 8 次满足前件，复位取消了 2 次，结束时还有 1 次未到下一采样沿。取消与未到期互不重叠。已完成多少次检查？",
+      "options": [
+        "6 次",
+        "5 次",
+        "8 次"
+      ],
+      "answer": 1,
+      "why": "固定下一拍检查有 8 − 2 − 1 = 5 次走到了比较时刻。是否全部通过，还要看各次比较结果。"
+    }
+  },
+  {
+    "title": "从两帧 SPI 还原一笔寄存器写后读",
+    "goal": "交一张地址小表和一条写后读证据链，把接口上的字节、寄存器权限和模型期望对齐。",
+    "days": [
+      {
+        "title": "先认清三种值",
+        "ids": [
+          "uvm-ral-field"
+        ],
+        "task": "读期望值、镜像值和硬件值的区别。画三栏，试想只修改模型期望、没有进行总线写入时，哪些栏可以据此更新。"
+      },
+      {
+        "title": "查两条地址",
+        "ids": [
+          "uvm-ral-map",
+          "uvm-spi"
+        ],
+        "task": "只抄偏移 0、1 的 add_reg。写出两个寄存器名称及 RW、RO 权限。用代码确认，避免只按相邻注释猜名字。",
+        "source": {
+          "project": "uvm-spi",
+          "path": "spi/TB/spi/RAL/spi_ral.sv",
+          "start": 54,
+          "end": 64,
+          "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+          "digest": "8465a86251104c096bd978fef76cd8bdb737f27d509d734e800a9a0f0cc0a5df"
+        }
+      },
+      {
+        "title": "确定观察方向",
+        "ids": [
+          "uvm-spi"
+        ],
+        "task": "看探针实际怎样打印 SPI_TRACE。read 来自 mosi[11]，写数据取自哪条线，读数据取自哪条线？把这个约定写在表头。",
+        "source": {
+          "project": "uvm-spi",
+          "path": "checks/spi.sv",
+          "start": 62,
+          "end": 63,
+          "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+          "digest": "bb8336272ed50d2b5390b60cbd31068e031ab005e6d863617e690971476d71d6"
+        }
+      },
+      {
+        "title": "先写预期再揭开读回",
+        "ids": [
+          "uvm-spi"
+        ],
+        "task": "只看 basic_test 的第 3 帧，根据方向和地址记下要改的目标与值。假设无复位、没有其他写入，手算紧接着读同一地址的期望。",
+        "source": {
+          "project": "uvm-spi",
+          "path": null,
+          "start": 279,
+          "end": 287,
+          "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+          "digest": "8e994a3cd6f2080d8815ff7f60f8c3479b236316e678e086c285e50cd5f29850"
+        }
+      },
+      {
+        "title": "查同址读与异址读",
+        "ids": [
+          "uvm-spi"
+        ],
+        "task": "对照第 4、5 帧。哪笔能核对上次写入，哪笔来自另一寄存器？写明 SPI_TRACE 能证明的观察范围，避免代替模型内部比较记录。",
+        "source": {
+          "project": "uvm-spi",
+          "path": null,
+          "start": 290,
+          "end": 302,
+          "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+          "digest": "8e994a3cd6f2080d8815ff7f60f8c3479b236316e678e086c285e50cd5f29850"
+        }
+      }
+    ],
+    "template": "偏移 0 ____　权限 ____\n偏移 1 ____　权限 ____\n第 3 帧方向与值 ____　手算期望 ____\n第 4 帧读回 ____　第 5 帧目标 ____\n证据来源与限制 ____",
+    "criteria": [
+      "从 add_reg 正确识别两个地址及权限，说明 MOSI 与 MISO 在日志中的数据来源。",
+      "按 basic_test 帧号查同一地址写和读，先给出读回预测再核对。",
+      "解释下一笔异址读为何不能判同址写失败，并限定对寄存器模型的结论。"
+    ],
+    "pitfall": "SPI_TRACE 使用 read 表示方向，旁边事务打印的是 write。两个方向字段的 1 表示不同动作。",
+    "example": "源码　偏移 0 为 gpio_out，RW。偏移 1 为 gpio_in，RO。读数据看 MISO，写数据看 MOSI。\n归档　basic_test 第 3 帧在第 279 行写地址 0、值 01。第 4 帧在第 290 行读地址 0 得 01。第 5 帧读地址 1 得 A6。\n判断　同址读与手算 01 相符。异址读不用于比较输出寄存器。接口记录不能单独证明内部镜像比较已执行。",
+    "interview": "如果总线读取成功，但值与读前镜像不同，下一步你会核对什么？",
+    "quiz": {
+      "q": "一次 SPI_TRACE 打印 read=0、addr=0、value=05，同一帧监视器打印 write=1。两条记录的方向是否矛盾？",
+      "options": [
+        "一致，都表示写 gpio_out",
+        "矛盾，read=0 表示读",
+        "无法判断，必须先知道数据值"
+      ],
+      "answer": 0,
+      "why": "日志的 read 为 0 表示写，监视器的 write 为 1 也表示写。地址 0 映射到 gpio_out。"
+    }
+  },
+  {
+    "title": "用两分钟给出有边界的验收意见",
+    "goal": "交一份可当面复核的答辩稿。引用三组 UVM 结果和一组独立检查，说明你做过的核对、已知限制和下一项补测。",
+    "days": [
+      {
+        "title": "选定范围",
+        "ids": [
+          "job-signoff",
+          "uvm-async"
+        ],
+        "task": "只读签核课的范围与限制两段。抄下双时钟 FIFO 的固定提交、工具和归档来源。说明个人工作限于复核记录与手算。列出后面要记录的计数单位。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 182,
+          "end": 187,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "分开尝试和成功",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "回看偏满用例的读写监视器和计分板，写出接受写、满时阻塞、成功读回比较。与第 10 份卡片核对，避免把阻塞也算作有效比较。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 273,
+          "end": 280,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "核对第三个场景",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "把偏空场景加进来。按随机、偏满、偏空三行分别写匹配数，再求 UVM 小计。ignored 是空读尝试，单独说明为什么不计入比较。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 424,
+          "end": 429,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "单列独立证据",
+        "ids": [
+          "uvm-async"
+        ],
+        "task": "检查独立定向顶层的写接受数、读检查数和错误数。若给出跨用例总计，先说明单位，并且不要把同一笔写和读算两次。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 471,
+          "end": 481,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      },
+      {
+        "title": "试讲后复核",
+        "ids": [
+          "job-interview",
+          "uvm-async"
+        ],
+        "task": "合上参考示范，按风险、方法、证据、边界四段试讲两分钟。回查工具警告，补一个改变时钟比例后的验证方案，写明负责角色和复核条件。",
+        "source": {
+          "project": "uvm-async",
+          "path": null,
+          "start": 44,
+          "end": 47,
+          "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+          "digest": "e24b77361505d0196bc862eae06faf803cf61662d0355ff6c4f15d5d892cf51c"
+        }
+      }
+    ],
+    "template": "我负责 ____　基线版本与工具 ____\n风险和检查办法 ____\n随机 / 偏满 / 偏空匹配数 ____\n定向读回数 ____　总计与单位 ____\n建议接受的范围 ____　不能证明 ____\n下一步由谁做什么、何时复核 ____",
+    "criteria": [
+      "说明本人复核归档的职责、项目版本和计数单位，把三组 UVM 与独立顶层分列。",
+      "用三行记录复算 UVM 小计和读回总数，能解释被阻塞的写与空读没有计入。",
+      "给出有限的接受建议，指出覆盖工具与物理验证限制，提出有责任人和检查条件的补测。"
+    ],
+    "pitfall": "把写入尝试次数和读回比较次数直接相加，或把局部覆盖率当作所有时钟比例和物理实现已经验证。",
+    "example": "范围　我复核了双时钟 FIFO 提交 00e88d79 的平台归档，工具为 XSim 2023.2。重点看满写时会不会多收数据、收尾有没有漏比较。\n证据　基线第 187、308、429 行的 UVM 读回匹配数为 297、87、500，小计 884。独立定向测试第 473 行另查 905 笔，共 1789 次读回检查。偏满场景 413 次满写受阻，另有 87 笔匹配。\n结论　建议接受所列固定配置的数字功能结果。四条 cover property 被忽略，另有独立计数。这里没有物理亚稳态证据。\n待办　由验证同事改变读写时钟比例后重跑，复核接收数、比较数、尾部队列与断言，再讨论扩大范围。",
+    "interview": "面试官问哪些结果是你本人跑出来的，你会怎样区分平台的工作与你的贡献？",
+    "quiz": {
+      "q": "另一份固定配置报告中，随机组有 60 次写请求，仅接受 42 次，42 次读回均完成比较。独立定向组另有 15 次正确读回。共多少次实际读回比较？",
+      "options": [
+        "75 次",
+        "117 次",
+        "57 次"
+      ],
+      "answer": 2,
+      "why": "可相加的同类计数为 42 + 15 = 57。60 次写请求包含未接受的请求，也不能把对应写和读重复计数。"
+    }
+  }
+]

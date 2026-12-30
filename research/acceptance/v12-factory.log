@@ -1,0 +1,10 @@
+PASS 320 fac-type rows=9+10 fixture, jumps, timeline, predictions and course links
+PASS 320 fac-path rows=10+11 fixture, jumps, timeline, predictions and course links
+PASS 320 fac-order rows=11+12 fixture, jumps, timeline, predictions and course links
+PASS 390 fac-type rows=9+10 fixture, jumps, timeline, predictions and course links
+PASS 390 fac-path rows=10+11 fixture, jumps, timeline, predictions and course links
+PASS 390 fac-order rows=11+12 fixture, jumps, timeline, predictions and course links
+PASS 1360 fac-type rows=9+10 fixture, jumps, timeline, predictions and course links
+PASS 1360 fac-path rows=10+11 fixture, jumps, timeline, predictions and course links
+PASS 1360 fac-order rows=11+12 fixture, jumps, timeline, predictions and course links
+PASS source topic, job links and four independent evidence corruptions

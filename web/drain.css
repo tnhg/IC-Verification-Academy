@@ -1,0 +1,55 @@
+#drainLab{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0;padding:clamp(11px,1.5vw,20px);border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#drainLab p{margin:0;line-height:1.7;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.drnTitle,#drainLab h3,.drnHead,.drnNav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.drnTitle,.drnHead{justify-content:space-between}
+#drainLab h3,.drnNav b,.drnHead b{color:var(--text)}
+#drainLab h3 .ic,#drnFixture,#drnRaw summary{color:var(--blue)}
+.drnSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.drnSteps:has(button:nth-child(9)):not(:has(button:nth-child(11))){grid-template-columns:repeat(5,minmax(0,1fr))}
+.drnSteps button{display:grid;justify-items:center;gap:2px;padding:5px 2px;min-height:45px;border-radius:8px;border:1px solid transparent;background:var(--soft);font-size:13px}
+.drnSteps small,.drnHead small{font-size:12px;font-variant-numeric:tabular-nums}
+.drnSteps button[aria-pressed=true],.drnSteps button:hover{background:var(--tint);color:var(--blue);border-color:var(--blue);font-weight:600}
+.drnNav .sub{min-height:38px;min-width:38px;padding:0 8px;font-size:13px;color:var(--blue)}
+.drnNav b{font-variant-numeric:tabular-nums;text-align:center;min-width:100px}
+#drnDiff{margin-left:auto}
+.drnStreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drnBox{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px;border-radius:12px;background:var(--soft)}
+.drnBox:last-child:not([data-end=""]){background:var(--warm)}
+.drnHead{margin-bottom:4px}
+.drnLane{display:grid;grid-template-columns:32px minmax(0,1fr) 40px;align-items:center;gap:7px;font-variant-numeric:tabular-nums;font-size:12px;min-height:24px}
+.drnLane>span:last-child{text-align:right}
+.drnLane>div{position:relative;background:var(--card);border-radius:4px;height:14px}
+.drnLane i{display:block;position:absolute;top:1px;bottom:1px;min-width:2px;background:var(--blue);border-radius:3px}
+.drnLane i[data-cancel=true]{background:repeating-linear-gradient(-45deg,var(--muted),var(--muted) 2px,var(--card) 2px,var(--card) 5px);border:1px solid var(--muted)}
+.drnLegend,.drnLegend>div{color:var(--muted);background:transparent;min-height:18px}
+.drnLegend>div{display:flex;align-items:center;justify-content:space-between}
+.drnCount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0}
+.drnCount span{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:3px;font-size:12px;background:var(--card);border-radius:6px;padding:4px 5px;line-height:1.6}
+.drnCount strong{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+#drainLab .drnNotes p{font-size:13px}
+.drnBox:not([data-end=""]) .drnHead b{color:var(--green)}
+.drnBox:last-child:not([data-end=""]) .drnHead b,.drnBox:last-child:not([data-end=""]) .drnCount span:last-child strong{color:var(--bad)}
+#drainLab>small{line-height:1.65;overflow-wrap:anywhere}
+#drainLab #drnNote{padding:10px 13px;border-radius:9px;background:var(--tint)}
+#drnRaw summary{font-weight:600;cursor:pointer}
+#drnRaw>div>div{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+#drnRaw code{display:block;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--body);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
+@container (max-width:610px){
+ .drnNav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+ .drnNav b{grid-column:span 4;min-width:0}
+ .drnNav .sub{grid-column:span 2;min-width:0;padding:0;font-size:12px}
+ #drnDiff{margin:0}
+}
+@container (max-width:540px){
+ .drnStreams{grid-template-columns:1fr}
+ .drnBox{padding:10px}
+ .drnSteps button{font-size:12px}
+ .drnSteps small{font-size:11px}
+}
+@container (max-width:360px){
+ .drnNav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .drnNav b{grid-column:span 2}
+ #drnPrev,#drnNext{grid-column:span 1}
+ #drainLab .drnSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #drainLab .drnSteps:not(:has(button:nth-child(10))){grid-template-columns:repeat(3,minmax(0,1fr))}
+}

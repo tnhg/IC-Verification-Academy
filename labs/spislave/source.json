@@ -1,0 +1,19 @@
+{
+  "repo": "https://github.com/XhovaniM8/spi-register-slave",
+  "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/XhovaniM8/spi-register-slave/zip/3f3cad908f17d679aca7bd360ec0430fa99fe560",
+  "archive_sha256": "f985d534ed6842fb6eefa1b80ba949ef2b5cfcef7f09874676073b3cab62accd",
+  "files": {
+    ".gitignore": "0afc107990dcba34d6d68a098edf1b3705a571d0c7d4ede6970bba49150c74c5",
+    "LICENSE": "5690d2e2ecbfdb131fedec8c9bce7b59bf69b2cca876b49abb37ed12c2e6aeab",
+    "Makefile": "aaefc3b9c7a1cc2b0de57d17bd00d7891aeda1690bb07c4a7e40e706153d8424",
+    "README.md": "8e308ae9b9341cf74a0a57674ffd98c7be931b2ea837228a65ce74a65f7d4efa",
+    "fpga/arty_s7/arty_s7.xdc": "a5b60ba35bfbc6cac66ac5815a3f3af288ab5bb2044598b83d1439da8bd7c760",
+    "fpga/arty_s7/build.tcl": "3010ef1c93f4e9636539a25cde7f136cb7d196f20491be740310e154f01d7f7c",
+    "rtl/baby_spi_top.v": "994a18ea4f644d49384a9059da9573b45b67eb169950b31c27af92a52d37ef8f",
+    "rtl/spi_regs.v": "1785001721366f7a983217fd3eb5b68704ea9198d50e9be66336379298a5a21a",
+    "rtl/spi_slave.v": "27d047f512c961504b740c22735c369ed63e6ccf7ab8ff3c464ae5b93a20bc7f",
+    "tb/tb_baby_spi_top.v": "813e26b535e86d4bbd663d174ef4a5dd93dee42fd710cd9e5e23cda8f4834f55"
+  }
+}

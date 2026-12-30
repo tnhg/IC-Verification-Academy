@@ -1,0 +1,76 @@
+EXPERIMENT bin-waits SHA256 549f99be3215dba31ad32932a311079821f57f657d63c5705e283d578ea8e4b4
+$ xvlog -sv cover.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "cover.sv" into library work
+INFO: [VRFC 10-311] analyzing module explore
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off explore -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off explore -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.explore
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+CHECK n=1 key=8 take=1 pct=8.333333
+CHECK n=2 key=0 take=1 pct=16.666667
+CHECK n=3 key=7 take=1 pct=25.000000
+CHECK n=4 key=0 take=1 pct=25.000000
+CHECK n=5 key=7 take=1 pct=25.000000
+CHECK n=6 key=2 take=1 pct=33.333333
+CHECK n=7 key=2 take=1 pct=33.333333
+CHECK n=8 key=8 take=1 pct=33.333333
+CHECK n=9 key=7 take=1 pct=33.333333
+CHECK n=10 key=0 take=1 pct=33.333333
+CHECK n=11 key=1 take=1 pct=41.666667
+CHECK n=12 key=4 take=1 pct=50.000000
+CHECK n=13 key=1 take=1 pct=50.000000
+CHECK n=14 key=0 take=1 pct=50.000000
+CHECK n=15 key=1 take=1 pct=50.000000
+CHECK n=16 key=0 take=1 pct=50.000000
+CHECK n=17 key=6 take=1 pct=58.333333
+CHECK n=18 key=6 take=1 pct=58.333333
+CHECK n=19 key=7 take=1 pct=58.333333
+CHECK n=20 key=2 take=1 pct=58.333333
+CHECK n=21 key=2 take=1 pct=58.333333
+CHECK n=22 key=8 take=1 pct=58.333333
+CHECK n=23 key=8 take=1 pct=58.333333
+CHECK n=24 key=1 take=1 pct=58.333333
+CHECK n=25 key=7 take=1 pct=58.333333
+CHECK n=26 key=6 take=1 pct=58.333333
+CHECK n=27 key=9 take=1 pct=66.666667
+CHECK n=28 key=1 take=1 pct=66.666667
+CHECK n=29 key=1 take=1 pct=66.666667
+CHECK n=30 key=1 take=1 pct=66.666667
+CHECK n=31 key=0 take=1 pct=66.666667
+CHECK n=32 key=2 take=1 pct=66.666667
+CHECK n=33 key=6 take=1 pct=66.666667
+CHECK n=34 key=1 take=1 pct=66.666667
+CHECK n=35 key=3 take=1 pct=75.000000
+CHECK n=36 key=5 take=1 pct=83.333333
+CHECK n=37 key=10 take=1 pct=91.666667
+CHECK n=38 key=11 take=1 pct=100.000000
+DONE pct=100.000000
+$finish called at time : 0 fs : File "cover.sv" Line 71
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:41:46 2026...
+EXIT 0

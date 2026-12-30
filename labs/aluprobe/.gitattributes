@@ -1,0 +1,4 @@
+*.sv -text
+*.py text eol=lf
+logs/*.log -text
+evidence.json text eol=lf

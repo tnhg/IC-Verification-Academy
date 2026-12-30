@@ -1,0 +1,15 @@
+$ iverilog -V
+Icarus Verilog version 13.0 (stable) (v13_0)
+$ sh Test_KFPS2KB.sh
+KFPS2KB_tb.sv:37: warning: System task ($fatal) cannot be synthesized in an always_comb process.
+VCD info: dumpfile tb_kfps2kb.vcd opened for output.
+FATAL: KFPS2KB_tb.sv:111: IRQ did not assert: Make code should assert IRQ
+       Time: 4211000  Scope: tb.wait_irq_high
+EXIT 1
+$ sh Test_KFPS2IRKB.sh
+KFPS2IRKB_tb.sv:49: warning: System task ($display) cannot be synthesized in an always_comb process.
+KFPS2IRKB_tb.sv:51: warning: System task ($finish) cannot be synthesized in an always_comb process.
+VCD info: dumpfile tb.vcd opened for output.
+FATAL: KFPS2IRKB_tb.sv:147: Timed out waiting for transmission start
+       Time: 16211000  Scope: tb.wait_for_sending
+EXIT 1

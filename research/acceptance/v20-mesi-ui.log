@@ -1,0 +1,6 @@
+PASS mesi three routes, breakpoints, proof steps and simulation halt
+PASS mesi all 14+3 events match independent simulation records
+PASS mesi 11 reachable states and 141 legal edges, path history and self-loop
+PASS mesi 1440, 768, 390, 320 px, both themes and keyboard
+PASS mesi eight missing, swapped or altered logs blocked, then restored
+PASS mesi lesson bookmarks and note restoration at fault tick=2

@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/smitarekar/systolic-mm-accelerator",
+  "commit": "41093bbac7b02faaea26323b4d356cfc314883a3",
+  "archive_sha256": "ac9843087bc11590460f49b73942d3d0bb10be596175c5e03f9e9f45447dfbeb",
+  "files": {
+    "LICENSE": "4a2b8188c30d58747d58be484967a10cbb2eb3bc71869107ee30cab1d0e7c76d",
+    "README.md": "548b434de56b9114860b88689cd5bb429897dcf4e175d11fd7220e5abe8309b7",
+    "cocotb/axi_helpers.py": "2f20f3dcd593c871484f5f22a0008dc190fcf342c5238ce99a81fea3591f7f9a",
+    "cocotb/requirements.txt": "f24f238cc536640a4cbba9e96bc220ba370882dc4d48fa6f60a44bbf54df6c10",
+    "cocotb/run_tests.py": "32cdca3f9e8cf0706ef08b9167044727100102f7fedc5cf7342b73aac56b8885",
+    "cocotb/test_systolic_array.py": "e08300dc05d7319ed6a110355918040ef78f4c26310c49f7910f2c90d9b7ac8d",
+    "model/golden_model.py": "3ffc8a3292dba9b809b9c35770777f8cd65c925942da9090d875946acfc6bdbc",
+    "rtl/pe.v": "42bc34093b72d2d26b5bcc60c2ea5736caa484dc63d7d4717f61f6e02134b887",
+    "rtl/pe_array.v": "edc9afb7034e50ed1ca54ecefc0bc716e407be8aa5a5bae945eb3888ef714d82",
+    "rtl/systolic_array.v": "d01163ea52fd9b1c10865436895a57c0c4dcce66135330d913bfbe1823fa85cf",
+    "sim/Makefile": "4d2d05409b9f8cd607aa25b58e4d23617d2014d1e39f47d13fa79bf315937388",
+    "tb/tb_pe.v": "9bea5ef966e2aba92e13fc383d76e585716b20da5d6bab48a97c1645346e54c3",
+    "tb/tb_pe_array.v": "994bdfd5afe938e9a148efa097dbc5a20babbab5a1ad91edecfab28ca109d306",
+    "tb/tb_systolic_array.v": "d2fcbceaf17d09df1410f858f01c004cc9bd6022e188cd1db9452d4d47688f2a"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "repo": "https://github.com/G1974/nmea0183-fpga",
+  "commit": "efe5dc0a90f7a573bba1227a7238025228c12f85",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/G1974/nmea0183-fpga/zip/efe5dc0a90f7a573bba1227a7238025228c12f85",
+  "archive_sha256": "685b60e986c485426e8fef54bf425f555c5f2c7d3f0e4b209a1f11ad2b5b604a",
+  "files": {
+    ".github/workflows/ci.yml": "39860e9358af0bbfd428d7866667d89b8c0c2809255e9b49248bee544d0aba30",
+    "LICENSE": "c319641878c842279621b7b92b3a5fdc67e57ecd4736f72af7ea022af532ec30",
+    "README.md": "f6c39546f01193f12407d2b12e5967dde300e8b9b5d475ae9437625cf50ed2e1",
+    "docs/block_diagram.svg": "7a436aa34780eb17d1b418f4770e9dae21b0819e5fd4568542e9cb8dc5bec236",
+    "fpga/Makefile": "12fec2b5453372962ab287ddaf42a68dc23af660f2199219f1695b897e980ab4",
+    "fpga/build_gowin.tcl": "8f777ca4529b88cbd0260239e30bb8a8f419d5f189031d4d1fc9f88fadfc43ce",
+    "fpga/tang_nano_4k.cst": "cfbd73757b63c103ce7ed4d6fca46b0de5239a3fef3867e82bae7c12f92c1888",
+    "fpga/tang_nano_4k.sdc": "ff4658aadf223ec59d6d25e4b81ec58d611484cc47c018ea2ec48e23238f2a5a",
+    "fpga/tang_nano_4k_top.sv": "93b4623414188697e2fac2d71694b0543c0cca7674c391e9bde173a2186aec9f",
+    "rtl/dec_accum.sv": "d079de370f0c843b3b4a35f0c11083de79cb63eb2688bede8aca182be1409fd9",
+    "rtl/nmea_core.sv": "d9d710e7bc082ae0cd9f59c1e184af05f6bf87b2fcda7c15879c917d06fdfbdb",
+    "rtl/nmea_fifo.sv": "226cefc7ef68c96f6dd222321f01911ea7a42f046cd95fcb42b5f35da19ce949",
+    "rtl/nmea_parser.sv": "6213ba0227dd1a86f8cc2e90801e372455479173857b28d07adb2a55834cac30",
+    "rtl/nmea_pkg.sv": "474812bd880e26e55726ca9b63a2a4678d6b17ba947ca84713619059b8a84410",
+    "rtl/uart_rx.sv": "1cdf317f783a83daa3b4cad709673fcb05f8bd0184e13fa58802dcd216d2d710",
+    "rtl/uart_tx.sv": "4bed7bb2062a778b3262cde185f6446e93d14df3a073ad804df185f0f535a44a",
+    "sim/Makefile": "94d8d190f5ef836a0b901a45e6eb16c3279603cbd8f14f9c348fdeeb96a80eb5",
+    "tb/nmea_sva.sv": "c6096f0a444958dbb2a961de043d88e16fa19bf07b0ab09d7dbd6b33bee9d1c2",
+    "tb/nmea_tb_pkg.sv": "a2d5388ac428b58f83524412ddc87bcae252f1e810daac863272e2886c01eaca",
+    "tb/tb_nmea_core.sv": "3b65b5a246fbed48295fd10cd4a97aea4679993aa11bfb38b69e87984c93eb22"
+  }
+}

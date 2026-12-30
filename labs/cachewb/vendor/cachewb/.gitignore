@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# ModelSim / Questa
+# ---------------------------------------------------------------------------
+work/
+*.wlf
+wlf*
+transcript
+vsim.dbg
+vsim_stacktrace.vstf
+vish_stacktrace.vstf
+modelsim.ini
+.modelsim
+*.mti
+*.vstf
+
+# Waveform / coverage output
+*.vcd
+*.ucdb
+covhtmlreport/
+
+# ---------------------------------------------------------------------------
+# Icarus Verilog / Verilator
+# ---------------------------------------------------------------------------
+*.vvp
+obj_dir/
+
+# ---------------------------------------------------------------------------
+# Vendor synthesis output (if you ever build this)
+# ---------------------------------------------------------------------------
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.jdi
+*.rpt
+*.summary
+*.sof
+*.pof
+.Xil/
+*.jou
+*.str
+vivado*.log
+vivado*.backup*
+
+# ---------------------------------------------------------------------------
+# Editors / OS / tooling
+# ---------------------------------------------------------------------------
+.claude/
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store

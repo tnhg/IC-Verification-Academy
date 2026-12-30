@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-30",
+  "scope": "GH HEAD ZIP hashes and top-level license indicators, no blanket approval. GitLab public names and three project/tree samples. Selected archive refetched by SHA and compared with HEAD byte for byte per file.",
+  "github": [
+    {
+      "repo": "https://github.com/alinroseantony/apb-based-countdown-timer",
+      "commit": "97a22f98d2a520b8ae6546e4a4482ec807c34c84",
+      "archive_sha256": "302e99ee4714233ea66003d1e85639c3abaeff1430b1b34ffce689c2cea88de8",
+      "files": 13,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/asj108/I2C-Protocol",
+      "commit": "6393d8c80aaef9ac1dff19a9a1e681eaefec2d47",
+      "archive_sha256": "d210c98b73472708aefea5720c92b289e6f24615db7f8d3576aa5adde138ea7c",
+      "files": 8,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aukhalid/apb-peripheral-suite",
+      "commit": "8e4edb9842038bc46ded36d27bf5b2377b18d9b9",
+      "archive_sha256": "62c05c748aaa388006bacc249036be83a6b6de1ca483640b7c099d7bbf877b6c",
+      "files": 39,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/digambar014/apb_timer",
+      "commit": "c26f61cd4cf0bfd4bbe82d90f48305a4cc089879",
+      "archive_sha256": "6c5383244235d100a645ef6a48a7b56d51b02bef25df90e4d97463ed12a33a25",
+      "files": 28,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/DungLe-51/apb-timer-verification",
+      "commit": "8fe11977ab85ba6bd1054f93b01f595047ba6646",
+      "archive_sha256": "36a5f8fa6b7ecd26ad1f876595a7ff6be66e3f627a7c62b0609423837c424112",
+      "files": 10,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/krishnaardhapurkar17/mips32-apb-soc-rtl-design-verification",
+      "commit": "d0e3dfa1c3dba6f5b09976f1646292cab66fbcd2",
+      "archive_sha256": "0de3b0d118a6d362b7de82b40efa6af5ce10dbaf68cb89022fd840970ea60d85",
+      "files": 79,
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/lehoang2005/APB_Timer_IP",
+      "commit": "8ee61bc6528a52b2d11b0b3b9fea96078ece8ee3",
+      "archive_sha256": "20366423243c4b801f704c113264cd34f5e335a6b2c5a676e434c5cce12986b5",
+      "files": 77,
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Longnguyenmai/IP_TIMER",
+      "commit": "4caf3d977144640670ff0cd1258da03e14fb649b",
+      "archive_sha256": "9ef1e210bf29f3ce400fa093caa63dcbe14b30b680413f4a54292cb5d21eb6cc",
+      "files": 18,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/LXZR-CELL/apb-time-ip",
+      "commit": "f32430684c864470b3d7c61a6977540d57dd2472",
+      "archive_sha256": "0537b8be6ce3ea4edd041b4c89eea33160b517f97703480b75577efd1d59d69a",
+      "files": 6,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mo1234-bit/AMBA_APB_protocol",
+      "commit": "d61f6c959b6dcd9c1bf90a0ae68e8f34496972c5",
+      "archive_sha256": "d7d44dc3abc47cde713d8d803e865ebedcc723fb8215d5cc2337bc8536997432",
+      "files": 85,
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/NguyenDinhNhatNguyen/uvm-apb-peripherals",
+      "commit": "ac5b57ef25b7c2d5488e508cb1a2c366709c4e66",
+      "archive_sha256": "7794c81f5202094fcb21f8e28c90216cdb0e067fc84ae11e510eaec8cd45f48e",
+      "files": 234,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem",
+      "commit": "d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+      "archive_sha256": "dbba3c3f2e56db062fede1e565e471ff4bcb4e9ab89c94c816292994aac38f01",
+      "files": 20,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/OpenCoreLabsX/apb-timer-core",
+      "commit": "6450da3cda719b9e71785bf3c31d53055c268499",
+      "archive_sha256": "5538f791bc23272a8468afb054ab12aaa14d1b60e9e0491f3ba7fc86f367b351",
+      "files": 31,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/PRASAD-GOGULA/APB_Protocol",
+      "commit": "35272598ddc0c922e164ca0d83733ec2006e6f3a",
+      "archive_sha256": "d578e9518302b79f5b9a0d7e5162acc166655303b43c0bad3ff26427e9143ad3",
+      "files": 20,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Raghavan-04/apb-timer-core",
+      "commit": "f48c4f75c8c016b4f3b85ce7925ffa0725cf6758",
+      "archive_sha256": "b88ec80d3d0cd020a83447a41775586cab6f9ee2b51a607025ddec97cc528d63",
+      "files": 30,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ranjan810/low_power_apb_peripheral",
+      "commit": "d1040add5866a62f731749ebbeb83cf72af89956",
+      "archive_sha256": "a41dd55ebfb3050ced4d2b322683d6b08ae0a26e14f9b3baa0d7d17553eba5a8",
+      "files": 45,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rithik-sandron0103/I2C-Module",
+      "commit": "8f5991e2f07341eae24b6f62f33f981bc5ef3311",
+      "archive_sha256": "d5596a95130172d4e2b3b1c95416685804a8e0808225223e852041392c567453",
+      "files": 6,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SatyajitPatra06/APB-timer",
+      "commit": "0d126f3ae32402ce031ad85055682e6a66518d34",
+      "archive_sha256": "cac18e47019cfc3918992440103135042b8dd77bee92358b43424d31b1ba90aa",
+      "files": 4,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/shreekanthkapparagaon/i2c-master-controller",
+      "commit": "12f673547cdf0fa118bea8ab0f5084506dcfabe3",
+      "archive_sha256": "cdcf32312d9258e62fa7dbf679b345ed46c8316f36d7f7f089b481a504b08b9c",
+      "files": 15,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sreansh-sudo/apb-timer-verilog",
+      "commit": "ec50c2aa3ccfd101ce7a7ac477af0dcbfc83b0ce",
+      "archive_sha256": "a3e5da3e5a17348493e5aa895c9ac2ed1f8f5fd8275c728fba15a1fd76fda86c",
+      "files": 5,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Talha-Dmr/neorv32-i2c-verification",
+      "commit": "79fd1e05dfc4c0262367b118989075f9e3694a81",
+      "archive_sha256": "263cc586d1d408bb9b13edbfd0ef28954395d0da5bcf868689ca2c35bd5e74c2",
+      "files": 12,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vohoangnguyennnn/APB4-ip-framework",
+      "commit": "87fdeb56d9f37d4f4cd4a557e6041c4be244379a",
+      "archive_sha256": "a64be6cde09df00878252b7aa3addf93f83c742bbea0d4dfee2648edd5e16814",
+      "files": 46,
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "apb gpio",
+      "names": []
+    },
+    {
+      "query": "apb slave",
+      "names": [
+        "ghostdog705/apb_slave_project",
+        "milovan_puric/uvm-training-apb-slave-verification",
+        "webscrapbot/slave-node"
+      ]
+    },
+    {
+      "query": "apb timer",
+      "names": []
+    },
+    {
+      "query": "apb uart",
+      "names": []
+    },
+    {
+      "query": "apb_timer",
+      "names": []
+    },
+    {
+      "query": "i2c cocotb",
+      "names": []
+    },
+    {
+      "query": "i2c target",
+      "names": [
+        "openipmc/bb_i2c_master",
+        "ric96/zephyr-i2c-target-poc",
+        "krzyrod670/gmeter",
+        "TBRTechnologies/sensors-and-devices"
+      ]
+    },
+    {
+      "query": "timer cocotb",
+      "names": []
+    },
+    {
+      "query": "timer verilog",
+      "names": []
+    },
+    {
+      "query": "watchdog verilog",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/milovan_puric/uvm-training-apb-slave-verification",
+      "commit": "ac3e0a899dd5c7011f36f33ed1a6ea0e239b580b",
+      "license": null,
+      "files": 4
+    },
+    {
+      "repo": "https://gitlab.com/openipmc/bb_i2c_master",
+      "commit": "11c6c0b3cfc1542aaf13ec783e43c0de2d52d2af",
+      "license": "mit",
+      "files": 4
+    },
+    {
+      "repo": "https://gitlab.com/ghostdog705/apb_slave_project",
+      "commit": "ca83ae3d431e7f796fe0ebce84f511b97e76c58a",
+      "license": null,
+      "files": 5
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem",
+    "commit": "d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+    "license": "MIT",
+    "archive_sha256": "121e3fece4f161c11a03006d8d81419b8bfa752ff1fc22f0885fc7baa6ecac67"
+  }
+}

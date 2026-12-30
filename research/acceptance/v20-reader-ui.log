@@ -1,0 +1,11 @@
+PASS 360 term lookup, nested supplementary reading, keyboard and word notes
+PASS 360 replay anchors, note search and return
+PASS 360 missed transfer, source, retry and return after seven days
+PASS 320 34 lessons, 181 word dialogs, unchanged text and clipboard payload
+PASS 320 term lookup, nested supplementary reading, keyboard and word notes
+PASS 320 replay anchors, note search and return
+PASS 320 missed transfer, source, retry and return after seven days
+PASS 320 backup, stale note bookmark and invalid replay tick
+PASS 1440 term lookup, nested supplementary reading, keyboard and word notes
+PASS 1440 replay anchors, note search and return
+PASS 1440 missed transfer, source, retry and return after seven days

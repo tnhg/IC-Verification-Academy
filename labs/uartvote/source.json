@@ -1,0 +1,28 @@
+{
+  "repo": "https://github.com/Aleksandar1567/uart-receiver-verilog",
+  "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/Aleksandar1567/uart-receiver-verilog/zip/991fd7c52769dd830b940211674890d0226aca8c",
+  "archive_sha256": "a64f38daae3159d01c02c9674cdb7317a37f6f832293b32d0da4f6b7a386d779",
+  "files": {
+    ".github/workflows/ci.yml": "ae990a6865080726e9dab7885f00c978d8da27ed3296558b0d4d45672b699d9f",
+    ".gitignore": "43a15f89b20c40dd9146ffdc7f3535dcc9fd11276b70806690c9347775fc17dd",
+    "LICENSE": "5d58ea20bce96d5def2748cf16380587da97df1be464f7bd58632fa442fbed9f",
+    "Makefile": "f71ba74724ec70bee3f0ff8d35467e8de07978f4b267b2c3bde4eee9288731b2",
+    "README.md": "7033a123b766b3c1611f79738a771ac988ade86bd6edaa2d3a46efcbf66a2863",
+    "docs/01-uart-protocol.md": "f1b52e956fbba82d921a0a583f1815831d389d24fec7d98605a39aa22324ba61",
+    "docs/02-architecture.md": "ffd0f1bccdd5b8909afbbc796d96c2444c574e1414b06a09962cc48bb4b7ec9b",
+    "docs/03-verification.md": "cf894e2b9811023c7fa1bace0962835f9303df243ca3198112936fc4bfdbcbd2",
+    "docs/04-make-it-your-own.md": "0b5fd0e293544877917cc250b8255f1e5ae6b5738d3f48fedd508f292ac34736",
+    "docs/img/baud_gen_netlist.svg": "61b88c125e20cad89f5498589bbe311e411c132490d6206f74ea6a1daa388d67",
+    "docs/img/wave_errors.svg": "f26c7313332f3f3d8178cdd433705c8f6a87851c4fd26b7f274d0c74b36b6f94",
+    "docs/img/wave_frame.svg": "24dd998044e03984649cff804e7ae13b08e3b77a321c5a7fa9f24829111d1d6d",
+    "rtl/baud_gen.v": "023c17d51bdc59d3ae66224fd97dc2f77e2d96d1f1ded16465d2d97284be37d5",
+    "rtl/uart_rx.v": "bfe45f6db070ed120141ee4a27857bd0be1c4a062c2680b2b77edc9c1a65b58a",
+    "scripts/netlist.sh": "6e5d12e29a7955d08a1c0e65cc17a6960ed2cc87ec6da4fa772d4ea0a634200c",
+    "scripts/synth.sh": "50b0063d6f30fd1ede7f4066db491cb2e8ad31f58c8bb7e2fcc95fc8377d3261",
+    "scripts/wave_svg.py": "c7be51783fbba4a191e3f4bbec043b29dcdbc4dddbb0f6745e812279aed758cc",
+    "tb/tb_uart_rx.v": "f3b8e71361969b4c5a527b6b3ae7d04c3715c06c41e5e94cfd0ec909c5b4ea9e",
+    "tb/tb_wave.v": "491d2b67080b95b9b7280ffd67dbbc36d346b2da3384e8c21c1d5671ee16d6ea"
+  }
+}

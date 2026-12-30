@@ -1,0 +1,4 @@
+PASS 320 36 windows, 360 pin positions with original lines, 256 signed cases
+PASS 390 36 windows, 360 pin positions with original lines, 256 signed cases
+PASS 1440 36 windows, 360 pin positions with original lines, 256 signed cases
+PASS 4 invalid XSim sources and logs rejected, no POST

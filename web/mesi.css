@@ -1,0 +1,53 @@
+#mesiLab{margin:20px 0;color:var(--body);font-size:14px;container-type:inline-size}
+#mesiLab,#mesiLab *{min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+#mesiLab h3{margin:0;color:var(--text)}
+#mesiLab p{margin:10px 0 14px;line-height:1.75;font-size:14px}
+#mesiLab button,#mesiLab select{font-size:13px;color:var(--body);font-weight:550;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--card);min-height:36px}
+#mesiLab button:hover:not(:disabled){border-color:var(--blue)}
+#mesiLab button:disabled{cursor:default;opacity:.45}
+#mesiLab button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:currentColor}
+#mesiLab #mesiFault[aria-pressed=true]{background:var(--rose);color:var(--bad)}
+#mesiLab :where(.msLegend,.msButtons,.msNav,.msBus,#mesiCompare,#mesiEdge,#mesiProofRows li){display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#mesiLab .msLegend{margin:12px 0 18px;gap:8px 16px;font-size:13px}
+#mesiLab .msChip{display:inline-grid;place-content:center;border-radius:6px;width:23px;height:24px;font:600 14px Consolas,monospace}
+#mesiLab .msI{background:var(--soft);color:var(--body);border:1px dashed var(--muted)}
+#mesiLab .msS{background:var(--mint);color:var(--green)}
+#mesiLab .msE{background:var(--warm);color:var(--amber)}
+#mesiLab .msM{background:var(--tint);color:var(--blue)}
+#mesiLab .msNav{justify-content:space-between;margin-top:16px}
+#mesiLab .msNav button{display:grid;place-content:center}
+#mesiNow{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+#mesiRange{width:100%;margin:5px 0 8px;accent-color:var(--blue);height:26px;cursor:pointer}
+#mesiLab .msPeers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#mesiLab .msPeers>div{text-align:center;padding:12px 2px 9px;font-size:13px;border:1px solid var(--border);border-radius:10px}
+#mesiLab .msPeers>div>div{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0}
+#mesiLab .msPeers .msChip{width:34px;height:35px;font-size:18px}
+#mesiLab .msPeers .msWrong{border-color:var(--bad);color:var(--bad)}
+#mesiLab .msBus{font-size:13px;justify-content:space-between;margin:8px 0}
+#mesiLab :is(#mesiExplain,#mesiHalt,#mesiEdge){padding:11px 14px;background:var(--soft);border-radius:9px}
+#mesiLab :is(#mesiExplain.msDanger,#mesiHalt,.msDanger){background:var(--rose);color:var(--bad)}
+#mesiCompare{justify-content:space-evenly;font-size:13px;margin:0 0 14px}
+#mesiLab :is(#mesiCompare b,#mesiEdge b,#mesiTrail){font:600 15px Consolas,monospace}
+#mesiLab details{border-top:1px solid var(--border)}
+#mesiLab summary{padding:10px 0;font-weight:600;cursor:pointer}
+#mesiLab pre{white-space:pre-wrap;margin:0 0 14px;padding:12px;background:var(--soft);color:var(--body);border-radius:9px;font:13px/1.7 Consolas,monospace;word-break:break-all}
+#mesiLab details details summary{font-size:13px}
+#mesiProofRows{margin:6px 0;padding:0}
+#mesiLab #mesiProofRows li{padding:7px 10px;gap:8px 14px;font-size:13px;border-radius:6px}
+#mesiProofRows b{font:600 14px Consolas,monospace}
+#mesiLab .msSelect{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#mesiLab .msSelect label{display:grid;gap:5px;font-size:13px}
+#mesiLab .msSelect select{width:100%;font-size:14px}
+#mesiEdge{justify-content:space-between;margin:12px 0}
+@container (max-width:420px){
+ #mesiLab .msButtons{display:grid;grid-template-columns:1fr 1fr}
+ #mesiLab .msButtons button{padding:6px 2px}
+ #mesiLab .msNav button{width:30px;padding:4px}
+ #mesiNow{font-size:12px;max-width:calc(100% - 76px);text-align:center}
+ #mesiLab .msLegend{display:grid;grid-template-columns:1fr 1fr}
+ #mesiLab .msPeers{gap:4px}
+ #mesiLab .msPeers>div{font-size:12px}
+ #mesiLab .msPeers>div>div{gap:3px}
+ #mesiLab .msPeers .msChip{width:23px;height:26px;font-size:15px}
+ #mesiLab .msSelect{grid-template-columns:1fr}
+}

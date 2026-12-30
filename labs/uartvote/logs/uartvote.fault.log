@@ -1,0 +1,70 @@
+https://github.com/Aleksandar1567/uart-receiver-verilog @ 991fd7c52769dd830b940211674890d0226aca8c
+2026-12-29T20:09:54.855300+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Temporary RTL: majority -> middle sample only, sha256=0551c1ab2a49f263016b637734138ec4f2817ee53b21a1be8ed15f28883c320e
+
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/baud_gen.v rtl/uart_rx.v timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+SAMPLE tick=0 cycle=32 os=7 wire=0 synced=0
+SAMPLE tick=0 cycle=36 os=8 wire=0 synced=0
+SAMPLE tick=0 cycle=40 os=9 wire=0 synced=0
+DECIDE tick=0 cycle=40 samples=000 vote=0 noisy=0
+AFTER tick=0 cycle=40 shift=00 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=1 cycle=96 os=7 wire=0 synced=0
+SAMPLE tick=1 cycle=100 os=8 wire=0 synced=0
+SAMPLE tick=1 cycle=104 os=9 wire=0 synced=0
+DECIDE tick=1 cycle=104 samples=000 vote=0 noisy=0
+AFTER tick=1 cycle=104 shift=00 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=2 cycle=160 os=7 wire=1 synced=1
+SAMPLE tick=2 cycle=164 os=8 wire=1 synced=1
+SAMPLE tick=2 cycle=168 os=9 wire=1 synced=1
+DECIDE tick=2 cycle=168 samples=111 vote=1 noisy=0
+AFTER tick=2 cycle=168 shift=80 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=3 cycle=224 os=7 wire=1 synced=1
+SAMPLE tick=3 cycle=228 os=8 wire=1 synced=1
+SAMPLE tick=3 cycle=232 os=9 wire=1 synced=1
+DECIDE tick=3 cycle=232 samples=111 vote=1 noisy=0
+AFTER tick=3 cycle=232 shift=c0 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=4 cycle=288 os=7 wire=0 synced=0
+PULSE cycle=290 tick=4 wire=1 synced=0
+SAMPLE tick=4 cycle=292 os=8 wire=0 synced=1
+SAMPLE tick=4 cycle=296 os=9 wire=0 synced=0
+DECIDE tick=4 cycle=296 samples=010 vote=1 noisy=1
+AFTER tick=4 cycle=296 shift=e0 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=5 cycle=352 os=7 wire=1 synced=1
+SAMPLE tick=5 cycle=356 os=8 wire=1 synced=1
+SAMPLE tick=5 cycle=360 os=9 wire=1 synced=1
+DECIDE tick=5 cycle=360 samples=111 vote=1 noisy=0
+AFTER tick=5 cycle=360 shift=f0 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=6 cycle=416 os=7 wire=0 synced=0
+SAMPLE tick=6 cycle=420 os=8 wire=0 synced=0
+SAMPLE tick=6 cycle=424 os=9 wire=0 synced=0
+DECIDE tick=6 cycle=424 samples=000 vote=0 noisy=0
+AFTER tick=6 cycle=424 shift=78 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=7 cycle=480 os=7 wire=0 synced=0
+SAMPLE tick=7 cycle=484 os=8 wire=0 synced=0
+SAMPLE tick=7 cycle=488 os=9 wire=0 synced=0
+DECIDE tick=7 cycle=488 samples=000 vote=0 noisy=0
+AFTER tick=7 cycle=488 shift=3c acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=8 cycle=544 os=7 wire=1 synced=1
+SAMPLE tick=8 cycle=548 os=8 wire=1 synced=1
+SAMPLE tick=8 cycle=552 os=9 wire=1 synced=1
+DECIDE tick=8 cycle=552 samples=111 vote=1 noisy=0
+AFTER tick=8 cycle=552 shift=9e acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=9 cycle=608 os=7 wire=0 synced=0
+SAMPLE tick=9 cycle=612 os=8 wire=0 synced=0
+SAMPLE tick=9 cycle=616 os=9 wire=0 synced=0
+DECIDE tick=9 cycle=616 samples=000 vote=0 noisy=0
+AFTER tick=9 cycle=616 shift=9e acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=10 cycle=672 os=7 wire=1 synced=1
+SAMPLE tick=10 cycle=676 os=8 wire=1 synced=1
+SAMPLE tick=10 cycle=680 os=9 wire=1 synced=1
+DECIDE tick=10 cycle=680 samples=111 vote=1 noisy=0
+AFTER tick=10 cycle=680 shift=9e acc=1 par=0 valid=1 data=9e noise=1 error=1 frame=0 brk=0 overrun=0
+FATAL: timeline.sv:49: WORD_MISMATCH cycle=680 expected=96 got=9e parity_err=1 noise=1
+       Time: 6836000  Scope: timeline
+EXIT 1
+DETECTED uartvote | WORD_MISMATCH cycle=680 expected=96 got=9e parity_err=1 noise=1

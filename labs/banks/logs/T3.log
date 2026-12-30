@@ -1,0 +1,34 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/tmp/banks-09ornqo6/python/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/tmp/banks-09ornqo6/python/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /tmp/banks-09ornqo6/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /tmp/banks-09ornqo6/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.052 2026-09-05
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_scratchpad.T3_SameBankConflictTest (1/1)
+                                                            All clients write the same bank: serialized, one per cycle, in RR order.
+     0.00ns INFO     ../banks/tb/test_scratchpad.py(40) [uvm_test_top]: config 4x4_w256_lin, seed 666761068639280854279685375733864507608143987473
+    50.00ns WARNING  py.warnings                        /tmp/banks-09ornqo6/banks/tb/env/sequences.py:47: DeprecationWarning: Passing Task objects to `Combine` is deprecated. Use `gather` instead and pass coroutines directly instead of wrapping them in `cocotb.start_soon`.
+                                                          await Combine(*tasks)
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]: Scoreboard: accepts=8 (rd=4 wr=4) responses=8 checked_reads=4 unknown_reads=0 conflict_cycles=5 stall_cycles=7 arb_checks=14 resets=1 ERRORS=0
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]: Functional coverage [scratchpad_4x4_w256_lin]: 32.3%
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   access_cxbxop               8/32    holes: (0, 1, 'RD'), (0, 1, 'WR'), (0, 2, 'RD'), (0, 2, 'WR'), (0, 3, 'RD'), (0, 3, 'WR') ...
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   conflict_degree             3/3   
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   arb_wait                    4/4   
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   resp_stall                  2/4     holes: 1, 6+
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   parallel_accepts            1/4     holes: 2, 3, 4
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   b2b_accept                  0/4     holes: (0, 'yes'), (1, 'yes'), (2, 'yes'), (3, 'yes')
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   drain_and_issue             0/4     holes: (0, 'yes'), (1, 'yes'), (2, 'yes'), (3, 'yes')
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   hazard                      0/3     holes: RAW_next_cycle, WAW_next_cycle, WAR_next_cycle
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   addr_corner                 1/2     holes: addr_max
+   180.00ns INFO     ../banks/tb/test_scratchpad.py(89) [uvm_test_top]:   reset                       1/2     holes: reset_with_pending_resp
+   180.00ns INFO     cocotb.regression                  test_scratchpad.T3_SameBankConflictTest passed
+   180.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_scratchpad.T3_SameBankConflictTest   PASS         180.00           0.01      15117.30  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                           180.00           0.01      14667.01  **
+                                                        *************************************************************************************************
+- :0: Verilog $finish

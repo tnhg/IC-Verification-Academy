@@ -1,0 +1,26 @@
+https://github.com/vishrutsharma777/manchester-encoding @ 303153ed639a060edf928f36cc238112378adfd7
+2026-12-29T20:30:39.200398+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Temporary RTL: decoder enable en_d -> en, sha256=5e5b0693706bce3bb713dd25a69c629b5c4ea56641663ba3878c9bccd06b2289
+
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/manchester_enc.v rtl/manchester_dec.v rtl/prbs_gen.v rtl/prbs_check.v rtl/link_top.v timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+TRACE tick=0 rst_n=0 en=0 delayed=0 dec=0 wire=0 slot=0
+AFTER tick=0 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=0 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=1 rst_n=1 en=0 delayed=0 dec=0 wire=0 slot=0
+AFTER tick=1 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=0 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=2 rst_n=1 en=1 delayed=0 dec=1 wire=0 slot=0
+AFTER tick=2 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=3 rst_n=1 en=0 delayed=1 dec=0 wire=0 slot=1
+AFTER tick=3 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=4 rst_n=1 en=0 delayed=0 dec=0 wire=0 slot=1
+AFTER tick=4 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=5 rst_n=1 en=1 delayed=0 dec=1 wire=0 slot=1
+AFTER tick=5 tx=1 next_slot=0 valid=1 bit=0 viol=1 sent=1 locked=0 checked=0 errors=0 illegal=0
+FATAL: timeline.sv:25: VALID_MISMATCH tick=5 expected=0 actual=1 illegal_pair=1
+       Time: 66000  Scope: timeline
+EXIT 1
+DETECTED manchester | VALID_MISMATCH tick=5 expected=0 actual=1 illegal_pair=1

@@ -1,0 +1,19 @@
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+$ make synth
+./synth/synth_arbiter.sh
+make: *** [Makefile:51: synth] Error 1
+EXIT 2
+ERROR: No such command: NAND (type '\''help'\'' for a command overview)'
+$ yosys -V
+Yosys 0.23 (git sha1 7ce5011c24b)
+EXIT 0
+$ make synth
+./synth/synth_arbiter.sh
+| N | Cells | Flip-flops | Longest path (gates) |
+|---|---|---|---|
+| 2 | 10 | 2 | 3 |
+| 4 | 37 | 4 | 10 |
+| 8 | 88 | 8 | 18 |
+| 16 | 191 | 16 | 31 |
+| 32 | 400 | 32 | 50 |
+EXIT 0

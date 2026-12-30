@@ -1,0 +1,4 @@
+BEGIN 2026-12-30T08:54:54.0485946+08:00
+$ python -B -X utf8 extended.py regression
+PASS apbi2s regression 138 pass, 12 not applicable
+END 2026-12-30T09:03:03.7792147+08:00 exit=0 seconds=489.731

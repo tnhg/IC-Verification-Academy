@@ -1,0 +1,27 @@
+{
+  "libc6": {
+    "file": "pool/main/g/glibc/libc6_2.41-12+deb13u5_amd64.deb",
+    "bytes": 2850108,
+    "sha256": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf"
+  },
+  "libgcc-s1": {
+    "file": "pool/main/g/gcc-14/libgcc-s1_14.2.0-19_amd64.deb",
+    "bytes": 72772,
+    "sha256": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150"
+  },
+  "libstdc++6": {
+    "file": "pool/main/g/gcc-14/libstdc++6_14.2.0-19_amd64.deb",
+    "bytes": 713628,
+    "sha256": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0"
+  },
+  "z3": {
+    "file": "pool/main/z/z3/z3_4.13.3-1_amd64.deb",
+    "bytes": 8566180,
+    "sha256": "4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d"
+  },
+  "verilator-sid": {
+    "file": "pool/main/v/verilator/verilator_5.048-1_amd64.deb",
+    "bytes": 8742588,
+    "sha256": "e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596"
+  }
+}

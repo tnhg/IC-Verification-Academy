@@ -1,0 +1,196 @@
+`timescale 1ns/1ps
+module classroom;
+  import uvm_pkg::*;
+  `include "uvm_macros.svh"
+  `uvm_analysis_imp_decl(_cmd)
+  `uvm_analysis_imp_decl(_rsp)
+  bit clk;
+  always #5ns clk = !clk;
+
+  // Fixed in-order teaching stream. One pin sample every 10 ns.
+  logic rst_n, valid, ready;
+  bit [1:0] tag;
+  bit [7:0] a, b;
+  bit rsp_valid;
+  bit [1:0] rsp_tag;
+  logic [8:0] rsp_sum;
+
+  class command extends uvm_sequence_item;
+    bit [1:0] tag;
+    bit [7:0] a, b;
+    function new(string name = "command");
+      super.new(name);
+    endfunction
+  endclass
+
+  class reply extends uvm_sequence_item;
+    bit [1:0] tag;
+    logic [8:0] sum;
+    function new(string name = "reply");
+      super.new(name);
+    endfunction
+  endclass
+
+  class input_monitor extends uvm_monitor;
+    uvm_analysis_port #(command) cmd_ap;
+    uvm_analysis_port #(reply) rsp_ap;
+    command t;
+    reply observed;
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+      cmd_ap = new("cmd_ap", this);
+      rsp_ap = new("rsp_ap", this);
+      t = new("shared_cmd");
+      observed = new("shared_rsp");
+    endfunction
+
+    function bit accept(logic rst_n, logic valid, logic ready);
+@score-fire@
+    endfunction
+
+    function void sample();
+      // Older reply is observed first. No same-edge response to a new request.
+      if (rst_n && rsp_valid) begin
+        observed.tag = rsp_tag;
+        observed.sum = rsp_sum;
+        rsp_ap.write(observed);
+      end
+      if (accept(rst_n, valid, ready)) begin
+        t.tag = tag;
+        t.a = a;
+        t.b = b;
+        cmd_ap.write(t);
+      end
+    endfunction
+  endclass
+
+  class mini_score extends uvm_scoreboard;
+    uvm_analysis_imp_cmd #(command,mini_score) cmd_in;
+    uvm_analysis_imp_rsp #(reply,mini_score) rsp_in;
+    reply pending[$];
+    reply scratch;
+    int accepted, compared, mismatches, unexpected;
+
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+      cmd_in = new("cmd_in", this);
+      rsp_in = new("rsp_in", this);
+      scratch = new("shared_pred");
+    endfunction
+
+    function void clear_window();
+      pending.delete();
+      accepted = 0;
+      compared = 0;
+      mismatches = 0;
+      unexpected = 0;
+    endfunction
+
+    function void write_cmd(command t);
+      reply pred;
+      accepted++;
+@score-predict@
+    endfunction
+
+    function bit same(reply got);
+      reply want;
+@score-match@
+    endfunction
+
+    function void write_rsp(reply got);
+      if (!pending.size()) begin
+        unexpected++;
+        return;
+      end
+      compared++;
+      if (!same(got)) mismatches++;
+    endfunction
+
+    function bit clean();
+@score-close@
+    endfunction
+  endclass
+
+  class lab_test extends uvm_test;
+    `uvm_component_utils(lab_test)
+    input_monitor mon;
+    mini_score sb;
+    int checked, differences, windows;
+
+    function new(string name, uvm_component parent);
+      super.new(name,parent);
+    endfunction
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      mon = new("mon",this);
+      sb = new("sb",this);
+    endfunction
+    function void connect_phase(uvm_phase phase);
+      mon.cmd_ap.connect(sb.cmd_in);
+      mon.rsp_ap.connect(sb.rsp_in);
+    endfunction
+
+    task tick(int scenario, bit opening, bit closing,
+              logic reset_ok, logic v, logic r, bit [1:0] id, bit [7:0] x, bit [7:0] y,
+              bit response, bit [1:0] out_id, logic [8:0] out_sum,
+              int e_accepted, int e_compared, int e_bad, int e_extra, int e_size,
+              int e_tag, int e_sum, int e_verdict);
+      int front_tag, front_sum, verdict;
+      reply head;
+      if (opening) sb.clear_window();
+      rst_n = reset_ok;
+      valid = v;
+      ready = r;
+      tag = id;
+      a = x;
+      b = y;
+      rsp_valid = response;
+      rsp_tag = out_id;
+      rsp_sum = out_sum;
+      @(posedge clk);
+      checked++;
+      $display("PIN %0d %0d %0d %0d %0d %b%b%b %0d %0d %0d %0d %0d %09b",
+               checked, $time, scenario, opening, closing, rst_n, valid, ready,
+               tag, a, b, rsp_valid, rsp_tag, rsp_sum);
+      mon.sample();
+      #1ns;
+      front_tag = -1;
+      front_sum = -1;
+      verdict = -1;
+      if (sb.pending.size()) begin
+        head = sb.pending[0];
+        if (head == null) `uvm_fatal("QUEUE","null prediction")
+        if ($isunknown(head.sum)) `uvm_fatal("QUEUE","invalid prediction")
+        front_tag = head.tag;
+        front_sum = head.sum;
+      end
+      if (closing) begin
+        windows++;
+        verdict = sb.clean();
+      end
+      $display("OBS %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",checked,$time,
+               sb.accepted,sb.compared,sb.mismatches,sb.unexpected,sb.pending.size(),
+               front_tag,front_sum,verdict);
+      if (sb.accepted != e_accepted || sb.compared != e_compared ||
+          sb.mismatches != e_bad || sb.unexpected != e_extra ||
+          sb.pending.size() != e_size || front_tag != e_tag ||
+          front_sum != e_sum || verdict != e_verdict) differences++;
+    endtask
+
+    task run_phase(uvm_phase phase);
+      phase.raise_objection(this);
+      if (mon.cmd_ap.size()!=1 || mon.rsp_ap.size()!=1) `uvm_fatal("PORT","expected two paths")
+@trials@
+      phase.drop_objection(this);
+    endtask
+
+    function void check_phase(uvm_phase phase);
+      $display("SUMMARY @id@ checks=%0d windows=%0d mismatches=%0d ns=%0d",
+               checked,windows,differences,$time);
+      if (differences) `uvm_error("CONTENT","Scoreboard observations differ from the contract")
+    endfunction
+  endclass
+
+  initial run_test("lab_test");
+  initial #1000ns $fatal(1, "WATCHDOG scorecode");
+endmodule

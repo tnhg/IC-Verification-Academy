@@ -1,0 +1,768 @@
+[
+  {
+    "repo": "https://github.com/AccurateRTL/lio_qspi_axil",
+    "commit": "f8c5c91d0663648611d9c45d4279971e9cf619ec",
+    "files": 13,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "hw/dv/lio_qspi_axil_cocotb_wrap.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/aditya0si/asic-crc-engine",
+    "commit": "dffc1ee9d58737f667d689d74be2e6f90b55c5df",
+    "files": 20,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "tb/coverage.html",
+      "tb/dump.vcd",
+      "tb/run.sh",
+      "tb/sim.log"
+    ],
+    "omitted_asset_paths": [
+      "tb/dump.vcd"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/AKRAMHERE/SECDED-SCRUB",
+    "commit": "66b3ba5206d3201e99d5ca30aa19aceb5b8ecfaf",
+    "files": 14,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/tb_campaign.v",
+      "tb/tb_ecc_sram.v",
+      "tb/tb_secded.v"
+    ],
+    "omitted_asset_paths": [
+      "docs/scrub_sweep.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Arisotura/spi_flash",
+    "commit": "9275df19ddc0c7596a37902afedcd4c00a8ab8bc",
+    "files": 33,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/Armin-kia/Ethernet_CRC_32_FCS",
+    "commit": "5e08d4f6451a929fee1796ebf903ae6eacb89be1",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "sim/axi_stream_packet_chk.sv",
+      "sim/axi_stream_packet_gen.sv",
+      "sim/tb_fcs_axistream.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/AthurLe298/QSPI-Wishbone",
+    "commit": "ffee8b45aec7205cc6d04684a742445f9dd6ef8d",
+    "files": 33,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "sim/tb_qspi_wb.vcd",
+      "sim/tb_qspi_wb.vvp",
+      "tb/spiflash_model.v"
+    ],
+    "omitted_asset_paths": [
+      "sim/tb_qspi_wb.vcd"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/austinphill6/verilog-qspi-sram-controller",
+    "commit": "7f8f022e6781483f665746bf26450749211c1255",
+    "files": 5,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "qspi_shifter_TB.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/ayoub-ac/crc-fpga-core",
+    "commit": "5d491c50cf756a7c5f84f906237e6374f34f4c2d",
+    "files": 22,
+    "scan": "snapshot",
+    "license_names": [
+      "COPYING",
+      "LICENSE.md"
+    ],
+    "test_paths": [
+      "Makefile",
+      "scripts/vhdl_cosim.sh",
+      "tb/assertions.sv",
+      "tb/cov.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/baibhavgiriec23-dev/CAN-Bus-Monitor-Fault-Detector",
+    "commit": "086bc2abb6dd6a40f020bf0bf5e7b96d2cb3843d",
+    "files": 5,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Testbench.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/bard0-design/crcZero",
+    "commit": "98c55152fa9724990eac47aa8a0107557c7396ef",
+    "files": 76,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "hw_test/README.md",
+      "hw_test/rtl/heartbeat.v",
+      "hw_test/sw/expected_crcs.py",
+      "hw_test/tcl/create_project.tcl"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Bhaumik-Thakker/xSPI_Controller_and_Slave_with_CRC8_and_Retransmission",
+    "commit": "f637a6dd5bd204006b87281d3cc15ae0e5027724",
+    "files": 12,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "sim/xspi_sim",
+      "sim/xspi_tb.vcd",
+      "tb/xspi_stimulus.v"
+    ],
+    "omitted_asset_paths": [
+      "docs/waveform.png",
+      "sim/xspi_tb.vcd"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/BhoomikaPalani/AHB_LITE_QSPI_FLASH_CONTROLLER",
+    "commit": "c0d0f86ac2405f8af8aa1c3af7b3b6958639532d",
+    "files": 39,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "sim/Makefile",
+      "sim/filelist.f",
+      "sim/run.do",
+      "tb/env.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/black20441/qspi-bridge",
+    "commit": "c521244d8914784c9aade35c348e165e531968d1",
+    "files": 20,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "FPGA Test/qspi_slave_fpga_test.v",
+      "FPGA Test/qspi_slave_test_driver.v",
+      "testbench/tb_qspi_bridge.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/brianhz1/qspi_axi4l",
+    "commit": "0f9d5f9e146e8ada3f54b272b9d670c1c1fa714a",
+    "files": 39,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb.f",
+      "tb/axil_intf.sv",
+      "tb/axil_pkg.svh",
+      "tb/classes/axil_driver.svh"
+    ],
+    "omitted_asset_paths": [
+      "docs/block.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/DhruvTathicherla/tt_secded_ecc",
+    "commit": "2a3675895ac759e83e4b16d8b0ed25e67bbf49ea",
+    "files": 25,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/efabless/EF_QSPI_FLASH_CTRL",
+    "commit": "79aeba2268f6de70398764c6ba0f0d972759e34e",
+    "files": 12,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "verify/AHB_UART_MASTER_TB.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/efabless/EF_QSPI_FLASH_WRITER",
+    "commit": "ffde44d356701ad6f3378e6636d34d6922d7205b",
+    "files": 15,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "verify/utb/AHB_UART_MASTER.v",
+      "verify/utb/AHB_UART_MASTER_TB.v",
+      "verify/utb/AHB_tasks.vh",
+      "verify/utb/sst26wf080b.v"
+    ],
+    "omitted_asset_paths": [
+      "EF_QSPI_FLASH_WRITER.pdf",
+      "docs/_static/EF_QSPI_FLASH_WRITER.svg"
+    ],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/efabless/EF_QSPI_XIP_CTRL",
+    "commit": "2c4ec9735fef12f365d5c28bc1cac87b77317efb",
+    "files": 30,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "hdl/rtl/test.v",
+      "verify/utb/EF_QSPI_XIP_CTRL_AHBL_tb.v",
+      "verify/utb/Makefile",
+      "verify/uvm-python/Makefile"
+    ],
+    "omitted_asset_paths": [
+      "EF_QSPI_XIP_CTRL.pdf",
+      "docs/_static/EF_QSPI_XIP_CTRL.svg"
+    ],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/fi21338/Hamming_Secded-arithmetic-processing-system",
+    "commit": "12959ab43c62c121c047b18361de07dea700378e",
+    "files": 20,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb/spi/Makefile",
+      "tb/spi/README.md",
+      "tb/spi/test_spi_secded.py",
+      "tb/system/Makefile"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Finnetrib/axis_crc_checker",
+    "commit": "b5ffd72e4248e8cb323cfad57171dbc52fcbf677",
+    "files": 23,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "RTL/tb/agent_cls_pkg.sv",
+      "RTL/tb/checker_cls_pkg.sv",
+      "RTL/tb/config_cls_pkg.sv",
+      "RTL/tb/driver_cls_pkg.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/JackScott808/secded-pynq",
+    "commit": "26357b4586081fe6f8274138772ac90341d6d62c",
+    "files": 27,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "model/python/test_hamming.py",
+      "model/verilog/tb_bist_sweep.sv",
+      "model/verilog/tb_bist_top.sv",
+      "model/verilog/tb_crosscheck.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/johnathan-convertino-afrl/crc",
+    "commit": "06538e86a29df4b1ce4d0d3d4bff4deedddd1248",
+    "files": 362,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE.md"
+    ],
+    "test_paths": [
+      "docs/manual/files2_tb_cocotb-py.pdf",
+      "docs/manual/html/files2/tb_cocotb-py-Summary.js",
+      "docs/manual/html/files2/tb_cocotb-py-SummaryToolTips.js",
+      "docs/manual/html/files2/tb_cocotb-py-ToolTips.js"
+    ],
+    "omitted_asset_paths": [
+      "docs/manual/crc.pdf",
+      "docs/manual/files2_tb_cocotb-py.pdf",
+      "docs/manual/files_crc-v.pdf"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/merledu/Quad_SPI",
+    "commit": "2cda09a22f51a86327abe55ba987cb633659642c",
+    "files": 7,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "RTL/qspi_rx_tb_top.v",
+      "RTL/qspi_tx_tb_top.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/Moolumuri-Srivarsha/SystemVerilog-Packet-Parser-CRC8",
+    "commit": "a1613b186b06e2f70fa254b96377b52845072039",
+    "files": 4,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb_packet_parser.sv"
+    ],
+    "omitted_asset_paths": [
+      "packet_parser_waveform.jpeg"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/MuduManojKumarNaik/SPI_NOR_FLASH_CONTROLLER_SV",
+    "commit": "217c059f1f39e97026931dd8b74338093ad99793",
+    "files": 23,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "TB/README.md",
+      "TB/spi_flash_assertions.sv",
+      "TB/spi_flash_coverage.sv",
+      "TB/spi_flash_driver.sv"
+    ],
+    "omitted_asset_paths": [
+      "SPI NOR FLASH CONTROLLER - BLOCK DIAGRAM.png",
+      "Simulation_Output/assertion_coverage.png",
+      "Simulation_Output/functional_coverage.png"
+    ],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/NguyenPhamTheHao/QSPI_Controller-UVM-Verification",
+    "commit": "c8b60c63259067cfb94c8156a5b34ee6e0d6c771",
+    "files": 170,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tb/agt/APB_agt/apb_agent.sv",
+      "tb/agt/APB_agt/apb_agent_pkg.svh",
+      "tb/agt/APB_agt/apb_driver.sv",
+      "tb/agt/APB_agt/apb_if.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/NhatThai123/qspi_tb",
+    "commit": "c8a7189d3560c9208e55c35c982bafc4de3345c4",
+    "files": 79,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "tst/qspi_base_test.sv",
+      "tst/qspi_dma_test.sv",
+      "tst/qspi_pio_test.sv",
+      "tst/qspi_test_pkg.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller",
+    "commit": "680f1043689a057f8279a16c5220b989d869c9f1",
+    "files": 19,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "tb/test.sv",
+      "tb/wave.py"
+    ],
+    "omitted_asset_paths": [
+      "docs/overview.svg",
+      "reports/scrub.svg"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/OpenCoreLabsX/axi-qspi-controller",
+    "commit": "35a2ae97eb1752c5fe173e9341d43f1c3b2654c6",
+    "files": 45,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "uvm/tb/axi_qspi_axi_if.sv",
+      "uvm/tb/axi_qspi_tb_top.sv",
+      "uvm/tb/axi_qspi_uvm_pkg.sv"
+    ],
+    "omitted_asset_paths": [
+      "docs/assets/architecture.svg",
+      "docs/assets/register-map.svg",
+      "docs/assets/styles.css"
+    ],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/padmakarr/advance-lfsr-crc-designs-verilog-rtl-library",
+    "commit": "0f522be23e0ce69d47692c40760b9fa8780dae93",
+    "files": 29,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "CRC/Parallel/tb_crc5_4bit_parallel_usb2_mod.v",
+      "CRC/Serial/tb_crc7_h45_serial.v",
+      "LFSR/Fib/tb_fib_lfsr_16bit.v",
+      "LFSR/Fib/tb_fib_lfsr_17bit_131071.v"
+    ],
+    "omitted_asset_paths": [
+      "CRC/Parallel/crc_parallel_block_diagram.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/pranathi0317/Hamming-Code-SECDED-Encoder-and-Decoder-in-Verilog-HDL",
+    "commit": "c0aa0b13d1dcd26ee4b3875ff70cf10efcefaa60",
+    "files": 4,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb_hamming84.v"
+    ],
+    "omitted_asset_paths": [
+      "waveform.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/RVCE-ECE/tt_secded_ecc",
+    "commit": "0084e5ed0fc90d7c01540b1201259c1901a7d58d",
+    "files": 25,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      ".github/workflows/test.yaml",
+      "test/Makefile",
+      "test/README.md",
+      "test/requirements.txt"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Sean184344/fault-tolerant-memory-dv",
+    "commit": "01c74f203b315c8ab9f976c6a218ad9f8140d319",
+    "files": 13,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "docs/test_matrix.md",
+      "tb/cocotb/Makefile",
+      "tb/cocotb/ecc_reference.py",
+      "tb/cocotb/test_memory.py"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Shaik-Afzal03/hamming-code-project",
+    "commit": "3f02dffb5e7f89bc01285d5d99d37a9370963667",
+    "files": 10,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "sim/.gitkeep",
+      "tb_hamming_code.v"
+    ],
+    "omitted_asset_paths": [
+      "docs/images/schematic.jpeg",
+      "docs/images/simulation_waveform.jpeg"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/shalan/MS_QSPI_XIP_CACHE",
+    "commit": "c45f6278daa07c4aa36e8683e2650d4aa851863b",
+    "files": 12,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "verify/utb/MS_QSPI_XIP_CACHE_ahbl_tb.v",
+      "verify/utb/Makefile"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/shalan/QSPI_XIP_CTRL_DMC",
+    "commit": "0f210dd155731e8ea26b2f64482617f50bf5adf6",
+    "files": 7,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "dv/QSPI_XIP_CTRL_DMC_TB.v"
+    ],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/Simonhg716/spi_flash_ctrl_proj",
+    "commit": "75292d438bbca1e40bb0d15db8448b5a9c8271f4",
+    "files": 7,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/sld0ut/qspi_top",
+    "commit": "74938454b5b2eeddaf86434f09d90cdeeca4866f",
+    "files": 19,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/SyedMohammedAfzan-ECE/Rad-Hard-SECDED-SRAM",
+    "commit": "838443182628dc7368f6dbb91e5b5d98f568286e",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "testbench.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/thang43/SFDP-SPI",
+    "commit": "58550af38191ddf8aee397287484b4e1a56faa09",
+    "files": 20,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "tb/spi_sfdp_flash_model.sv",
+      "tb/tb_counter.sv",
+      "tb/tb_sfdp_discovery.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/Thodorhs/QSPI_PMOD_controller",
+    "commit": "74caf61f56bf01fd054f5c8d96f04454474825ad",
+    "files": 5,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "NexysA7_spi_tester.xdc",
+      "fpga_tester_top2.sv"
+    ],
+    "omitted_asset_paths": [
+      "img/fpga.jpg"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/ThomasPham04/CRC32",
+    "commit": "09f64e183e4cb509375fb6dfc9e75d6003115bbd",
+    "files": 53,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "CRC32.cache/sim/ssm.db",
+      "CRC32.cache/wt/xsim.wdf",
+      "CRC32.sim/sim_1/behav/xsim/compile.bat",
+      "CRC32.sim/sim_1/behav/xsim/compile.log"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/ultraembedded/core_spiflash",
+    "commit": "5c9575ab2820fea64ad5307bfa736fe94ca87881",
+    "files": 5,
+    "scan": "test_not_detected",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "GitHub API"
+  },
+  {
+    "repo": "https://github.com/Varsha-art126/sram-mbist-ecc-verification",
+    "commit": "b5d5e2c39c5b314fba7ea42e9c9ce70c1021e923",
+    "files": 21,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "tb_top.sv",
+      "testbench.sv"
+    ],
+    "omitted_asset_paths": [
+      "results/page03_img01.png",
+      "results/page05_img01.png",
+      "results/page05_img02.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/varunposimsetty/QSPI",
+    "commit": "71361129a0353d4ec477af8890c522e8359a38e6",
+    "files": 10,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "sim/compSim.sh",
+      "sim/tb_QSPI_Master.sv",
+      "sim/work/gtkw_start.tcl",
+      "sim/work/result.gtkw"
+    ],
+    "omitted_asset_paths": [
+      "QSPI_Waveform.png"
+    ],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/vrctsssundaram/32-bit-secded-memory",
+    "commit": "50b25152d3637c457724ac10c448110c8304478a",
+    "files": 12,
+    "scan": "snapshot",
+    "license_names": [
+      "LICENSE"
+    ],
+    "test_paths": [
+      "Makefile",
+      "docs/TESTING.md",
+      "tb/tb_secded_sram.sv"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/yimelon1/HW_CRC32_study",
+    "commit": "457f6d9b46d0f667badb46b77a36c5d5a89e4913",
+    "files": 3,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/youheng7185/axi_qspi_nor",
+    "commit": "5126a5d85cb17ce33e3b0a01ac1e0919cb4f5753",
+    "files": 10,
+    "scan": "license_not_detected",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "tb.cpp",
+      "tb_model.cpp"
+    ],
+    "omitted_asset_paths": [],
+    "source": "git ls-tree -r HEAD"
+  },
+  {
+    "repo": "https://github.com/ZipCPU/qspiflash",
+    "commit": "f0a3d2ac4c0e2d4bd2a7847bc0df24bb3a7c11ad",
+    "files": 50,
+    "scan": "asset_or_out_of_scope",
+    "license_names": [],
+    "test_paths": [
+      "Makefile",
+      "bench/cpp/.gitignore",
+      "bench/cpp/Makefile",
+      "bench/cpp/byteswap.cpp"
+    ],
+    "omitted_asset_paths": [
+      "doc/lgpl-3.0.pdf",
+      "doc/spec.pdf"
+    ],
+    "source": "GitHub API"
+  }
+]

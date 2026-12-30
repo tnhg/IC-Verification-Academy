@@ -1,0 +1,5 @@
+PASS 320px IRQ: 13 intervals with flags, both directions and both functions, 4 sources, raw evidence
+PASS 390px IRQ: 13 intervals with flags, both directions and both functions, 4 sources, raw evidence
+PASS 1440px IRQ: 13 intervals with flags, both directions and both functions, 4 sources, raw evidence
+PASS IRQ: 6 corrupted resources rejected, recovery verified
+PASS SPI IRQ job review UI and no simulation requests

@@ -1,0 +1,22 @@
+{
+  "repo": "https://github.com/SarahLakzit/cdc-toolkit",
+  "commit": "76e466de9ced798251e98cc456a55c2b1005b24a",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/SarahLakzit/cdc-toolkit/zip/76e466de9ced798251e98cc456a55c2b1005b24a",
+  "archive_sha256": "a6cfbf076d314a63653bfe7e06d07f76119614191d96b5be7fe6de0a69aa18bf",
+  "files": {
+    ".gitignore": "7f76aeefcce8188b27d76a18a7ad852ea70e7807fb1cbcbd21ea0bbc67691573",
+    "LICENSE": "8af36f6fb1e06a2e3333906f3720fb452b0848b50db95968f7e7df8d08883db1",
+    "Makefile": "9487d994b736c2e5606d7a1478f83a4e241396321b0fad57109feccd023c9474",
+    "README.md": "3af8545848b15f5bd46697882ebbb581ad6d3e6aa9ba03877470b48a50289720",
+    "docs/cdc_explained.md": "46ff306e9a538efe697166c4a00d65477516c09fbb5c0d203b20a5c8942b3921",
+    "rtl/broken_binary_fifo.sv": "8250b990ff91cc175a9abc654ad5e0c95a1392fbe9d93a0af131f768573dd8d6",
+    "rtl/broken_direct_bus.sv": "6e9f4efba332d97ee3ad010331c94ef24bce521e7bb18dbfd78e4a57d4070432",
+    "rtl/gray_async_fifo.sv": "a8abdebff6aacbafc92c3bc83ab5ea0d93f6168aa606ed7afa635b55e8500a1a",
+    "rtl/req_ack_sync.sv": "1b8e34a3e352880f3462e6ff60278d093d5bc0c6e72c922f63cbbb8eacd724fd",
+    "rtl/twoflop_sync.sv": "abb88c8b8acf771d1073c218a3cf39b959cbb85bc139a1aef6d688ca8b020703",
+    "tb/tb_cdc.sv": "2c5d1c84de345fa8ad91a14cb9d367c0540a289f103663ac306612adfbe1b37f",
+    "verification/test_p15.py": "b3faed0efe2b09f595c86ec0df8d162522fe028320f06ceeb09c5c7ec3220ecf",
+    "verr.log": "397ab584a353b0ef35055abaa8263ec45fd6e2456607e3ac6b6e34288edbcf54"
+  }
+}

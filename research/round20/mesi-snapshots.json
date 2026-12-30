@@ -1,0 +1,508 @@
+{
+  "round": "round20",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/3more102/axi-interconnect-verif",
+      "commit": "bd5b51421b10cb9e41c210733f387cd454987634",
+      "files": 45,
+      "archive_sha256": "db19a3f89664618ceceda2891f73a0c143e0a5df512c318956dd59d637016e9a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/5ky9uy/formal-verification-symbiYosys-chisel-example",
+      "commit": "481121d3ca834f8217bf79fd0d9717debb59264c",
+      "files": 12,
+      "archive_sha256": "2d4a4d62564c7e94474d5f7314546ae2e4b11cc9ffc7aa49106b7369756bfd25",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/aieask/rtl_notes",
+      "commit": "40afb0b75328ed7763f3782e7f0c316a6449cf0f",
+      "files": 25,
+      "archive_sha256": "18bb77d98897d2595c9d7b862186e933c030d5e3d8948eef228afa296951df28",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AKHILESH-I/AHB-Design-Verification",
+      "commit": "c23f1bee43608d9b7964881e37e60e7b5977d96b",
+      "files": 6,
+      "archive_sha256": "427a55d0b1ea1a69d1c3eee8024e3d70a650f6b31b9bbcc44e1994868d28143f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AKHILESH-I/SPI-Design-Verification",
+      "commit": "b3c927fdad568ca07b648598f8ced03a13c09994",
+      "files": 26,
+      "archive_sha256": "0ba56e66c65c8e04205d844695ddbe06ea9f4ec70d28aaa196465e2c9f23d065",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/bberkeban/8-bit-custom-cpu",
+      "commit": "e50e1955aa6cdffa3e38b4c996f96a99dfab1608",
+      "files": 25,
+      "archive_sha256": "95f71aa2c033c9efa1359905a765fef00cc23dad9bad2f8da244fc5c2f53a25a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/bhzadjnty7/NuSMV-FIFO-Property-Checking",
+      "commit": "2326040efff59c23ce305f25958f8f545c7121a9",
+      "files": 7,
+      "archive_sha256": "6556675a2e5151eec870ae5a1a9f58888d6459c788f0585438dc6ebd01b4ebe8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/billdmar/fifo-verification-suite",
+      "commit": "07da90c68d6d43c245d3ead9e5894d8398390f34",
+      "files": 82,
+      "archive_sha256": "25a267b623919dd780ea376be48d6533bce8cca4da0856c461a12252fa7960be",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/chad416/ihp-sg13g2-pwm",
+      "commit": "1db348206b789a8d64ac986322608aef76ff5fdb",
+      "files": 123,
+      "archive_sha256": "5dedafcb0f28b00a9cc16ca087e00f9d90507a068d47f66e07f08cdb3668d18f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/CharlesCNorton/sn7400-verilog",
+      "commit": "c462a5892eab3978a5a6ca01aa97b2da9f78ec8a",
+      "files": 7,
+      "archive_sha256": "d222977792bf84d180007409c002f26d50d9280d6fd08b479cd8e02c7a53c6ae",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Clo91eaf/verilog-axi-formal",
+      "commit": "98ef330a199eb3c38210d58e78e6fa6825e004ab",
+      "files": 19,
+      "archive_sha256": "7a3d19eac8e28c967daa13e95a60bac019dc7644b4562996ec730e1baf232662",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/dddeeehhh0-jpg/e203-int8-mac-accelerator",
+      "commit": "d632d79da201a76be7980e87d0b6603ccd41c2a2",
+      "files": 67,
+      "archive_sha256": "865061116b3ca6f7e4eb33e2cc21ada4ccc229727984fef0f0bee16639f7f3cb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/drewbabel/alu",
+      "commit": "336760caaf6bb1cbd33cb5c21ea1d574ab95dce1",
+      "files": 20,
+      "archive_sha256": "30d3dcc10c8c7ec8c5c6e3054f98e45329a717539cb6d618c99d34665d7ba0dc",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/drewbabel/eth-mac-10-100",
+      "commit": "f1728b3a7f9a76423f59d2149cae3bad7cff0975",
+      "files": 81,
+      "archive_sha256": "4549b3fa7003b115893823532ab25e46667bfe427a6fcc3448108294a2e58a09",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/drewbabel/fifo",
+      "commit": "63c429275b336ee7b9fc08e8527a75a59ee47456",
+      "files": 24,
+      "archive_sha256": "8104bd745952941541d1c0224a02af33f8c016fe0c76876047c269d038e24609",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/drewbabel/uart",
+      "commit": "5651362f8acacffaa7c1f224b046f636696f4b62",
+      "files": 38,
+      "archive_sha256": "f44b7536db50b5d409a4ab67d9c1847fc3880aaa54c029d380ef8e7c36e4ccce",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/gowthamaruthi/async-fifo-formal-sv",
+      "commit": "ced7ad91666d6593c4b2d68f315546122ce73f06",
+      "files": 31,
+      "archive_sha256": "069eb9436c9de65cd73f09826efecd11f7c1185680e594807dce8e31b8c0a026",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/HalfW-dev/riscv-osu",
+      "commit": "b4902d552ab474bd4ea30d0743db70a9ef644c76",
+      "files": 40,
+      "archive_sha256": "aa8133f5c2f4b9bdc063267551913bf6003a90e8b54ac686fb8e437fd5ed5115",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hjsanjana/gpu-warp-scheduler-sva",
+      "commit": "0cc258b6a7b9c5d87631b84e035d0107a190d4a8",
+      "files": 22,
+      "archive_sha256": "458af9720ca8c87379b3f66ecc32e98f4f1a8faf88299a669cc54c3b7e42b668",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JaiminKadiwal/tensor-mac",
+      "commit": "9212a3f40d102a73c7d9c860df0000ad96d9432f",
+      "files": 58,
+      "archive_sha256": "b860c2e5b0c002c96b0d83bee9f12f595bc05401b14727104f465c00d2613da2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JaiminKadiwal/verified-rtl-blocks",
+      "commit": "f09d7da3c6868e1d0081e883b85b4120589739a9",
+      "files": 23,
+      "archive_sha256": "eb882e1dd1922e7d3d1446a0d37396406be7627b29dec234a9b322f3f140a948",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jimmysitu/verilog-axi-formal",
+      "commit": "5bebc8916e67f0b9056d62f412071af3536cd495",
+      "files": 19,
+      "archive_sha256": "0b2a53e3e7ccd8d58bbcf3513b4e80859a57cd2f1a69cc653f3c9a262d123f61",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/johannlam-104/CDC-Safe-Ping-Pong-Buffer",
+      "commit": "59e6573d878b6189804c4a8bfd9ee9d5e2e33b5c",
+      "files": 7,
+      "archive_sha256": "c31e5f1e5e297cfd952b51ed809d3d5cc57225fa7e00f1de33907477e44e973d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jonn26/rp-pulse",
+      "commit": "fa7f1c5ee995ff36afeaabc69012689be70c0e25",
+      "files": 32,
+      "archive_sha256": "302a4267226fc2b5c73e1e95e4683f77ede6c616f6ec370e2b305da1fa61ee75",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kaushikasreea/riscv-formal-sva-suite",
+      "commit": "e6e6b64fa0fd5200b70c9cc4298b7b447c697e05",
+      "files": 8,
+      "archive_sha256": "f61bfe176b33c0aa15cc4b322e7b21e4cf3677b92134a4023bf6b7b27f8df5ef",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/LearnFpgaEasily/formal-verification-symbiYosys-chisel-example",
+      "commit": "481121d3ca834f8217bf79fd0d9717debb59264c",
+      "files": 12,
+      "archive_sha256": "2d4a4d62564c7e94474d5f7314546ae2e4b11cc9ffc7aa49106b7369756bfd25",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/luay-bh/fifo-arbiter-formal",
+      "commit": "6a1d772905f34c0eac4224f99134007fd1477dba",
+      "files": 13,
+      "archive_sha256": "80c571db5fe233a9fb6aac365e4b8289ab989b5ae46e238f050a40a2d3c4458b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MasWag/half_adder_verification_example",
+      "commit": "f011fdbdfa5419ed8718b23911ce792f91f9af1d",
+      "files": 7,
+      "archive_sha256": "8e011747464923151d03b8e01e5a372ce80ebf289889563f2f89cba70eefb637",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/mo1234-bit/SPI-UVM",
+      "commit": "a24f6251ec33117ea5fb9c3abc9ade3b9a1e253e",
+      "files": 71,
+      "archive_sha256": "cbdd0ebf1fe0eb7eced1ca5f80a029ee9f6d01dde47055e2c7ba33159526e383",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/nbstrong/axi_lib",
+      "commit": "1d5bfce7ed7ae6b3a9aefddc6e9484f6dcf54697",
+      "files": 2,
+      "archive_sha256": "d305a3fd2818d4b6a9caedc07253ab8d843b861be2c439ca67d94850891797cf",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nimishadeepak10/mesi-cache-coherence-verification",
+      "commit": "2a06a8d2186392b827b8d814404fe2fa47224d5d",
+      "files": 11,
+      "archive_sha256": "8a98cc500d842e668cde535096d6fd68adff0c17311d88c6d15734cea2a857a0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/nithin-2530/axi4lite-apb-bridge",
+      "commit": "8a2e6d8629db2e6130ca646c13c708378354cc2f",
+      "files": 10,
+      "archive_sha256": "e8b503f017d728fa313d04ee46ff48421b2326c7dbf07d5e0ab3b5039b641574",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Olajide-Badejo/Low-Power-Async-CDC-FIFO-IP",
+      "commit": "bb8a21f9700665ef95682097cd614da8291f2d88",
+      "files": 83,
+      "archive_sha256": "7836d585257b59f561e764f393fc6833117cf9923e0eb226a2eba61a9aa3e09f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rainingud/verilog-axi-formal",
+      "commit": "5bebc8916e67f0b9056d62f412071af3536cd495",
+      "files": 19,
+      "archive_sha256": "0b2a53e3e7ccd8d58bbcf3513b4e80859a57cd2f1a69cc653f3c9a262d123f61",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ranjan810/low_power_apb_peripheral",
+      "commit": "d1040add5866a62f731749ebbeb83cf72af89956",
+      "files": 45,
+      "archive_sha256": "a41dd55ebfb3050ced4d2b322683d6b08ae0a26e14f9b3baa0d7d17553eba5a8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rohitpatil-27-08/async-fifo-cdc",
+      "commit": "2176e4908c7abc08372b98fc63abca0ea986108c",
+      "files": 24,
+      "archive_sha256": "6e1d368bc4ad11c284c012c0d616c29ad540535f517bb030dca1f3679b01934b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ryan-a-jones/icarus-fv",
+      "commit": "480072d8beebd2e6bfc8c12c3a4d2b4a50bb401a",
+      "files": 10,
+      "archive_sha256": "193071c9862667df46bd4b679a98eb660fc751e94876f565f7cabc6697143e63",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sboorlagadda/dv-harness",
+      "commit": "caf687a193b59e85d12612aa0c4a1e16651c3abc",
+      "files": 75,
+      "archive_sha256": "a929cf67d076ac45e9cb630b476af3cb9a821230baf3461cd7aecfebddbac892",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/supraja-venkatesan/async-fifo-formal-verification",
+      "commit": "9e19a7b6e4fb261f408f4133d76f418687ab95d4",
+      "files": 43,
+      "archive_sha256": "2bc3765268a113508c9148c8563956a78beb41aeea1c112bec37b596244ea9fc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Talha-Dmr/spacewire-light-verification",
+      "commit": "eb00dd6ff0b5e63603640f1a4374e383599c082a",
+      "files": 13,
+      "archive_sha256": "620983b94af59895221e75b7d62f3e241b2ef3317f06a1952ff4da5e9cbbb802",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Therockstar2001/AMBA-AXI-to-APB-Bridge",
+      "commit": "8ca860aede41ba6afcde605414fd606b2c448f89",
+      "files": 32,
+      "archive_sha256": "b80e187348f99eba0aef5bbfeaaaf75cc0e80d90383c49b529de3a03419336c9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vikasku25/axi4-lite-apb4-bridge-formal-verification",
+      "commit": "6c232b62fc8c7a0fc59105d561c04f91a919e49a",
+      "files": 64,
+      "archive_sha256": "372702c6682a9c050cd627071e60b192764cd6388bd23bc802bb38ac7352853e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VimlenduSharma/FIFO-ARBITER-FORMAL-VERIFICATION-MINI-LAB",
+      "commit": "cde0af40418447f1767124a0090f4ccff8a3a196",
+      "files": 227,
+      "archive_sha256": "4aa882ba45c2baaacaa0107a7607a8663f58bcbc7028189c53a52f574efff60b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yash-agrawal20/axi4lite-apb3-bridge-dv",
+      "commit": "4de099a2a6721a93857d0b1a2e13a2efc53a8dee",
+      "files": 150,
+      "archive_sha256": "60ac9f6e324a1efb682a18cf6c449b6cb37254dea86b6497f77f8ebe35786de2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yash-agrawal20/dram-controller-dv",
+      "commit": "149a2106e206efcc3aabcf6bdc3ae9fbadd83489",
+      "files": 152,
+      "archive_sha256": "27bd3b9d60f3190bff3b8fa836eddb515e195cd2b35b902346583e6e083847d9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yeshwant1105/systemverilog-assertions-verification",
+      "commit": "544300e353d89b11473f8b34dd7610f0dcbef076",
+      "files": 9,
+      "archive_sha256": "732d42f33e379c7fcda4684f9d9c24062a9d48c2869b1e600e61dbc7446fd207",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/zhaoshengteh/FPGA-CDC-Verification",
+      "commit": "ecf248254f742cdbfbf97ecba66d4b743c209c41",
+      "files": 25,
+      "archive_sha256": "240a7df540f8a38a1169357bba157e6b5e2bdee925d323329e6d59ff4211a97f",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "SymbiYosys",
+      "names": [
+        "devhdl/verilator-symbiyosys-install-script"
+      ]
+    },
+    {
+      "query": "formal verification FIFO",
+      "names": []
+    },
+    {
+      "query": "formal arbiter",
+      "names": []
+    },
+    {
+      "query": "formal Verilog",
+      "names": []
+    },
+    {
+      "query": "yosys smtbmc",
+      "names": []
+    },
+    {
+      "query": "interrupt controller verilog",
+      "names": []
+    },
+    {
+      "query": "watchdog verilog",
+      "names": []
+    },
+    {
+      "query": "MESI cache",
+      "names": [
+        "gb-code/sims/cache-mem-simulator-msi-mesi",
+        "gabrielbarrantes/two-level-cache-simulator-mesi-protocol"
+      ]
+    },
+    {
+      "query": "cache coherence",
+      "names": [
+        "mrkatebzadeh/1Update",
+        "salahhessien/pmsi",
+        "FanosLab/pmsi",
+        "soumilheble/smp_simulator",
+        "tgupta3/ECE-506-multivel-cache-coherence"
+      ]
+    },
+    {
+      "query": "cache controller",
+      "names": [
+        "thomas.epperson/BrianHG-DDR3-Controller",
+        "aa-chernyh/yii2-actions-cache",
+        "redcoat/cdn-manager",
+        "Flomaster/22120",
+        "dsamsoniuk/fw_cms",
+        "nginx-modules/cachectl"
+      ]
+    },
+    {
+      "query": "fifo verification",
+      "names": [
+        "JaberDara/fifo_uvm_verification",
+        "gb-code/design-verification-projects/verification-of-synchronous-fifo"
+      ]
+    },
+    {
+      "query": "formal RTL",
+      "names": []
+    },
+    {
+      "query": "formally verified",
+      "names": [
+        "Nik0laic4/SchildTCB",
+        "3103705808wsf/verisaga",
+        "j0ran/dezyne",
+        "oruskernel/orus",
+        "harshit-garg-group/atc-sim",
+        "davidni/formal-fft",
+        "hyperpolymath/boj-server",
+        "maa-framework/4a-languages/oblibeny",
+        "elykseer/elykseer-ml",
+        "MIAOresearch/software/cakepb",
+        "5g-sccs/5g-verification-emulation",
+        "JuanCoRo/coqdoku",
+        "releaselab/factor/formally-verified-bug-free-implementations-of-logical-algorithms",
+        "p.barroso/formally-verified-bug-free-implementations-of-logical-algorithms",
+        "legicash/legicash-contracts",
+        "aatxe/hacl-rs"
+      ]
+    },
+    {
+      "query": "hardware verification",
+      "names": [
+        "lalitbuildswhateverhewants/Lalit-project-deletion_scheduled-87895246",
+        "Roxanne_Ardary/proofshield",
+        "cirisai/CIRISVerify",
+        "skalkar-group/laser-control-software-suite",
+        "misty-foundation/fencrypt",
+        "tomy.prudente/introduction-to-hardware-verification",
+        "stwendy/pymtl3",
+        "hgrw/rese",
+        "selene-riscv-platform/DAVOS",
+        "tymonx/recover"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/tgupta3/ECE-506-multivel-cache-coherence",
+      "license": null,
+      "commit": "48fbc1a2525002760c00d9f5233a82b3dba20beb",
+      "entries": 11,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/gb-code/design-verification-projects/verification-of-synchronous-fifo",
+      "license": null,
+      "commit": "87c059d6f996030a6b29bfc99cdbdb4ac3cfa63b",
+      "entries": 23,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/gb-code/sims/cache-mem-simulator-msi-mesi",
+      "license": null,
+      "commit": "e8a39b7e0ae8ea551ed34a419db12c9d0b20e3ba",
+      "entries": 18,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/gabrielbarrantes/two-level-cache-simulator-mesi-protocol",
+      "license": null,
+      "commit": "20911db8c57e69b24cce3adef025fcb50145d76e",
+      "entries": 15,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/devhdl/verilator-symbiyosys-install-script",
+      "license": null,
+      "commit": "31f6cbf2e8b23c7606f4ea15382937fde8f782f9",
+      "entries": 2,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "SymbiYosys",
+      "names": []
+    },
+    {
+      "query": "硬件形式验证",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "SymbiYosys",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Gitee",
+      "query": "仲裁器 验证",
+      "status": "HTTP 403"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/nimishadeepak10/mesi-cache-coherence-verification",
+    "commit": "2a06a8d2186392b827b8d814404fe2fa47224d5d",
+    "license": "MIT",
+    "archive_sha256": "25e0f2c681b07329cbe3a1f12abed5caa6602b77c4d88432c9e3d0402db91bf3"
+  }
+}

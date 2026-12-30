@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/vrctsssundaram/32-bit-secded-memory",
+  "commit": "50b25152d3637c457724ac10c448110c8304478a",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/vrctsssundaram/32-bit-secded-memory/zip/50b25152d3637c457724ac10c448110c8304478a",
+  "archive_sha256": "cfba505b52fb36d6c450ce659ec4f4b00e1334904f1891322fc6625e044c4e12",
+  "files": {
+    ".github/workflows/rtl.yml": "c29747f2d5ab789c9bfb343ec886c23f5a1cb20612f783f37f66b7b52e180164",
+    ".github/workflows/synthesis.yml": "574d3e44f5ebb63b3e89c995ebb8cfcf0e98b41b70a66518d50ea76672690255",
+    ".gitignore": "65d6a3d81a94547b7f0c7603aaa6c5f36745ffa7f273472e6fe417fbaa0e7612",
+    "LICENSE": "ba622573b5fbfccf1c52254414c9e8b95830500540c97e8416e28bc9be497583",
+    "Makefile": "566e9edc376d97a87969bbec5da9e9970e2f813f1cf1e8af6e74263b5b48c8f8",
+    "README.md": "7b7fc0c17f606c7cf86f4ada76738254c074272d4397960247cc1b2cb7fa2ac7",
+    "docs/DATASHEET.md": "0f2c09a458ca214beffeab7f4e9ecee34a2a564b35eeb24abe188ed9bd3fd20d",
+    "docs/DESIGN.md": "8f480d3854c7e4ca9d42d3845a218c69a146f834b294152c5cf0965022ef3eab",
+    "docs/RESULTS.md": "224b7a13494c006702b18641760ac19111a299af637cf41329d45d4cbec40c5b",
+    "docs/TESTING.md": "aa97082b439f8d8eae474c8059ee3b1bf019fc1e3cc13e4a9aec6252d7340cc6",
+    "rtl/secded_sram.sv": "46f0a06885514d6dc0c63d753f2114df410830f7a29bdc9b932c3753baa702d7",
+    "tb/tb_secded_sram.sv": "f2d60f013f56e66e0b8c7dad8c35e51f6ca9d408fa7c999373a8d0260c8f406b"
+  }
+}

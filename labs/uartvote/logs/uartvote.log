@@ -1,0 +1,261 @@
+https://github.com/Aleksandar1567/uart-receiver-verilog @ 991fd7c52769dd830b940211674890d0226aca8c
+2026-12-29T20:09:59.915202+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB verilator-5020 bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca
+DEB libc6-base af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+EXIT 0
+
+$ make lint
+verilator --lint-only -Wall --top-module uart_rx rtl/baud_gen.v rtl/uart_rx.v
+verilator --lint-only -Wall --top-module uart_rx -GPARITY=2 -GSTOP_BITS=2 -GDATA_BITS=9 rtl/baud_gen.v rtl/uart_rx.v
+verilator --lint-only -Wall --top-module uart_rx -GOVERSAMPLE=8 -GDATA_BITS=5 rtl/baud_gen.v rtl/uart_rx.v
+lint clean
+EXIT 0
+
+$ make test
+  8N1        PASS  (words checked: 270 checks: 285 errors: 0)
+  8E1        PASS  (words checked: 286 checks: 301 errors: 0)
+  7O2        PASS  (words checked: 286 checks: 301 errors: 0)
+  9E1-8x     PASS  (words checked: 286 checks: 301 errors: 0)
+  8N1-9600   PASS  (words checked: 110 checks: 125 errors: 0)
+EXIT 0
+BEGIN 8N1
+==============================================================
+ UART RX testbench: 115200 baud, 8N1, clk 50000000 Hz, divisor 27
+==============================================================
+[T1] reset ............................ done
+[T2] directed patterns ................ done
+[T3] 200 random frames ............... done
+[T4] baud mismatch +/-2% .............. done
+[T5] parity error injection ........... skipped (PARITY=0)
+[T6] framing error injection .......... done
+[T7] break detection .................. done
+[T8] start-bit glitch rejection ....... done
+[T9] noise detection .................. done
+[T10] overrun detection ............... done
+--------------------------------------------------------------
+ words checked: 270   checks: 285   errors: 0
+ RESULT: PASS
+--------------------------------------------------------------
+tb/tb_uart_rx.v:363: $finish called at 26707390000 (1ps)
+END 8N1 exit=0
+BEGIN 8E1
+==============================================================
+ UART RX testbench: 115200 baud, 8E1, clk 50000000 Hz, divisor 27
+==============================================================
+[T1] reset ............................ done
+[T2] directed patterns ................ done
+[T3] 200 random frames ............... done
+[T4] baud mismatch +/-2% .............. done
+[T5] parity error injection ........... done
+[T6] framing error injection .......... done
+[T7] break detection .................. done
+[T8] start-bit glitch rejection ....... done
+[T9] noise detection .................. done
+[T10] overrun detection ............... done
+--------------------------------------------------------------
+ words checked: 286   checks: 301   errors: 0
+ RESULT: PASS
+--------------------------------------------------------------
+tb/tb_uart_rx.v:363: $finish called at 30605150000 (1ps)
+END 8E1 exit=0
+BEGIN 7O2
+==============================================================
+ UART RX testbench: 115200 baud, 7O2, clk 50000000 Hz, divisor 27
+==============================================================
+[T1] reset ............................ done
+[T2] directed patterns ................ done
+[T3] 200 random frames ............... done
+[T4] baud mismatch +/-2% .............. done
+[T5] parity error injection ........... done
+[T6] framing error injection .......... done
+[T7] break detection .................. done
+[T8] start-bit glitch rejection ....... done
+[T9] noise detection .................. done
+[T10] overrun detection ............... done
+--------------------------------------------------------------
+ words checked: 286   checks: 301   errors: 0
+ RESULT: PASS
+--------------------------------------------------------------
+tb/tb_uart_rx.v:363: $finish called at 30605150000 (1ps)
+END 7O2 exit=0
+BEGIN 9E1-8x
+==============================================================
+ UART RX testbench: 115200 baud, 9E1, clk 12000000 Hz, divisor 13
+==============================================================
+[T1] reset ............................ done
+[T2] directed patterns ................ done
+[T3] 200 random frames ............... done
+[T4] baud mismatch +/-2% .............. done
+[T5] parity error injection ........... done
+[T6] framing error injection .......... done
+[T7] break detection .................. done
+[T8] start-bit glitch rejection ....... done
+[T9] noise detection .................. done
+[T10] overrun detection ............... done
+--------------------------------------------------------------
+ words checked: 286   checks: 301   errors: 0
+ RESULT: PASS
+--------------------------------------------------------------
+tb/tb_uart_rx.v:363: $finish called at 33128390025 (1ps)
+END 9E1-8x exit=0
+BEGIN 8N1-9600
+==============================================================
+ UART RX testbench: 9600 baud, 8N1, clk 50000000 Hz, divisor 326
+==============================================================
+[T1] reset ............................ done
+[T2] directed patterns ................ done
+[T3] 40 random frames ............... done
+[T4] baud mismatch +/-2% .............. done
+[T5] parity error injection ........... skipped (PARITY=0)
+[T6] framing error injection .......... done
+[T7] break detection .................. done
+[T8] start-bit glitch rejection ....... done
+[T9] noise detection .................. done
+[T10] overrun detection ............... done
+--------------------------------------------------------------
+ words checked: 110   checks: 125   errors: 0
+ RESULT: PASS
+--------------------------------------------------------------
+tb/tb_uart_rx.v:363: $finish called at 129428750000 (1ps)
+END 8N1-9600 exit=0
+
+$ iverilog -g2005 -o build/tb_wave.vvp tb/tb_wave.v rtl/baud_gen.v rtl/uart_rx.v
+EXIT 0
+
+$ vvp -n build/tb_wave.vvp
+VCD info: dumpfile build/tb_wave.vcd opened for output.
+tb/tb_wave.v:66: $finish called at 444435948 (1ps)
+EXIT 0
+
+$ python3 scripts/wave_svg.py build/tb_wave.vcd docs/img
+wrote docs/img/wave_frame.svg and docs/img/wave_errors.svg
+EXIT 0
+SVG SAME docs/img/wave_frame.svg sha256=24dd998044e03984649cff804e7ae13b08e3b77a321c5a7fa9f24829111d1d6d
+SVG SAME docs/img/wave_errors.svg sha256=f26c7313332f3f3d8178cdd433705c8f6a87851c4fd26b7f274d0c74b36b6f94
+
+$ iverilog -g2012 -Wall -s formats -o formats.vvp rtl/baud_gen.v rtl/uart_rx.v formats.sv
+EXIT 0
+
+$ vvp -N formats.vvp
+FORMATS PASS frames=1024 observations=2048 parity_flags=1024 frame_flags=1024 break_flags=2
+formats.sv:48: $finish called at 7004166000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s host -o host.vvp rtl/baud_gen.v rtl/uart_rx.v host.sv
+EXIT 0
+
+$ vvp -N host.vvp
+HOST mode=0 cycle=1383 rd=1 valid=0 data=5a overrun=0 parity=0
+HOST mode=0 cycle=1384 rd=0 valid=1 data=a4 overrun=0 parity=1
+HOST mode=0 cycle=1385 rd=0 valid=1 data=a4 overrun=0 parity=1
+HOST mode=0 cycle=1386 rd=0 valid=1 data=a4 overrun=0 parity=1
+HOST mode=0 cycle=1387 rd=1 valid=0 data=a4 overrun=0 parity=1
+HOST mode=1 cycle=1383 rd=0 valid=1 data=5a overrun=0 parity=0
+HOST mode=1 cycle=1384 rd=1 valid=1 data=a4 overrun=0 parity=1
+HOST mode=1 cycle=1385 rd=0 valid=1 data=a4 overrun=0 parity=1
+HOST mode=1 cycle=1386 rd=0 valid=1 data=a4 overrun=0 parity=1
+HOST mode=1 cycle=1387 rd=1 valid=0 data=a4 overrun=0 parity=1
+HOST mode=2 cycle=1383 rd=0 valid=1 data=5a overrun=0 parity=0
+HOST mode=2 cycle=1384 rd=0 valid=1 data=5a overrun=1 parity=0
+HOST mode=2 cycle=1385 rd=1 valid=0 data=5a overrun=0 parity=0
+HOST mode=2 cycle=1386 rd=0 valid=0 data=5a overrun=0 parity=0
+HOST mode=2 cycle=1387 rd=1 valid=0 data=5a overrun=0 parity=0
+HOST mode=3 cycle=1383 rd=0 valid=1 data=5a overrun=0 parity=0
+HOST mode=3 cycle=1384 rd=0 valid=1 data=5a overrun=1 parity=0
+HOST mode=3 cycle=1385 rd=0 valid=1 data=5a overrun=1 parity=0
+HOST mode=3 cycle=1386 rd=0 valid=1 data=5a overrun=1 parity=0
+HOST mode=3 cycle=1387 rd=1 valid=0 data=5a overrun=0 parity=0
+HOST PASS scenarios=4 frames=8
+host.sv:43: $finish called at 55566000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s samples -o samples.vvp -Psamples.OS=8 rtl/baud_gen.v rtl/uart_rx.v samples.sv
+EXIT 0
+
+$ vvp -N samples.vvp
+SAMPLES PASS os=8 rows=160 noisy=120 changed_data=64
+samples.sv:60: $finish called at 1104006000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s samples -o samples.vvp -Psamples.OS=16 rtl/baud_gen.v rtl/uart_rx.v samples.sv
+EXIT 0
+
+$ vvp -N samples.vvp
+SAMPLES PASS os=16 rows=160 noisy=120 changed_data=64
+samples.sv:60: $finish called at 1091206000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/baud_gen.v rtl/uart_rx.v timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+SAMPLE tick=0 cycle=32 os=7 wire=0 synced=0
+SAMPLE tick=0 cycle=36 os=8 wire=0 synced=0
+SAMPLE tick=0 cycle=40 os=9 wire=0 synced=0
+DECIDE tick=0 cycle=40 samples=000 vote=0 noisy=0
+AFTER tick=0 cycle=40 shift=00 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=1 cycle=96 os=7 wire=0 synced=0
+SAMPLE tick=1 cycle=100 os=8 wire=0 synced=0
+SAMPLE tick=1 cycle=104 os=9 wire=0 synced=0
+DECIDE tick=1 cycle=104 samples=000 vote=0 noisy=0
+AFTER tick=1 cycle=104 shift=00 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=2 cycle=160 os=7 wire=1 synced=1
+SAMPLE tick=2 cycle=164 os=8 wire=1 synced=1
+SAMPLE tick=2 cycle=168 os=9 wire=1 synced=1
+DECIDE tick=2 cycle=168 samples=111 vote=1 noisy=0
+AFTER tick=2 cycle=168 shift=80 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=3 cycle=224 os=7 wire=1 synced=1
+SAMPLE tick=3 cycle=228 os=8 wire=1 synced=1
+SAMPLE tick=3 cycle=232 os=9 wire=1 synced=1
+DECIDE tick=3 cycle=232 samples=111 vote=1 noisy=0
+AFTER tick=3 cycle=232 shift=c0 acc=0 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=4 cycle=288 os=7 wire=0 synced=0
+PULSE cycle=290 tick=4 wire=1 synced=0
+SAMPLE tick=4 cycle=292 os=8 wire=0 synced=1
+SAMPLE tick=4 cycle=296 os=9 wire=0 synced=0
+DECIDE tick=4 cycle=296 samples=010 vote=0 noisy=1
+AFTER tick=4 cycle=296 shift=60 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=5 cycle=352 os=7 wire=1 synced=1
+SAMPLE tick=5 cycle=356 os=8 wire=1 synced=1
+SAMPLE tick=5 cycle=360 os=9 wire=1 synced=1
+DECIDE tick=5 cycle=360 samples=111 vote=1 noisy=0
+AFTER tick=5 cycle=360 shift=b0 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=6 cycle=416 os=7 wire=0 synced=0
+SAMPLE tick=6 cycle=420 os=8 wire=0 synced=0
+SAMPLE tick=6 cycle=424 os=9 wire=0 synced=0
+DECIDE tick=6 cycle=424 samples=000 vote=0 noisy=0
+AFTER tick=6 cycle=424 shift=58 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=7 cycle=480 os=7 wire=0 synced=0
+SAMPLE tick=7 cycle=484 os=8 wire=0 synced=0
+SAMPLE tick=7 cycle=488 os=9 wire=0 synced=0
+DECIDE tick=7 cycle=488 samples=000 vote=0 noisy=0
+AFTER tick=7 cycle=488 shift=2c acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=8 cycle=544 os=7 wire=1 synced=1
+SAMPLE tick=8 cycle=548 os=8 wire=1 synced=1
+SAMPLE tick=8 cycle=552 os=9 wire=1 synced=1
+DECIDE tick=8 cycle=552 samples=111 vote=1 noisy=0
+AFTER tick=8 cycle=552 shift=96 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=9 cycle=608 os=7 wire=0 synced=0
+SAMPLE tick=9 cycle=612 os=8 wire=0 synced=0
+SAMPLE tick=9 cycle=616 os=9 wire=0 synced=0
+DECIDE tick=9 cycle=616 samples=000 vote=0 noisy=0
+AFTER tick=9 cycle=616 shift=96 acc=1 par=0 valid=0 data=00 noise=0 error=0 frame=0 brk=0 overrun=0
+SAMPLE tick=10 cycle=672 os=7 wire=1 synced=1
+SAMPLE tick=10 cycle=676 os=8 wire=1 synced=1
+SAMPLE tick=10 cycle=680 os=9 wire=1 synced=1
+DECIDE tick=10 cycle=680 samples=111 vote=1 noisy=0
+AFTER tick=10 cycle=680 shift=96 acc=1 par=0 valid=1 data=96 noise=1 error=0 frame=0 brk=0 overrun=0
+READ cycle=684 rd=1 valid=0 busy=0
+TIMELINE PASS samples=33 symbols=11 data=96
+timeline.sv:55: $finish called at 6876000 (1ps)
+EXIT 0
+PASS uartvote | 5 upstream configurations | 4 independent probes | 3 lint runs | 2 SVGs matched

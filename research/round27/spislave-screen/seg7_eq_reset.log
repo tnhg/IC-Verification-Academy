@@ -1,0 +1,53 @@
+$ sby -f formal/seg7_eq_reset.sby
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] Removing directory '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_reset_eq_reset'.
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] Copy '/tmp/seg7p-u0gfdsoq/src/formal/negative_control/tt_um_kouskos56_seg7_eq.v' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_reset_eq_reset/src/tt_um_kouskos56_seg7_eq.v'.
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] Copy '/tmp/seg7p-u0gfdsoq/src/formal/seg7_props.svh' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_eq_reset_eq_reset/src/seg7_props.svh'.
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] engine_0: smtbmc bitwuzla
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] base: starting process "cd formal/seg7_eq_reset_eq_reset/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] base: finished (returncode=0)
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] prep: starting process "cd formal/seg7_eq_reset_eq_reset/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] prep: finished (returncode=0)
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] smt2: starting process "cd formal/seg7_eq_reset_eq_reset/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] smt2: finished (returncode=0)
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: starting process "cd formal/seg7_eq_reset_eq_reset; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:16:09 [formal/seg7_eq_reset_eq_reset] engine_0.induction: starting process "cd formal/seg7_eq_reset_eq_reset; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Temporal induction failed!
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:263.13-263.38 (_witness_.check_assert_seg7_props_svh_263_106)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: finished (returncode=0)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:175.13-175.52 (_witness_.check_assert_seg7_props_svh_175_51)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Assert failed in tt_um_kouskos56_seg7: seg7_props.svh:169.13-169.53 (_witness_.check_assert_seg7_props_svh_169_48)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_induct_tb.v
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Writing trace to constraints file: engine_0/trace_induct.smtc
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace_induct.yw
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: ##   0:00:00  Status: failed
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: finished (returncode=1)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] engine_0.induction: Status returned by engine for induction: FAIL
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary: engine_0 (smtbmc bitwuzla) returned FAIL for induction
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary: counterexample trace [induction]: formal/seg7_eq_reset_eq_reset/engine_0/trace_induct.vcd
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_169_48 at seg7_props.svh:169.13-169.53 in step 0
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_175_51 at seg7_props.svh:175.13-175.52 in step 0
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] summary:   failed assertion tt_um_kouskos56_seg7._witness_.check_assert_seg7_props_svh_263_106 at seg7_props.svh:263.13-263.38 in step 0
+SBY  9:16:10 [formal/seg7_eq_reset_eq_reset] DONE (UNKNOWN, rc=4)
+SBY  9:16:10 The following tasks failed: ['eq_reset']
+EXIT 4

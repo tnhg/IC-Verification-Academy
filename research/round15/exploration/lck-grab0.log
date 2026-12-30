@@ -1,0 +1,91 @@
+SOURCE src/fixture.sv SHA256 8933b830c1d064f1a353432aa26afed53cf701939a2aed5a8ce7326ad7a5e6f3
+SOURCE src/lck-pair.sv SHA256 488a953f8c14c59551c2e1ff58d101af70b117e5844f3fd54fe91f9138fbc028
+SOURCE src/lck-child.sv SHA256 5597ae2a79cacbc9cbab82b7830665e9dc41e61a275d17f90f3d0b838668dc8c
+SOURCE src/lck-grab.sv SHA256 6c89790692604dcd4968b588de3e8dc668520cab4c61ab1bfcd8d380ce5f8a40
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module cell8
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s lck_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s lck_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.cell8
+Compiling module work.fixture
+Built simulation snapshot lck_lab
+EXIT 0
+test.args
+-testplusarg CASE=lck-grab
+$ xsim lck_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/lck_lab/xsim_script.tcl
+# xsim {lck_lab} -testplusarg CASE=lck-grab -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test lock_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+LCK_BEGIN ns=6 case=lck-grab fault=0 q=00
+LCK_WAIT ns=6 who=A kind=lock blocked=0
+LCK_HAVE ns=6 who=A own=1
+LCK_REQ ns=6 who=A op=W own=1 blocked=0
+LCK_WAIT ns=7 who=B kind=lock blocked=1
+LCK_WAIT ns=8 who=C kind=grab blocked=1
+LCK_GRANT ns=10 who=A op=W
+LCK_PIN ns=15 who=A op=W data=a5 old=00
+LCK_CHECK ns=16 q=a5 bad=0
+LCK_RELEASE ns=18 who=A
+LCK_HAVE ns=18 who=B own=1
+LCK_REQ ns=18 who=B op=W own=1 blocked=1
+LCK_HAVE ns=18 who=C own=1
+LCK_REQ ns=18 who=C op=R own=1 blocked=1
+LCK_IDLE ns=20
+LCK_IDLE ns=30
+LCK_IDLE ns=40
+LCK_IDLE ns=50
+LCK_IDLE ns=60
+LCK_IDLE ns=70
+Fatal: WATCHDOG sequencer lock
+Time: 80 ns  Iteration: 0  Process: /fixture/Initial166_303  Scope: fixture  File: fixture.sv Line: 166
+$finish called at time : 80 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 04:57:33 2026...
+EXIT 0

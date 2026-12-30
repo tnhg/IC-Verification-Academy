@@ -1,0 +1,106 @@
+#timerLab{
+  --at-mono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;container-type:inline-size;
+  color:var(--body);background:var(--card);border-radius:14px;
+  margin:20px 0;padding:clamp(12px,1.5vw,19px);border:1px solid var(--border)
+}
+#timerLab [hidden]{display:none!important}
+#timerLab p{font-size:14px;line-height:1.74;white-space:normal;margin:0;overflow-wrap:anywhere}
+#timerLab h3,#timerLab .atHead,#timerLab .atResultHead,#timerLab .atNav,#timerLab .atOptions{
+  display:flex;align-items:center;gap:7px
+}
+#timerLab h3{color:var(--text)}
+#timerLab h4{font-size:14px;line-height:1.55;margin:0 0 3px;color:var(--text)}
+#timerLab button,#timerLab select{font-size:13px;font-weight:550;min-height:38px;gap:4px}
+#timerLab button.sub{padding:0 10px}
+#timerLab button:disabled{cursor:default}
+#timerLab .atHead,#timerLab .atResultHead{justify-content:space-between;flex-wrap:wrap}
+#timerLab .atHead .ic,#timerLab #timerDiff,#timerLab #timerReveal,#timerLab #timerRetry{color:var(--blue)}
+#timerLab .atJump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#timerLab .atJump button{
+  background:var(--soft);border:1px solid transparent;border-radius:9px;
+  font-size:13px;line-height:1.4;padding:5px 0;gap:6px
+}
+#timerLab .atJump b{font:700 16px/1.1 var(--at-mono)}
+#timerLab .atJump button[aria-current=step],#timerLab .atJump button:hover{
+  background:var(--tint);border-color:var(--blue);color:var(--blue)
+}
+#timerLab .atNav select{
+  flex:1;min-width:0;padding:0 7px;text-align:center;font-size:14px;
+  background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:9px
+}
+#timerLab #timerBus,#timerLab #timerRegs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#timerLab #timerBus{background:var(--soft);padding:11px 13px;border-radius:10px}
+#timerLab .atSignal{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));align-items:center;gap:6px}
+#timerLab .atSignal b{font-size:13px;color:var(--text)}
+#timerLab .atSignal span,#timerLab .atWrite b{
+  background:var(--card);padding:3px 4px;border-radius:6px;white-space:nowrap;
+  text-align:center;font:13px/1.45 var(--at-mono)
+}
+#timerLab .atWrite{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;font-size:13px}
+#timerLab .atWrite span{font-variant-numeric:tabular-nums}
+#timerLab #timerBus [data-on="1"]{color:var(--blue);background:var(--tint);font-weight:700}
+#timerLab #timerBus .atWrite [data-on="1"]{background:var(--blue);color:var(--card)}
+#timerLab .atMain,#timerLab .atFlags,#timerLab #timerCompare{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px
+}
+#timerLab .atFlags{grid-template-columns:repeat(3,minmax(0,1fr))}
+#timerLab .atReg,#timerLab #timerCompare>div{
+  display:grid;align-content:center;justify-items:center;gap:4px;border-radius:10px;
+  padding:9px 3px;background:var(--soft);font-size:13px;text-align:center
+}
+#timerLab .atReg b,#timerLab #timerCompare b{font:700 21px/1.2 var(--at-mono);color:var(--text)}
+#timerLab .atFlags .atReg{padding:6px 1px}
+#timerLab .atFlags .atReg b{font-size:15px}
+#timerLab .atReg[data-change=true]{background:var(--tint)}
+#timerLab .atReg[data-change=true] b{color:var(--blue)}
+#timerLab #timerAsk,#timerLab #timerResult{background:var(--warm);padding:10px 12px;border-radius:10px}
+#timerLab .atOptions{margin-top:7px}
+#timerLab .atOptions button.sub{flex:1;font-size:16px;font-family:var(--at-mono)}
+#timerLab .atOptions button[aria-pressed=true]{border-color:var(--bad);color:var(--bad)}
+#timerLab #timerHint:not(:empty){font-size:13px;margin-top:7px}
+#timerLab #timerCompare>div{background:var(--mint);border:1px solid transparent}
+#timerLab #timerCompare>div:last-child{background:var(--rose);border-color:var(--bad)}
+#timerLab #timerCompare>div:last-child b{color:var(--bad)}
+#timerLab #timerResult{background:var(--tint)}
+#timerLab .atResultHead{color:var(--text);font-size:14px;margin-bottom:4px}
+#timerLab #timerResult small{display:block;margin-top:5px;color:var(--body);font-size:12px}
+#timerLab #timerRetry{min-height:30px}
+#timerLab details{border-top:1px solid var(--border);padding-top:5px}
+#timerLab summary{cursor:pointer;line-height:2.4;font-size:14px;color:var(--blue);font-weight:550}
+#timerLab summary:hover,#timerLab #timerDiff:hover,#timerLab #timerRetry:hover,#timerLab #timerReveal:hover{
+  text-decoration:underline;text-underline-offset:3px
+}
+#timerLab details p{font-size:13px;margin-top:5px}
+#timerLab .atRaw>div{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:6px 0;border-radius:8px;background:var(--soft);padding:8px 10px}
+#timerLab .atRaw b{font-size:12px}
+#timerLab .atRaw code{font:13px/1.6 var(--at-mono);white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;padding:0}
+@container (max-width:450px){
+  #timerLab .atJump button{flex-direction:column;gap:3px;padding:6px 0}
+  #timerLab .atNav button{padding:0 6px}
+  #timerLab .atNav select{font-size:13px;padding:0 3px}
+  #timerLab .atSignal{grid-template-columns:33px repeat(3,minmax(0,1fr));gap:4px}
+  #timerLab #timerBus{padding:8px}
+  #timerLab .atSignal span,#timerLab .atWrite b{font-size:12px}
+  #timerLab .atFlags .atReg{font-size:12px}
+  #timerLab #timerResult,#timerLab #timerAsk{padding:9px}
+  #timerLab .atMain,#timerLab .atFlags,#timerLab #timerCompare,#timerLab .atJump{gap:5px}
+}
+@container (max-width:355px){
+  #timerLab .atNav button{width:39px;padding:0}
+  #timerLab .atNav button span{display:none}
+  #timerLab .atNav select{font-size:13px}
+  #timerLab .atHead h3{font-size:15px}
+  #timerLab .atHead #timerDiff{min-height:32px}
+}
+@container (max-width:290px){
+  #timerLab .atHead{gap:1px;justify-content:center}
+  #timerLab .atHead h3{width:100%;justify-content:center}
+  #timerLab .atReg,#timerLab #timerCompare>div{font-size:12px}
+  #timerLab .atFlags .atReg{font-size:11px}
+  #timerLab .atWrite{font-size:12px}
+  #timerLab .atSignal span{padding:3px 1px}
+  #timerLab .atSignal{grid-template-columns:31px minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr)}
+  #timerLab .atNav{gap:4px}
+  #timerLab .atNav button{width:33px}
+}

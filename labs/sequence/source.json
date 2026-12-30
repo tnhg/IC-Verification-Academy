@@ -1,0 +1,15 @@
+{
+  "repo": "https://github.com/NDeekshitha25/Sequence-Detector-FSM",
+  "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+  "archive_sha256": "01cf01abf3ecfedcd33fd456104d08685560e543f87af9aa46159e2151101bca",
+  "files": {
+    ".gitignore": "7a8df1e8f751e231310ca01e9aa00d8be0cd69c39a6ea8c25c83e42df343cfa9",
+    "LICENSE": "6b61eafa9f94ee7cad27db0fa10f1ab699152e7a3727574ea926f769f483186b",
+    "README.md": "a4fca9b4098fb83238f3a665a5b9d48425403b64466a35a37524b612c031c1b8",
+    "rtl/mealy_nonoverlap.sv": "6fd549a9ba29f02371a7fe8bf8c19fa30d092182d3ea6a0af13ccd4e0d0876c9",
+    "rtl/mealy_overlap.sv": "5e7ef78572408d4094ab9be00428443bfa8b92d6415b482c75a485e940da7f2f",
+    "rtl/moore_nonoverlap.sv": "37980b75f63180a869eafb23a8801ff1219faa7f727c05cabbe0557353769e93",
+    "rtl/moore_overlap.sv": "4ac957e5b34b130c33befacffa81c9048ced04eef05527b43e4b3182241f7076",
+    "tb/test_seq_detector.py": "4647c1cb5786a0a97a8e693163937e2bd628f2aed583c01095133738f089da25"
+  }
+}

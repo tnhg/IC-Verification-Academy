@@ -1,0 +1,42 @@
+APB I2S optional extended runs, source 6ec96869c094f97edbe229ecf536540741a1a7c3
+Environment: Windows Python launcher, WSL Ubuntu-20.04, private /tmp directories
+Preflight: 813 GiB free WSL /tmp, 184 GiB free workspace, 12 CPUs, ~22 GiB available RAM
+Targets launched independently in disjoint temporary folders. Coverage COV_JOBS=6.
+Original evidence unmodified: 25 files and 70 pinned sources verified
+
+BEGIN 2026-12-30T08:54:56.2465425+08:00
+$ python -B -X utf8 extended.py lint
+PASS apbi2s lint default and 12 parameter sets
+END 2026-12-30T08:55:11.6931068+08:00 exit=0 seconds=15.447
+lint default and 12 parameter sets
+lint.log 388cf9ab90d8c822cd2997496308e3a876f29b28624d69074e1743e2a6644687
+lint-sweep.log 6dfdb71af25b5ce19c8a14219b14fc4835491a4097c4f0eccd72e14bdefcf7dc
+
+BEGIN 2026-12-30T08:54:54.0485946+08:00
+$ python -B -X utf8 extended.py regression
+PASS apbi2s regression 138 pass, 12 not applicable
+END 2026-12-30T09:03:03.7792147+08:00 exit=0 seconds=489.731
+regression 138 pass, 12 not applicable
+Same per-pair outcomes across 150 invocations. Fresh seed differs for 150 pairs.
+Mandatory functional bins observed 48/48
+regression.log e330433300f7e5ff2a03b91d4ab25b2b7b496308281e8fb4fcce658cb52bc6ef
+
+BEGIN 2026-12-30T08:54:51.5412568+08:00
+$ python -B -X utf8 extended.py sweep
+PASS apbi2s sweep 301 pass, 24 not applicable, 48/48 bins
+END 2026-12-30T09:10:31.7459667+08:00 exit=0 seconds=940.205
+sweep 301 pass, 24 not applicable, 48/48 bins
+Same per-pair outcomes across 325 invocations. Fresh seed differs for 325 pairs.
+Mandatory functional bins observed 48/48
+sweep.log a3218f979e0a1fb350a41902ac4aea375cba6581780f48daf505432ece1a95a2
+sweep-pairs.log 7b99eeab171c1ff238ed1493fc256148bd773b9076bc45f98c4d9a73ba3d4458
+
+BEGIN 2026-12-30T08:54:37.6341827+08:00
+$ python -B -X utf8 extended.py coverage
+PASS apbi2s Verilator 301 pass, 24 not applicable, 26 waiver entries verified
+END 2026-12-30T09:14:58.3104881+08:00 exit=0 seconds=1220.676
+Verilator 301 pass, 24 not applicable, 26 waiver entries verified
+Same per-pair statuses as archive, source-location and instance denominators match
+Waiver audit exactly matches archive
+coverage.log d08d977daf7c07d701d2d2bf15eb60d009d817d88139634b5767ba39b0f40569
+waiver-lint.log e4a4b0cae76f805a6662ac6015067e7520160cad39f020c2a41fa834436b3057

@@ -1,0 +1,10 @@
+Icarus Verilog version 12.0 (stable) ()
+$ iverilog -g2012 -s gap -o gap.vvp src/*.v ps2_gap.sv
+$ vvp gap.vvp
+VALID number=1 ns_since_latest_stop_rise=105280
+VALID number=2 ns_since_latest_stop_rise=105280
+HIGH_NS=150000 VALID_COUNT=2
+VALID number=1 ns_since_latest_stop_rise=105280
+HIGH_NS=75000 VALID_COUNT=1
+../../research/ps2_gap.sv:40: $finish called at 4885800000 (1ps)
+EXIT 0

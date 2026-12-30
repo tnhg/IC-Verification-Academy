@@ -1,0 +1,12 @@
+CLEAR t=80 addresses=0..7 verified clk=0
+beat=1 rd=0
+CHECK t=86 we=1 wa=4 wd=3 ra=0 normal=0 alias=3 forced=0 masked=0
+beat=2 rd=3
+CHECK t=96 we=0 wa=4 wd=2 ra=4 normal=3 alias=3 forced=2 masked=2
+PASS stim-vectors second_wd=2 total_edges=10
+CLEAR t=80 addresses=0..7 verified clk=0
+beat=1 rd=0
+CHECK t=86 we=1 wa=4 wd=3 ra=0 normal=0 alias=3 forced=0 masked=0
+beat=2 rd=3
+CHECK t=96 we=0 wa=4 wd=3 ra=4 normal=3 alias=3 forced=3 masked=2
+PASS stim-vectors second_wd=3 total_edges=10

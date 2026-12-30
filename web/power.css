@@ -1,0 +1,108 @@
+#powerLab{
+  --pw-mono:Consolas,"Liberation Mono",monospace;
+  container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  padding:clamp(12px,1.4vw,18px);margin:20px 0;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);color:var(--body)
+}
+#powerLab [hidden]{display:none!important}
+#powerLab p{margin:0;font-size:14px;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
+#powerLab button,#powerLab select{min-height:37px;border-radius:8px;font-size:14px;font-weight:550}
+#powerLab .pwHead,#powerLab .pwHead>div,#powerLab h3,#powerLab .pwOptions,#powerLab .pwNav{
+  display:flex;align-items:center;gap:7px
+}
+#powerLab .pwHead{justify-content:space-between;flex-wrap:wrap}
+#powerLab h3{color:var(--text)}
+#powerLab .pwHead>div{gap:15px}
+#powerLab .pwHead button,#powerLab h3 .ic,#powerLab summary{color:var(--blue)}
+#powerLab .pwHead button:hover,#powerLab summary:hover{text-decoration:underline;text-underline-offset:4px}
+#powerLab p.pwLimit,#powerLab details p,#powerLab #powerHint,#powerLab #powerCompare,#powerLab #powerWindow p{
+  font-size:13px;line-height:1.6
+}
+#powerLab .pwLimit{border-left:3px solid var(--border);padding-left:8px}
+#powerLab .pwJump,#powerLab .pwModes,#powerLab .pwPair,#powerLab .pwStates,#powerLab .pwSignals,#powerLab #powerInputs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px
+}
+#powerLab .pwJump{grid-template-columns:repeat(6,minmax(0,1fr))}
+#powerLab .pwJump button,#powerLab .pwModes button,#powerLab .pwOptions button{
+  border:1px solid var(--border);padding:5px 0;background:var(--card)
+}
+#powerLab .pwJump button{gap:5px;background:var(--soft);border-color:transparent;font-size:13px}
+#powerLab .pwJump b{font:700 16px/1.2 var(--pw-mono)}
+#powerLab .pwJump button[aria-current=step],#powerLab .pwModes button[aria-pressed=true],
+#powerLab .pwJump button:hover,#powerLab .pwModes button:not(:disabled):hover,#powerLab .pwOptions button:hover{
+  color:var(--blue);background:var(--tint);border-color:var(--blue)
+}
+#powerLab #powerFault[aria-pressed=true]{background:var(--rose);color:var(--bad);border-color:var(--bad)}
+#powerLab .pwNav select{
+  flex:1;min-width:0;background:var(--card);padding:0 5px;border:1px solid var(--border);
+  color:var(--text);text-align:center
+}
+#powerLab .pwNav button.sub{width:50px;padding:0}
+#powerLab button:disabled{opacity:.52;cursor:default}
+#powerLab #powerInputs{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#powerLab #powerInputs span{padding:4px 0;background:var(--soft);border-radius:6px;font:13px/1.5 var(--pw-mono);text-align:center}
+#powerLab #powerInputs span[data-on="1"]{font-weight:700;color:var(--blue);background:var(--tint)}
+#powerLab #powerInputs [data-input=fault][data-on="1"]{background:var(--rose);color:var(--bad)}
+#powerLab .pwWindow{display:flex;gap:4px;margin-top:6px}
+#powerLab .pwWindow span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;
+  padding:6px 0;border-radius:7px;background:var(--soft);border:1px solid transparent}
+#powerLab .pwWindow [data-current=true]{background:var(--warm);border-color:var(--amber)}
+#powerLab .pwState,#powerLab .pwSignals>span{display:grid;gap:2px;background:var(--soft);text-align:center;padding:7px 2px;border-radius:9px}
+#powerLab .pwState{color:var(--text);font-size:13px}
+#powerLab .pwState b{font:700 17px/1.3 var(--pw-mono)}
+#powerLab .pwState[data-sample=post]{background:var(--tint)}
+#powerLab[data-mode=fault][data-event=fatal] .pwState[data-sample=post]{background:var(--rose);color:var(--bad)}
+#powerLab .pwSignals{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+#powerLab .pwSignals>span{padding:5px 1px}
+#powerLab .pwSignals small,#powerLab .pwState small{color:var(--body);font-size:12px}
+#powerLab .pwSignals b{font:700 15px/1.4 var(--pw-mono);color:var(--text)}
+#powerLab .pwSignals [data-change=true]{background:var(--tint)}
+#powerLab .pwSignals [data-change=true] b{color:var(--blue)}
+#powerLab #powerHalt,#powerLab #powerAsk,#powerLab #powerExplain{
+  background:var(--tint);border-radius:10px;padding:10px 12px
+}
+#powerLab #powerHalt{background:var(--rose);color:var(--bad)}
+#powerLab #powerAsk{background:var(--warm)}
+#powerLab #powerAsk>b,#powerLab #powerExplain>b{color:var(--text)}
+#powerLab .pwOptions{margin-top:6px}
+#powerLab .pwOptions button{flex:1;color:var(--blue)}
+#powerLab .pwOptions button[aria-pressed=true]{color:var(--bad);border-color:var(--bad)}
+#powerLab #powerHint:not(:empty){margin-top:6px}
+#powerLab .pwPair{margin-bottom:4px}
+#powerLab .pwPair b{border-radius:7px;background:var(--mint);text-align:center;padding:5px 1px;font-size:14px}
+#powerLab .pwPair b:last-child{background:var(--rose);color:var(--bad)}
+#powerLab details{padding-top:4px;border-top:1px solid var(--border)}
+#powerLab summary{font-size:14px;line-height:2.5;cursor:pointer;font-weight:550}
+#powerLab details p{margin-top:5px}
+#powerLab .pwRaw>div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:7px 10px;
+  margin-top:7px;border-radius:9px;background:var(--soft)}
+#powerLab .pwRaw b{font-size:12px}
+#powerLab .pwRaw code{font:13px/1.6 var(--pw-mono);background:transparent;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@container (max-width:560px){
+  #powerLab #powerInputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #powerLab .pwJump button{flex-direction:column;gap:2px}
+  #powerLab .pwSignals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #powerLab .pwSignals span:last-child{grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:12px}
+}
+@container (max-width:400px){
+  #powerLab .pwHead{justify-content:center;gap:1px}
+  #powerLab .pwHead h3{justify-content:center;width:100%;font-size:15px}
+  #powerLab .pwJump,#powerLab .pwStates,#powerLab .pwSignals,#powerLab #powerInputs{gap:4px}
+  #powerLab .pwNav{gap:4px}
+  #powerLab .pwNav select{font-size:13px}
+  #powerLab .pwNav button.sub{width:36px}
+  #powerLab .pwWindow span{flex-direction:column;gap:0;font-size:12px}
+  #powerLab .pwState b{font-size:15px}
+  #powerLab #powerInputs span{font-size:12px}
+  #powerLab .pwSignals small{font-size:11px}
+  #powerLab #powerAsk,#powerLab #powerHalt,#powerLab #powerExplain{padding:8px}
+}
+@container (max-width:300px){
+  #powerLab .pwJump,#powerLab #powerInputs{gap:3px}
+  #powerLab .pwJump button,#powerLab .pwPair b{font-size:12px}
+  #powerLab .pwState b{font-size:14px}
+  #powerLab .pwSignals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #powerLab .pwSignals span:last-child{grid-column:span 2}
+  #powerLab .pwSignals small{font-size:12px}
+  #powerLab .pwOptions button{font-size:13px}
+}

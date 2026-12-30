@@ -1,0 +1,89 @@
+[
+  {
+    "id": "spi-master",
+    "title": "SPI 主机回环验证",
+    "subtitle": "从一条串行线入手，验证每一位的发送顺序与采样时机。",
+    "level": "入门",
+    "tags": [
+      "SystemVerilog",
+      "SPI",
+      "自检"
+    ],
+    "minutes": 60,
+    "repo": "https://github.com/nandland/spi-master",
+    "commit": "1ab581969f8ea2f794072a144b55cd74e5a54f34",
+    "license": "MIT",
+    "tool": "Vivado XSim 2023.2",
+    "command": "python labs/sv/check.py spi",
+    "log": "spi/run.log",
+    "passed": 5,
+    "summary": "5 套仿真全部通过。SV 和 VHDL 各核对 5 个回环字节。模式 3 下，两套独立波形检查均确认 C1、C2 共用一次有效片选，SCLK 跳变 32 次，RX_DV 两次各高 1 拍，片选最终为高。基础主机另在 4 种模式下各验证 256 帧。范围限于数字仿真。",
+    "files": [
+      {
+        "path": "spi/Verilog/sim/SPI_Master_TB.sv",
+        "note": "从端口连接开始。把 MOSI 接回 MISO，收发共用一条线。找到 SendSingleByte 里等待 ready 的位置。"
+      },
+      {
+        "path": "spi/Verilog/source/SPI_Master.v",
+        "note": "找 w_CPOL、w_CPHA 两个常量，再搜索 r_RX_Bit_Count。标出一个字节从第 7 位到第 0 位的采样条件。"
+      },
+      {
+        "path": "spi/Verilog/sim/SPI_Master_With_Single_CS_TB.sv",
+        "note": "数据线直接回接。测试台输出 dump.vcd，脚本从中独立核对片选、时钟、串行数据和有效脉冲。"
+      },
+      {
+        "path": "spi/Verilog/source/SPI_Master_With_Single_CS.v",
+        "note": "在 TRANSFER 分支跟踪计数器何时归零，片选何时恢复高电平。"
+      },
+      {
+        "path": "spi/mode_sweep.sv",
+        "note": "平台新增。逐位观察外部 MOSI，逐字节核对 RX，再检查边沿数与有效脉冲数。"
+      },
+      {
+        "path": "spi/VHDL/sim/SPI_Master_TB.vhd",
+        "note": "对照 VHDL 的 SendSingleByte 过程与 SV 的 task。两套测试的三笔输入相同。"
+      },
+      {
+        "path": "spi/VHDL/sim/SPI_Master_With_Single_CS_TB.vhd",
+        "note": "半位占 5 拍。临时 Tcl 脚本记录顶层信号，VHDL 临时副本仅将结尾的无条件失败替换为正常结束。"
+      },
+      {
+        "path": "check.py",
+        "note": "看 read_pins 怎样读两种语言的波形，再找 check_cs 如何要求整帧只出现一个低电平片选窗口。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "画出一帧 0xC1",
+        "text": "主机生成串行时钟 SCLK，MOSI 是发给外设的数据线，MISO 是返回线。把 0xC1 展成 1100 0001，从最高位开始依次写在八个采样边沿旁边。预期接收值也为 0xC1。"
+      },
+      {
+        "title": "跑通原始测试",
+        "text": "点击本页上方「本机重跑」，再打开实测日志核对 SV 与 VHDL 各自的五行 Sent out。如果只看 $finish，发错也能正常结束，所以脚本会逐个解析发送值和接收值，并核对序列长度。"
+      },
+      {
+        "title": "分清哪一沿采样",
+        "text": "CPOL 决定时钟空闲电平。CPHA 为 0 时取离开空闲电平的那一沿，为 1 时取返回的那一沿。模式 3 从高电平出发，第一沿下降，第二沿上升并采样。打开 mode_sweep.sv，对照这个规则阅读 samples 的累加。"
+      },
+      {
+        "title": "用波形核对片选",
+        "text": "CS_n 为低时外设才被选中。即使它一直为高，MOSI 直接接回 MISO 仍能读回正确字节。搜索日志中的两行 CS_PROBE。SV 片选低电平从 86 ns 持续到 618 ns，VHDL 从 206 ns 到 866 ns。两者都要容纳连续两字节的 32 次时钟跳变。RX_DV 在第 16、32 次跳变时拉高，各维持一个系统时钟周期。最后一个脉冲结束时，片选也回到高电平。"
+      },
+      {
+        "title": "查出回环的盲区",
+        "text": "如果收发两端恰好都把最高位和最低位弄反，接收值仍可能等于发送值。独立检查器对照原始数据 tx[7-samples]，还要求每帧有 16 次跳变、8 次采样和 1 次有效接收。"
+      }
+    ],
+    "challenge": "预测 00、01 哪个字节能暴露位序错误。点击「注入故障」，脚本会在临时副本中把 mode_sweep.sv 的 tx[7-samples] 改为 tx[samples]。从输出中找出首个失败的位，再正常重跑确认 4 行 MODE PASS 都出现。",
+    "quiz": {
+      "q": "模式 3 下空闲时钟为高，CPHA 为 1。第一个数据位应在哪个时刻采样？",
+      "options": [
+        "第一条下降沿",
+        "随后的上升沿",
+        "等收到 ready 再读 MOSI"
+      ],
+      "answer": 1,
+      "why": "CPHA 为 1 时使用第二沿采样。CPOL 为 1 时第二沿是返回空闲电平的上升沿。"
+    }
+  }
+]

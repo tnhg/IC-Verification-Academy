@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-30",
+  "scope": "Repository names found via GitHub connector. Up to 30 results per query. Search hits only.",
+  "results": [
+    {
+      "query": "\"APB timer\" license:mit",
+      "names": [
+        "OpenCoreLabsX/apb-timer-core",
+        "digambar014/apb_timer",
+        "DungLe-51/apb-timer-verification",
+        "LXZR-CELL/apb-time-ip",
+        "Taskmaster15/apb-timer-core",
+        "Raghavan-04/apb-timer-core"
+      ]
+    },
+    {
+      "query": "\"APB timer\" license:apache-2.0",
+      "names": [
+        "lehoang2005/APB_Timer_IP"
+      ]
+    },
+    {
+      "query": "\"APB\" \"timer\" \"testbench\" language:Verilog",
+      "names": [
+        "SatyajitPatra06/APB-timer",
+        "alinroseantony/apb-based-countdown-timer",
+        "sreansh-sudo/apb-timer-verilog",
+        "Longnguyenmai/IP_TIMER"
+      ]
+    },
+    {
+      "query": "\"APB\" \"timer\" \"cocotb\"",
+      "names": []
+    },
+    {
+      "query": "\"I2C\" \"cocotb\" license:mit size:<500",
+      "names": [
+        "alexforencich/cocotbext-i2c",
+        "raumzeitt/cocotbext-i2c",
+        "sibeov/cocotbext-i2c",
+        "KaningNoppasin/cocotbext-i2c",
+        "ahchit/cocotbext-i2c",
+        "richnou/cocotbext-i2c",
+        "Cecron/cocotbext-i2c",
+        "hfyfpga/cocotbext-i2c",
+        "jahagirdar/cocotbext-i2c",
+        "bjzhangwn/cocotbext-i2c",
+        "etlsystems/cocotbext-i2c",
+        "joecrop/cocotbext-i2c",
+        "sebinho/cocotbext-i2c",
+        "ktbarrett/cocotbext-i2c",
+        "GiuseppeDiGuglielmo/cocotbext-i2c",
+        "djmazure/cocotbext-i2c",
+        "Gabriel-Q/cocotbext-i2c",
+        "5ky9uy/cocotbext-i2c",
+        "daxzio/cocotbext-i2c",
+        "kaugustineTT/tt_cocotbext-i2c",
+        "JacksonBopp/i2c-target-controller-verification",
+        "Talha-Dmr/neorv32-i2c-verification",
+        "ayoub-ac/axi-from-the-first-handshake-up"
+      ]
+    },
+    {
+      "query": "\"I2C\" \"iverilog\" license:mit size:<500",
+      "names": [
+        "asj108/I2C-Protocol",
+        "shreekanthkapparagaon/i2c-master-controller"
+      ]
+    },
+    {
+      "query": "\"I2C\" \"ACK\" \"testbench\" license:mit size:<500",
+      "names": [
+        "rithik-sandron0103/I2C-Module"
+      ]
+    },
+    {
+      "query": "\"APB\" \"watchdog\" license:mit language:Verilog",
+      "names": []
+    },
+    {
+      "query": "\"APB\" \"timer\" license:mit language:SystemVerilog size:<500",
+      "names": [
+        "aukhalid/apb-peripheral-suite",
+        "LXZR-CELL/apb-time-ip",
+        "vohoangnguyennnn/APB4-ip-framework",
+        "NguyenDinhNhatNguyen/uvm-apb-peripherals",
+        "Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem",
+        "Ranjan810/low_power_apb_peripheral",
+        "PRASAD-GOGULA/APB_Protocol"
+      ]
+    },
+    {
+      "query": "\"timer\" \"cocotb\" license:mit language:Verilog size:<300",
+      "names": []
+    },
+    {
+      "query": "\"timer\" \"cocotb\" license:apache-2.0 size:<300",
+      "names": []
+    },
+    {
+      "query": "\"PWM\" \"APB\" license:mit language:Verilog",
+      "names": [
+        "TirthPopat/PWM-Motor-Controller-PS03",
+        "debjitdas-ece/vlsi-rtl-projects"
+      ]
+    },
+    {
+      "query": "\"APB\" \"timer\" license:apache-2.0 language:SystemVerilog",
+      "names": [
+        "mo1234-bit/AMBA_APB_protocol",
+        "krishnaardhapurkar17/mips32-apb-soc-rtl-design-verification"
+      ]
+    },
+    {
+      "query": "\"APB\" \"timer\" license:bsd-3-clause",
+      "names": []
+    },
+    {
+      "query": "\"APB\" \"timer\" license:mit language:Verilog size:<500",
+      "names": []
+    }
+  ],
+  "unique": 47
+}

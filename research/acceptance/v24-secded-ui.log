@@ -1,0 +1,6 @@
+PASS secded three routes, high parity bits, blocked third flip, status-only defect and shortcuts
+PASS secded all 12,496 on-screen results match the physical sweep, syndrome, flags and source line
+PASS secded 20 normal + 14 negative-control samples match every trace pin, expected value and timestamp
+PASS secded 1440, 768, 390, 320 px, both themes, keyboard and expanded evidence
+PASS secded 12 missing, swapped, altered or truncated files rejected and restored
+PASS secded lesson bookmarks and note restoration at fault tick=13

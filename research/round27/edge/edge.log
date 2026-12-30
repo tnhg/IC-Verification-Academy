@@ -1,0 +1,105 @@
+SHA256 3741d172e212929e0493e3ea1014ac9449d97d216e2c2ec58e0d1b9feadda8eb edge.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/research/round27/edge/tmp5gay57ol/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+SAMPLE bits=0000 step=1 edge_ns=15 d=0 before=0 zero=0 after=0 read_ns=16
+SAMPLE bits=0000 step=2 edge_ns=25 d=0 before=0 zero=0 after=0 read_ns=26
+SAMPLE bits=0000 step=3 edge_ns=35 d=0 before=0 zero=0 after=0 read_ns=36
+SAMPLE bits=0000 step=4 edge_ns=45 d=0 before=0 zero=0 after=0 read_ns=46
+SAMPLE bits=0001 step=1 edge_ns=65 d=0 before=0 zero=0 after=0 read_ns=66
+SAMPLE bits=0001 step=2 edge_ns=75 d=0 before=0 zero=0 after=0 read_ns=76
+SAMPLE bits=0001 step=3 edge_ns=85 d=0 before=0 zero=0 after=0 read_ns=86
+SAMPLE bits=0001 step=4 edge_ns=95 d=1 before=0 zero=0 after=1 read_ns=96
+SAMPLE bits=0010 step=1 edge_ns=115 d=0 before=0 zero=0 after=0 read_ns=116
+SAMPLE bits=0010 step=2 edge_ns=125 d=0 before=0 zero=0 after=0 read_ns=126
+SAMPLE bits=0010 step=3 edge_ns=135 d=1 before=0 zero=0 after=1 read_ns=136
+SAMPLE bits=0010 step=4 edge_ns=145 d=0 before=1 zero=1 after=0 read_ns=146
+SAMPLE bits=0011 step=1 edge_ns=165 d=0 before=0 zero=0 after=0 read_ns=166
+SAMPLE bits=0011 step=2 edge_ns=175 d=0 before=0 zero=0 after=0 read_ns=176
+SAMPLE bits=0011 step=3 edge_ns=185 d=1 before=0 zero=0 after=1 read_ns=186
+SAMPLE bits=0011 step=4 edge_ns=195 d=1 before=1 zero=1 after=1 read_ns=196
+SAMPLE bits=0100 step=1 edge_ns=215 d=0 before=0 zero=0 after=0 read_ns=216
+SAMPLE bits=0100 step=2 edge_ns=225 d=1 before=0 zero=0 after=1 read_ns=226
+SAMPLE bits=0100 step=3 edge_ns=235 d=0 before=1 zero=1 after=0 read_ns=236
+SAMPLE bits=0100 step=4 edge_ns=245 d=0 before=0 zero=0 after=0 read_ns=246
+SAMPLE bits=0101 step=1 edge_ns=265 d=0 before=0 zero=0 after=0 read_ns=266
+SAMPLE bits=0101 step=2 edge_ns=275 d=1 before=0 zero=0 after=1 read_ns=276
+SAMPLE bits=0101 step=3 edge_ns=285 d=0 before=1 zero=1 after=0 read_ns=286
+SAMPLE bits=0101 step=4 edge_ns=295 d=1 before=0 zero=0 after=1 read_ns=296
+SAMPLE bits=0110 step=1 edge_ns=315 d=0 before=0 zero=0 after=0 read_ns=316
+SAMPLE bits=0110 step=2 edge_ns=325 d=1 before=0 zero=0 after=1 read_ns=326
+SAMPLE bits=0110 step=3 edge_ns=335 d=1 before=1 zero=1 after=1 read_ns=336
+SAMPLE bits=0110 step=4 edge_ns=345 d=0 before=1 zero=1 after=0 read_ns=346
+SAMPLE bits=0111 step=1 edge_ns=365 d=0 before=0 zero=0 after=0 read_ns=366
+SAMPLE bits=0111 step=2 edge_ns=375 d=1 before=0 zero=0 after=1 read_ns=376
+SAMPLE bits=0111 step=3 edge_ns=385 d=1 before=1 zero=1 after=1 read_ns=386
+SAMPLE bits=0111 step=4 edge_ns=395 d=1 before=1 zero=1 after=1 read_ns=396
+SAMPLE bits=1000 step=1 edge_ns=415 d=1 before=0 zero=0 after=1 read_ns=416
+SAMPLE bits=1000 step=2 edge_ns=425 d=0 before=1 zero=1 after=0 read_ns=426
+SAMPLE bits=1000 step=3 edge_ns=435 d=0 before=0 zero=0 after=0 read_ns=436
+SAMPLE bits=1000 step=4 edge_ns=445 d=0 before=0 zero=0 after=0 read_ns=446
+SAMPLE bits=1001 step=1 edge_ns=465 d=1 before=0 zero=0 after=1 read_ns=466
+SAMPLE bits=1001 step=2 edge_ns=475 d=0 before=1 zero=1 after=0 read_ns=476
+SAMPLE bits=1001 step=3 edge_ns=485 d=0 before=0 zero=0 after=0 read_ns=486
+SAMPLE bits=1001 step=4 edge_ns=495 d=1 before=0 zero=0 after=1 read_ns=496
+SAMPLE bits=1010 step=1 edge_ns=515 d=1 before=0 zero=0 after=1 read_ns=516
+SAMPLE bits=1010 step=2 edge_ns=525 d=0 before=1 zero=1 after=0 read_ns=526
+SAMPLE bits=1010 step=3 edge_ns=535 d=1 before=0 zero=0 after=1 read_ns=536
+SAMPLE bits=1010 step=4 edge_ns=545 d=0 before=1 zero=1 after=0 read_ns=546
+SAMPLE bits=1011 step=1 edge_ns=565 d=1 before=0 zero=0 after=1 read_ns=566
+SAMPLE bits=1011 step=2 edge_ns=575 d=0 before=1 zero=1 after=0 read_ns=576
+SAMPLE bits=1011 step=3 edge_ns=585 d=1 before=0 zero=0 after=1 read_ns=586
+SAMPLE bits=1011 step=4 edge_ns=595 d=1 before=1 zero=1 after=1 read_ns=596
+SAMPLE bits=1100 step=1 edge_ns=615 d=1 before=0 zero=0 after=1 read_ns=616
+SAMPLE bits=1100 step=2 edge_ns=625 d=1 before=1 zero=1 after=1 read_ns=626
+SAMPLE bits=1100 step=3 edge_ns=635 d=0 before=1 zero=1 after=0 read_ns=636
+SAMPLE bits=1100 step=4 edge_ns=645 d=0 before=0 zero=0 after=0 read_ns=646
+SAMPLE bits=1101 step=1 edge_ns=665 d=1 before=0 zero=0 after=1 read_ns=666
+SAMPLE bits=1101 step=2 edge_ns=675 d=1 before=1 zero=1 after=1 read_ns=676
+SAMPLE bits=1101 step=3 edge_ns=685 d=0 before=1 zero=1 after=0 read_ns=686
+SAMPLE bits=1101 step=4 edge_ns=695 d=1 before=0 zero=0 after=1 read_ns=696
+SAMPLE bits=1110 step=1 edge_ns=715 d=1 before=0 zero=0 after=1 read_ns=716
+SAMPLE bits=1110 step=2 edge_ns=725 d=1 before=1 zero=1 after=1 read_ns=726
+SAMPLE bits=1110 step=3 edge_ns=735 d=1 before=1 zero=1 after=1 read_ns=736
+SAMPLE bits=1110 step=4 edge_ns=745 d=0 before=1 zero=1 after=0 read_ns=746
+SAMPLE bits=1111 step=1 edge_ns=765 d=1 before=0 zero=0 after=1 read_ns=766
+SAMPLE bits=1111 step=2 edge_ns=775 d=1 before=1 zero=1 after=1 read_ns=776
+SAMPLE bits=1111 step=3 edge_ns=785 d=1 before=1 zero=1 after=1 read_ns=786
+SAMPLE bits=1111 step=4 edge_ns=795 d=1 before=1 zero=1 after=1 read_ns=796
+RESULT patterns=16 samples=64 zero_diff=32
+$finish called at time : 796 ns : File "D:/codex_project/20261229-IC/research/round27/edge/tmp5gay57ol/exercise.sv" Line 39
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:16:04 2026...
+

@@ -1,0 +1,6 @@
+reports/** -text
+revision/** -text
+support.log -text
+*.tcl text eol=lf
+*.py text eol=lf
+*.sv text eol=lf

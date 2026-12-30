@@ -1,0 +1,8 @@
+MAP addresses=128 frames=896
+DATA addresses=5 bytes=256 frames=3456
+BOUND half_ns=40 phases=10 lengths=0..31 frames=4416
+BOUND half_ns=43 phases=10 lengths=0..31 frames=5376
+BOUND half_ns=47 phases=10 lengths=0..31 frames=6336
+BOUND half_ns=160 phases=10 lengths=0..31 frames=7296
+FATAL: sweep.sv:57: LED control
+       Time: 14475460750  Scope: sweep.transfer

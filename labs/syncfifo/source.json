@@ -1,0 +1,22 @@
+{
+  "repo": "https://github.com/sindhelohitaksh/sync-fifo-verilog",
+  "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/sindhelohitaksh/sync-fifo-verilog/zip/910320179f77c9fd10a5a360f47b815938b0eb7d",
+  "archive_sha256": "b5d841a6257e2c86c3b674c233dc75eebb6e3dd313d781beeeae5d89fff96cee",
+  "files": {
+    ".gitattributes": "e1cdfb4561fd95a730a6ac56366ca39cd0538094ae76f2856b7430f7b1c05003",
+    ".github/workflows/test.yml": "c5614cef16b61f09b5eac1b05d9bfed8a87475c16511a8ee45bc61566fa396c4",
+    ".gitignore": "593aeeac753a1a54fb13f9ebb37f2d918116cc281f6ae5ef9c6b6d045dfd785e",
+    "LICENSE": "f6726f68ac179d9dc6853ce0dab94b4d25e6c3c4a49c08ace6a477c6ed3aa034",
+    "Makefile": "0fdf262083f13cb3da92adf5e7266326f1f0c3b90565b84e7e58a38cb4efb3b4",
+    "README.md": "241ea7d2dd5e197c2029925ff7f51512f9c97a034852c8bc6b327e08c0809ffa",
+    "docs/README.md": "fbb89e3cfdaab669e954152875e452f4da4ac711d45c1f288cc27be5cbd4cf64",
+    "docs/block_diagram.svg": "ef9ed58fc482e99138705d22a63c7d09a4720782ef05cb7ee50e3822c25fc05b",
+    "docs/diagram.png": "3391f460046e0be059dcb1727e114e2bc88409e751f14946a0d23c14dbf16a19",
+    "docs/test_plan.md": "4eb06db5e3529376fbab666087713ccbf701153e73547152996026180203f7b0",
+    "docs/waveform.png": "969fc06fe642e3c45629a1bc4e4afe2c7d6c0466d30f88d856ebdd9a3b6283fc",
+    "rtl/sync_fifo.v": "7b1ab9727ee093893913ee981fd2a597c606581f7b7f78e72dabb620b2463026",
+    "tb/tb_sync_fifo.v": "fdb09af4cbca66bbf0faf3ec838858a73eae0b087e287fd9d05efeaeed7b9f95"
+  }
+}

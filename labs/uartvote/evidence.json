@@ -1,0 +1,12 @@
+{
+  "source.json": "c76872aa382b9457542b58f28d5adab2c93ce66e933f690c9cf6aeda32a709c9",
+  "run.py": "1a49dd48c8301e8ec1c0def899335fb1ff4055a288fb11487b5103290776d57e",
+  "checks.py": "d4958356090524f68cebba5ace48e004d81bc162f9922de1fcfabfea1d33dc0c",
+  "formats.sv": "c2a43e7544beda52330a83e92f11bb2ef4125542a0dcc364905febb03688b67c",
+  "samples.sv": "a6fa44fddfd8e1dd0b55c5ff7989a675913ceace319df1693063e5a9767faaba",
+  "host.sv": "ca610fdc53874476a355c68ffc1d8b364dd7ea65b9f5fdc17ceb184ad2026022",
+  "timeline.sv": "6e3eadc242944d9f5cec09d5588773db9098bcd2b82ac0c15074643b1c7c25a3",
+  "logs/uartvote.log": "a357fe95d0de20f5428bda9aa812173bd0ef51913a3ee283b2ca7d1ddf4009c2",
+  "logs/uartvote.fault.log": "95dd7e6621f73242dcad1f31fe5d5f22bd1a067bcd595a619f6505d128c126a2",
+  "logs/samples.txt": "435d1fbd3750952a56ed85db9393b5df9a6d9a8f5222fc3cef74df0837057d74"
+}

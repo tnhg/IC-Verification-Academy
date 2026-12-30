@@ -1,0 +1,8 @@
+{
+  "logs/rnd-guard.log": "20b0ff1b3772bd8828a97030b9728aeccfa7266e80cba0ac619c9cc5d52c1a1e",
+  "logs/rnd-guard-fault.log": "9c63e6d34bda86ce4303d337a3b7a20d621733301b6e8b41c56e93387fd9f7b5",
+  "logs/rnd-macro.log": "6bacdaa69741db7562df1eafe33bd76e3229c4717edac77f38da2441ce2d8ba5",
+  "logs/rnd-macro-fault.log": "a50cabb5b6631424357ed78a307f650f5cfec13f205c03d46338f7d238482c85",
+  "logs/rnd-hook.log": "068d28e3f9be7251d65dd3413af6e3884e99b8e7415b6fb9e5d40900990d6dfb",
+  "logs/rnd-hook-fault.log": "a3fa9aa7cc9dd01d48b525c2014188c2738a468ece9f201614d768689586c78f"
+}

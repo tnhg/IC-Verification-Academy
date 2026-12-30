@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/zaaynn123/VGA_FPGA",
+  "commit": "cdb6c2caa74cc42a7987e1331f463236440bc44c",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/zaaynn123/VGA_FPGA/zip/cdb6c2caa74cc42a7987e1331f463236440bc44c",
+  "archive_sha256": "7a01839c8f8041e6b44f116a4b5170c89775dd303a8ddba589f556c548f8d2c1",
+  "files": {
+    ".gitattributes": "23302dd90b8bb74b44d365fafef8df20f809b61cb347023951ecf60a88a29651",
+    ".github/workflows/sim.yml": "f36f105d2e55c1adcad8084ba0805732f604f8bda9ac1c2c11c6bedff70ea75b",
+    ".gitignore": "6c48dac627b07717fe420d1836580a68c4b06cddd9e8763653a9c8ca4f540534",
+    "LICENSE": "403e38abb64734ab668200e56bd771e3f84f670f2b6d2646255e39f6f6d40894",
+    "Makefile": "3fc4cf551a4222239c2dc034ea1990b9665ee9f39b9bee285830198489b2298d",
+    "README.md": "9a6fed589e746e954278ce1d9c6ce7ec965122564642fd9f9832e1724785ed4d",
+    "constraints/nexys3.ucf": "3e261efa3e773edc5fbc7c8beb943a82967be89056c0e1421694deb66d77243b",
+    "docs/patterns.png": "8e897ad8639a91a44352f9e1d6a569447e460af3cd4d1946d08920aea3fc055f",
+    "rtl/test_pattern.v": "feddf1584249f0098d5e392af0d30812f27e0b81f0146d3d8c9386d6df26d69d",
+    "rtl/vga_timing.v": "2c6144a9a7dd7ef029ed573afca735fe9f8925a0387463a4f98e566f1c8782a0",
+    "rtl/vga_top.v": "944ac2c6cd2913ff1c978d6d2f78af5dbc938b35122d4630958529989d08131e",
+    "sim/vga_top_tb.v": "f50ea5ddf12b3682a8556c40b101fcc43e72e3b8e6ea3b7231f6d67dc9c2913f"
+  }
+}

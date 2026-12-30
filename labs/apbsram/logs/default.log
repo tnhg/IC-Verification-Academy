@@ -1,0 +1,29 @@
+avanikumar/apb-uvm-verification 912776f10e228f856ac2572d1f51f7df73307798
+Icarus Verilog version 12.0 (stable) ()
+$ bash scripts/break_apb.sh
+caught:   A_latency_is_4_cycles
+caught:   B_clear_beats_set
+caught:   C_addr_written_when_busy
+caught:   D_wdata_written_when_busy
+caught:   E_wr_bit_written_when_busy
+caught:   F_no_err_when_en_off
+caught:   G_no_err_when_busy
+caught:   H_start_uses_new_en
+caught:   I_err_clear_clears_done
+caught:   J_wrong_id_value
+caught:   K_no_pslverr_on_ro_write
+caught:   L_no_pslverr_on_bad_addr
+caught:   M_addr_upper_bit_reads_1
+caught:   N_read_returns_wdata
+caught:   O_write_to_wrong_word
+caught:   Q_done_not_reset
+caught:   R_busy_bit_stuck_at_0
+caught:   S_rdata_not_reset
+caught:   T_high_addresses_alias
+caught:   V_err_cannot_clear
+caught:   W_done_cannot_clear
+caught:   X_read_op_writes_memory
+----
+22 of 22 injected bugs detected (directed testbench)
+ALL BUGS CAUGHT
+EXIT 0

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cachewb",
+    "title": "写回式缓存 · 读回正确就够了吗",
+    "subtitle": "从按字节更新到脏行驱逐，追踪一次写入何时对主存可见。",
+    "level": "进阶",
+    "minutes": 85,
+    "tags": [
+      "SystemVerilog",
+      "组相联缓存",
+      "字节使能",
+      "写回",
+      "参考模型"
+    ],
+    "repo": "https://github.com/tcheol/cache-controller",
+    "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Verilator 5.020 · Yosys 0.52",
+    "command": "python labs/cachewb/run.py cachewb",
+    "passed": 32,
+    "log": "logs/cachewb.log",
+    "summary": "上游 1、2、4、8 路各完成 10 阶段自检和 4,096 字主存比对。另测 12 组参数、16 个字节掩码，共 32 组。限定 32 位字对齐、单笔在途。保留 Icarus 敏感表与测试台提示、Verilator 九处无符号扩展与一处低位未用、Yosys 两处数组展开提示，逐项说明见下方及 README。",
+    "files": [
+      {
+        "path": "vendor/cachewb/rtl/cache_controller.v",
+        "note": "第 313 行按字节合并，第 334 行附近用旧标签拼出写回地址。"
+      },
+      {
+        "path": "vendor/cachewb/tb/tb_cache_controller.sv",
+        "note": "上游自检的第 10 阶段，驱逐后逐字比较主存。"
+      },
+      {
+        "path": "vendor/cachewb/tb/main_memory.sv",
+        "note": "上游主存模型，在数据拍之间插入随机等待。"
+      },
+      {
+        "path": "vendor/cachewb/.github/workflows/ci.yml",
+        "note": "原始仿真矩阵、Verilator 和 Yosys 命令。"
+      },
+      {
+        "path": "model.py",
+        "note": "平台按访问历史预测替换路径，生成逐拍期望值。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台双接口监测器，独立核对成交地址、数据、完成和等待。"
+      },
+      {
+        "path": "logs/cachewb.fault.log",
+        "note": "第 15 拍显示错误目的地，第 17 拍发生写入。"
+      },
+      {
+        "path": "logs/fault-writes.txt",
+        "note": "注错后第一条真正写入的字节地址和 32 位数据。"
+      },
+      {
+        "path": "logs/masks.txt",
+        "note": "16 种掩码，比较 CPU 命中读和驱逐后的主存 A、B。"
+      },
+      {
+        "path": "logs/writes.txt",
+        "note": "按测试顺序记录所有主存写成交，逐字地址与数据。"
+      },
+      {
+        "path": "checks.py",
+        "note": "上游自检、独立模型、编译诊断、正反轨迹的验收。"
+      },
+      {
+        "path": "README.md",
+        "note": "完整复跑依赖、覆盖范围、诊断解释以及日志列说明。"
+      },
+      {
+        "path": "vendor/cachewb/LICENSE",
+        "note": "上游 MIT 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "预测被更新的字节",
+        "text": "把 11223344 按字节分开。写入 DEADBEEF，掩码 0101 的最右位选中 EF，另一个 1 选中 AD。预测 CPU 再读地址 0x10 和主存地址 0x10 各会显示什么。"
+      },
+      {
+        "title": "跟踪两条相互冲突的缓存行",
+        "text": "回放采用单路、两组、每行 16 字节。地址 0x10 与 0x30 组号都是 1。第 12 拍读回新值后，请求 0x30，需要先把旧的脏行送回 0x10。"
+      },
+      {
+        "title": "先看地址，再看成交",
+        "text": "在第 15 拍对比正常和注错的 base。第 17 拍才有 ack。记录主存 A、B 谁发生变化，再从位置反查 RTL 中的 victim_tag 与 req_tag。"
+      },
+      {
+        "title": "看懂诊断和边界",
+        "text": "Icarus 提示两处数组敏感表及仿真专用 $fatal。默认参数下，Verilator 的 9 处无符号扩展涉及索引、替换路径和计数比较，另有地址低两位未用。探针核对首末组、所有字偏移及 0xFFFFFFFC，只测字对齐访问。Yosys 将两个数组展开为寄存器，不能据此宣称块 RAM 或时序达标。"
+      }
+    ],
+    "challenge": "掩码改为 0000 后，为什么原始位图没有改变，控制器仍会写回一整行？从写命中的 dirty_bits 赋值和掩码实测行找证据。",
+    "quiz": {
+      "q": "第 12 拍 CPU 读回 11AD33EF，为什么仍要监测写回总线？",
+      "options": [
+        "字节使能会自动在下一拍失效",
+        "缓存命中只证明缓存中的值正确，驱逐时仍可能把它写到错误的主存地址",
+        "有命中就说明整个主存已与缓存一致"
+      ],
+      "answer": 1,
+      "why": "旧行属于地址 0x10，冲突请求来自 0x30。必须检查写回基地址，并在 mem_req、mem_we、mem_ack 同时有效时核对写入的数据和位置。"
+    }
+  }
+]

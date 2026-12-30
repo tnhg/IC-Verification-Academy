@@ -1,0 +1,69 @@
+CASE close-w3 FAULT RESP_SLVERR=00
+SHA256 4cd739fb26b0b3aacb71ea94823044c2876b8e90e86e4d8fe04323d627976225 axi_to_apb_bridge.v
+SHA256 dea3ad4566616e7fab08cde365c954a5461e2d004396fe1a109e41d1748b86bd axi_lite_if.sv
+SHA256 9c198cf531e701619e4ec7c4efbf43bf9c3402df249377bb4ae407e1b62eed08 apb_if.sv
+SHA256 66718fdd376f7d42ec17436336361f986ef76c5bd2e47a19d4cf50db1523b98d tb.sv
+SHA256 e91c084ddede5ddada4093545937a33289e0a692235b0018440248a4b611708b lab_probe.sv
+request.args
+-testplusarg WRITE=1
+-testplusarg STALLS=3
+-testplusarg ADDRESS=00004004
+
+$ xvlog -sv axi_to_apb_bridge.v axi_lite_if.sv apb_if.sv tb.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/axi_to_apb_bridge.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_to_apb_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/axi_lite_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/apb_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -mt off tb_top lab_probe -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off tb_top lab_probe -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.axi_lite_if
+Compiling module work.apb_if
+Compiling module work.axi_to_apb_bridge
+Compiling module work.tb_top
+Compiling module work.lab_probe
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall -f request.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -testplusarg WRITE=1 -testplusarg STALLS=3 -testplusarg ADDRESS=00004004 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+REQUEST ns=125 write=1 addr=00004004
+SETUP ns=135 write=1 addr=00004004
+WAIT ns=145 n=1 ready=0
+WAIT ns=155 n=2 ready=0
+WAIT ns=165 n=3 ready=0
+COMPLETE ns=175 data=a5c34004 ready=1 pslverr=1
+RESPONSE ns=180 write=1 resp=00
+Fatal: PROBE_FAIL response mapping
+Time: 185 ns  Iteration: 0  Process: /lab_probe/Always14_4  Scope: lab_probe  File: D:/codex_project/20261229-IC/labs/closure/.build/bridge-pw9_6qda/lab_probe.sv Line: 58
+$finish called at time : 185 ns
+exit
+BRIDGE_CHECK n=0 writes=0 err=1 waits=3 pending=1
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 00:00:11 2026...
+

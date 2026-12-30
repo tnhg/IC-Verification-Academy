@@ -1,0 +1,686 @@
+[
+  {
+    "id": "nibble-order",
+    "title": "交换半字节",
+    "lesson": "binary",
+    "file": "src/nibble-order.sv",
+    "log": "logs/nibble-order.log",
+    "question": "把 8'hB6 的低四位放在拼接式左边，swapped 的二进制读数是什么？",
+    "options": [
+      "10110110",
+      "01101011",
+      "01101101"
+    ],
+    "answer": 1,
+    "why": "十六进制 B 对应 1011，6 对应 0110。拼接式中最左侧的项占高位，于是把 0110 放在 1011 之前。每个半字节内部的位序保持不变。把输入改为 8'hA5 再手算一次。",
+    "result": "RESULT original=10110110 swapped=01101011"
+  },
+  {
+    "id": "edge-count",
+    "title": "握手要数上升沿",
+    "lesson": "handshake",
+    "file": "src/edge-count.sv",
+    "log": "logs/edge-count.log",
+    "question": "clk 从 0 起每 5 ns 翻转。valid 在 40 ns 拉低，电路会记下几次传输？",
+    "options": [
+      "1 次",
+      "4 次",
+      "2 次"
+    ],
+    "answer": 2,
+    "why": "bit 型信号默认是 0。前两个上升沿在 5 和 15 ns，ready 仍为 0。20 ns 后 ready 被拉高，25 和 35 ns 两次上升沿都满足 valid && ready。40 ns 撤销 valid 后不再计数。握手可以连续发生，期间无需先拉低 valid。",
+    "result": "RESULT transfers=2"
+  },
+  {
+    "id": "four-state",
+    "title": "未知位去哪了",
+    "lesson": "logic",
+    "file": "src/four-state.sv",
+    "log": "logs/four-state.log",
+    "question": "把 10x1 与 1001 比较，再把 10x1 存到两态变量。三个字段依次是什么？",
+    "options": [
+      "x、0、1001",
+      "0、0、10x1",
+      "1、1、1001"
+    ],
+    "answer": 0,
+    "why": "其余三位都相同，普通相等运算 == 无法判断未知位是否等于 0，所以给出 x。全等运算 === 逐位检查，x 和 0 不同，结果为 0。bit 只保存 0 和 1，赋值时把 x 转成 0。如果监视器先做这次转换，后面就看不到未知位了。",
+    "result": "RESULT logical=x case_eq=0 bits=1001"
+  },
+  {
+    "id": "carry-width",
+    "title": "进位还能补回来吗",
+    "lesson": "width",
+    "file": "src/carry-width.sv",
+    "log": "logs/carry-width.log",
+    "question": "两个 8 位无符号数 250 和 12 相加。narrow、wide、widened_late 的十进制结果依次是多少？",
+    "options": [
+      "6、262、262",
+      "6、262、6",
+      "262、262、6"
+    ],
+    "answer": 1,
+    "why": "250 + 12 等于 262，二进制需要 9 位。narrow 只能保存最低 8 位，即 262 减去 256 后的 6。wide 在相加之前就把操作数补为 9 位，进位得以保留。widened_late 在已经截断的 6 前补零，无法恢复原来的进位。",
+    "result": "RESULT narrow=6 wide=262 late=6"
+  },
+  {
+    "id": "clock-step",
+    "title": "同一拍交换两个寄存器",
+    "lesson": "nba",
+    "file": "src/clock-step.sv",
+    "log": "logs/clock-step.log",
+    "question": "上升沿执行两条非阻塞赋值。沿内 EDGE 和随后下降沿 RESULT 分别打印哪一对 a、b？",
+    "options": [
+      "两次都是 7、7",
+      "两次都是 2、7",
+      "先 2、7，再 7、2"
+    ],
+    "answer": 2,
+    "why": "两条 <= 在上升沿分别读取原来的 b 和 a，把更新放到当前时间片的 NBA 区。沿内的 $display 发生在更新之前，显示 2、7。下降沿时两项更新已经完成，显示 7、2。若改为按顺序使用 =，第一行就会覆盖第二行要读取的旧 a。",
+    "result": "RESULT a=7 b=2"
+  },
+  {
+    "id": "queue-order",
+    "title": "队首和队尾各取一次",
+    "lesson": "arrays",
+    "file": "src/queue-order.sv",
+    "log": "logs/queue-order.log",
+    "question": "依次调用两次 push_back、一次 push_front，再从两端各弹出一个值。first、last 和剩余元素依次是什么？",
+    "options": [
+      "33、22、11",
+      "11、33、22",
+      "33、11、22"
+    ],
+    "answer": 0,
+    "why": "把队首画在左侧。两次尾插后是 [11, 22]，头插 33 后变为 [33, 11, 22]。pop_front 取走 33，pop_back 取走 22，队列里只剩 11。写顺序记分板时，应让预期事务从同一端入队、从另一端依次取走。",
+    "result": "RESULT first=33 last=22 remaining=11"
+  },
+  {
+    "id": "task-args",
+    "title": "副本和引用的差别",
+    "lesson": "tasks",
+    "file": "src/task-args.sv",
+    "log": "logs/task-args.log",
+    "question": "连续调用两次 accumulate 后，调用方看到的 original 和 total 是多少？",
+    "options": [
+      "5、19",
+      "3、18",
+      "3、10"
+    ],
+    "answer": 1,
+    "why": "input 参数在每次调用时接收 original 的副本，value++ 只会把本次的局部副本从 3 变为 4。ref 参数 sum 直接引用调用方的 total。第一次调用把 10 加到 14，第二次把 14 加到 18，original 始终为 3。",
+    "result": "RESULT original=3 total=18"
+  },
+  {
+    "id": "port-view",
+    "title": "从监视端看接口",
+    "lesson": "interface",
+    "file": "src/port-view.sv",
+    "log": "logs/port-view.log",
+    "question": "数据始终是 73，ready 从 0 变为 1。观察器两次采到什么？",
+    "options": [
+      "0、73",
+      "73、73",
+      "0、0"
+    ],
+    "answer": 0,
+    "why": "mon 把接口的三个信号作为输入交给观察器。always_comb 先给 sample 赋默认值 0，只有 valid 和 ready 同为 1 才复制 data。两次 #1 都给组合逻辑留出了更新时间。过滤规则来自观察器的 if 条件，modport 本身只限定访问方向。",
+    "result": "RESULT waiting=0 ready=73"
+  },
+  {
+    "id": "handle-copy",
+    "title": "两个名字指向谁",
+    "lesson": "objects",
+    "file": "src/handle-copy.sv",
+    "log": "logs/handle-copy.log",
+    "question": "修改 alias_handle.data 之后，a、alias_handle 和 saved 分别读到什么？",
+    "options": [
+      "6、9、6",
+      "9、9、9",
+      "9、9、6"
+    ],
+    "answer": 2,
+    "why": "第一个 new 创建对象，alias_handle = a 复制了句柄，所以两个名字访问同一份 data。saved 用第二个 new 创建了另一个对象，并在修改前保存了整数 6。这里的字段是整数，若字段本身也是对象句柄，还要决定是否逐层创建独立副本。",
+    "result": "RESULT a=9 alias=9 saved=6"
+  },
+  {
+    "id": "aligned-addr",
+    "title": "约束会留下哪个地址",
+    "lesson": "random",
+    "file": "src/aligned-addr.sv",
+    "log": "logs/aligned-addr.log",
+    "question": "同时满足类约束和 randomize 内联条件，addr 能选到哪个值？",
+    "options": [
+      "0x10",
+      "0x14",
+      "0x18"
+    ],
+    "answer": 1,
+    "why": "先找 0x10 到 0x1F 内低两位为 00 的地址，即 0x10、0x14、0x18、0x1C。内联条件使用严格的大于和小于，首尾两个边界都排除。交集只剩 0x14，所以这个随机化实验不依赖运气。",
+    "result": "RESULT addr=0x14"
+  },
+  {
+    "id": "score-drain",
+    "title": "零差异足以判定通过吗",
+    "lesson": "score",
+    "file": "src/score-drain.sv",
+    "log": "logs/score-drain.log",
+    "question": "发送三笔、观察两笔后，matched、mismatches 和 pending 分别是多少？",
+    "options": [
+      "2、0、1",
+      "3、0、0",
+      "2、1、0"
+    ],
+    "answer": 0,
+    "why": "前两笔 5 和 8 的确都匹配，所以 matched 是 2，mismatches 是 0。13 尚未被取出，pending 是 1。仿真正常结束仅表示这段演示运行完成。若这是实际项目，结束检查必须继续等待或报告未核对的事务。",
+    "result": "RESULT accepted=3 matched=2 mismatches=0 pending=1"
+  },
+  {
+    "id": "cross-bins",
+    "title": "两个满分背后的空洞",
+    "lesson": "coverage",
+    "file": "src/cross-bins.sv",
+    "log": "logs/cross-bins.log",
+    "question": "full 和 wr 都分别出现过 0 与 1。单项 full、单项 wr 和交叉覆盖率依次是多少？",
+    "options": [
+      "100%、100%、100%",
+      "75%、75%、75%",
+      "100%、100%、75%"
+    ],
+    "answer": 2,
+    "why": "两个单项各有 0 和 1 两个取值，都已经命中。交叉覆盖有四种组合，只观察到 00、01、10。重复 01 不会再增加已命中的组合数，所以是 3 ÷ 4。补一个满时仍请求写入的 11 样本，可以填上最后一格。",
+    "result": "RESULT full=100% write=100% cross=75%"
+  },
+  {
+    "id": "line-mask",
+    "title": "掩码能挡住哪里的未知值",
+    "lesson": "sv-line-mask",
+    "question": "四次调用的返回值依次是什么？假设四态数据从形参一直保留到函数返回。",
+    "options": [
+      "1、0、0、0",
+      "1、0、X、1",
+      "0、0、X、X"
+    ],
+    "answer": 1,
+    "why": "选择位为 6、4、2。第一个图案多出的高低位不会妨碍命中。第二个图案缺第 6 位。第三个图案第 6 位是 X，其他所需位都对，所以逻辑相等无法决定结果。最后一次的 X 在第 8 位，与掩码中的 0 相与后变成 0。",
+    "result": "RESULT hit=1 miss=0 unsure=x other=1",
+    "file": "src/line-mask.sv",
+    "log": "logs/line-mask.log"
+  },
+  {
+    "id": "point-weight",
+    "title": "四个命中除以六个分箱吗",
+    "lesson": "sv-point-weight",
+    "question": "采样两次后，两个覆盖点 flag、where_seen 与覆盖组的读数依次是多少？",
+    "options": [
+      "100%、50%、75%",
+      "100%、50%、约 67%",
+      "50%、50%、50%"
+    ],
+    "answer": 0,
+    "why": "flag 的两个分箱均已命中，where_seen 的四个分箱只命中 0 和 1。两项等权，所以覆盖组为 (100% + 50%) / 2。直接合并四个已命中的分箱和六个总分箱会改变两项的相对权重。",
+    "result": "RESULT flag=100% pos=50% group=75%",
+    "file": "src/point-weight.sv",
+    "log": "logs/point-weight.log"
+  },
+  {
+    "id": "typed-slot",
+    "title": "不同类型会共用同一个值吗",
+    "lesson": "sv-typed-slot",
+    "question": "先看 B 行能不能读到字符串，再看 C 行为什么重新读到了 37。两处输出依次是什么？",
+    "options": [
+      "B 返回 1，s 是字符串 37。C 读到 0",
+      "B 返回 0，s 仍是 idle。C 读到 37",
+      "B 返回 0，s 被清空。C 读到 0"
+    ],
+    "answer": 1,
+    "why": "两种类型各有一份静态存储。第一次从字符串槽读取时，没有写入过，函数提前返回且没有改动 inout 形参，s 保留原值。把 n 局部清零也没有动过整数槽里的 37。",
+    "result": "RESULT ok=1 s=go n=37",
+    "file": "src/typed-slot.sv",
+    "log": "logs/typed-slot.log"
+  },
+  {
+    "id": "parity-fold",
+    "title": "把奇偶检查结果存进 bit 会丢掉什么",
+    "lesson": "sv-parity-fold",
+    "question": "两个数据位翻转后再把 rx[2] 设成 X。最后一行 raw、bit_copy、strict_pass 分别打印什么？",
+    "options": [
+      "0、0、1",
+      "X、0、0",
+      "X、X、0"
+    ],
+    "answer": 1,
+    "why": "四态异或的输入含 X，结果也是 X。赋给二态 bit 后变成 0。严格通过条件直接对四态原值做 === 0，X 不能通过。",
+    "result": "RESULT raw=x bit_copy=0 strict_pass=0",
+    "file": "src/parity-fold.sv",
+    "log": "logs/parity-fold.log"
+  },
+  {
+    "id": "enable-delay",
+    "title": "用哪一个使能采到完整的 01",
+    "lesson": "sv-enable-delay",
+    "question": "四个上升沿，en 依次为 1、0、1、0。第 4 拍更新结束后，direct 和 delayed 分别是什么？",
+    "options": [
+      "01、01",
+      "01、00",
+      "00、01"
+    ],
+    "answer": 2,
+    "why": "direct 在第 1、3 拍采寄存器旧值，取到 0、0。en_d 把采样推到第 2、4 拍，line 已分别更新为 0、1。",
+    "result": "RESULT direct=00 delayed=01",
+    "file": "src/enable-delay.sv",
+    "log": "logs/enable-delay.log"
+  },
+  {
+    "id": "mask-expand",
+    "title": "四个写使能怎样控制三十二位",
+    "lesson": "sv-mask-expand",
+    "question": "enable 为 0101 时，mask 和 merged 分别是什么？按 32 位十六进制写。",
+    "options": [
+      "00000005、11223345",
+      "00FF00FF、11AD33EF",
+      "FF00FF00、DE22BE44"
+    ],
+    "answer": 1,
+    "why": "每个使能位重复八次。开启第 2 和第 0 个字节，分别取 AD 和 EF，第 3 和第 1 个字节保留 11 与 33。另一路按字节独立更新，比对了全部 16 个掩码。",
+    "result": "RESULT be=0101 mask=00ff00ff merged=11ad33ef",
+    "file": "src/mask-expand.sv",
+    "log": "logs/mask-expand.log"
+  },
+  {
+    "id": "toggle-write",
+    "title": "一次受理，镜像为什么变了两次",
+    "lesson": "sv-toggle-write",
+    "question": "总线只受理一次，observe 被调用两次。once、twice、accepted、published 分别是多少？前两个数用十六进制。",
+    "options": [
+      "B5、A6、1、2",
+      "B5、B5、1、2",
+      "B5、A6、2、2"
+    ],
+    "answer": 0,
+    "why": "每次调用都按写 1 翻转。A6 异或 13 得 B5，再异或一次回到 A6。单独的受理计数只增加过一次，发布计数却增加两次。",
+    "result": "RESULT once=b5 twice=a6 accepted=1 published=2",
+    "file": "src/toggle-write.sv",
+    "log": "logs/toggle-write.log"
+  },
+  {
+    "id": "coin-cap",
+    "title": "投入 50，为什么只记入了 35",
+    "lesson": "sv-coin-cap",
+    "question": "余额为 65500，再投 50，价格为 50。wrapped、credited、找零和没有记入的差额各是多少？",
+    "options": [
+      "14、14、0、65536",
+      "15、65535、65485、15",
+      "14、65535、65485、15"
+    ],
+    "answer": 2,
+    "why": "第一个回绕点是 65536。65550 减 65536 得 14。原电路发现回绕后把余额限制在 65535。可用余额扣价后剩 65485。实际投币比记账金额多 15。",
+    "result": "RESULT full=65550 wrapped=14 credited=65535 change=65485 gap=15",
+    "file": "src/coin-cap.sv",
+    "log": "logs/coin-cap.log"
+  },
+  {
+    "id": "bcd-read",
+    "title": "同样五个数字，金额为何差了三十几万",
+    "lesson": "sv-bcd-read",
+    "question": "digits 为 20 位的十六进制 65485。直接按无符号二进制显示和按五位 BCD 还原的十进制值各是多少？",
+    "options": [
+      "414853、65485",
+      "65485、414853",
+      "65485、65485"
+    ],
+    "answer": 0,
+    "why": "直接按二进制读时，数字的权重依次是 1、16、256、4096、65536。BCD 每四位存一个十进制数字，权重依次是 1、10、100、1000、10000，结果与硬币合计一致。",
+    "result": "RESULT bcd=65485 raw=414853 value=65485",
+    "file": "src/bcd-read.sv",
+    "log": "logs/bcd-read.log"
+  },
+  {
+    "id": "frame-tail",
+    "title": "发送缓冲区比帧多四位",
+    "lesson": "sv-frame-tail",
+    "question": "帧先放在 16 位缓冲区的高 12 位。若从高到低依次取样，第 12 次与第 16 次之后，12 位窗口分别是什么？写成十六进制。",
+    "options": [
+      "5A6 和 A60",
+      "5A6 和 5A6",
+      "05A 和 5A6"
+    ],
+    "answer": 0,
+    "why": "线上先出现方向 0、地址 101 和数据 A6。移位窗口每再移入一个 0 就丢掉最高位。多发四位后，最先到达的 0101 全部移出。",
+    "result": "RESULT bits=12 storage=16 first=5a6 last=a60",
+    "file": "src/frame-tail.sv",
+    "log": "logs/frame-tail.log"
+  },
+  {
+    "id": "hit-union",
+    "title": "三份覆盖记录怎样合成一份",
+    "lesson": "sv-hit-union",
+    "question": "三个测试使用完全相同的八个桶。本题只承认通过测试的命中。把每份命中数相加、全部合并去重、仅通过组合并去重，分别有多少？最后一项缺哪些桶？",
+    "options": [
+      "10、8、8，无缺口",
+      "8、8、6，缺 0 和 1",
+      "10、8、6，缺 6 和 7"
+    ],
+    "answer": 2,
+    "why": "前两次都命中第 2、3 桶，合并为 3F。最后一次命中 C0，却未通过。全部运行的并集是 FF，按本题的验收约定还差 C0。桶号从 0 开始。",
+    "result": "RESULT total=10 unique=8 trusted=6 missing=c0",
+    "file": "src/hit-union.sv",
+    "log": "logs/hit-union.log"
+  },
+  {
+    "id": "opposite-ends",
+    "title": "出队次序相同，队首也相同吗",
+    "lesson": "sv-queue-ends",
+    "question": "两种队列使用相反的插入端和取出端。三次插入后各看一次下标 0，三次取出后各比一次返回值。两类差异分别有几次？",
+    "options": [
+      "2 次和 0 次",
+      "0 次和 0 次",
+      "2 次和 2 次"
+    ],
+    "answer": 0,
+    "why": "插入 2 后，下标 0 分别为 1 和 2。取出 1 再插入 3 后分别为 2 和 3。两种取法返回的却都是 1、2、3。若题目只约定返回顺序，两者均可。若另有逻辑读下标 0 作为最早期望，反向存放会破坏该约定。",
+    "result": "RESULT front_diff=2 returned_diff=0",
+    "file": "src/opposite-ends.sv",
+    "log": "logs/opposite-ends.log"
+  },
+  {
+    "id": "due-cycle",
+    "title": "晚一拍返回，何时才能判漏回",
+    "lesson": "sv-due-cycle",
+    "question": "第 2 拍请求遇到背压，实际连续成交三笔。依次观察正常、截去进位、首回改标记、末回被吞、末回重复这五条通路。首个差异分别在第几拍？0 表示没有差异。",
+    "options": [
+      "0、3、3、5、6",
+      "0、4、4、7、7",
+      "0、4、4、6、7"
+    ],
+    "answer": 2,
+    "why": "第 3、4、5 拍成交，响应分别在下个上升沿取样。两笔 16 都会被截成 0，首个差异是第 4 拍。末笔约定第 6 拍到，缺失当拍就能判。第 7 拍没有新响应的资格，能识别重复。四项改动都在监视器前的观测路径上。",
+    "result": "RESULT compared=3 first=0,4,4,6,7",
+    "file": "src/due-cycle.sv",
+    "log": "logs/due-cycle.log"
+  },
+  {
+    "id": "full-witness",
+    "title": "至少看几拍，才能抓住一次满写错误",
+    "question": "深度为 2、开始为空的 FIFO 不做读取。分别枚举 2、3、4 拍的全部写请求串，每串只盯第一次满写，在下一拍检查计数。超过最后一拍不再补采。三组各有多少条轨迹能看到注错计数的检查失败？",
+    "options": [
+      "0、1、5",
+      "0、0、2",
+      "0、1、2"
+    ],
+    "answer": 1,
+    "why": "头两次写只能把 FIFO 填满。三拍只有 111 能在沿前看到满且仍请求写，此时还缺第四拍。四拍中 0111、1011、1101 都把首次满写留在末拍。只有 1110、1111 能在第四拍采到错误计数 3，正确值仍为 2。",
+    "result": "RESULT seen=0,1,5 pending=0,1,3 good=2 caught=2",
+    "lesson": "sv-full-witness",
+    "file": "src/full-witness.sv",
+    "log": "logs/full-witness.log"
+  },
+  {
+    "id": "env-filter",
+    "title": "都只留八条轨迹，哪组仍能看到反例",
+    "question": "四拍写请求从左到右读。三种限制单独施加，依次为相邻两拍不能都写、第一拍必须空闲、第四拍必须空闲。起始为空，不读，容量 2，满时错误地继续加一。检查第一次满写的下一拍。三组各有几条轨迹能在四拍内确认失败？",
+    "options": [
+      "0、1、1",
+      "1、0、0",
+      "0、0、1"
+    ],
+    "answer": 2,
+    "why": "相邻不能都写使四拍最多出现两个 1，满写从未触发。首拍空闲仍允许 0111，但首次满写在末拍，检查未到期。末拍空闲保留 1110，最后一拍虽然不写，仍能采到计数 3。日志 k=0 是不加限制的基线，k=1 至 3 才是题中三组。",
+    "result": "RESULT seen=5,0,1,1 pending=3,0,1,0 caught=2,0,0,1",
+    "lesson": "sv-env-filter",
+    "file": "src/env-filter.sv",
+    "log": "logs/env-filter.log"
+  },
+  {
+    "id": "past-valid",
+    "title": "复位后的第一拍，上一拍的满写条件还算数吗",
+    "question": "第 4 拍同步复位优先，沿前 used=2 且 wr=1，沿后清零。第 5 拍解除复位，第 7 拍出现真正的满写。两条断言均用 disable iff (!rst_n)。检查 $past(blocked) 时，不带和带 past_valid 的规则分别会报几次失败？",
+    "options": [
+      "1、0",
+      "0、0",
+      "1、1"
+    ],
+    "answer": 0,
+    "why": "第 4 拍禁用断言，但 blocked 的采样值仍为 1。第 5 拍 $past(blocked) 取回这个值，未保护的规则误把同步清零当成满写错误。past_valid 仍为 0，保护规则跳过这次历史。第 8 拍两条都可以使用第 7 拍的满写记录，检查均通过。",
+    "result": "RESULT raw_hit=1 raw_fail=1 guarded_hit=1 guarded_fail=0",
+    "lesson": "sv-past-valid",
+    "file": "src/past-valid.sv",
+    "log": "logs/past-valid.log"
+  },
+  {
+    "id": "bank-width",
+    "title": "只有一个存储体，编号信号要几位",
+    "question": "N=1，B=$clog2(N)。直接声明 logic [B-1:0] 和先把宽度下限设成一位的写法，$bits 分别得到多少？",
+    "options": [
+      "0 和 1",
+      "1 和 1",
+      "2 和 1"
+    ],
+    "answer": 2,
+    "why": "B 为零，第一种写法形成 [-1:0]，有 −1 和 0 两个下标。把位宽下限设成 1，并单独让 bank 恒为 0，行号完整保留字地址。",
+    "result": "RESULT B=0 raw=2 guarded=1 bank=0 row=13",
+    "lesson": "sv-bank-map",
+    "file": "src/bank-width.sv",
+    "log": "logs/bank-width.log"
+  },
+  {
+    "id": "bank-stride",
+    "title": "步长只加一，争用会怎样变",
+    "question": "四个端口各送一个字地址，从地址 0 开始，步长分别为 4 和 5。按线性、异或顺序，各能选中几个不同的存储体？",
+    "options": [
+      "步长 4 为 1、4，步长 5 为 4、1",
+      "步长 4 和 5 都为 1、4",
+      "步长 4 和 5 都为 4、4"
+    ],
+    "answer": 0,
+    "why": "步长 4 访问 0、4、8、12，低两位全零，异或后分散。步长 5 访问 0、5、10、15，两组对应位总是相等，异或结果全零。$countones 计算每个掩码中为 1 的位数。",
+    "result": "RESULT linear4=1 xor4=4 linear5=4 xor5=1",
+    "lesson": "sv-bank-map",
+    "file": "src/bank-stride.sv",
+    "log": "logs/bank-stride.log"
+  },
+  {
+    "id": "time-round",
+    "lesson": "sv-time-precision",
+    "title": "两次 $time 一样，中间真的没有延时吗",
+    "question": "时间单位 1 ns，精度 1 ps。先延时 1.5996 ns，之后再延时 400 ps。两次 $time 的整数结果与两次 $realtime 的实际间隔分别是多少？",
+    "options": [
+      "1、2，间隔 401 ps",
+      "2、2，间隔 0 ps",
+      "2、2，间隔 400 ps"
+    ],
+    "answer": 2,
+    "why": "第一次延时先量化到 1,600 ps。$time 按 1 ns 单位取整为 2，第二次在 2,000 ps 仍为 2。先用 $realtime 求差再换成 ps，才保留这 400 ps。",
+    "result": "RESULT first_ns=2 first_ps=1600 second_ns=2 elapsed_ps=400",
+    "file": "src/time-round.sv",
+    "log": "logs/time-round.log"
+  },
+  {
+    "id": "time-label",
+    "lesson": "sv-time-label",
+    "title": "第三个上升沿，哪一个 ns 标签可信",
+    "question": "时钟从 0 开始，每 5 ns 翻转一次。此 XSim 例默认用 ps 显示 %t。第三个上升沿把“%0t ns”存成字符串，再把时间格式设为带两位小数和单位的 ns。到第四个上升沿重新打印时，old、fixed 和 gap_ns 各是什么？",
+    "options": [
+      "25.00 ns、25.00 ns、10",
+      "25000 ns、25.00 ns、10",
+      "25000 ns、35.00 ns、10000"
+    ],
+    "answer": 1,
+    "why": "第三个上升沿在 25 ns。默认 %0t 得到 25000，硬写的 ns 让旧字符串标错单位。改格式后，保存的数值 stamp 按新格式读成 25.00 ns，旧字符串原样保留。第四个上升沿在 35 ns。%0d 直接打印本作用域的整数差 35−25=10。",
+    "result": "RESULT old=[25000 ns] fixed=[25.00 ns] now=[35.00 ns] gap_ns=10",
+    "file": "src/time-label.sv",
+    "log": "logs/time-label.log"
+  },
+  {
+    "id": "pulse-window",
+    "lesson": "sv-pulse-window",
+    "title": "两组低电平总数相同，还能错几格",
+    "question": "x 从 0 到 7。两路低电平区间为 [2, 5) 与 [3, 6)。两组低电平格数、不同的格数及最早差异 x 各是多少？",
+    "options": [
+      "3、3、0 格，无差异",
+      "4、4、2 格，起于 2",
+      "3、3、2 格，起于 2"
+    ],
+    "answer": 2,
+    "why": "x=2 时只有第一路为 0，x=5 时只有第二路为 0。两个区间都不包含各自的右端。",
+    "result": "RESULT low_a=3 low_b=3 diffs=2 first=2",
+    "file": "src/pulse-window.sv",
+    "log": "logs/pulse-window.log"
+  },
+  {
+    "id": "pixel-enable",
+    "lesson": "sv-pulse-window",
+    "title": "该看更新前还是更新后的使能",
+    "question": "从 0 开始的两位计数器每拍加一，所有位均为 1 时推进一个像素。第 8 个上升沿的使能沿前、沿后值，以及 issued 和 output_x 的沿后结果分别为多少？",
+    "options": [
+      "1、0、2、1",
+      "0、1、2、2",
+      "1、0、2、2"
+    ],
+    "answer": 0,
+    "why": "使能在第 4 和第 8 个上升沿之前为 1。第 8 拍同时把计数器清回 0、issued 更新为 2，并把旧的 issued 值 1 装入 output_x。",
+    "result": "RESULT sampled=1 now=0 issued=2 x=1",
+    "file": "src/pixel-enable.sv",
+    "log": "logs/pixel-enable.log"
+  },
+  {
+    "id": "handle-input",
+    "title": "input 和 ref 能换掉哪个包",
+    "lesson": "sv-handle-pass",
+    "question": "两个任务都已返回。只看最后一条 RESULT，按 a、old_a、b、old_b 的顺序，四个值是什么？",
+    "options": [
+      "9、9、17、9",
+      "6、6、17、9",
+      "17、9、17、9"
+    ],
+    "answer": 0,
+    "why": "两个任务各把旧包改到 9。input 只换掉形参持有的句柄，ref 在返回时已使 b 指向新包。两个 old 仍指向原各自的包。任务内部的 REF 行在两台工具有差别，回到课程对照。",
+    "result": "RESULT a=9 old_a=9 b=17 old_b=9",
+    "file": "src/handle-input.sv",
+    "log": "logs/handle-input.log"
+  },
+  {
+    "id": "handle-inout",
+    "title": "返回时拷回的是哪个句柄",
+    "lesson": "sv-handle-pass",
+    "question": "本题读取归档 XSim 2023.2 的 DURING 行和 RESULT 行。1 ns 时 a、b 读到什么，2 ns 时各自读到什么？",
+    "options": [
+      "3、3，然后 8、8",
+      "8、12，然后 12、12",
+      "8、8，然后 12、12"
+    ],
+    "answer": 2,
+    "why": "归档的 XSim 2023.2 到返回后才在 b 看到 12。按 ref 语义，1 ns 时 b 应已关联新包，Verilator 5.052 实测为 8、12。两个工具在 2 ns 都读到 12、12，saved_a 和 saved_b 仍指向值为 8 的旧包。",
+    "result": "RESULT a=12 b=12 saved_a=8 saved_b=8",
+    "file": "src/handle-inout.sv",
+    "log": "logs/handle-inout.log"
+  },
+  {
+    "id": "serial-window",
+    "lesson": "sv-word-start",
+    "title": "从哪一拍取满 8 位",
+    "question": "SLOT 为 8，第 3 个字是 0x52。前一个字是 0x85，最后一位为 1。early 从 WS 翻转这拍开始收 8 位，结果是什么？",
+    "options": [
+      "0x29",
+      "0xA9",
+      "0x52"
+    ],
+    "answer": 1,
+    "why": "WS 翻转时仍采到 0x85 的末位 1。再接新字的高七位 0101001，拼成 10101001。若每槽改为 12 拍，这一位来自空余位置的补零，就会得到 0x29。",
+    "result": "RESULT words=12 correct=12 early_misses=10 late_misses=10",
+    "file": "src/serial-window.sv",
+    "log": "logs/serial-window.log",
+    "sourceSha": "878979e50632205f2e995f7236f3c75487dd98fec1b38fa3d29ed42d8b819045",
+    "logSha": "95218bd860672fd5cfb7c8e309eb2a8d24e006ab20f2fb87fc4aa598d5dc2550"
+  },
+  {
+    "id": "shift-cast",
+    "lesson": "sv-cast-order",
+    "title": "先转符号，还是先移位",
+    "question": "pair 的低字节为 0x85。保持运算宽度 8 位，先对选出的位段直接 >>>，再看移位前和移位后分别使用 $signed 的两种写法，三者依次得到什么？",
+    "options": [
+      "C2、C2、C2",
+      "42、42、C2",
+      "42、C2、42"
+    ],
+    "answer": 2,
+    "why": "位段选择得到无符号的 8 位值。直接移位高位补 0。先转成有符号再移位高位补 1。移完才改解释方式无法找回丢掉的符号位。0xC2 按 8 位补码是 −62。",
+    "result": "RESULT slice=42 cast_before=c2 cast_after=42",
+    "file": "src/shift-cast.sv",
+    "log": "logs/shift-cast.log",
+    "sourceSha": "952797dc1c12a1a078a931807813fa043633b9847e25b052b47a32fb9eb46155",
+    "logSha": "c5aad7a975364166b27965607403bbca4364beee2380cb468e91ee090a630d79"
+  },
+  {
+    "id": "miso-release",
+    "lesson": "sv-miso-release",
+    "title": "撤选后，谁还看得到 Z",
+    "question": "从机撤选后引脚本来为 Z。只在检查器副本先补 0、再补 1。六次采样结束时，普通不等分支 loose、两侧转 bit 之后的 binary、四态比较 strict 各累计几次？",
+    "options": [
+      "0、1、2",
+      "2、2、2",
+      "0、0、2"
+    ],
+    "answer": 0,
+    "why": "期望为 Z 时，普通不等得到 X，条件分支不会执行。bit 把 Z 变成 0，错误的 0 混了过去，只报错一次。!== 仍能识别实际 0、1 与期望 Z 的两次差异。原版引脚一直正确。",
+    "result": "RESULT loose=0 binary=1 strict=2",
+    "file": "src/miso-release.sv",
+    "log": "logs/miso-release.log",
+    "sourceSha": "78867d46c9035a48bcf3e882f61853912f473135030ac8e9895442eaae27030b",
+    "logSha": "7304161caf71305c9ced3b52431b27b69d503ef73f2b12637b5cbda37c61cd79"
+  },
+  {
+    "id": "miso-share",
+    "lesson": "sv-miso-share",
+    "title": "两颗器件同时驱动，数据会错几次",
+    "question": "从机返回 B5，位序从 7 到 0。第二个驱动源在第 6、5、4、3 位给出 0、0、1、1，其余位释放。按采样点数，重叠驱动 overlap、四态数据错误 wrong、先转 bit 的错误 binary 各几次？",
+    "options": [
+      "4、4、2",
+      "2、2、1",
+      "4、2、1"
+    ],
+    "answer": 2,
+    "why": "四个采样点都有两个驱动源。第 6 和第 4 位同值，数据看不出重叠。第 5 和第 3 位异值，解析为 X。转成 bit 后两者都是 0，只在应为 1 的第 5 位留下差异。",
+    "result": "RESULT overlap=4 wrong=2 binary=1",
+    "file": "src/miso-share.sv",
+    "log": "logs/miso-share.log",
+    "sourceSha": "4a2bf9dcfd63e40125a92a86c35fec96d6d68e569a554f58653318ca86bf0cf3",
+    "logSha": "66bbe2e98564ce4d3ad56266d672a3695a90be608458baa68219ad40688ff236"
+  },
+  {
+    "id": "fir-floor",
+    "lesson": "sv-fir-floor",
+    "title": "右移和除法，差在哪些负数上",
+    "question": "原件 raw 等于加权和 w 乘 4096。对 −262144 到 262136 的每个整数 w 各测一次。w=−9 时，shift 和 div 分别是多少？整个区间二者有多少次不同？",
+    "options": [
+      "−2、−2、0 次",
+      "−2、−1、229376 次",
+      "−1、−2、262144 次"
+    ],
+    "answer": 1,
+    "why": "两种表达式都在计算 −9 ÷ 8。算术右移向下取整为 −2，SV 有符号整数除法向零截断为 −1。262144 个负数里，32768 个可以整除 8，另外 229376 个会相差 1。",
+    "file": "src/fir-floor.sv",
+    "log": "logs/fir-floor.log",
+    "result": "RESULT w=-9 shift=-2 div=-1 misses=229376",
+    "sourceSha": "7270ae7caccb3fe7fa0eca9b3a1968f82d615ec91442c80901b854a90c5da709",
+    "logSha": "4cc5a6772573684823901c814f5c447eceb8b8e3f5c6a529638f2175fc10614b"
+  },
+  {
+    "id": "fir-rails",
+    "lesson": "sv-fir-rails",
+    "title": "最后才扩宽，负数还在吗",
+    "question": "原 FIR 每四次接收相同的样本，取第四个输出作为该组的稳态值。外接两倍增益后，当 y=−16385 时，wide、late、sat 分别是多少？全部 65536 个稳态值中，late 与 sat 有多少次不同？",
+    "options": [
+      "−32770、−32770、−32768、16384 次",
+      "−32770、−32768、−32768、0 次",
+      "−32770、32766、−32768、32768 次"
+    ],
+    "answer": 2,
+    "why": "wide 先留出一位，能存下 −32770。取低 16 位后变成正数 32766，再扩展也只会保留这个正数。按宽值饱和得到 −32768。下溢和上溢各 16384 个，截断与饱和结果不同。",
+    "file": "src/fir-rails.sv",
+    "log": "logs/fir-rails.log",
+    "result": "RESULT y=-16385 wide=-32770 late=32766 sat=-32768 wrong=32768",
+    "sourceSha": "1daeb076cb5bf2d57aaddb7084308c54518d38bd25021b568776942de12d0ea4",
+    "logSha": "abff21e52757e36b00160963373f94c1c9d495e933ef0210364e4aa3ae6e6779"
+  }
+]

@@ -1,0 +1,22 @@
+#branchCase{font-size:14px;line-height:1.65;color:var(--text);background:var(--card);border:1px solid var(--border);padding:18px;border-radius:14px;overflow-wrap:anywhere;min-width:0;margin:16px 0}
+#branchCase p{font-size:14px;line-height:1.7;margin:10px 0}
+#branchCase h3,#branchCase h4{font-size:17px;margin:14px 0 6px}#branchCase h3{margin-top:0}
+#branchCase pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;background:var(--soft);color:var(--text);font:13px/1.7 Consolas,monospace;margin:10px 0;border-radius:10px}
+.bcButtons{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#branchCase select,#branchCase button{max-width:100%;min-height:42px;white-space:normal;word-break:break-word;line-height:1.45;padding:7px 10px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px}
+#branchCase button[aria-pressed=true],#branchCase button:hover{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#branchCase :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#branchCase summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+.bcFilter,#bcGrid,.bcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#branchCase select{display:block;width:100%}
+#branchCase .bcGroup,#bcTest{padding:12px;border:1px solid var(--border);border-radius:11px}
+.bcGroup small{display:block;margin:8px 0;font-size:13px}
+#branchCase[data-view=source] #bcGrid{grid-template-columns:1fr}
+.bcPair span{border-radius:8px;padding:8px 3px;background:var(--soft);text-align:center;font-size:13px}
+.bcPair b{display:block;font:bold 16px/1.6 Consolas,monospace}
+.bcPair .bcMiss{background:var(--rose);color:var(--bad)}
+.bcPair .bcHit{background:var(--mint);color:var(--green)}
+#bcMeter{font-weight:650;margin:10px 0}
+#bcAnswer:not(:empty){background:var(--tint);border-radius:9px;padding:12px;margin:10px 0}
+@media(max-width:750px){#bcGrid{grid-template-columns:1fr}#branchCase{padding:12px}}
+@media(max-width:480px){.bcFilter{grid-template-columns:1fr}.bcPair{gap:6px}.bcPair b{font-size:14px}#branchCase .bcGroup,#bcTest{padding:9px}#branchCase button{flex:auto;font-size:13px}}

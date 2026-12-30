@@ -1,0 +1,8 @@
+{
+  "logs/evt-slice.log": "978b3a92e5a4ebbc79a7f8f498ba547929ffef65a652397383b81a94fa27fa52",
+  "logs/evt-slice-fault.log": "90b3c941f781cd53c02ee922443ee01fa3dcee774a10aa51c88c3d4386da3466",
+  "logs/evt-data.log": "8ebf503e89c962e54093fb4aa3c1b214cc3dd042eb6dc8bb9ea6fc7187bd249b",
+  "logs/evt-data-fault.log": "22ba3838e6d6ac720bbecfcffbed7d7bca3fbd23747be4e73d99fc7b38313704",
+  "logs/evt-reset.log": "e3376bd393e1ce49145710c3e079e28531eebdba79b38bb18b04e69560edf204",
+  "logs/evt-reset-fault.log": "05aff740b6bef7103c0b281cf0440c8775233efaca1b7a7170f140f3d0e9271f"
+}

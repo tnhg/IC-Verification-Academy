@@ -1,0 +1,400 @@
+[
+  {
+    "id": "A_latency_is_4_cycles",
+    "file": "sram_ctrl.sv",
+    "lines": [
+      19,
+      37
+    ],
+    "sha256": "380310857a02bb5faf26c10e8de80ffa69e16bedf0b01490dd8f374bfbc605eb",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: busy exactly 3 cycles: got 00000004 expected 00000003 (t=436000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000007 expected 00000006 (t=3965000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=42"
+    }
+  },
+  {
+    "id": "B_clear_beats_set",
+    "file": "apb_regs.sv",
+    "lines": [
+      73
+    ],
+    "sha256": "db6e659e6581004229ab37ddefd71aee45f46f4e1c1b2cd3f4882e183e6ed81d",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: set wins over clear data: got 00000000 expected 00000002 (t=2126000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000000 expected 00000002 (t=9825000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=4"
+    }
+  },
+  {
+    "id": "C_addr_written_when_busy",
+    "file": "apb_regs.sv",
+    "lines": [
+      69
+    ],
+    "sha256": "3b97fd285630998cd6f5041ee8dcd7c9b2b55b67ccf3232a32ae73510c574436",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ADDR unchanged data: got 00000015 expected 00000014 (t=1336000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got b51694b8 expected fd1d619b (t=11965000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=11"
+    }
+  },
+  {
+    "id": "D_wdata_written_when_busy",
+    "file": "apb_regs.sv",
+    "lines": [
+      70
+    ],
+    "sha256": "36460166cf82b3a91690a537843dfde687e57e917053c7f606d90b6dbff44b45",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: WDATA unchanged data: got 0bad0bad expected cafef00d (t=1436000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 50c9403c expected 00000000 (t=19945000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=6"
+    }
+  },
+  {
+    "id": "E_wr_bit_written_when_busy",
+    "file": "apb_regs.sv",
+    "lines": [
+      67
+    ],
+    "sha256": "c43071a356cb11ea44cbfca8a9a654d1b9e832566eb6cf442cc9135757104b55",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: WR bit unchanged data: got 00000001 expected 00000005 (t=1536000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 564ac7cb expected 00000000 (t=5195000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=10"
+    }
+  },
+  {
+    "id": "F_no_err_when_en_off",
+    "file": "apb_regs.sv",
+    "lines": [
+      50
+    ],
+    "sha256": "1a7d0d598ac264afe9908bdad26c3c0597610c4d0c5fe4c9f2d707cd339a2406",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ERR set, DONE clear data: got 00000000 expected 00000004 (t=656000)",
+      "result": "1163 checks, 5 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000002 expected 00000006 (t=795000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=79"
+    }
+  },
+  {
+    "id": "G_no_err_when_busy",
+    "file": "apb_regs.sv",
+    "lines": [
+      50
+    ],
+    "sha256": "51c025db704af349f081041783f666bc340647aae5be09c6ea84a7813863562c",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ERR and DONE set data: got 00000002 expected 00000006 (t=1076000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000002 expected 00000006 (t=10295000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=4"
+    }
+  },
+  {
+    "id": "H_start_uses_new_en",
+    "file": "apb_regs.sv",
+    "lines": [
+      49
+    ],
+    "sha256": "0bf612551baf8bdbd4e1a3371642c634fe2bc27a354d52f1b4e570b566f3cda2",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: no operation from EN+START write: got 00000003 expected 00000000 (t=775000)",
+      "result": "1163 checks, 3 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000000 expected 00000001 (t=725000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=67"
+    }
+  },
+  {
+    "id": "I_err_clear_clears_done",
+    "file": "apb_regs.sv",
+    "lines": [
+      77
+    ],
+    "sha256": "e88c3a93700ebd209bc6e9eb2ebab9f0b027d60a780dea13af110d06f4021a57",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: DONE remains data: got 00000000 expected 00000002 (t=2036000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000000 expected 00000002 (t=2205000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=16"
+    }
+  },
+  {
+    "id": "J_wrong_id_value",
+    "file": "apb_regs.sv",
+    "lines": [
+      28
+    ],
+    "sha256": "280b1ae58f3eb5485f68d4a0bb4f21a378ce69f39d3c61eb5ed7a8b204c154c0",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ID data: got ab1e0002 expected ab1e0001 (t=156000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got ab1e0002 expected ab1e0001 (t=185000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=64"
+    }
+  },
+  {
+    "id": "K_no_pslverr_on_ro_write",
+    "file": "apb_regs.sv",
+    "lines": [
+      42
+    ],
+    "sha256": "7ec60c6987e55979232f80adc578f12c96510dccb81f1c49ff541a030ebb291a",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: write RDATA: PSLVERR: got 00000000 expected 00000001 (t=2306000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PSLVERR: got 00000000 expected 00000001 (t=2485000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=39"
+    }
+  },
+  {
+    "id": "L_no_pslverr_on_bad_addr",
+    "file": "apb_regs.sv",
+    "lines": [
+      42
+    ],
+    "sha256": "d477ca83103215282ed73bd3fabec7f40a3ba6d57e463ef7a05a59c64f6ace8e",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: read past ID: PSLVERR: got 00000000 expected 00000001 (t=2186000)",
+      "result": "1163 checks, 6 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PSLVERR: got 00000000 expected 00000001 (t=165000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=248"
+    }
+  },
+  {
+    "id": "M_addr_upper_bit_reads_1",
+    "file": "apb_regs.sv",
+    "lines": [
+      87
+    ],
+    "sha256": "2a756135d9dcd2ac1a5200b03f3f6bf5b244de40217b06caa35a2bce6201543a",
+    "compile_note": "sim/mut/apb_regs.sv:81: sorry: constant selects in always_* processes are not currently supported (all bits will be included).",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ADDR upper bits read 0 data: got 000007ff expected 000003ff (t=196000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 0000040d expected 0000000d (t=245000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=31"
+    }
+  },
+  {
+    "id": "N_read_returns_wdata",
+    "file": "sram_ctrl.sv",
+    "lines": [
+      40
+    ],
+    "sha256": "b5a7f57618459f23a2937abcab6fce92c2feca5da44cfb6b63acd53e708316b4",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: RDATA data: got ad28db5a expected 57563eae (t=9666000)",
+      "result": "1163 checks, 116 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 564ac7cb expected 00000000 (t=5195000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=19"
+    }
+  },
+  {
+    "id": "O_write_to_wrong_word",
+    "file": "sram_ctrl.sv",
+    "lines": [
+      23
+    ],
+    "sha256": "1c39002861a5179aaf2b53d4348c02e9be2e154d52c85928618672f02b563126",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: RDATA data: got xxxxxxxx expected deadbeef (t=516000)",
+      "result": "1163 checks, 62 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000000 expected fd1d619b (t=11965000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=13"
+    }
+  },
+  {
+    "id": "Q_done_not_reset",
+    "file": "apb_regs.sv",
+    "lines": [
+      60
+    ],
+    "sha256": "99357b65d3f466d4f3a517e4c191212c4ec95738bab7d79aaaaebcc0f81908b0",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: reset STATUS data: got 0000000X expected 00000000 (t=76000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000002 expected 00000000 (t=16325000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=19"
+    }
+  },
+  {
+    "id": "R_busy_bit_stuck_at_0",
+    "file": "apb_regs.sv",
+    "lines": [
+      86
+    ],
+    "sha256": "adc0b88896df50e8cdbc27a6724b6fa51f3f76bb6211f03e8ddcb73bf98757ae",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: BUSY visible right after START data: got 00000000 expected 00000001 (t=876000)",
+      "result": "1163 checks, 1 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000002 expected 00000003 (t=9455000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=26"
+    }
+  },
+  {
+    "id": "S_rdata_not_reset",
+    "file": "sram_ctrl.sv",
+    "lines": [
+      30
+    ],
+    "sha256": "a57bd10b6dced4e97584768cd00063fc1483888f6ca823e929db8e576c740de6",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: reset RDATA data: got xxxxxxxx expected 00000000 (t=136000)",
+      "result": "1163 checks, 2 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 86751e9b expected 00000000 (t=18785000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=5"
+    }
+  },
+  {
+    "id": "T_high_addresses_alias",
+    "file": "apb_regs.sv",
+    "lines": [
+      34
+    ],
+    "sha256": "c9168f4a4c0560aa0e74ca0b4c0b4629a2b60e37b46ed17d2a14b988f33e9af3",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: read 0x80 (no alias of CTRL): data: got 00000001 expected 00000000 (t=2226000)",
+      "result": "1163 checks, 5 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PSLVERR: got 00000000 expected 00000001 (t=3685000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=33"
+    }
+  },
+  {
+    "id": "V_err_cannot_clear",
+    "file": "apb_regs.sv",
+    "lines": [
+      77
+    ],
+    "sha256": "02be90466212815343725e5347d0b51f61ed561eef7396469f6d0115bafa0b3d",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ERR cleared data: got 00000004 expected 00000000 (t=696000)",
+      "result": "1163 checks, 5 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000006 expected 00000002 (t=2205000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=47"
+    }
+  },
+  {
+    "id": "W_done_cannot_clear",
+    "file": "apb_regs.sv",
+    "lines": [
+      74
+    ],
+    "sha256": "1bb81d189f1ec4457e802b2c35391d117f08e98e765683694d37e6391439e9de",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: ERR set, DONE clear data: got 00000006 expected 00000004 (t=636000)",
+      "result": "1163 checks, 6 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got 00000006 expected 00000004 (t=4775000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=32"
+    }
+  },
+  {
+    "id": "X_read_op_writes_memory",
+    "file": "sram_ctrl.sv",
+    "lines": [
+      23
+    ],
+    "sha256": "7c3de2b7509891f6976ffefa6f493c769070411457d42e73fa4db65b6a45d3f2",
+    "directed": {
+      "seed": 0,
+      "first": "FAIL: RDATA data: got ad28db5a expected 57563eae (t=16746000)",
+      "result": "1163 checks, 58 errors TESTS FAILED"
+    },
+    "random": {
+      "seed": 1,
+      "first": "FAIL: PRDATA: got ffffffff expected fd1d619b (t=11965000)",
+      "result": "RESULT: FAIL seed=1 checks=17109 errors=7"
+    }
+  }
+]

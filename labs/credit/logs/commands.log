@@ -1,0 +1,57 @@
+https://github.com/meetbhadra701-cloud/creditbridge-dv @ c619dc283a9b6e49dae6d36e19552d06afe3a28b
+2026-12-29T21:42:39.739799+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+verilator Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+verilator_coverage Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+z3 Z3 version 4.13.3 - 64 bit
+g++ x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+$ make lint
+EXIT 0
+$ make test
+EXIT 0
+$ make regression
+EXIT 0
+$ make uvm-smoke UVM_SEED=101
+EXIT 0
+$ make uvm-test UVM_SEED=202
+EXIT 0
+$ make uvm-regression UVM_SEEDS=202 1 2 3 4 5 6 7 8 9 10
+EXIT 0
+$ make coverage UVM_SEED=1
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_stress_test +ntb_random_seed=404 +verilator+seed+404 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_reset_test +ntb_random_seed=710 +verilator+seed+710 +CB_COV_DEBUG +CB_DEBUG +CB_RESET_AFTER=5 +CB_RESET_CYCLES=3
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_credit_return_test +ntb_random_seed=711 +verilator+seed+711 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_target_test +ntb_random_seed=712 +verilator+seed+712 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_cross_test +ntb_random_seed=713 +verilator+seed+713 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_backpressure_one_test +ntb_random_seed=714 +verilator+seed+714 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_backpressure_one_test +ntb_random_seed=715 +verilator+seed+715 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_random_test +ntb_random_seed=1 +verilator+seed+1 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_random_test +ntb_random_seed=2 +verilator+seed+2 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ verilator_coverage --write merged.dat uvm/uvm_smoke/coverage.dat uvm/uvm_regression_seed202/coverage.dat uvm/uvm_regression_seed1/coverage.dat uvm/uvm_regression_seed2/coverage.dat uvm/uvm_regression_seed3/coverage.dat uvm/uvm_regression_seed4/coverage.dat uvm/uvm_regression_seed5/coverage.dat uvm/uvm_regression_seed6/coverage.dat uvm/uvm_regression_seed7/coverage.dat uvm/uvm_regression_seed8/coverage.dat uvm/uvm_regression_seed9/coverage.dat uvm/uvm_regression_seed10/coverage.dat extra/404/coverage.dat extra/710/coverage.dat extra/711/coverage.dat extra/712/coverage.dat extra/713/coverage.dat extra/714/coverage.dat extra/715/coverage.dat
+EXIT 0
+$ verilator_coverage --report summary,hier merged.dat
+EXIT 0
+$ make mutation-test
+EXIT 0
+$ make uvm-mutation-test
+EXIT 0

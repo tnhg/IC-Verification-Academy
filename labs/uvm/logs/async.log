@@ -1,0 +1,482 @@
+project=async commit=00e88d7953ab3ec5e8b3f91d53b68b8742597903
+ced7a5c2a20c8aa41f263732de2dac7a2c080f4e87d0b1922ed5acf13dc51dc6 lab_probe.sv
+a5c7ced130e766ae0581a737ba321305658acb0641b3f896e22e3c4e5b57ff1d rtl/async_fifo.sv
+5e132a54dfd9595ed798d391baf4a649df636fdff597bc6220c67d5e920f9823 rtl/sync_2ff.sv
+8a51a38b748c801973d6b3e63a6353558ffe6bc571849a59d3d618932c719adc tb/directed/tb_fifo_directed.sv
+014b69265695920f53beada7c6895acf728718ab1b6279572bb6fcbea4ea04aa tb/uvm/fifo_env.svh
+69262c3f702fe6ea176b3142c6c9e3960edea514ba6f3d7b37fae5cf82558ce3 tb/uvm/fifo_if.sv
+4696ecf63b7b571c69c5bd2b0bed6152697b24428d94919b56facc735c24f48a tb/uvm/fifo_items.svh
+7428e644a8af70debb3ab5bb57e95c4aec8518865ccf3c40e57a659efa967b10 tb/uvm/fifo_pkg.sv
+82082f742f0d266ecc69829323dfbfbfe6233d90012f56c230684d3d645d1e01 tb/uvm/fifo_rd_agent.svh
+4fa89df7a176c9ce7b25cb347ad9feb563f23b544462af7720bbb462dc514bc9 tb/uvm/fifo_scoreboard.svh
+2b3278bddcae5d9455991c57e782ca36906bc182af12f1c37112d6f6cb600c2f tb/uvm/fifo_seqs.svh
+cfe8ada1d5d667ea66c1c6b5b12a47fe7e91d5b227d98069cf3d1bd360b0950c tb/uvm/fifo_sva.sv
+f0fdf17c2387637b51dcf085bd068c253fba8bd74addfcfdf8d00b89485f9fd4 tb/uvm/fifo_tests.svh
+6a9712147b6c731fe69d401fa8e44bbde398be6abf649cb0eade74fa85ed015a tb/uvm/fifo_wr_agent.svh
+321973586d6fa7919ff1d1c17253fd64b365e991674608d9be7604fe7c28665b tb/uvm/tb_top.sv
+
+$ xvlog -sv -L uvm -i tb/uvm rtl/sync_2ff.sv rtl/async_fifo.sv tb/uvm/fifo_if.sv tb/uvm/fifo_pkg.sv tb/uvm/fifo_sva.sv tb/uvm/tb_top.sv tb/directed/tb_fifo_directed.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/rtl/sync_2ff.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_2ff
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/rtl/async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_sva
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/directed/tb_fifo_directed.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_fifo_directed
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 37 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 38 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 39 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 40 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.fifo_pkg
+Compiling module work.wdrv_cb
+Compiling module work.wmon_cb
+Compiling module work.rdrv_cb
+Compiling module work.rmon_cb
+Compiling module work.fifo_if
+Compiling module work.sync_2ff
+Compiling module work.fifo_sva
+Compiling module work.async_fifo_default
+Compiling module work.tb_top
+Compiling module work.lab_probe
+Built simulation snapshot uvm_lab
+
+
+plus.args
+-testplusarg UVM_TESTNAME=fifo_random_test
+-testplusarg WCLK_PERIOD=10
+-testplusarg RCLK_PERIOD=17
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=fifo_random_test -testplusarg WCLK_PERIOD=10 -testplusarg RCLK_PERIOD=17 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+tb_top: WCLK_PERIOD overridden
+tb_top: RCLK_PERIOD overridden
+tb_top: wclk=10ns rclk=17ns
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_random_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               fifo_random_test        -     @341 
+  env                      fifo_env                -     @354 
+    ragt                   rd_agent                -     @372 
+      drv                  rd_driver               -     @548 
+        rsp_port           uvm_analysis_port       -     @567 
+        seq_item_port      uvm_seq_item_pull_port  -     @557 
+      mon                  rd_monitor              -     @577 
+        ap                 uvm_analysis_port       -     @586 
+      sqr                  uvm_sequencer           -     @411 
+        rsp_export         uvm_analysis_export     -     @420 
+        seq_item_export    uvm_seq_item_pull_imp   -     @538 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sb                     fifo_scoreboard         -     @381 
+      rd_imp               uvm_analysis_imp_rd     -     @400 
+      wr_imp               uvm_analysis_imp_wr     -     @390 
+    wagt                   wr_agent                -     @363 
+      drv                  wr_driver               -     @741 
+        rsp_port           uvm_analysis_port       -     @760 
+        seq_item_port      uvm_seq_item_pull_port  -     @750 
+      mon                  wr_monitor              -     @770 
+        ap                 uvm_analysis_port       -     @779 
+      sqr                  uvm_sequencer           -     @604 
+        rsp_export         uvm_analysis_export     -     @613 
+        seq_item_export    uvm_seq_item_pull_imp   -     @731 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO tb/uvm/fifo_tests.svh(46) @ 0: uvm_test_top [TEST] fifo_random_test: 500 writes, wr_delay=[0:3] rd_delay=[0:3]
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 13165000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/uvm/fifo_rd_agent.svh(99) @ 13165000: uvm_test_top.env.ragt.mon [RDMON] reads accepted=297 ignored(empty)=5  coverage=100.0%
+UVM_INFO tb/uvm/fifo_rd_agent.svh(102) @ 13165000: uvm_test_top.env.ragt.mon [RDMON]   cp_rinc=100.0% cp_rempty=100.0% x_inc_empty=100.0%
+UVM_INFO tb/uvm/fifo_scoreboard.svh(58) @ 13165000: uvm_test_top.env.sb [SB] matches=297 mismatches=0 peak_occupancy(model)=16
+UVM_INFO tb/uvm/fifo_wr_agent.svh(110) @ 13165000: uvm_test_top.env.wagt.mon [WRMON] writes accepted=297 dropped(full)=203  coverage=100.0%
+UVM_INFO tb/uvm/fifo_wr_agent.svh(113) @ 13165000: uvm_test_top.env.wagt.mon [WRMON]   cp_winc=100.0% cp_wfull=100.0% x_inc_full=100.0% cp_data=100.0%
+
+==============================================
+  fifo_random_test : PASSED
+==============================================
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 13165000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RDMON]     2
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[WRMON]     2
+
+FIFO_CHECK fill=197 blocked=203 drain=1 ignored=5
+$finish called at time : 13165 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 22:56:45 2026...
+
+PASS fifo_random_test | 297 matched, 203 blocked writes, 5 ignored reads
+
+plus.args
+-testplusarg UVM_TESTNAME=fifo_full_test
+-testplusarg WCLK_PERIOD=10
+-testplusarg RCLK_PERIOD=17
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=fifo_full_test -testplusarg WCLK_PERIOD=10 -testplusarg RCLK_PERIOD=17 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+tb_top: WCLK_PERIOD overridden
+tb_top: RCLK_PERIOD overridden
+tb_top: wclk=10ns rclk=17ns
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_full_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               fifo_full_test          -     @341 
+  env                      fifo_env                -     @354 
+    ragt                   rd_agent                -     @372 
+      drv                  rd_driver               -     @548 
+        rsp_port           uvm_analysis_port       -     @567 
+        seq_item_port      uvm_seq_item_pull_port  -     @557 
+      mon                  rd_monitor              -     @577 
+        ap                 uvm_analysis_port       -     @586 
+      sqr                  uvm_sequencer           -     @411 
+        rsp_export         uvm_analysis_export     -     @420 
+        seq_item_export    uvm_seq_item_pull_imp   -     @538 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sb                     fifo_scoreboard         -     @381 
+      rd_imp               uvm_analysis_imp_rd     -     @400 
+      wr_imp               uvm_analysis_imp_wr     -     @390 
+    wagt                   wr_agent                -     @363 
+      drv                  wr_driver               -     @741 
+        rsp_port           uvm_analysis_port       -     @760 
+        seq_item_port      uvm_seq_item_pull_port  -     @750 
+      mon                  wr_monitor              -     @770 
+        ap                 uvm_analysis_port       -     @779 
+      sqr                  uvm_sequencer           -     @604 
+        rsp_export         uvm_analysis_export     -     @613 
+        seq_item_export    uvm_seq_item_pull_imp   -     @731 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO tb/uvm/fifo_tests.svh(46) @ 0: uvm_test_top [TEST] fifo_full_test: 500 writes, wr_delay=[0:0] rd_delay=[3:8]
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 6265000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/uvm/fifo_rd_agent.svh(99) @ 6265000: uvm_test_top.env.ragt.mon [RDMON] reads accepted=87 ignored(empty)=3  coverage=100.0%
+UVM_INFO tb/uvm/fifo_rd_agent.svh(102) @ 6265000: uvm_test_top.env.ragt.mon [RDMON]   cp_rinc=100.0% cp_rempty=100.0% x_inc_empty=100.0%
+UVM_INFO tb/uvm/fifo_scoreboard.svh(58) @ 6265000: uvm_test_top.env.sb [SB] matches=87 mismatches=0 peak_occupancy(model)=16
+UVM_INFO tb/uvm/fifo_wr_agent.svh(110) @ 6265000: uvm_test_top.env.wagt.mon [WRMON] writes accepted=87 dropped(full)=413  coverage=100.0%
+UVM_INFO tb/uvm/fifo_wr_agent.svh(113) @ 6265000: uvm_test_top.env.wagt.mon [WRMON]   cp_winc=100.0% cp_wfull=100.0% x_inc_full=100.0% cp_data=100.0%
+
+==============================================
+  fifo_full_test : PASSED
+==============================================
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 6265000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RDMON]     2
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[WRMON]     2
+
+FIFO_CHECK fill=72 blocked=413 drain=1 ignored=3
+$finish called at time : 6265 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 22:56:48 2026...
+
+PASS fifo_full_test | 87 matched, 413 blocked writes, 3 ignored reads
+
+plus.args
+-testplusarg UVM_TESTNAME=fifo_empty_test
+-testplusarg WCLK_PERIOD=17
+-testplusarg RCLK_PERIOD=10
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=fifo_empty_test -testplusarg WCLK_PERIOD=17 -testplusarg RCLK_PERIOD=10 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+tb_top: WCLK_PERIOD overridden
+tb_top: RCLK_PERIOD overridden
+tb_top: wclk=17ns rclk=10ns
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_empty_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               fifo_empty_test         -     @341 
+  env                      fifo_env                -     @354 
+    ragt                   rd_agent                -     @372 
+      drv                  rd_driver               -     @548 
+        rsp_port           uvm_analysis_port       -     @567 
+        seq_item_port      uvm_seq_item_pull_port  -     @557 
+      mon                  rd_monitor              -     @577 
+        ap                 uvm_analysis_port       -     @586 
+      sqr                  uvm_sequencer           -     @411 
+        rsp_export         uvm_analysis_export     -     @420 
+        seq_item_export    uvm_seq_item_pull_imp   -     @538 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sb                     fifo_scoreboard         -     @381 
+      rd_imp               uvm_analysis_imp_rd     -     @400 
+      wr_imp               uvm_analysis_imp_wr     -     @390 
+    wagt                   wr_agent                -     @363 
+      drv                  wr_driver               -     @741 
+        rsp_port           uvm_analysis_port       -     @760 
+        seq_item_port      uvm_seq_item_pull_port  -     @750 
+      mon                  wr_monitor              -     @770 
+        ap                 uvm_analysis_port       -     @779 
+      sqr                  uvm_sequencer           -     @604 
+        rsp_export         uvm_analysis_export     -     @613 
+        seq_item_export    uvm_seq_item_pull_imp   -     @731 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO tb/uvm/fifo_tests.svh(46) @ 0: uvm_test_top [TEST] fifo_empty_test: 500 writes, wr_delay=[3:8] rd_delay=[0:0]
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 34277000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/uvm/fifo_rd_agent.svh(99) @ 34277000: uvm_test_top.env.ragt.mon [RDMON] reads accepted=500 ignored(empty)=2914  coverage=91.7%
+UVM_INFO tb/uvm/fifo_rd_agent.svh(102) @ 34277000: uvm_test_top.env.ragt.mon [RDMON]   cp_rinc=100.0% cp_rempty=100.0% x_inc_empty=75.0%
+UVM_INFO tb/uvm/fifo_scoreboard.svh(58) @ 34277000: uvm_test_top.env.sb [SB] matches=500 mismatches=0 peak_occupancy(model)=1
+UVM_INFO tb/uvm/fifo_wr_agent.svh(110) @ 34277000: uvm_test_top.env.wagt.mon [WRMON] writes accepted=500 dropped(full)=0  coverage=75.0%
+UVM_INFO tb/uvm/fifo_wr_agent.svh(113) @ 34277000: uvm_test_top.env.wagt.mon [WRMON]   cp_winc=100.0% cp_wfull=50.0% x_inc_full=50.0% cp_data=100.0%
+
+==============================================
+  fifo_empty_test : PASSED
+==============================================
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 34277000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RDMON]     2
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[WRMON]     2
+
+FIFO_CHECK fill=0 blocked=0 drain=500 ignored=2914
+$finish called at time : 34276500 ps : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 22:56:51 2026...
+
+PASS fifo_empty_test | 500 matched, 0 blocked writes, 2914 ignored reads
+
+$ xelab -timescale 1ns/1ps tb_fifo_directed -s directed -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps tb_fifo_directed -s directed -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 37 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 38 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 39 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/uvm/fifo_sva.sv" Line 40 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_2ff
+Compiling module work.fifo_sva
+Compiling module work.async_fifo_default
+Compiling module work.tb_fifo_directed
+Built simulation snapshot directed
+
+
+$ xsim directed -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/directed/xsim_script.tcl
+# xsim {directed} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+[T1] fill to full
+[T1] drain
+[T2] read while empty
+[T3] 2000 random concurrent writes/reads
+--------------------------------------------
+ writes accepted : 905
+ reads checked   : 905
+ errors          : 0
+ RESULT: PASS
+--------------------------------------------
+$finish called at time : 21615500 ps : File "D:/codex_project/20261229-IC/labs/uvm/.build/async-zl710fz7/tb/directed/tb_fifo_directed.sv" Line 124
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 22:56:55 2026...
+
+PASS tb_fifo_directed | writes = reads = 905
+PASS ALL

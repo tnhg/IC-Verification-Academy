@@ -1,0 +1,8 @@
+py311.tar.gz 511ceceeff184ad742a35583755f5070c0274cc0f0bb5c9218abd939240a2146
+Python 3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ]
+cocotb-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl f3cca019f859326504d1d6139750ac7a0e63ab2573bf536a0a8dfde28d088678
+cocotb/simulator.cpython-311-x86_64-linux-gnu.so
+3.11.14
+Using Python %s interpreter at %ls
+/opt/_internal/cpython-3.11.14/include/python3.11
+/opt/_internal/cpython-3.11.14/include/python3.11/cpython

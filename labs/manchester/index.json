@@ -1,0 +1,134 @@
+[
+  {
+    "id": "manchester",
+    "title": "曼彻斯特链路 · 两个半位如何配成一位",
+    "subtitle": "观察发送寄存器和接收使能，定位一次提前交付。",
+    "level": "入门",
+    "tags": [
+      "Verilog",
+      "曼彻斯特编码",
+      "时序对齐",
+      "错误注入"
+    ],
+    "minutes": 65,
+    "repo": "https://github.com/vishrutsharma777/manchester-encoding",
+    "commit": "303153ed639a060edf928f36cc238112378adfd7",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · GNU Make · Python 3 · Node.js 20",
+    "command": "python labs/manchester/run.py manchester",
+    "passed": 10,
+    "log": "logs/manchester.log",
+    "summary": "两个上游入口各跑五档翻转率，每档 20 万位，并比对 4,096 位序列和浏览器模型。重复入口只计一份，连同平台追加的符号、暂停、翻转位置和逐拍回环共 10 项。测试限定于同一时钟下的数字链路。",
+    "files": [
+      {
+        "path": "vendor/manchester/rtl/manchester_enc.v",
+        "note": "观察 phase 和 bit_req，找到发送端记录数据的时刻。"
+      },
+      {
+        "path": "vendor/manchester/rtl/manchester_dec.v",
+        "note": "看首半位如何保存，第二个半位如何触发 dvalid 和 viol。"
+      },
+      {
+        "path": "vendor/manchester/rtl/link_top.v",
+        "note": "在 u_dec 找到 .en (en_d)，对比发送端直接接 en。"
+      },
+      {
+        "path": "vendor/manchester/rtl/prbs_gen.v",
+        "note": "生成可预测的测试数据。"
+      },
+      {
+        "path": "vendor/manchester/rtl/prbs_check.v",
+        "note": "检查器先接收 9 位建立历史，再计入比较结果。"
+      },
+      {
+        "path": "vendor/manchester/tb/tb_link.v",
+        "note": "上游自检，按五档翻转率检查计数。"
+      },
+      {
+        "path": "vendor/manchester/scripts/golden_model.py",
+        "note": "上游 Python 模型，比较 RTL 输出序列并独立跑统计。"
+      },
+      {
+        "path": "vendor/manchester/demo/check_model.js",
+        "note": "上游网页模型的本地 Node 校验。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "平台探针，TRACE 采上升沿旧值，AFTER 采寄存器更新结果。"
+      },
+      {
+        "path": "logs/manchester.fault.log",
+        "note": "只在临时副本接错接收使能，观察第 2 拍与第 5 拍。"
+      },
+      {
+        "path": "pairs.sv",
+        "note": "平台探针，覆盖两种数据、四档停顿、四种翻转掩码。"
+      },
+      {
+        "path": "logs/pairs.txt",
+        "note": "32 条原始符号结果，列说明见 README。"
+      },
+      {
+        "path": "stalls.sv",
+        "note": "平台探针，按累计发送数预测交付时刻，检查 12 拍的全部使能组合。"
+      },
+      {
+        "path": "sweep.sv",
+        "note": "平台探针，在 80 个半位中枚举零、单、双位置翻转。"
+      },
+      {
+        "path": "logs/sweep.txt",
+        "note": "3,241 组翻转位置及数据、编码、序列三种结果。"
+      },
+      {
+        "path": "logs/link_results.csv",
+        "note": "上游 RTL 五档实测计数。"
+      },
+      {
+        "path": "logs/prbs_rtl.txt",
+        "note": "上游 4,096 位测试序列。"
+      },
+      {
+        "path": "checks.py",
+        "note": "平台独立复核每行结果和时序。"
+      },
+      {
+        "path": "README.md",
+        "note": "重跑、字段解释和已验证范围。"
+      },
+      {
+        "path": "vendor/manchester/LICENSE",
+        "note": "原始 MIT 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "读懂一对半位",
+        "text": "在本项目里，0 发送 01，1 发送 10。固定原始位为 0，依次翻第一、第二和两个半位，观察恢复数据与编码违规是否同时发生。"
+      },
+      {
+        "title": "预测交付时刻",
+        "text": "在第 2 拍发送第一个半位，第 3、4 拍暂停，第 5 拍再发第二个。第 5 拍上升沿接收器只能看到旧线值。请先预测 valid，再走到第 6 拍。"
+      },
+      {
+        "title": "从失败向前追溯",
+        "text": "切到故障末拍，核对 valid=1 和 viol=1。沿 dec 向前找第一次多收，在第 2 拍对比两份日志。解释为何发送的新值正确，接收仍可能出错。"
+      },
+      {
+        "title": "核对最后一位",
+        "text": "正常第 27 拍发完，读第 28、29 拍接收和计数。前 9 位用来建立检查器历史，12 位中有 3 位实际参与比较。"
+      }
+    ],
+    "challenge": "在 sweep.txt 找到 20 21 1 0 3 31。试着解释同一位的两个半位都翻转，为什么 1 个数据错误只触发 0 次编码违规，却影响了 3 次序列比较。",
+    "quiz": {
+      "q": "原始位 0 的两个半位从 01 变成 10，接收器得到什么？",
+      "options": [
+        "恢复 1，编码违规为 0",
+        "恢复 0，编码违规为 1",
+        "不产生 valid"
+      ],
+      "answer": 0,
+      "why": "解码器取第一半位作为数据。10 的两个电平仍然不同，因此满足编码规则，但数据已经改变。"
+    }
+  }
+]

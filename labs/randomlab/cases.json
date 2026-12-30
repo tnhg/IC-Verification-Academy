@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rnd-guard",
+    "title": "求解失败时能否挡住第二笔",
+    "lesson": "uvm-rnd-guard",
+    "file": "src/rnd-guard.sv",
+    "log": "logs/rnd-guard.log",
+    "faultLog": "logs/rnd-guard-fault.log",
+    "question": "同一对象先求解字节 34，再指定 F2。硬约束只准 20 到 7E，字节均按十六进制。正常组先判断返回值，失败时不申请授权。最后监视器会记录什么？",
+    "options": [
+      "两笔 34，第二次失败后必然重新发送前一笔",
+      "仅在 5 ns 收到一笔 34",
+      "先收到 34，再在 15 ns 收到 F2"
+    ],
+    "answer": 1,
+    "why": "正常组第二次返回 0，未进入 post_randomize，随后在申请授权前退出。注错组忽略了失败并发送。该次 XSim 记录的失败现场是 DC，15 ns 确实又采到 DC。不能用这个值预测其他运行，也不能用前次结果代替返回值。",
+    "result": "RESULT taken=1 invalid=0 hits=1 last=34 end_ns=16",
+    "faultResult": "RESULT taken=2 invalid=1 hits=2 last=dc end_ns=26"
+  },
+  {
+    "id": "rnd-macro",
+    "title": "收到 RNDFLD 后，宏还会发送吗",
+    "lesson": "uvm-rnd-macro",
+    "file": "src/rnd-macro.sv",
+    "log": "logs/rnd-macro.log",
+    "faultLog": "logs/rnd-macro-fault.log",
+    "question": "计划发送字节 3C，硬约束要求 20 到 7E。负例在 UVM 1.2 的 uvm_do_with 宏里强制 F2。默认报告动作下，出现 RNDFLD 后，本例的驱动器和监视器会怎样？",
+    "options": [
+      "驱动器不会拿到序列项",
+      "宏自动重试，直到求出 3C",
+      "驱动器仍拿到一项，监视器也确实采到一个字节"
+    ],
+    "answer": 2,
+    "why": "宏在求解失败时报告警告，随后仍调用 finish_item。归档实测 1 ns 驱动 2A，5 ns 采到 2A。它落在允许范围内，却没有实现计划的 3C。缺少 RND_POST、ready=0 及 RNDFLD 一起指向失败的那次求解。",
+    "result": "RESULT taken=1 invalid=0 hits=1 last=3c end_ns=16",
+    "faultResult": "RESULT taken=1 invalid=1 hits=1 last=2a end_ns=16"
+  },
+  {
+    "id": "rnd-hook",
+    "title": "返回成功后谁改了字节",
+    "lesson": "uvm-rnd-hook",
+    "file": "src/rnd-hook.sv",
+    "log": "logs/rnd-hook.log",
+    "faultLog": "logs/rnd-hook-fault.log",
+    "question": "序列项求解出十六进制 52，返回值为 1。故障组在 mid_do 中执行 p.data ^= 8'h01，之后没有其他赋值。驱动器和监视器依次看到什么？",
+    "options": [
+      "驱动器 53，监视器 53",
+      "驱动器 52，监视器 53",
+      "驱动器 52，监视器 52"
+    ],
+    "answer": 0,
+    "why": "mid_do 在 send_request 之前执行，最低位从 0 翻成 1。求解返回时保留的记录仍为 52，随后交给驱动器的对象已经变成 53。此次 ready=1 表明运行过 post_randomize，不能证明最终输出符合计划。",
+    "result": "RESULT taken=1 invalid=0 hits=1 last=52 end_ns=16",
+    "faultResult": "RESULT taken=1 invalid=0 hits=1 last=53 end_ns=16"
+  }
+]

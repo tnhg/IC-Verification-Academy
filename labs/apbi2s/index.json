@@ -1,0 +1,162 @@
+[
+  {
+    "id": "apbi2s",
+    "title": "APB4 到 I²S · 第三帧少了一次中断",
+    "subtitle": "用两个数字字走完发送队列，查清同拍清除与新欠载谁优先。",
+    "level": "进阶",
+    "tags": [
+      "APB4",
+      "I²S",
+      "FIFO",
+      "中断"
+    ],
+    "minutes": 55,
+    "repo": "https://github.com/Arvern-Silicon/arvern-ips",
+    "commit": "6ec96869c094f97edbe229ecf536540741a1a7c3",
+    "license": "BSD-3-Clause",
+    "tool": "Icarus Verilog 12.0 · Verilator 5.052",
+    "command": "python labs/apbi2s/run.py apbi2s",
+    "log": "logs/apbi2s.log",
+    "passed": 2,
+    "summary": "默认运行原版 tx_formats 和 tx_underrun，另以 25 次 APB 访问和 193 个采样核对三帧与收尾。普通回归 138 通过、12 不适用。全配置扫描 301 通过、24 不适用，功能覆盖点 48/48。原版 %t 后的 ns 标签有十倍偏差，受影响的 2,014 条 APB 读检查已用旁路顶层逐条核对。",
+    "files": [
+      {
+        "path": "logs/apbi2s.log",
+        "note": "正常归档。32 组发送格式与极性组合、欠载竞争检查、独立探针 25 次访问。"
+      },
+      {
+        "path": "logs/apbi2s.fault.log",
+        "note": "临时清除优先变体。上游欠载报告失败但退出 0，探针从第 159 行暴露 IRQ 差异。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "第 26 行起完成 APB 读写，第 60 行起按时钟逐位采样，第 88 行起安排欠载与清除发生在同一拍。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/rtl/verilog/apb_i2s.v",
+        "note": "第 440 行要求 TXDATA 整字写，第 470 行判水位，第 585 行决定新事件与清除的优先级。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/rtl/verilog/apb_i2s_core.v",
+        "note": "第 246–248 行区分从 FIFO 取字和空帧欠载。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/rtl/verilog/apb_i2s_fifo.v",
+        "note": "发送与接收队列的存储和读写指针。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/doc/apb_i2s.md",
+        "note": "上游功能规格，查阅 Frame format、Sample packing 和 Register map。未收录外链动图。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/bench/verilog/tb_apb_i2s.v",
+        "note": "第 526–576 行分别处理超时、测试结束和跳过。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/bench/verilog/i2s_dev.v",
+        "note": "原设备模型逐位还原数据。第 450、511 行起各自检查发送帧和接收字。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/sim/rtl_sim/src/tx_formats.v",
+        "note": "8 种基础设置各试 4 种极性组合。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/sim/rtl_sim/src/tx_underrun.v",
+        "note": "原始测试对齐欠载和写 1 清除，随后补数据并重新检查。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/sim/rtl_sim/bin/sim_configs.py",
+        "note": "登记 25 项测试、13 组仿真配置及 48 个必达功能覆盖点。"
+      },
+      {
+        "path": "model.py",
+        "note": "使用 Python 队列独立预测 25 笔访问、每帧内容和中断。"
+      },
+      {
+        "path": "logs/timing.log",
+        "note": "时间单位核对。保留原接入、只读观测、仅修改 %t 格式三组结果。优先采用 real_ns。"
+      },
+      {
+        "path": "stamp.sv",
+        "note": "独立顶层读取 $realtime，再用 $timeformat 修正显示，不改 DUT。"
+      },
+      {
+        "path": "format.sv",
+        "note": "完整回放中对每一次 APB 读检查记录地址、数据和三种时间读数。"
+      },
+      {
+        "path": "logs/time-map.tsv",
+        "note": "2,014 行 APB 读取的时间映射。原始标签 raw_label 以 100 ps 计，real_ns 是实际纳秒。"
+      },
+      {
+        "path": "logs/time-replay.log",
+        "note": "162 次含时间标签的测试按原配置和种子重跑，时刻以 CLOCK_CHECK 行核实。"
+      },
+      {
+        "path": "logs/regression.log",
+        "note": "原生普通回归 150 项，其中 138 项通过、12 项不适用。原版 APB read check 的 ns 后缀不准确。"
+      },
+      {
+        "path": "logs/sweep.log",
+        "note": "全部 325 个测试配对，301 通过、24 不适用，48 个必达功能覆盖点悉数命中。"
+      },
+      {
+        "path": "logs/sweep-pairs.log",
+        "note": "逐项记录配置、编译参数、实际种子、通过或跳过原因。APB 原始时间参照时间映射。"
+      },
+      {
+        "path": "logs/lint-sweep.log",
+        "note": "Verilator 静态检查 12 组参数全部通过。"
+      },
+      {
+        "path": "logs/coverage.log",
+        "note": "Verilator 全配置覆盖结果。按源码位置合并与逐实例统计的分母不同。"
+      },
+      {
+        "path": "logs/waiver-lint.log",
+        "note": "26 条覆盖豁免与本次测量逐条匹配。"
+      },
+      {
+        "path": "vendor/apbi2s/apb_i2s/sim/rtl_sim/run/waivers_cov.md",
+        "note": "上游对覆盖排除项的理由及定位规则。"
+      },
+      {
+        "path": "README.md",
+        "note": "重跑命令、来源、时间单位、审计口径和范围。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "看两次整字写",
+        "text": "找第 4、7、9 次 TXDATA 写。根据 strb 判断哪些真正入队，再核对随后的 STATUS。"
+      },
+      {
+        "title": "还原左右两个槽",
+        "text": "低 16 位先发。把 A55A8001 拆成左 8001、右 A55A，在第一帧记录中核实。"
+      },
+      {
+        "title": "追踪队列和引脚",
+        "text": "第 18 次读到队列空，第二帧却刚要开始采样。分清取走一个字与发完一帧。"
+      },
+      {
+        "title": "对齐欠载与 W1C",
+        "text": "对比两份日志第 20 次访问的 irq_post 和第 21 次访问的 PEND，再看第 23 次读回。"
+      },
+      {
+        "title": "核对时间标尺",
+        "text": "在 timing.log 搜索 OBS。核对正常 APB 读取的 1000 ns 与注错报错的 78376 ns。"
+      }
+    ],
+    "challenge": "如果只检查每帧的 32 位数据而忽略中断，能否发现这次错误？用一次同时发生和一次单独清除证明判断。",
+    "quiz": {
+      "q": "队列空、TX_LOW 为 1，屏蔽配置只启用 TX_UNDER。第三帧取不到数据，同时写 1 清欠载，原版应怎样响应？",
+      "options": [
+        "中断引脚为 0，所有原因被清除",
+        "中断引脚为 1，新的欠载仍被记录",
+        "中断引脚为 0，等下一次读取才记录欠载"
+      ],
+      "answer": 1,
+      "why": "同一拍的欠载事件优先。TX_LOW 和 TX_UNDER 两位都存在，后者使能，所以外部中断为 1。"
+    }
+  }
+]

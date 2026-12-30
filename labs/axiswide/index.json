@@ -1,0 +1,45 @@
+[
+  {
+    "id": "axiswide",
+    "title": "AXI4-Stream 变宽与包边界",
+    "subtitle": "4 字节进、3 字节出。追踪一个出现在两拍里的 A1，判断它到底传了几次。",
+    "level": "进阶",
+    "tags": ["AXI4-Stream", "SystemVerilog", "TKEEP", "背压", "记分板"],
+    "minutes": 100,
+    "repo": "https://github.com/omar1405/axis-stream-blocks",
+    "commit": "f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1",
+    "license": "MIT",
+    "tool": "Icarus 12.0 · Python 3.11.13 · GNU Make",
+    "command": "python labs/axiswide/run.py axiswide",
+    "log": "logs/axiswide.log",
+    "passed": 1259,
+    "summary": "上游全部 9 组模块共 1255 个测试通过，其中 350 个验证宽度转换。逐次核对 1255 个模拟器退出码和结果。平台新增双包回放、4→3 与 3→5 字节两项扫描、背压中复位共 4 项。两个扫描各检查 63 包、2016 个有效字节。另跑过 68 组参数静态检查，重复运行与注错不计入通过数。只支持从最低字节连续有效且非空的输入掩码。",
+    "files": [
+      {"path":"vendor/axiswide/rtl/axis_width_converter.v","note":"第 84–101 行查找第一个包尾并形成 pop_keep。第 175 行把掩码送入输出寄存器。看看为什么数据最高字节可能属于下一个包。"},
+      {"path":"vendor/axiswide/model/axis_width_converter.py","note":"第 14 行起是逐拍模型，第 95 行起直接按包切分字节。第 107 行起屏蔽无效字节。比较这三种职责。"},
+      {"path":"vendor/axiswide/scripts/testcases.py","note":"第 280 行起枚举 70 组宽度配置与 5 种流量条件。第 556 行起是异步 FIFO 的时钟与复位组合。"},
+      {"path":"vendor/axiswide/tb/tb_axis_width_converter.v","note":"第 47 行起按预期的有效掩码选择需检查的数据位。第 51 行还会检查掩码和包尾本身。"},
+      {"path":"vendor/axiswide/tb/replay.vh","note":"第 75 行起读入激励和期望值。第 83 行按 care 掩码比较，跳过首个尚未复位的时刻。"},
+      {"path":"vendor/axiswide/scripts/run_tests.py","note":"第 79 行起检查 PASS 行和模型的传输计数。平台还额外留存每次模拟器的实际退出码。"},
+      {"path":"probes.sv","note":"第 39 行起每次输出握手最多取一拍有效字节，遇到包尾即停。第 102 行起驱动两包，第 125 行起扫描包长，第 155 行起打断受阻的输出。"},
+      {"path":"run.py","note":"搜 check_receipts 核对每次仿真。搜 check_trace 看如何拒绝缺拍、提前终止及错误类型不符的负例。"},
+      {"path":"logs/axiswide.fault.log","note":"对照正常日志的 tick=5 和 tick=7。前者首次看到错误掩码，后者才实际发生错误传输。"},
+      {"path":"logs/axiswide.all.log","note":"上游 make all 的独立复跑，包含 68 组参数的静态检查、完整仿真和文档表格一致性校验。"}
+    ],
+    "steps": [
+      {"title":"把一包和一拍分开","text":"发送方把 TVALID 置 1 表示给出一拍，接收方用 TREADY 表示能接收。只有上升沿两者都为 1 才传输。TLAST 为 1 的那拍是包尾。总线一次能送几个字节由位宽决定，一包有几个有效字节则由各拍的 TKEEP 和 TLAST 决定。"},
+      {"title":"按最低字节优先读输入","text":"tick=0 送入 0x44332211，掩码 1111，所以顺序是 11、22、33、44。tick=1 又送 0xDEADBE55，掩码 0001 且包尾为 1。第一包只有 5 字节，第 5 个是 55。tick=2 送入第二包 A1、A2、A3。这里的掩码必须从最低位连续为 1，不能有空洞。"},
+      {"title":"先按包分组，再按三字节装拍","text":"第一包应输出 11、22、33，接着输出 44、55。第二拍还剩一个位置，也必须在此结束第一包。第二包从新的输出拍开始，三个字节 A1、A2、A3 都有效。预期三次输出的 TKEEP 依次为 111、011、111，TLAST 分别为 0、1、1。"},
+      {"title":"在背压期间只观察，不出队","text":"日志中 s 表示输入，m 表示输出。v、r、d、k、l 分别表示有效、就绪、数据、有效字节和包尾。tick=2、3 的 mv=1 且 mr=0，接收方暂时不能接收。输出必须保持，记分板只在 tick=4 的握手时才取走前三个字节。"},
+      {"title":"解释重复出现的 A1","text":"tick=5 至 7 的输出是 0xA15544，但掩码 011 只允许最低两个字节。tick=7 接收 44、55 后，第一包结束。tick=8 输出 0xA3A2A1，此时 A1 才真正传输。比较数据时要屏蔽无效位置，还要独立检查掩码和包尾。"},
+      {"title":"区分第一次可见和第一次成交","text":"运行 python labs/axiswide/run.py axiswide --fault。脚本在临时副本中让输出掩码始终全为 1。tick=5 已经出现差异。接收方保持暂停，直到 tick=7 才会把 A1 错算进第一包。握手级检查器在这次传输报错并终止，之后没有故障组的实测记录。"}
+    ],
+    "challenge": "保持每拍输出 3 字节，把第一包改成 11、22、33、44，第二包改成 A1、A2、A3、A4。写出每次输出的有效字节、TKEEP 和 TLAST。让第一包尾拍多停两拍，指出记分板应在什么时刻更新。",
+    "quiz": {
+      "q": "tick=7 收到 0xA15544，TKEEP=011，TLAST=1。两侧已握手，记分板该怎么做？",
+      "options": ["按顺序取 44、55，结束第一包，把 A1 留给下一包","把 A1、55、44 都写入第一包","等到掩码为 111 才能接收包尾"],
+      "answer": 0,
+      "why": "最低两位掩码为 1，只有最低两字节有效。包尾可以不足一整拍。A1 在该拍的最高字节位置被屏蔽。"
+    }
+  }
+]

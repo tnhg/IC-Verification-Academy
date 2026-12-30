@@ -1,0 +1,39 @@
+#witnessLab{margin:20px 0;border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;overflow-wrap:anywhere}
+#witnessLab p,#wvSummary{font-size:14px;color:var(--body);line-height:1.8;margin:10px 0}
+#witnessLab .wvHint,#witnessLab small{font-size:13px;color:var(--muted);line-height:1.7}
+#witnessLab .more{min-height:40px}
+.wvOptions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.wvOptions label{font-size:13px;color:var(--muted);flex:1 1 155px}
+.wvOptions select{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:10px;font-size:14px}
+#wvTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#wvTotals div{display:grid;background:var(--soft);text-align:center;padding:10px 2px;border-radius:9px}
+#wvTotals b{color:var(--blue);font-size:21px}
+.wvPanel,.wvChallenge{background:var(--soft);padding:15px;border-radius:12px;margin:14px 0;min-width:0}
+#wvPlot{display:grid;align-items:stretch;grid-template-columns:58px repeat(var(--steps),minmax(0,1fr));font-size:14px;margin-top:10px}
+#wvPlot b,#wvPlot span{display:flex;align-items:center;justify-content:center;min-height:34px;font-variant-numeric:tabular-nums}
+#wvPlot b{justify-content:flex-start;font-size:13px}
+#wvPlot button{background:var(--card);border:1px solid var(--border);border-radius:7px;width:min(90%,42px);padding:0;min-height:38px}
+#wvPlot button[aria-pressed=true]{background:var(--blue);color:white;border-color:transparent}
+#wvPlot .wvBegin{background:var(--warm);color:var(--amber);font-weight:700}
+#wvPlot .wvEnd{background:var(--rose);color:var(--bad);font-weight:700}
+#wvTrace pre{padding:10px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);color:var(--text)}
+#wvAll summary{font-weight:600;color:var(--blue);cursor:pointer;line-height:1.8;font-size:14px}
+#wvMatrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:5px}
+#wvMatrix button{flex-direction:column;gap:1px;padding:7px 1px;border-radius:8px;font-size:13px;border:2px solid transparent;background:var(--soft)}
+#wvMatrix button b{font-family:Consolas,monospace}
+#wvMatrix button[data-state=outside]{color:var(--muted);background:transparent}
+#wvMatrix button[data-state=waiting]{background:var(--warm);color:var(--amber)}
+#wvMatrix button[data-state=caught]{background:var(--rose);color:var(--bad)}
+#wvMatrix button[aria-pressed=true]{border-color:var(--blue)}
+#witnessLab #wvVerdict{color:var(--blue);font-weight:600}
+@media (max-width:480px){#witnessLab{padding:10px}.wvPanel,.wvChallenge{padding:10px 7px}#wvPlot{grid-template-columns:44px repeat(var(--steps),minmax(0,1fr))}#wvPlot b{font-size:12px}#wvMatrix{grid-template-columns:repeat(3,minmax(0,1fr))}#wvPlot button{width:calc(100% - 2px)}#witnessLab small{font-size:12px}}
+#wvClass{margin:12px 0;border-left:3px solid var(--blue);background:var(--soft);border-radius:8px;padding:14px;min-width:0}
+#wvClass summary,.wvChallenge summary{font-size:14px;font-weight:600;color:var(--blue);line-height:1.7;cursor:pointer}
+#wvClass p{font-size:14px}
+#wvClass pre{font-size:13px;background:var(--card);padding:12px;color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:320px;overflow-y:auto}
+#wvClass .more{min-height:38px}
+#wvChosen{font-size:13px;font-weight:600;line-height:1.7;color:var(--blue);scroll-margin-top:90px}
+#wvMatrix button[hidden]{display:none}
+.wvSelect{display:flex;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+#wvSubset{width:auto;flex:1;background:var(--card);border:1px solid var(--border);padding:9px;border-radius:8px;color:var(--text)}
+@media(max-width:380px){.wvPanel{margin-inline:-7px;padding-inline:5px}#wvPlot button{min-height:44px}}

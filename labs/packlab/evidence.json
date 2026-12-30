@@ -1,0 +1,8 @@
+{
+  "logs/pck-order.log": "583502987757f17c2d784512232f687f59a937a59d380fe96b8dbed4f74a73da",
+  "logs/pck-order-fault.log": "c38ab1a6e203996ca352febd98d49154717196bd1b72e90a65dd999c2af3cc43",
+  "logs/pck-align.log": "f4547b85b64f8316cf6c44e7c5d100c4d8895af8f6fc41ceb4015123f2407838",
+  "logs/pck-align-fault.log": "bc758dca65a4ccf8c0f0e67f7d3e332cc1e35ced779f2005f7fa740ae6c1b9bc",
+  "logs/pck-swap.log": "0a85e33f5b3e0f5be50af3278ec4b71bae6134ca06c1e6b22891e4f67dc050bf",
+  "logs/pck-swap-fault.log": "36ea566abbab58580e1ac7f41c6afd084f94f78a27b7141bd14aa86283c5f71e"
+}

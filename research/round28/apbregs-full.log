@@ -1,0 +1,606 @@
+Mahendr99ar/apb-regs-uvm 30ef5bbd3fe3810c9da4642eed095239a77e5426
+$ bash.exe ../bridge.sh
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "rtl/apb_prbs_regs.sv" into library work
+INFO: [VRFC 10-311] analyzing module apb_prbs_regs
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/apb_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/regs_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/regs_sva.sv" into library work
+INFO: [VRFC 10-311] analyzing module regs_sva
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "tb/uvm/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab tb_top -L uvm -timescale 1ns/1ps -debug typical -s regs_sim 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.regs_pkg
+Compiling module work.drv_cb
+Compiling module work.mon_cb
+Compiling module work.apb_if
+Compiling module work.regs_sva
+Compiling module work.apb_prbs_regs
+Compiling module work.tb_top
+Built simulation snapshot regs_sim
+$ xsim.bat regs_sim -R -log xsim_reg_reset_test.log -f fixed.args
+-testplusarg UVM_TESTNAME=reg_reset_test
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/regs_sim/xsim_script.tcl
+# xsim {regs_sim} -testplusarg UVM_TESTNAME=reg_reset_test -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test reg_reset_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                       Type                           Size  Value
+---------------------------------------------------------------------
+uvm_test_top               reg_reset_test                 -     @341 
+  env                      regs_env                       -     @354 
+    agt                    apb_agent                      -     @369 
+      drv                  apb_driver                     -     @601 
+        rsp_port           uvm_analysis_port              -     @620 
+        seq_item_port      uvm_seq_item_pull_port         -     @610 
+      mon                  apb_monitor                    -     @630 
+        ap                 uvm_analysis_port              -     @639 
+      sqr                  uvm_sequencer                  -     @464 
+        rsp_export         uvm_analysis_export            -     @473 
+        seq_item_export    uvm_seq_item_pull_imp          -     @591 
+        arbitration_queue  array                          0     -    
+        lock_queue         array                          0     -    
+        num_last_reqs      integral                       32    'd1  
+        num_last_rsps      integral                       32    'd1  
+    cov                    apb_coverage                   -     @378 
+      analysis_imp         uvm_analysis_imp               -     @387 
+    predictor              uvm_reg_predictor #(apb_item)  -     @397 
+      bus_in               uvm_analysis_imp               -     @410 
+      reg_ap               uvm_analysis_port              -     @420 
+---------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Name                     Type            Size  Value                           
+-------------------------------------------------------------------------------
+rm                       prbs_reg_block  -     @431                            
+  cmd                    cmd_reg         -     @435                            
+    clr                  uvm_reg_field   ...    WO cmd[0:0]=1'h0               
+  status                 status_reg      -     @437                            
+    locked               uvm_reg_field   ...    RO status[0:0]=1'h0            
+  err_count              count_reg       -     @439                            
+    value                uvm_reg_field   ...    RO err_count[31:0]=32'h00000000
+  bit_count              count_reg       -     @441                            
+    value                uvm_reg_field   ...    RO bit_count[31:0]=32'h00000000
+  irq_status             irq_reg         -     @443                            
+    lol_seen             uvm_reg_field   ...    W1C irq_status[0:0]=1'h0       
+    lock_seen            uvm_reg_field   ...    W1C irq_status[1:1]=1'h0       
+  scratch                scratch_reg     -     @445                            
+    value                uvm_reg_field   ...    RW scratch[31:0]=32'h00000000  
+  id                     id_reg          -     @447                            
+    value                uvm_reg_field   ...    RO id[31:0]=32'h00000000       
+  ctrl                   ctrl_reg        -     @433                            
+    en                   uvm_reg_field   ...    RW ctrl[0:0]=1'h0              
+    mode                 uvm_reg_field   ...    RW ctrl[2:1]=2'h0              
+    lol_irq_en           uvm_reg_field   ...    RW ctrl[3:3]=1'h0              
+    lock_irq_en          uvm_reg_field   ...    RW ctrl[4:4]=1'h0              
+  map                    uvm_reg_map     -     @461                            
+    endian                               ...   UVM_LITTLE_ENDIAN               
+    effective sequencer  uvm_sequencer   ...   uvm_test_top.env.agt.sqr        
+    cmd                  cmd_reg         ...   @435 +'h4                       
+    status               status_reg      ...   @437 +'h8                       
+    err_count            count_reg       ...   @439 +'hc                       
+    bit_count            count_reg       ...   @441 +'h10                      
+    irq_status           irq_reg         ...   @443 +'h14                      
+    scratch              scratch_reg     ...   @445 +'h18                      
+    id                   id_reg          ...   @447 +'h1c                      
+    ctrl                 ctrl_reg        ...   @433 +'h0                       
+-------------------------------------------------------------------------------
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO @ 55000: reporter@@s [STARTING_SEQ] 
+
+Starting s sequence...
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 55000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.status in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 95000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.err_count in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 135000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.bit_count in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 175000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.irq_status in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 215000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.scratch in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 255000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.id in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36459) @ 295000: reporter@@s [uvm_reg_hw_reset_seq] Verifying reset value of register rm.ctrl in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 385000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/uvm/apb_agent.svh(109) @ 385000: uvm_test_top.env.agt.mon [APBMON] transfers: writes=0 reads=7 pslverr=0 wait_cycles=7
+UVM_INFO ../tb/uvm/regs_env.svh(38) @ 385000: uvm_test_top.env.cov [COV] apb coverage=54.2% (addr=77.8% dir=50.0% err=50.0% addr_x_dir=38.9%)
+
+==============================================
+  reg_reset_test : PASSED
+==============================================
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 385000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   16
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APBMON]     1
+[COV]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[STARTING_SEQ]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[uvm_reg_hw_reset_seq]     7
+
+$finish called at time : 385 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:32:58 2026...
+  reg_reset_test : PASSED
+$ xsim.bat regs_sim -R -log xsim_reg_bitbash_test.log -f fixed.args
+-testplusarg UVM_TESTNAME=reg_bitbash_test
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/regs_sim/xsim_script.tcl
+# xsim {regs_sim} -testplusarg UVM_TESTNAME=reg_bitbash_test -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test reg_bitbash_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                       Type                           Size  Value
+---------------------------------------------------------------------
+uvm_test_top               reg_bitbash_test               -     @341 
+  env                      regs_env                       -     @354 
+    agt                    apb_agent                      -     @369 
+      drv                  apb_driver                     -     @601 
+        rsp_port           uvm_analysis_port              -     @620 
+        seq_item_port      uvm_seq_item_pull_port         -     @610 
+      mon                  apb_monitor                    -     @630 
+        ap                 uvm_analysis_port              -     @639 
+      sqr                  uvm_sequencer                  -     @464 
+        rsp_export         uvm_analysis_export            -     @473 
+        seq_item_export    uvm_seq_item_pull_imp          -     @591 
+        arbitration_queue  array                          0     -    
+        lock_queue         array                          0     -    
+        num_last_reqs      integral                       32    'd1  
+        num_last_rsps      integral                       32    'd1  
+    cov                    apb_coverage                   -     @378 
+      analysis_imp         uvm_analysis_imp               -     @387 
+    predictor              uvm_reg_predictor #(apb_item)  -     @397 
+      bus_in               uvm_analysis_imp               -     @410 
+      reg_ap               uvm_analysis_port              -     @420 
+---------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Name                     Type            Size  Value                           
+-------------------------------------------------------------------------------
+rm                       prbs_reg_block  -     @431                            
+  cmd                    cmd_reg         -     @435                            
+    clr                  uvm_reg_field   ...    WO cmd[0:0]=1'h0               
+  status                 status_reg      -     @437                            
+    locked               uvm_reg_field   ...    RO status[0:0]=1'h0            
+  err_count              count_reg       -     @439                            
+    value                uvm_reg_field   ...    RO err_count[31:0]=32'h00000000
+  bit_count              count_reg       -     @441                            
+    value                uvm_reg_field   ...    RO bit_count[31:0]=32'h00000000
+  irq_status             irq_reg         -     @443                            
+    lol_seen             uvm_reg_field   ...    W1C irq_status[0:0]=1'h0       
+    lock_seen            uvm_reg_field   ...    W1C irq_status[1:1]=1'h0       
+  scratch                scratch_reg     -     @445                            
+    value                uvm_reg_field   ...    RW scratch[31:0]=32'h00000000  
+  id                     id_reg          -     @447                            
+    value                uvm_reg_field   ...    RO id[31:0]=32'h00000000       
+  ctrl                   ctrl_reg        -     @433                            
+    en                   uvm_reg_field   ...    RW ctrl[0:0]=1'h0              
+    mode                 uvm_reg_field   ...    RW ctrl[2:1]=2'h0              
+    lol_irq_en           uvm_reg_field   ...    RW ctrl[3:3]=1'h0              
+    lock_irq_en          uvm_reg_field   ...    RW ctrl[4:4]=1'h0              
+  map                    uvm_reg_map     -     @461                            
+    endian                               ...   UVM_LITTLE_ENDIAN               
+    effective sequencer  uvm_sequencer   ...   uvm_test_top.env.agt.sqr        
+    cmd                  cmd_reg         ...   @435 +'h4                       
+    status               status_reg      ...   @437 +'h8                       
+    err_count            count_reg       ...   @439 +'hc                       
+    bit_count            count_reg       ...   @441 +'h10                      
+    irq_status           irq_reg         ...   @443 +'h14                      
+    scratch              scratch_reg     ...   @445 +'h18                      
+    id                   id_reg          ...   @447 +'h1c                      
+    ctrl                 ctrl_reg        ...   @433 +'h0                       
+-------------------------------------------------------------------------------
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO @ 55000: reporter@@s [STARTING_SEQ] 
+
+Starting s sequence...
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 55000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.status in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 5015000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.err_count in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 5015000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.bit_count in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 5015000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.scratch in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 10135000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.id in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(36549) @ 15255000: reporter@@s.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register rm.ctrl in map "rm.map"...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 20425000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/uvm/apb_agent.svh(109) @ 20425000: uvm_test_top.env.agt.mon [APBMON] transfers: writes=254 reads=254 pslverr=0 wait_cycles=508
+UVM_INFO ../tb/uvm/regs_env.svh(38) @ 20425000: uvm_test_top.env.cov [COV] apb coverage=59.7% (addr=44.4% dir=100.0% err=50.0% addr_x_dir=44.4%)
+
+==============================================
+  reg_bitbash_test : PASSED
+==============================================
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 20425000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   15
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APBMON]     1
+[COV]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[STARTING_SEQ]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[uvm_reg_bit_bash_seq]     6
+
+$finish called at time : 20425 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:33:03 2026...
+  reg_bitbash_test : PASSED
+$ xsim.bat regs_sim -R -log xsim_reg_func_test.log -f fixed.args
+-testplusarg UVM_TESTNAME=reg_func_test
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/regs_sim/xsim_script.tcl
+# xsim {regs_sim} -testplusarg UVM_TESTNAME=reg_func_test -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test reg_func_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                       Type                           Size  Value
+---------------------------------------------------------------------
+uvm_test_top               reg_func_test                  -     @341 
+  env                      regs_env                       -     @354 
+    agt                    apb_agent                      -     @369 
+      drv                  apb_driver                     -     @601 
+        rsp_port           uvm_analysis_port              -     @620 
+        seq_item_port      uvm_seq_item_pull_port         -     @610 
+      mon                  apb_monitor                    -     @630 
+        ap                 uvm_analysis_port              -     @639 
+      sqr                  uvm_sequencer                  -     @464 
+        rsp_export         uvm_analysis_export            -     @473 
+        seq_item_export    uvm_seq_item_pull_imp          -     @591 
+        arbitration_queue  array                          0     -    
+        lock_queue         array                          0     -    
+        num_last_reqs      integral                       32    'd1  
+        num_last_rsps      integral                       32    'd1  
+    cov                    apb_coverage                   -     @378 
+      analysis_imp         uvm_analysis_imp               -     @387 
+    predictor              uvm_reg_predictor #(apb_item)  -     @397 
+      bus_in               uvm_analysis_imp               -     @410 
+      reg_ap               uvm_analysis_port              -     @420 
+---------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Name                     Type            Size  Value                           
+-------------------------------------------------------------------------------
+rm                       prbs_reg_block  -     @431                            
+  cmd                    cmd_reg         -     @435                            
+    clr                  uvm_reg_field   ...    WO cmd[0:0]=1'h0               
+  status                 status_reg      -     @437                            
+    locked               uvm_reg_field   ...    RO status[0:0]=1'h0            
+  err_count              count_reg       -     @439                            
+    value                uvm_reg_field   ...    RO err_count[31:0]=32'h00000000
+  bit_count              count_reg       -     @441                            
+    value                uvm_reg_field   ...    RO bit_count[31:0]=32'h00000000
+  irq_status             irq_reg         -     @443                            
+    lol_seen             uvm_reg_field   ...    W1C irq_status[0:0]=1'h0       
+    lock_seen            uvm_reg_field   ...    W1C irq_status[1:1]=1'h0       
+  scratch                scratch_reg     -     @445                            
+    value                uvm_reg_field   ...    RW scratch[31:0]=32'h00000000  
+  id                     id_reg          -     @447                            
+    value                uvm_reg_field   ...    RO id[31:0]=32'h00000000       
+  ctrl                   ctrl_reg        -     @433                            
+    en                   uvm_reg_field   ...    RW ctrl[0:0]=1'h0              
+    mode                 uvm_reg_field   ...    RW ctrl[2:1]=2'h0              
+    lol_irq_en           uvm_reg_field   ...    RW ctrl[3:3]=1'h0              
+    lock_irq_en          uvm_reg_field   ...    RW ctrl[4:4]=1'h0              
+  map                    uvm_reg_map     -     @461                            
+    endian                               ...   UVM_LITTLE_ENDIAN               
+    effective sequencer  uvm_sequencer   ...   uvm_test_top.env.agt.sqr        
+    cmd                  cmd_reg         ...   @435 +'h4                       
+    status               status_reg      ...   @437 +'h8                       
+    err_count            count_reg       ...   @439 +'hc                       
+    bit_count            count_reg       ...   @441 +'h10                      
+    irq_status           irq_reg         ...   @443 +'h14                      
+    scratch              scratch_reg     ...   @445 +'h18                      
+    id                   id_reg          ...   @447 +'h1c                      
+    ctrl                 ctrl_reg        ...   @433 +'h0                       
+-------------------------------------------------------------------------------
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 185000: uvm_test_top [CHK] ctrl_en pin: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 185000: uvm_test_top [CHK] ctrl_mode pin: 0x00000002 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 345000: uvm_test_top [CHK] clr pulses after CMD write: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 385000: uvm_test_top [CHK] CMD reads back as 0: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 425000: uvm_test_top [CHK] ERR_COUNT: 0xb624c3a8 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 465000: uvm_test_top [CHK] BIT_COUNT: 0x234f6343 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 505000: uvm_test_top [CHK] STATUS.locked: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 545000: uvm_test_top [CHK] ERR_COUNT: 0x66542d5d ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 585000: uvm_test_top [CHK] BIT_COUNT: 0x493c7269 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 625000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 665000: uvm_test_top [CHK] ERR_COUNT: 0x582967f5 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 705000: uvm_test_top [CHK] BIT_COUNT: 0x58f60b1a ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 745000: uvm_test_top [CHK] STATUS.locked: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 785000: uvm_test_top [CHK] ERR_COUNT: 0x03983d63 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 825000: uvm_test_top [CHK] BIT_COUNT: 0x0e68cf4c ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 865000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 905000: uvm_test_top [CHK] ERR_COUNT: 0x7db154fc ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 945000: uvm_test_top [CHK] BIT_COUNT: 0xa0dbc35b ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 985000: uvm_test_top [CHK] STATUS.locked: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1115000: uvm_test_top [CHK] irq pin after events: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1155000: uvm_test_top [CHK] IRQ_STATUS both set: 0x00000003 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1235000: uvm_test_top [CHK] IRQ_STATUS after W1C bit0: 0x00000002 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1285000: uvm_test_top [CHK] irq pin masked: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1365000: uvm_test_top [CHK] IRQ_STATUS after W1C bit1: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1455000: uvm_test_top [CHK] IRQ_STATUS: set wins over W1C: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1535000: uvm_test_top [CHK] PSLVERR on read of 0x40: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1535000: uvm_test_top [CHK] PRDATA on read of 0x40: 0x00000000 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1575000: uvm_test_top [CHK] PSLVERR on write to 0xFC: 0x00000001 ok
+UVM_INFO ../tb/uvm/regs_tests.svh(60) @ 1615000: uvm_test_top [CHK] PSLVERR on SCRATCH read: 0x00000000 ok
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 1665000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/uvm/apb_agent.svh(109) @ 1665000: uvm_test_top.env.agt.mon [APBMON] transfers: writes=11 reads=24 pslverr=2 wait_cycles=35
+UVM_INFO ../tb/uvm/regs_env.svh(38) @ 1665000: uvm_test_top.env.cov [COV] apb coverage=94.4% (addr=100.0% dir=100.0% err=100.0% addr_x_dir=77.8%)
+
+==============================================
+  reg_func_test : PASSED
+==============================================
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 1665000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   37
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APBMON]     1
+[CHK]    29
+[COV]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 1665 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:33:07 2026...
+  reg_func_test : PASSED
+$ xsim.bat regs_sim -R -log xsim_reg_random_test.log -f fixed.args
+-testplusarg UVM_TESTNAME=reg_random_test
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/regs_sim/xsim_script.tcl
+# xsim {regs_sim} -testplusarg UVM_TESTNAME=reg_random_test -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test reg_random_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------
+Name                       Type                           Size  Value
+---------------------------------------------------------------------
+uvm_test_top               reg_random_test                -     @341 
+  env                      regs_env                       -     @354 
+    agt                    apb_agent                      -     @369 
+      drv                  apb_driver                     -     @601 
+        rsp_port           uvm_analysis_port              -     @620 
+        seq_item_port      uvm_seq_item_pull_port         -     @610 
+      mon                  apb_monitor                    -     @630 
+        ap                 uvm_analysis_port              -     @639 
+      sqr                  uvm_sequencer                  -     @464 
+        rsp_export         uvm_analysis_export            -     @473 
+        seq_item_export    uvm_seq_item_pull_imp          -     @591 
+        arbitration_queue  array                          0     -    
+        lock_queue         array                          0     -    
+        num_last_reqs      integral                       32    'd1  
+        num_last_rsps      integral                       32    'd1  
+    cov                    apb_coverage                   -     @378 
+      analysis_imp         uvm_analysis_imp               -     @387 
+    predictor              uvm_reg_predictor #(apb_item)  -     @397 
+      bus_in               uvm_analysis_imp               -     @410 
+      reg_ap               uvm_analysis_port              -     @420 
+---------------------------------------------------------------------
+
+-------------------------------------------------------------------------------
+Name                     Type            Size  Value                           
+-------------------------------------------------------------------------------
+rm                       prbs_reg_block  -     @431                            
+  cmd                    cmd_reg         -     @435                            
+    clr                  uvm_reg_field   ...    WO cmd[0:0]=1'h0               
+  status                 status_reg      -     @437                            
+    locked               uvm_reg_field   ...    RO status[0:0]=1'h0            
+  err_count              count_reg       -     @439                            
+    value                uvm_reg_field   ...    RO err_count[31:0]=32'h00000000
+  bit_count              count_reg       -     @441                            
+    value                uvm_reg_field   ...    RO bit_count[31:0]=32'h00000000
+  irq_status             irq_reg         -     @443                            
+    lol_seen             uvm_reg_field   ...    W1C irq_status[0:0]=1'h0       
+    lock_seen            uvm_reg_field   ...    W1C irq_status[1:1]=1'h0       
+  scratch                scratch_reg     -     @445                            
+    value                uvm_reg_field   ...    RW scratch[31:0]=32'h00000000  
+  id                     id_reg          -     @447                            
+    value                uvm_reg_field   ...    RO id[31:0]=32'h00000000       
+  ctrl                   ctrl_reg        -     @433                            
+    en                   uvm_reg_field   ...    RW ctrl[0:0]=1'h0              
+    mode                 uvm_reg_field   ...    RW ctrl[2:1]=2'h0              
+    lol_irq_en           uvm_reg_field   ...    RW ctrl[3:3]=1'h0              
+    lock_irq_en          uvm_reg_field   ...    RW ctrl[4:4]=1'h0              
+  map                    uvm_reg_map     -     @461                            
+    endian                               ...   UVM_LITTLE_ENDIAN               
+    effective sequencer  uvm_sequencer   ...   uvm_test_top.env.agt.sqr        
+    cmd                  cmd_reg         ...   @435 +'h4                       
+    status               status_reg      ...   @437 +'h8                       
+    err_count            count_reg       ...   @439 +'hc                       
+    bit_count            count_reg       ...   @441 +'h10                      
+    irq_status           irq_reg         ...   @443 +'h14                      
+    scratch              scratch_reg     ...   @445 +'h18                      
+    id                   id_reg          ...   @447 +'h1c                      
+    ctrl                 ctrl_reg        ...   @433 +'h0                       
+-------------------------------------------------------------------------------
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO ../tb/uvm/regs_tests.svh(223) @ 12055000: uvm_test_top [TEST] 300 random operations done
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 12105000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/uvm/apb_agent.svh(109) @ 12105000: uvm_test_top.env.agt.mon [APBMON] transfers: writes=123 reads=177 pslverr=60 wait_cycles=300
+UVM_INFO ../tb/uvm/regs_env.svh(38) @ 12105000: uvm_test_top.env.cov [COV] apb coverage=87.5% (addr=88.9% dir=100.0% err=100.0% addr_x_dir=61.1%)
+
+==============================================
+  reg_random_test : PASSED
+==============================================
+
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 12105000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APBMON]     1
+[COV]     1
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[TEST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+
+$finish called at time : 12105 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:33:11 2026...
+  reg_random_test : PASSED
+EXIT 0

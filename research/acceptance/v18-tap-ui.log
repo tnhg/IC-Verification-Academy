@@ -1,0 +1,13 @@
+python -B -u -X utf8 .work\v18-learner\tap_ui.py --shots .work\v18-learner\shots
+PASS 320px tap-route, 3 clock edges, first 2, consequence 2, both logs, fixture ranges, answers and UVM source
+PASS 320px tap-order, 4 clock edges, first 2, consequence 4, both logs, fixture ranges, answers and UVM source
+PASS 320px tap-reset, 5 clock edges, first 3, consequence 5, both logs, fixture ranges, answers and UVM source
+PASS 390px tap-route, 3 clock edges, first 2, consequence 2, both logs, fixture ranges, answers and UVM source
+PASS 390px tap-order, 4 clock edges, first 2, consequence 4, both logs, fixture ranges, answers and UVM source
+PASS 390px tap-reset, 5 clock edges, first 3, consequence 5, both logs, fixture ranges, answers and UVM source
+PASS 1440px tap-route, 3 clock edges, first 2, consequence 2, both logs, fixture ranges, answers and UVM source
+PASS 1440px tap-order, 4 clock edges, first 2, consequence 4, both logs, fixture ranges, answers and UVM source
+PASS 1440px tap-reset, 5 clock edges, first 3, consequence 5, both logs, fixture ranges, answers and UVM source
+PASS 12 independent fixture, source, normal and fault evidence corruptions and recovery
+PASS observation path UI, source topic, job review and no simulation requests
+EXIT 0

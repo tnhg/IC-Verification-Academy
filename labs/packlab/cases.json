@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pck-order",
+    "title": "发完再解包完全一致，MOSI 就对了吗",
+    "lesson": "uvm-pack-order",
+    "file": "src/pck-order.sv",
+    "log": "logs/pck-order.log",
+    "faultLog": "logs/pck-order-fault.log",
+    "question": "SPI 写帧依次传 1 位方向、3 位地址和 8 位数据，各字段高位先行。写方向线上为 0。地址为 3，数据是十六进制 96。故障组把 UVM 1.2 的 big_endian 设为 0，发送和接收都用这个设置，按 pack 返回的位数组依次送出。会观察到什么？",
+    "options": [
+      "线上 396，往返也正确",
+      "线上 669，往返仍还原地址 3 和数据 96",
+      "线上 669，往返一定还原成地址 6 和数据 69"
+    ],
+    "answer": 1,
+    "why": "方向位不变。地址从 011 变成 110，数据从 10010110 变成 01101001，合起来是 0 110 01101001，即 669。接收端按同一错误约定处理，又把字段还原了。独立逐位检查从第 2 拍就发现不符。",
+    "result": "RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130",
+    "faultResult": "RESULT edges=12 first_bad=2 wire_bad=1 decoded_bad=0 end_ns=130"
+  },
+  {
+    "id": "pck-align",
+    "title": "两个打包字节应该发多少个时钟",
+    "lesson": "uvm-pack-align",
+    "file": "src/pck-align.sv",
+    "log": "logs/pck-align.log",
+    "faultLog": "logs/pck-align-fault.log",
+    "question": "调用 XSim UVM 1.2 的 pack_bytes，返回有效位数 12，得到两个字节 00 和 10。要求高位先行，只发送这一帧的有效位。故障组用数组长度乘 8 决定时钟数。首个多余采样沿和最终移位窗口分别是什么？",
+    "options": [
+      "第 12 沿，001",
+      "没有多余沿，001",
+      "第 13 沿，010"
+    ],
+    "answer": 2,
+    "why": "第二个字节的高 4 位有效，低 4 位是填充。第 12 沿结束时窗口为 001。随后再移入四个零，窗口变成 010。只把前 12 位解包仍能得到 01，必须独立检查采样次数。",
+    "result": "RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130",
+    "faultResult": "RESULT edges=16 first_bad=13 wire_bad=1 decoded_bad=0 end_ns=170"
+  },
+  {
+    "id": "pck-swap",
+    "title": "线上的 12 位都对，地址却解成了 7",
+    "lesson": "uvm-pack-swap",
+    "file": "src/pck-swap.sv",
+    "log": "logs/pck-swap.log",
+    "faultLog": "logs/pck-swap-fault.log",
+    "question": "引脚采到 2A7，方向 0，地址 2，数据 A7。正常组按 1、3、8 位解包。故障组读完方向后先取 8 位数据，再取 3 位地址，仍高位在前。故障组消耗的位数、地址和数据是什么？",
+    "options": [
+      "12 位，地址 7，数据 54",
+      "12 位，地址 2，数据 A7",
+      "只消费 9 位，地址为 0"
+    ],
+    "answer": 0,
+    "why": "2A7 的位串为 001010100111。按 0｜01010100｜111 切开得到数据 54、地址 7。两种顺序都消费 12 位，只有逐字段核对能发现此次解码异常。",
+    "result": "RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=0 end_ns=130",
+    "faultResult": "RESULT edges=12 first_bad=0 wire_bad=0 decoded_bad=1 end_ns=130"
+  }
+]

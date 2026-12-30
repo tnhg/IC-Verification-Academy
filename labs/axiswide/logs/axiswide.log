@@ -1,0 +1,64 @@
+https://github.com/omar1405/axis-stream-blocks @ f3f0aed19ed270cf4d4f6b8a2124d79e7053aed1
+2026-12-29T17:22:47.778300+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ python3 -V
+Python 3.11.13
+EXIT 0
+
+$ make test
+python3 scripts/run_tests.py
+block                   tests  passed     clocks     items
+axis_register             120     120     111887     36213
+axis_fifo                 174     174     521765    129782
+axis_width_converter      350     350     144570     40430
+axis_mux                   63      63      95278     29905
+axis_demux                 63      63      59743     17642
+axis_arbiter               77      77      90188     31310
+axis_async_fifo           240     240          0    720000
+ram_sdp                    84      84    1680000   1680000
+ram_tdp                    84      84    1680000   1680000
+1255/1255 tests passed, 204 testbench builds, 4383431 clocks, 4365282 items checked, 57 s
+EXIT 0
+VVP verified=1255 unique_builds=204 exit_nonzero=0 sha256=7a102dad39984b7d4ff0d6bc9489f7b4fc2d59bbca9ffa8b9112dfd86c54293c
+
+$ python3 scripts/ppa_report.py --check
+EXIT 0
+
+$ iverilog -g2012 -Wall -Wno-timescale -s probes -Pprobes.I=4 -Pprobes.O=3 -o probe_4_3.vvp rtl/axis_width_converter.v probes.sv
+EXIT 0
+
+$ vvp -N probe_4_3.vvp +packets
+TRACE tick=0 sv=1 sr=1 sd=44332211 sk=1111 sl=0 mv=0 mr=1 md=000000 mk=000 ml=0
+TRACE tick=1 sv=1 sr=1 sd=deadbe55 sk=0001 sl=1 mv=0 mr=1 md=000000 mk=000 ml=0
+TRACE tick=2 sv=1 sr=1 sd=00a3a2a1 sk=0111 sl=1 mv=1 mr=0 md=332211 mk=111 ml=0
+TRACE tick=3 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=332211 mk=111 ml=0
+TRACE tick=4 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=332211 mk=111 ml=0
+TRACE tick=5 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=011 ml=1
+TRACE tick=6 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=011 ml=1
+TRACE tick=7 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=a15544 mk=011 ml=1
+TRACE tick=8 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=a3a2a1 mk=111 ml=1
+TRACE tick=9 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=0 mr=1 md=000000 mk=000 ml=0
+PACKETS PASS bytes=8 packets=2 transfers=3 stalled_cycles=4
+probes.sv:177: $finish called at 255000 (1ps)
+EXIT 0
+
+$ vvp -N probe_4_3.vvp +reset
+RESET PASS discarded=6 stale_transfers=0 restart_bytes=52fa
+probes.sv:177: $finish called at 265000 (1ps)
+EXIT 0
+
+$ vvp -N probe_4_3.vvp +sweep
+SWEEP PASS input_bytes=4 output_bytes=3 packets=63 bytes=2016 in=819 out=693 source_waits=525 sink_waits=596
+probes.sv:177: $finish called at 14345000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -Wno-timescale -s probes -Pprobes.I=3 -Pprobes.O=5 -o probe_3_5.vvp rtl/axis_width_converter.v probes.sv
+EXIT 0
+
+$ vvp -N probe_3_5.vvp +sweep
+SWEEP PASS input_bytes=3 output_bytes=5 packets=63 bytes=2016 in=1023 out=429 source_waits=97 sink_waits=417
+probes.sv:177: $finish called at 12285000 (1ps)
+EXIT 0
+PASS axiswide | 1259 tests | 0 failed | 0 skipped

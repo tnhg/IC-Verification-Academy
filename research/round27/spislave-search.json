@@ -1,0 +1,694 @@
+{
+  "round": "round27",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector. One page per term, up to 30 names each. Discovery only. Results include historical candidates and unrelated matches.",
+  "results": [
+    {
+      "query": "seven segment cocotb",
+      "names": [
+        "M0stafaRady/seven_seg_gui",
+        "AIALRA-0/tt08-verilog-riscv-pipeline-cpu-aialra-main"
+      ]
+    },
+    {
+      "query": "7 segment cocotb",
+      "names": [
+        "M0stafaRady/seven_seg_gui",
+        "Kouskous56/ttsky-7seg-counter"
+      ]
+    },
+    {
+      "query": "7seg cocotb",
+      "names": [
+        "Kouskous56/ttsky-7seg-counter"
+      ]
+    },
+    {
+      "query": "7seg display language:Verilog license:mit size:<400",
+      "names": [
+        "PedroRoodrigues/7segment-display",
+        "pavanvangapandu3031-tech/bcd-to-7segment-verilog",
+        "NSB2004/FPGA-Dual-7Segment-Counter"
+      ]
+    },
+    {
+      "query": "seven segment multiplex language:Verilog size:<500",
+      "names": [
+        "Muhammad-Ali-2905/TimeMultiplexing-SevenSegmentDisplayUnit",
+        "quocbinhvan/Time-Multiplexed-Quad-Seven-Segment-Display",
+        "Sasmonk/FPGA-Time-Multiplexed-Seven-Segment-Display-System-",
+        "jogeshsingh/SEVEN_SEG_MULTIPLEXING_CIRCUIT_ON_FPGA",
+        "josh-macfie/VerilogMultiSevenSegment",
+        "Bathreesh/Seven_Segment_Basys3",
+        "YadavDeepak2310/bcd_sevensegment",
+        "Aabithali001/seven-segment-Vivado",
+        "BGourav05/Digital-Clock-with-Counters",
+        "qasimbawa/Basys3-Stopwatch-FPGA-Verilog",
+        "a-sai-sanjay/Digital_Stop_Watch",
+        "santhazsolt/fpga-verilog-digital-design",
+        "NitoHGa/Contador-de-pulsos----Verilog",
+        "One-Rivers/fpga-basys3-verilog",
+        "K-Alekhya/Digital-Clock",
+        "mihail-ivan-ov/tt-priority-encoded-fault-code-display",
+        "LAKSHITA1907/FPGA-Basys-3-Counters",
+        "Nisarg908/fpga-digital-combination-lock",
+        "malay811/Automated-Number-Plate-Recognition",
+        "HoseaMasih/FPGA-Stopwatch",
+        "DonaldB2003/Digital-Alarm-Clock"
+      ]
+    },
+    {
+      "query": "7 segment multiplex language:SystemVerilog size:<500",
+      "names": [
+        "Teemooooooooo/e155-lab2",
+        "njobanputra/e155_lab2",
+        "javin1121/muxed_seven_segment_display",
+        "HDiana10/ALU-4-bit-with-7-Segment-Display",
+        "ReinGolub2004/fpga-calculator",
+        "carmenmaria-4/Digital-Stopwatch-on-Spartan-7-FPGA-SystemVerilog",
+        "stefanghimpeteanu-jpg/FPGA-Multi-Channel-Timer-Verilog",
+        "Rex-Josaphat/E155-LAB3"
+      ]
+    },
+    {
+      "query": "seven segment driver language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "7-segment display driver language:Verilog license:mit size:<500",
+      "names": [
+        "NSB2004/FPGA-Dual-7Segment-Counter",
+        "abhijitdutta0/spartan7-8x16-sram",
+        "JSSaucedo/FPGA-Elevator-Controller"
+      ]
+    },
+    {
+      "query": "seven segment display language:SystemVerilog license:mit size:<300",
+      "names": [
+        "javin1121/muxed_seven_segment_display",
+        "paulkia/2-counters-seven-segment-display-fsm",
+        "sledward-dot-com/MA7Debug7SD",
+        "johnkouk469/transmitter-receiver-system-uart",
+        "nathanheil/Wack-A-Mole"
+      ]
+    },
+    {
+      "query": "7 segment display driver language:VHDL license:mit size:<500",
+      "names": [
+        "1337leets/VHDL-7Seg-Driver"
+      ]
+    },
+    {
+      "query": "7seg driver language:Verilog license:apache-2.0",
+      "names": []
+    },
+    {
+      "query": "seven segment multiplex cocotb in:readme language:Verilog size:<300",
+      "names": [
+        "memduhb/arm-single-cycle",
+        "Sishi8/tinymind-soc",
+        "snowice824/rv32i-fpga-soc"
+      ]
+    },
+    {
+      "query": "multiplexed seven segment testbench language:Verilog",
+      "names": [
+        "ShreeyaUnhale/fpga-smart-energy-meter-verilog",
+        "Nisarg908/fpga-digital-combination-lock",
+        "HoseaMasih/FPGA-Stopwatch"
+      ]
+    },
+    {
+      "query": "seven segment display iverilog language:Verilog license:mit size:<350",
+      "names": []
+    },
+    {
+      "query": "hex display controller language:SystemVerilog testbench",
+      "names": []
+    },
+    {
+      "query": "7 segment self checking testbench in:readme language:Verilog size:<250 license:mit",
+      "names": [
+        "na9endra21/UART-Tx-Rx-verilog",
+        "shyamch06/RISC-V-Single-Cycle-Processor",
+        "vageeshgaonkar1-git/artix7-fpga-evm",
+        "shyamch06/UART-Protocol-Implementation-on-FPGA",
+        "Mr-PeterMaged/Smart_Digital_Lock_System",
+        "kgvinuth/ijtag-sib-verilog",
+        "vaipan2081-stack/fpga-heart-rate-monitor-zedboard",
+        "shyamch06/RV32I_5Stage_Pipelined_Processor",
+        "SatyajitPatra06/calculator-soc",
+        "rohanbhatia36/3-Digit-BCD-ALU",
+        "srichataraju8/fgpa-reaction-trainer",
+        "janipranav38/johnson-counter-fpga",
+        "Balaji3476/item-dispense-monitor-verilog",
+        "emilylinchan/uart-verilog",
+        "ANISH0401/FPGA-Based-Smart-Traffic-Controller-using-Verilog-HDL",
+        "embedded26/FPGA-Water-Quality-Analyzer-DE2-115",
+        "abhayshrestac30/Traffic-light-controller",
+        "snowice824/rv32i-fpga-soc",
+        "Yuvaraj-Durai/vlsi-digital-design-projects",
+        "Amr-Said2005/verilog_lib",
+        "asmith-sathya-niranjan/seismic-health-monitoring-fpga",
+        "waleedalakwa/FPGA-Digital-Alarm-Clock",
+        "MaksBloxX/Verilog-Beginner-Lab",
+        "IshanUdaraPeiris/IEEE-754-FP-ALU",
+        "SAHIL-3108/riscv-fpga-processor",
+        "banana-peels-nonano/lfsr_dice_game",
+        "Rohith-Datta/rv32imf-5stage-soc",
+        "harshithahaha/seismic-health-monitoring-fpga",
+        "Nukebyt/FPGA-CNN-Accelerator",
+        "omar1405/arithmetic-primitives"
+      ]
+    },
+    {
+      "query": "seven segment self checking testbench in:readme language:SystemVerilog size:<250 license:mit",
+      "names": [
+        "chenyuliu577-cyber/jyd-rv32i-fpga-core",
+        "appleweiping/ethz-ddca",
+        "johnkouk469/transmitter-receiver-system-uart",
+        "javin1121/muxed_seven_segment_display",
+        "MarcinTechX/FPGA-RISC-CPU",
+        "VishwakGanesan/Smart-Radar",
+        "r800360/alarm-clock-sv",
+        "HJBhullar/FPGA__TRAFFIC_LIGHT_CONTROLLER",
+        "yashab248/SimpleCPU",
+        "botirkhan/riscv-pipelined-cpu",
+        "Stupid-handsome/jyd-rv32i-fpga-core",
+        "37214728aaa/jyd-rv32i-fpga-core",
+        "luoqingyan0603/jyd-rv32i-fpga-core",
+        "ond-rd/jyd-rv32i-fpga-core",
+        "T2mn/jyd-rv32i-fpga-core",
+        "yejiming2026/jyd-rv32i-fpga-core",
+        "confuse-ios/jyd-rv32i-fpga-core",
+        "H-ing-1/jyd-rv32i-fpga-core",
+        "dylanpeter666/jyd-rv32i-fpga-core",
+        "luyi16bits/jyd-rv32i-fpga-core",
+        "Blankll/jyd-rv32i-fpga-core",
+        "Earth-OL-Player/jyd-rv32i-fpga-core",
+        "ZheMoon/jyd-rv32i-fpga-core",
+        "em9002/jyd-rv32i-fpga-core",
+        "llm-stacking/jyd-rv32i-fpga-core",
+        "Marcellus-Lynn/jyd-rv32i-fpga-core",
+        "GreatQiuYun/jyd-rv32i-fpga-core",
+        "justincames/jyd-rv32i-fpga-core",
+        "Flaxben/jyd-rv32i-fpga-core",
+        "neithhogg/jyd-rv32i-fpga-core"
+      ]
+    },
+    {
+      "query": "seven segment language:Verilog user:vrctsssundaram",
+      "names": []
+    },
+    {
+      "query": "7-segment multiplexed cocotb in:readme language:Verilog size:<200",
+      "names": [
+        "nuatlabs/Fifo_TT",
+        "pe8sutd/tt-gf26g-mobilevit-approx",
+        "pe8sutd/tt-gf26g-tiny-vit-approx",
+        "libokuohai/asap-cpu-sky26-2026-05",
+        "snowice824/rv32i-fpga-soc",
+        "pe8sutd/ttgf26g-lenet5-uart",
+        "Tegerdar/tt-vlads-first-wokwi"
+      ]
+    },
+    {
+      "query": "seven segment multiplexed cocotb in:readme language:SystemVerilog",
+      "names": [
+        "systemkev/urbana_fpga_projects"
+      ]
+    },
+    {
+      "query": "7-segment multiplexed display in:readme language:Verilog license:apache-2.0 size:<100",
+      "names": [
+        "nuatlabs/Fifo_TT",
+        "meiniKi/tt03-another-piece-of-pi",
+        "Santiago-Robledo/tt06-ALU-Decoders",
+        "pe8sutd/tt-gf26g-mobilevit-approx",
+        "mauro-ciccone/tt-multitool-soc",
+        "pe8sutd/tt-gf26g-tiny-vit-approx",
+        "Tegerdar/tt-vlads-first-wokwi",
+        "Ramses-Castro/tt07-verilog-template",
+        "libokuohai/asap-cpu-sky26-2026-05",
+        "luisquezada93/-tt06-ALU-Decoders-Luis",
+        "pe8sutd/ttgf26g-lenet5-uart",
+        "Juan-garcial2/tt04-submission-template",
+        "valeriamq/ASIC-Design-Snake-Game-LED-Matrices"
+      ]
+    },
+    {
+      "query": "seven-segment multiplexing in:readme language:Verilog license:mit size:<200",
+      "names": [
+        "AngeloJacobo/FPGA_SDRAM_Controller",
+        "AngeloJacobo/FPGA_I2C_Implementation",
+        "BGourav05/Digital-Clock-with-Counters",
+        "Aadit2308/FPGA_based_digital_clock",
+        "Viswanath1729/Digital-Timekeeping-System-with-Alarm-and-Stopwatch",
+        "adapaprajushasree9-adapa/DIGITAL_CLOCK",
+        "NSB2004/FPGA-Dual-7Segment-Counter",
+        "VivekanandaReddy24/32-bit-Single-Cycle-RISCV-Processor-FPGA",
+        "vivekanandareddy793/Single-Cycle-RISC-V-Processor",
+        "isha-girdhar/Smart-Parking-Management-System",
+        "barathm1907/verilog-hdl",
+        "jogeshsingh/SEVEN_SEG_MULTIPLEXING_CIRCUIT_ON_FPGA",
+        "memduhb/arm-single-cycle",
+        "Viswanath1729/Asynchronous-FIFO-Verilog",
+        "vaipan2081-stack/fpga-heart-rate-monitor-zedboard",
+        "riteshverma082006-tech/lipsi_project",
+        "Sarbe5/lipsi_project",
+        "XuTangle/FPGA_I2C_Implementation",
+        "shyamch06/UART-Protocol-Implementation-on-FPGA",
+        "HiyaPatwal/DLD_LAB",
+        "s155003/fpga-smart-clock",
+        "Ahmed-Ashraf-Awan/riscv-pipelined-core",
+        "mfkiwl/FPGA_SDRAM_Controller",
+        "Supoustone/FPGA_SDRAM_Controller",
+        "Jerryhp/FPGA_SDRAM_Controller",
+        "forever0sun/FPGA_SDRAM_Controller",
+        "Ofthemasses/FPGA_SDRAM_Controller",
+        "Ganiganesh003/nexys4ddr-verilog-digital-timer",
+        "abhijitdutta0/spartan7-8x16-sram",
+        "joaopbicalho/CodingInVerilogHDL"
+      ]
+    },
+    {
+      "query": "seg7 cocotb",
+      "names": []
+    },
+    {
+      "query": "7segment cocotb in:readme language:Verilog",
+      "names": [
+        "wlmoi/TTSKY26A-BCD-TO-7SEGMENT"
+      ]
+    },
+    {
+      "query": "seven-segment language:Verilog license:apache-2.0 size:<160",
+      "names": [
+        "mattvenn/seven_segment_seconds",
+        "elenidough/Seven-Segment-Decoder-",
+        "NA-varez/tt-seven-segment",
+        "elenidough/Seven-Segment-Decoder",
+        "ghangaskan/JonsFirstTapeout",
+        "TheAndelope/seven_segment",
+        "cluosh/tt-simple-spinner",
+        "jorgemena/tt-template-bcd-decoder",
+        "Niderostezinho/tt-david-niderost-tiny",
+        "za240113602-boop/BCD_SevenSegment_3inputs",
+        "afiqarahman/tt-workshopa20261126",
+        "j-hiney/TinyTapeoutTest",
+        "seinn-zo/Wokwi-BCD_Seven-Segment_",
+        "GustavsSinats/tt-seven-segment-decoder",
+        "cy384/seven-segment-with-adder",
+        "fernandodli/tt-seven-segment-test",
+        "seinn-zo/Wokwi-BCD_Seven-Segment",
+        "M0HID/tt-seven-segment-decoder",
+        "soujanyacccir/tt_display",
+        "hexuanranhexuanra/tt-lyj-seven-segment-display",
+        "seinn-zo/Wokwi-BCD_Seven-Segment_GF",
+        "TinyTapeout/tt05-mask-rev-for-tim",
+        "CarlosDavidTorresRico/tt-7-segment-display",
+        "angelakristie/tt-angelas-initial",
+        "FrosteeBoi/seven_seg_binary_to_hex",
+        "FrosteeBoi/tt-kene-template-copy",
+        "TinyTapeout/tinycharacters-locked",
+        "TinyTapeout/seven-segment-with-adder",
+        "Night-Heron-code/tt-button-decimal-counter",
+        "elonzhou314-cloud/tt-template-nanchuan"
+      ]
+    },
+    {
+      "query": "seven segment language:SystemVerilog license:apache-2.0 size:<120",
+      "names": []
+    },
+    {
+      "query": "7seg language:SystemVerilog size:<160",
+      "names": [
+        "rodrigoolmos/axi-7seg-cntr",
+        "Pavithra5607/7segmentdisplay",
+        "rfikani/8-digit-hex-calc",
+        "13-43-40/7Segment-Clock",
+        "MarlonCosta/Marlon_Decoder_7Seg",
+        "FiruzFarhodov/bcd-7seg-decoder",
+        "gundipriya/BCD_to_7segment",
+        "aneeshp10/BCD-7Segment-Display",
+        "vmeirelle/FPGA-7seg-Sum",
+        "douglasleg1/DouglasDantas_7Segmentos_SV",
+        "24100645-tech/B01-BCD-7SEG",
+        "png06/digital-logic-7segment-decoder",
+        "ananya343B/BCD-7seg_layered_tb",
+        "dankank22/UPC-codes",
+        "rohankapse28/Task3-7Segment-Display-Driver",
+        "shrutikabhagat24/Task4-7Segment-Display-Driver",
+        "alinajentoiu/fpga-multi-timer-7seg-display",
+        "Guzier/Combinational_exercises"
+      ]
+    },
+    {
+      "query": "7seg controller language:Verilog size:<200",
+      "names": [
+        "JuliaAn-001/verilog-fsm-7seg-controller",
+        "orix6512/traffic-light-7seg",
+        "engrgba/7segmnet-controller-for-Xilinx-x-sp6-x9"
+      ]
+    },
+    {
+      "query": "sevenseg driver Verilog",
+      "names": []
+    },
+    {
+      "query": "multiplexed display language:Verilog license:mit size:<200",
+      "names": [
+        "AvalonSemiconductors/tt2-multiplexed-counter",
+        "BGourav05/Digital-Clock-with-Counters",
+        "snevindsouza/FPGA_DipSwitchControl_verilog",
+        "snevindsouza/FPGA_Matrix_Keypad_Verilog",
+        "abhijitdutta0/spartan7-8x16-sram",
+        "OzanEkame/FPGA-repo",
+        "NSB2004/FPGA-Dual-7Segment-Counter",
+        "kuzmaFPGA/FPGA_Matrix_Keypad_Verilog",
+        "MrwanNabeehAbdelwahab/4-Bit-ALU-Vivado-System",
+        "rohanbhatia36/3-Digit-BCD-ALU",
+        "Shubham-Mahajan-14/Digital-Clock-implementation-using-Verilog",
+        "fortunespell/vivado_HDL",
+        "snevindsouza/FPGA_Matrix_Timer_verilog",
+        "DonaldB2003/Digital-Alarm-Clock"
+      ]
+    },
+    {
+      "query": "bcd display cocotb language:Verilog",
+      "names": []
+    },
+    {
+      "query": "sevenseg cocotb in:readme language:Verilog",
+      "names": [
+        "asinghani/18224-s23-tapeout",
+        "olofk/ca_workshop_munich",
+        "divyavyas1985/18224-s23-tapeout_CMU",
+        "Mac16661/Soc-Designs"
+      ]
+    },
+    {
+      "query": "segment display language:Verilog user:vrctsssundaram",
+      "names": []
+    },
+    {
+      "query": "seven-segment scanner FPGA verilog",
+      "names": [
+        "okparej9/FPGA-Keypad-Scanner-"
+      ]
+    },
+    {
+      "query": "7 segment driver SystemVerilog testbench cocotb in:readme size:<200",
+      "names": [
+        "aziz-gharbi-cs/RV32I-Titan-Industrial-Grade-5-Stage-Pipelined-RISC-V-Processor-Verification-Framework",
+        "BigCubeCat/num_converter",
+        "naranyala/awesome-electrical-components",
+        "saguiitay/calculation-hub-naranyala-awesome-electrical-components"
+      ]
+    },
+    {
+      "query": "7-segment decoder cocotb in:readme language:Verilog size:<140",
+      "names": [
+        "SUJIN629/clock-sky130",
+        "nuatlabs/Fifo_TT",
+        "chipmango-design/silicon-dreams-m1-starter-repo",
+        "pe8sutd/tt-gf26g-lfsr-rng",
+        "wlmoi/TTSKY26A-BCD-TO-7SEGMENT",
+        "gitragi/Logic-Locked-Pseudo-RNG",
+        "snowice824/rv32i-fpga-soc",
+        "Tegerdar/tt-vlads-first-wokwi",
+        "Kushal-kumar671/12hr-s-clock",
+        "manopers47/Chipyatra-Kec",
+        "vicdeo2911/tt-test",
+        "jianqianggu/Art_science_tapeout_epr",
+        "jianqianggu/Art_science_tapeout"
+      ]
+    },
+    {
+      "query": "7 segment scan in:readme cocotb language:Verilog size:<130",
+      "names": [
+        "SUJIN629/clock-sky130",
+        "manopers47/Chipyatra-Kec",
+        "malex1269/tt-rana-dorada-run"
+      ]
+    },
+    {
+      "query": "7 segment multiplexer in:readme language:SystemVerilog license:mit size:<300",
+      "names": [
+        "blackwh1p/risc-v-soc",
+        "RavenCS1/basys3-projects",
+        "javin1121/muxed_seven_segment_display",
+        "MarcinTechX/Counter",
+        "Ahmed-Mohamed-01/Digital-Clock-System-Verilog",
+        "GAlexakis/FPGA-Simulator",
+        "MarcinTechX/FPGA-RISC-CPU",
+        "DarkLary2/fpga-rgb-pwm-controller",
+        "Yasemin-Kurt/Nexys-A7-PDM-Microphone-FIR-Visualizer",
+        "wlingracey/FPGA-Ultrasonic-Rangefinder",
+        "cheeseluk/RV32I-core",
+        "SidGuha/Lunar-Lander-FPGA-Module",
+        "CHOCH2R/whach_a_mole_systemverilog",
+        "siddharth11010/alu_rv32i",
+        "noorxjannat/morse_code",
+        "Silicogen-Labs/VerilogEval-Agentic",
+        "ErRennI/risc-v-soc",
+        "VishwakGanesan/Smart-Radar",
+        "mukundramanuj/cnn_on_de10-lite",
+        "Baungarten-CINVESTAV/RTLChallenge_FIMPES",
+        "ShahabuddinDanish/riscv-lite-processor"
+      ]
+    },
+    {
+      "query": "SPI slave cocotb",
+      "names": [
+        "ayoub-ac/spi-fpga-core",
+        "mahmoudhussein1227/cocotb-based-spi_slave-verification",
+        "SandeepGorrepati/spi-master-cocotb",
+        "AdamTarkhani/axi4lite-to-spi-bridge",
+        "Mahmoud-Abdo-001/SPI-interface",
+        "jvteodoro/spi-fpga-core"
+      ]
+    },
+    {
+      "query": "SPI slave language:Verilog license:mit size:<220",
+      "names": [
+        "nandland/spi-slave",
+        "opensatellite/spireg",
+        "A-Hares/SPI-NTI-GP",
+        "LucAce/MachXO2-SpiSlaveTestBuild",
+        "petergad14/SPI_verilog",
+        "junixdev360/Verilog_SPI_Slave",
+        "bushbecky/spi-slave",
+        "JARVISONFIRE/SPI_Slave",
+        "vivekrai97709/SPI-SLAVE",
+        "puspkml/SPI-Multi-Slave-Communication-in-Verilog",
+        "Sammybro11/SPI_Master-Slave_RTL_Design",
+        "arpitsingh7634/SPI_Master_Slave",
+        "XhovaniM8/spi-register-slave",
+        "Abdulrahman-mr/SPI-Project",
+        "HiddenHope/SPI-Master-Slave-Protocol",
+        "aditishreyavsl-web/spi-master-slave-verilog",
+        "Madhumitha-RTL/SPI-master-slave-Verilog",
+        "GauravDhak/SPI-Master-Slave-Communication-System",
+        "ssmiao/spi-slave",
+        "grahamjonesgs/spi-slave",
+        "pbsds/spi-slave",
+        "icelinker/spi-slave",
+        "superzjh/spi-slave",
+        "ihep2008/spi-slave",
+        "weiyuastro/spi-slave",
+        "sjkelly/spi-slave",
+        "Hhhcwx/spi-slave",
+        "MrLiujiefei/spi-slave",
+        "ninianhong/spi-slave",
+        "MicahSee/spi-slave"
+      ]
+    },
+    {
+      "query": "SPI slave language:SystemVerilog license:mit size:<250",
+      "names": [
+        "charkster/cmod_a7_spi_sram",
+        "charkster/tang_nano-scarf_pat_gen_edge_counter",
+        "Josuehmj/spi_reg_slave_uvm",
+        "sajjadAtlas/SPI-Slave-UVC",
+        "jissjoseph1997/spi_uvm",
+        "charkster/spi_3wire_slave",
+        "praveensaravanan30/SPI_Master_Slave_System",
+        "AbhinavPabba0502/spi-master-slave-sv",
+        "irsyadinexus/spi_cl",
+        "irsyadinexus/spi_fb_ds4",
+        "Grogu17/SPI-PROTOCOL",
+        "MaduDayal/APB-SPI-Verification",
+        "kozlov-dev/tang_nano-scarf_pat_gen_edge_counter",
+        "siriusm46/cmod_a7_spi_sram",
+        "charkster/adc_block_ram_spi_top",
+        "siriusm46/adc_block_ram_spi_top"
+      ]
+    },
+    {
+      "query": "SPI slave cocotb in:readme language:Verilog license:mit size:<220",
+      "names": [
+        "schang412/verilog-spi",
+        "ychong0711-ops/riscv-1dcnn-soc-sg13g2",
+        "Liuqi945/verilog-spi",
+        "alexantwi/verilog-spi",
+        "chad416/ihp-sg13g2-pwm"
+      ]
+    },
+    {
+      "query": "SPI slave cocotb in:readme language:SystemVerilog license:mit size:<200",
+      "names": []
+    },
+    {
+      "query": "SPI slave testbench license:mit language:Verilog size:<300",
+      "names": [
+        "XhovaniM8/spi-register-slave",
+        "arpitsingh7634/SPI_Master_Slave",
+        "Spurthy-S/SPI-Full-Duplex",
+        "Nexatiron/SPI-Master-Slave-IP-Verification",
+        "Bhaumik-Thakker/xSPI_Controller_and_Slave_with_CRC8_and_Retransmission",
+        "pranav2107-ctrl/SPI-IP-Verilog"
+      ]
+    },
+    {
+      "query": "SPI slave self checking language:Verilog size:<200",
+      "names": [
+        "omshreepanda60-dot/spi-master-slave-verilog",
+        "Siddik2930/SPI_Master_Slave",
+        "XhovaniM8/spi-register-slave",
+        "vishal-IIT28/spi-regblock-verification",
+        "Nexatiron/SPI-Master-Slave-IP-Verification",
+        "JignasuShah/spi-protocol-fpga",
+        "naveeennn/rtl-protocols",
+        "tamilkumaran-DV/SPI-Slave-Design-and-Verification",
+        "ShreyasPhansalkar28/SPI-MASTER-SLAVE-CONTROILLER",
+        "aarshthakkar-14/SPI---Master-controller-",
+        "pranav2107-ctrl/SPI-IP-Verilog",
+        "venz1908/verilog-rtl-lab",
+        "samad-abbasi/UART-SPI-I2C-Protocols-Verilog",
+        "priyanshupritam99149-source/verilog-foundations"
+      ]
+    },
+    {
+      "query": "SPI slave language:SystemVerilog license:apache-2.0 size:<200",
+      "names": [
+        "dineshannayya/qspis",
+        "vyges-ip/vyges-spi-host-lite",
+        "vyges/vyges-spi-host-lite",
+        "JomerDev/qspis",
+        "aqc112420/qspis",
+        "teburd/qspis",
+        "jacobnguen/qspis"
+      ]
+    },
+    {
+      "query": "SPI receiver language:Verilog license:mit size:<300",
+      "names": [
+        "prax-1/SPI_Verilog",
+        "s155003/arcade-graphics-pipeline"
+      ]
+    },
+    {
+      "query": "SPI peripheral language:SystemVerilog license:mit size:<140",
+      "names": [
+        "aukhalid/apb-peripheral-suite",
+        "Abhishek-Dhakad1/axi_protocol_suite",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC",
+        "dqvid3/cn03-arm-soc"
+      ]
+    },
+    {
+      "query": "SPI slave register bank language:Verilog license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "SPI slave iverilog in:readme language:Verilog license:mit size:<150",
+      "names": [
+        "schang412/verilog-spi",
+        "rishabht645/SPI-protocol-with-daisy-chain-configuration",
+        "pranav2107-ctrl/SPI-IP-Verilog",
+        "vivekrai97709/SPI-MASTER",
+        "divasit53/verification",
+        "vivekrai97709/SPI-SLAVE",
+        "INIYA-1010/AXI_SPI",
+        "Yarok14Technologies/Implementation-of-I2C-and-SPI-Protocols-Using-Verilog",
+        "sanjeev2426/apb-spi-master",
+        "Nexatiron/SPI-Master-Slave-IP-Verification",
+        "HariKrishna0088/VLSI-SPI-Master-Controller",
+        "bigsmart250/fpga-modules",
+        "kashishkaverappa12/rtl-axi4-lite-ip",
+        "rithik-sandron0103/SPI-Module",
+        "Desloft-debug/fpga-tang-nano-9k",
+        "shanakaprageeth/controlsys_modules",
+        "yeshwant1105/spi-verification-verilog",
+        "navyasairigapu/spi-dual-port-ram-verilog",
+        "ArpitP777/SPI_v1",
+        "Muhammad-Sohair/verilog-spi-i2c",
+        "rammkishorecs/Low_Power_SPI_UART",
+        "umeshkannakb/Communication-Protocols",
+        "Yuvaraj-Durai/vlsi-digital-design-projects",
+        "Geneticscrol/shrike-edgekit",
+        "tejas-gkt/peripheral-offload-engine",
+        "alexantwi/verilog-spi",
+        "Liuqi945/verilog-spi",
+        "s155003/arcade-graphics-pipeline",
+        "libfpga/libfpga",
+        "aagatep/lte-asic-sky130"
+      ]
+    },
+    {
+      "query": "spi-slave language:Verilog license:bsd-3-clause",
+      "names": []
+    },
+    {
+      "query": "SPI slave language:Verilog license:apache-2.0 size:<200",
+      "names": [
+        "MichaelBell/tt05-spi-peripheral",
+        "KaiPereira/SPI-Slave-ASIC",
+        "lixiaobo0922/tt10-spi-slave",
+        "nightseas/spi_slave_mm",
+        "Entritarus/tt_sergejsumnovs_spi_slave",
+        "adankvitschal/tt-spi",
+        "zhoufelix0558/spi_slave",
+        "Materloon/spi_slave_reg16b",
+        "garima19bajpayi/tt10-spi-7seg"
+      ]
+    },
+    {
+      "query": "SPI slave FPGA language:VHDL license:mit size:<100",
+      "names": []
+    },
+    {
+      "query": "keyboard matrix testbench in:readme language:Verilog license:mit size:<200",
+      "names": [
+        "xavier1cas/Keyboard_IVerilog",
+        "jiang-zexuan/fpga-voting-system",
+        "SYCKORE5/VerilogProjects",
+        "KATTA-00/rv32soc-vc709"
+      ]
+    },
+    {
+      "query": "keypad scanner in:readme language:Verilog license:mit size:<150",
+      "names": [
+        "allenblade-commits/Hexadecimal-Keypad-Scanner-using-Verilog-Public",
+        "Gagandeep-25/Keyboard_UART"
+      ]
+    },
+    {
+      "query": "matrix keypad cocotb in:readme language:SystemVerilog",
+      "names": [
+        "BigCubeCat/num_converter"
+      ]
+    },
+    {
+      "query": "matrix keypad language:Verilog license:apache-2.0 size:<140",
+      "names": []
+    },
+    {
+      "query": "keyboard scanner cocotb in:readme language:Verilog size:<180",
+      "names": [
+        "kassemmkk/nc-project-20260204-071906"
+      ]
+    }
+  ]
+}

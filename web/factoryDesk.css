@@ -1,0 +1,48 @@
+#factoryDesk{margin:18px 0;overflow-wrap:anywhere;min-width:0;line-height:1.7;font-size:14px;color:var(--body)}
+#factoryDesk #fdGuide{padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+#factoryDesk details{margin:0;padding:0}
+#factoryDesk summary{cursor:pointer;padding:12px 0;color:var(--text);font-size:14px;font-weight:600;min-height:44px;line-height:1.6}
+#factoryDesk summary::marker{color:var(--blue)}
+#factoryDesk p{font-size:14px;line-height:1.75;margin:8px 0 12px;color:var(--body)}
+#factoryDesk small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.55}
+#factoryDesk h3{font-size:16px;line-height:1.55;color:var(--text);margin:15px 0 5px}
+#factoryDesk summary strong{font-size:15px}
+#fdGuide>summary small{margin-top:4px}
+#factoryDesk fieldset{padding:0;margin:12px 0;border:none;min-width:0}
+#factoryDesk legend,#factoryDesk label{display:block;max-width:100%;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--text)}
+#factoryDesk #fdTabs{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));scroll-margin-top:82px}
+#factoryDesk button{white-space:normal;min-height:44px;max-width:100%;line-height:1.55;font-size:14px}
+#factoryDesk button[aria-pressed]{min-width:0;border:1px solid var(--border);border-radius:9px;padding:8px;background:var(--card);color:var(--text)}
+#factoryDesk button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:var(--blue)}
+#factoryDesk button[aria-pressed]:hover{border-color:var(--blue)}
+#factoryDesk [data-fd-via]{padding:10px 12px;width:100%;display:block;text-align:left;margin-bottom:8px}
+#factoryDesk code{display:block;padding:0;background:transparent;color:inherit;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#factoryDesk .fdSource,#factoryDesk #fdOrder{margin:10px 0;background:var(--soft);border-radius:9px;padding:9px 12px}
+#factoryDesk .fdSource small{font-family:Consolas,monospace;margin-bottom:4px}
+#factoryDesk .fdSource>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px;padding:4px 0}
+#factoryDesk .fdSource>div+div,#fdOrder>div+div{border-top:1px dashed var(--border)}
+#factoryDesk .fdSource i{font:12px/1.7 Consolas,monospace;color:var(--blue)}
+#fdOrder>div{padding:4px 0}
+#factoryDesk input{display:block;width:100%;color:var(--text);font:16px/1.55 Consolas,monospace;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);margin:6px 0 10px;min-height:44px}
+#factoryDesk #fdPreview{font-size:14px;color:var(--blue)}
+#factoryDesk #fdCheck,#factoryDesk #fdNext{margin:10px 0}
+#factoryDesk #fdFeedback{scroll-margin-top:90px}
+#factoryDesk #fdFeedback:not(:empty){padding-top:12px;border-top:1px solid var(--border)}
+#fdFeedback>strong{color:var(--text)}
+#fdFeedback[data-result="ok"]>strong{color:var(--green)}
+#fdFeedback .fdResults{margin:12px 0}
+#fdFeedback .fdResults>div{display:grid;grid-template-columns:48px 1fr 38px;gap:5px;padding:4px 8px;align-items:center;border-bottom:1px solid var(--border)}
+#fdFeedback .fdResults>div:nth-child(2){background:var(--tint);color:var(--blue)}
+#fdFeedback .fdResults b:last-child{text-align:right}
+#fdFeedback .fdResults span{font:14px/1.5 Consolas,monospace}
+#factoryDesk .fdEnd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:center;margin:8px 0 12px}
+#factoryDesk .inline{margin:0;font-size:14px;min-height:40px;padding:8px 0}
+@media(max-width:560px){
+ #factoryDesk #fdGuide{padding:0 10px}
+ #factoryDesk #fdTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #factoryDesk .fdSource{padding:8px}
+ #factoryDesk .fdSource>div{display:block}
+ #factoryDesk .fdSource small{font-size:12px}
+ #factoryDesk .primary,#factoryDesk .sub{width:100%;display:flex;justify-content:center}
+ #factoryDesk [data-fd-via]{padding:8px}
+}

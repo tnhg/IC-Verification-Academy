@@ -1,0 +1,193 @@
+### pr-plain
+[ PRBS7]
+  T1 lock: locked after 76 cycles
+  T1 err_count (clean) = 0 (ok)
+  T2 err_count (10 injected) = 10 (ok)
+  T3 relock: locked after 82 cycles
+  T3 lol_count = 1 (ok)
+[PRBS15]
+  T1 lock: locked after 84 cycles
+  T1 err_count (clean) = 0 (ok)
+  T2 err_count (10 injected) = 10 (ok)
+  T3 relock: locked after 90 cycles
+  T3 lol_count = 1 (ok)
+[PRBS31]
+  T1 lock: locked after 100 cycles
+  T1 err_count (clean) = 0 (ok)
+  T2 err_count (10 injected) = 10 (ok)
+  T3 relock: locked after 106 cycles
+  T3 lol_count = 1 (ok)
+--------------------------------------------
+ RESULT: PASS
+--------------------------------------------
+
+### pr-prbs_clean_test_d0
+tb_top: channel delay = 0 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_clean_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41055000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 82175000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 123455000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 123555000: uvm_test_top.env.agt.mon [MON] injected=0 locks=3 losses_of_lock=0 checkpoints=3
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 123555000: uvm_test_top.env.agt.mon [MON] coverage: inj=0.0% (mode=0.0% bitpos=0.0% locked=0.0% mode_x_pos=0.0%) lol=0.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 123555000: uvm_test_top.env.sb [SB] checkpoints passed=3 failed=0  bits checked=12072  errors counted=0
+  prbs_clean_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_clean_test_d3
+tb_top: channel delay = 3 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_clean_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41135000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 82335000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 123695000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 123795000: uvm_test_top.env.agt.mon [MON] injected=0 locks=3 losses_of_lock=0 checkpoints=3
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 123795000: uvm_test_top.env.agt.mon [MON] coverage: inj=0.0% (mode=0.0% bitpos=0.0% locked=0.0% mode_x_pos=0.0%) lol=0.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 123795000: uvm_test_top.env.sb [SB] checkpoints passed=3 failed=0  bits checked=12072  errors counted=0
+  prbs_clean_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_clean_test_d7
+tb_top: channel delay = 7 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_clean_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41135000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 82335000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 123695000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=0 expected=0 bits=4024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 123795000: uvm_test_top.env.agt.mon [MON] injected=0 locks=3 losses_of_lock=0 checkpoints=3
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 123795000: uvm_test_top.env.agt.mon [MON] coverage: inj=0.0% (mode=0.0% bitpos=0.0% locked=0.0% mode_x_pos=0.0%) lol=0.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 123795000: uvm_test_top.env.sb [SB] checkpoints passed=3 failed=0  bits checked=12072  errors counted=0
+  prbs_clean_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_error_test_d0
+tb_top: channel delay = 0 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_error_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 21935000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=17 expected=17 bits=2112 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41265000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=22 expected=22 bits=4048 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 66805000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=27 expected=27 bits=6600 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 84645000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=13 expected=13 bits=1696 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 111425000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=28 expected=28 bits=4376 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 122995000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=39 expected=39 bits=5528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 148525000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=14 expected=14 bits=2440 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 177095000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=34 expected=34 bits=5304 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 205525000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=47 expected=47 bits=8144 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 205625000: uvm_test_top.env.agt.mon [MON] injected=113 locks=3 losses_of_lock=0 checkpoints=9
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 205625000: uvm_test_top.env.agt.mon [MON] coverage: inj=86.5% (mode=100.0% bitpos=100.0% locked=50.0% mode_x_pos=95.8%) lol=0.0% chk=33.3%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 205625000: uvm_test_top.env.sb [SB] checkpoints passed=9 failed=0  bits checked=20272  errors counted=113
+  prbs_error_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_error_test_d3
+tb_top: channel delay = 3 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_error_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 22015000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=17 expected=17 bits=2112 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41345000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=22 expected=22 bits=4048 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 66885000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=27 expected=27 bits=6600 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 84725000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=13 expected=13 bits=1696 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 111505000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=28 expected=28 bits=4376 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 123075000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=39 expected=39 bits=5528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 148605000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=14 expected=14 bits=2440 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 177175000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=34 expected=34 bits=5304 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 205605000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=47 expected=47 bits=8144 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 205705000: uvm_test_top.env.agt.mon [MON] injected=113 locks=3 losses_of_lock=0 checkpoints=9
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 205705000: uvm_test_top.env.agt.mon [MON] coverage: inj=86.5% (mode=100.0% bitpos=100.0% locked=50.0% mode_x_pos=95.8%) lol=0.0% chk=33.3%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 205705000: uvm_test_top.env.sb [SB] checkpoints passed=9 failed=0  bits checked=20272  errors counted=113
+  prbs_error_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_error_test_d7
+tb_top: channel delay = 7 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_error_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 22015000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=17 expected=17 bits=2112 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 41345000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=22 expected=22 bits=4048 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 66885000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=27 expected=27 bits=6600 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 84805000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=13 expected=13 bits=1696 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 111585000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=28 expected=28 bits=4376 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 123155000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=39 expected=39 bits=5528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 148685000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=14 expected=14 bits=2440 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 177255000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=34 expected=34 bits=5304 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 205685000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=47 expected=47 bits=8144 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 205785000: uvm_test_top.env.agt.mon [MON] injected=113 locks=3 losses_of_lock=0 checkpoints=9
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 205785000: uvm_test_top.env.agt.mon [MON] coverage: inj=86.5% (mode=100.0% bitpos=100.0% locked=50.0% mode_x_pos=95.8%) lol=0.0% chk=33.3%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 205785000: uvm_test_top.env.sb [SB] checkpoints passed=9 failed=0  bits checked=20272  errors counted=113
+  prbs_error_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_lol_test_d0
+tb_top: channel delay = 0 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_lol_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 11055000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 28815000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 39935000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 58495000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 69775000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 87775000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 87875000: uvm_test_top.env.agt.mon [MON] injected=601 locks=6 losses_of_lock=3 checkpoints=6
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 87875000: uvm_test_top.env.agt.mon [MON] coverage: inj=100.0% (mode=100.0% bitpos=100.0% locked=100.0% mode_x_pos=100.0%) lol=100.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 87875000: uvm_test_top.env.sb [SB] checkpoints passed=6 failed=0  bits checked=7656  errors counted=24
+  prbs_lol_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_lol_test_d3
+tb_top: channel delay = 3 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_lol_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 11135000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 28975000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 40095000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 58735000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 70015000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 88015000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 88115000: uvm_test_top.env.agt.mon [MON] injected=601 locks=6 losses_of_lock=3 checkpoints=6
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 88115000: uvm_test_top.env.agt.mon [MON] coverage: inj=100.0% (mode=100.0% bitpos=100.0% locked=100.0% mode_x_pos=100.0%) lol=100.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 88115000: uvm_test_top.env.sb [SB] checkpoints passed=6 failed=0  bits checked=7656  errors counted=24
+  prbs_lol_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### pr-prbs_lol_test_d7
+tb_top: channel delay = 7 bits
+UVM_INFO @ 0: reporter [RNTST] Running test prbs_lol_test...
+WARNING: Out of bounds value range in bin 'many' for Coverpoint 'cp_errs' is converted to nearest valid bounded range of [11:0].
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 11135000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 28975000: uvm_test_top.env.sb [SB] PRBS7 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 40175000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 58815000: uvm_test_top.env.sb [SB] PRBS15 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 70095000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=3 expected=3 bits=1024 lol_count=0
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(35) @ 88175000: uvm_test_top.env.sb [SB] PRBS31 checkpoint ok: errors=5 expected=5 bits=1528 lol_count=0
+UVM_INFO ../tb/uvm/prbs_monitor.svh(108) @ 88275000: uvm_test_top.env.agt.mon [MON] injected=601 locks=6 losses_of_lock=3 checkpoints=6
+UVM_INFO ../tb/uvm/prbs_monitor.svh(113) @ 88275000: uvm_test_top.env.agt.mon [MON] coverage: inj=100.0% (mode=100.0% bitpos=100.0% locked=100.0% mode_x_pos=100.0%) lol=100.0% chk=77.8%
+UVM_INFO ../tb/uvm/prbs_scoreboard.svh(54) @ 88275000: uvm_test_top.env.sb [SB] checkpoints passed=6 failed=0  bits checked=7656  errors counted=24
+  prbs_lol_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0

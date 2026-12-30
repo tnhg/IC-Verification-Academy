@@ -1,0 +1,357 @@
+{
+  "round": "round23",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP after tree filtering. License labels only for screening. GitLab returns at most 50 names per query, trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/abdelazeem201/APB-I2S",
+      "commit": "d752373db7e73cf932d1ecd762371a555f345505",
+      "files": 6,
+      "archive_sha256": "f84a506a60daea7a1b9bfb6df00871e1e661ac4cb38b26f72f6c8049fba2e7a8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ashna-2021/RV32-CAN-SoC",
+      "commit": "8356200c97940ce6609246211539eb42ae5b09b4",
+      "files": 56,
+      "archive_sha256": "69d71cdd301fc45d0c52aaabb6f6662940ea2f72bf9f16082f014e81ef42f227",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/bhagwat-rahul/tinyqv-can-bus",
+      "commit": "de77180e1f9b6938273eb48bcc1614d13d6b1d6b",
+      "files": 34,
+      "archive_sha256": "13326e7f036d186b566f164822e8b59b901c51e29e99f9587d26d1f48b23c8c0",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/BigTurtle8/tt-i2s-transmitter",
+      "commit": "629381410b88ec5f790990f776557e6826453b10",
+      "files": 22,
+      "archive_sha256": "81ba3ce06e2e51edee372aaf2d060da1f47e7dbf73732756d475467b347a8f7a",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/bristol-silicon/periph-video",
+      "commit": "0bef59df1d70ae342626a2eb43580cb4f9762649",
+      "files": 36,
+      "archive_sha256": "2e2ae88c603d152ef53233c46775989cd5838704096d1cec3d007c91c1cc38ce",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/DFiantWorks/vga-monitor-sim",
+      "commit": "4fb79a2f32ef1eb5572903eb7494105716e85c14",
+      "files": 38,
+      "archive_sha256": "532963b0938624707cca10ca2f0fbd9f426400e0496aff1145313a04ef036e93",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/diegofa2004/i2s-modules",
+      "commit": "29af695b0c35e9bdaa3405b85f79d697397f6b66",
+      "files": 10,
+      "archive_sha256": "63664b1d389c9b228ac59e07e49b7778dabbb983629bd5a0c376225c4b539813",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/DootDoot4567/vga-display-controller",
+      "commit": "01597ec5ca0360c5b4650a719fe9a7d3e4b093ed",
+      "files": 7,
+      "archive_sha256": "b8605f97db0f6d437ae87641b53960c8b2a5d385216dc8653bb20d5d4e7425c1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/efabless/EF_I2S",
+      "commit": "d335705ff10cbaf1eae6e42da9d41871551c5245",
+      "files": 56,
+      "archive_sha256": "15074199403d9ebc3791e5ace15e44419628d07c0527b6035a153fdf35de47bd",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/eoD-141/Video-Stream-Transmission-Between-FPGAs-",
+      "commit": "244eb8af0e5a43c1d167205121355c460660356c",
+      "files": 98,
+      "archive_sha256": "2598f9b6d1125f2711ffca9235a6bdb6b0b2a4a4d59b9d482df45fb24fb2e16c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/etherblade-net/VIDEO_downscaler_2x2",
+      "commit": "83396057d015b797dbd1697836a102651c8b8303",
+      "files": 37,
+      "archive_sha256": "dfa8a49e8fd7e9af736c4b8394fa807a6720a9d976ff5bafde74596b12bcaa7c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/gandhiishere/CAN_controller",
+      "commit": "8a5e52d2ed0e70711f57ab621484a8452edef20b",
+      "files": 22,
+      "archive_sha256": "cc4a09eca256ce680cd714c959cc98f0ba40f3cee2b51468b1f0283a2489f7e7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/groundctrl2/fpga-video-compositor",
+      "commit": "ec150c84951198612188ba390d00332e426e7dc8",
+      "files": 12,
+      "archive_sha256": "c0c73263ab9548648809470c0274978dab9809639e8d7ecf6f44f6416a6b2859",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jaya1240/Can-stm32-automotive-monitor",
+      "commit": "5c0fdbba1d85a602050713d51aa200a8e29fb194",
+      "files": 15,
+      "archive_sha256": "064032e05b0fa7493a5be6ac8c4dab552d9ccdaec161d76cfa709ce9521af6b0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jbp261/VGA-Timing-Controller",
+      "commit": "12e39114893a1d94e17b855cd514b948a58c7761",
+      "files": 10,
+      "archive_sha256": "1c3041dcf8b9bcb10fca0b248d2341f3b10cb319090071f2b03a5c24dcfec124",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kabirvirk1206/vga-timing-generator",
+      "commit": "fed155c0f02517fdb6feb6faf3c5ce27ce6cbcfe",
+      "files": 7,
+      "archive_sha256": "0cc8b2b690c766035b24ad285bbf9a5dc7a700df5cf79a2d14683edf1f9a6f69",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/noritsuna/ttihp25b-tt_um_noritsuna_CAN_CTRL",
+      "commit": "7b938188ff7440edfcfe3272614e9efb24164260",
+      "files": 29,
+      "archive_sha256": "5c60b4df9123d30d1bb44de1cb6f83bb0f663c3eff6cd0666471395d22570356",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Rohit-Jagadeesha/CAN-Controller-RTL-to-GDSII",
+      "commit": "304aebd52a7f2b02210c02c8a1716f896dfc656d",
+      "files": 11,
+      "archive_sha256": "78c0c9e09fd8283d5a0840f49d89e8dabbed2e9c2f335bd9f87a5993aa402f64",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rrrh/i2s_loopback_tt",
+      "commit": "12eea25c5d10e503c375dcab09180723ee93fd58",
+      "files": 23,
+      "archive_sha256": "001dbbeeeecb0b4a771bdc2d33f7dd5aaf5f6a593a39168b12cc056212e62d5e",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/saper6569/Verilog-I2S-Transmitter",
+      "commit": "24ae8f840598c8608b1dcdbad789cb3e4db1c65e",
+      "files": 4,
+      "archive_sha256": "4a7811f20f47235ae0130198f81ccb5218103d17a8bfbda5e2a2294f04e24429",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/WangXuan95/FPGA-CAN",
+      "commit": "49e4413d2cd74747e42d00c2f079e4d8253147b3",
+      "files": 13,
+      "archive_sha256": "0b4169cdf371d82f2f0cdc5cafacb345c009d23c49f594586b6a2e77bdfb22bf",
+      "license": "unknown"
+    },
+    {
+      "repo": "https://github.com/wen-ethan/serial-vga-display",
+      "commit": "1c84aefe93236760607ef0c15199e2ad78fe850f",
+      "files": 39,
+      "archive_sha256": "629077fc13eddcd6f50c33201f5456821fea07bcd78439fa0d72e6e628d3fa99",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/zaaynn123/VGA_FPGA",
+      "commit": "cdb6c2caa74cc42a7987e1331f463236440bc44c",
+      "files": 12,
+      "archive_sha256": "0382c719e517afb42980985136e67b27c3d0acf3841e2a7ab2acbf75a23eab03",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "i2s",
+      "names": [
+        "crepp_git/crepp.io/codes/examples/python/version_2.x-raspberry_pi_pico/audio/v2.x-audio.i2s_test",
+        "virtuose/rpi5_quad_i2s_slave",
+        "checkmk1/checkmk_broccoli2shell",
+        "AlbertoMarnetto/sdgi2sf2",
+        "virtuose/rpi5_quad_i2s_master",
+        "harmlessteddy/pi2soc",
+        "gorkovoy.dv/esp32audio-i2s",
+        "gavemine/py-xiaozhi",
+        "rodriguesthomas/Formulaire-RI2S",
+        "toni.jelasac/esp-i2s-audio-streamer-over-tcp",
+        "jmmarino2/STM32_I2S_Training_PCB",
+        "Jhonx1/ejemplo-ci-2-s",
+        "nrxlab/ndi2stream",
+        "earthscope/public/epic/mt/lemi2seed",
+        "sabbirhshakilee/audioport_i2s",
+        "rhtap-test-organization-jk/zigh4ii2s-java-springboot-gitops",
+        "rhtap-test-organization-jk/zigh4ii2s-java-springboot",
+        "chisel-chips/i2s-wishbone",
+        "jmmarino2/procesado-de-audio-con-stm32-e-i2s",
+        "pitlochry/esp32-audioi2s",
+        "fikri2808/emesyscore",
+        "sitinuraini2sia/sitinuraini2sia_tes",
+        "paperManu/ndi2shmdata",
+        "adamwisnup/pekan3-hari2stringarray",
+        "nicobou/ndi2shmdata",
+        "retrojdm/si473x-i2s-module",
+        "timothyle/bc05leanhtuanreactjsbuoi2state",
+        "led_project0.3.x/ESP32-HUB75-MatrixPanel-I2S-DMA",
+        "thimoteus/i2ssg",
+        "codeaurora-mirror/quic/la/platform/vendor/qcom-opensource/hsi2s-kernel",
+        "i2speed/i2speed161",
+        "rick0x00/I2S_AUDIO_DAC",
+        "hzahnlei/how-to-teensy4.1-i2s",
+        "hzahnlei/how-to-esp32-i2s",
+        "i2speed/i2speed.first",
+        "ulrik.hoerlyk.hjort/I2S-Simple-Buffer",
+        "ulrik.hoerlyk.hjort/I2S-Simple",
+        "bobby12/api2sql_public",
+        "rickfavan/dsi2si2",
+        "rickfavan/dsi2si1",
+        "psabatini/numeri2stringa",
+        "qwedsa/li2sjdfhguww",
+        "suoglu/i2s",
+        "luthfiaziz25/yii2shop",
+        "dmo2118/sdgi2sf2",
+        "MasterxQ/esp32-i2s-display-controller-ssd1289",
+        "firnsy/piduin-io",
+        "Cellie/M5visualisation_2core",
+        "UbikHardware/VLSIBlocks/I2SParallel",
+        "UbikHardware/VLSIBlocks/I2S"
+      ]
+    },
+    {
+      "query": "I2S FPGA",
+      "names": []
+    },
+    {
+      "query": "i2s verilog",
+      "names": []
+    },
+    {
+      "query": "VGA controller",
+      "names": [
+        "ahmed-ramsey-shahin/VGA-Controller",
+        "thomas.epperson/BrianHG-DDR3-Controller",
+        "gabrielnaber/vga-controller",
+        "H4nz11/fpgavgacontroller",
+        "daniel.s.ball/Microcontroller-VGA",
+        "DrewSOrtega/DigitalLogicVGA",
+        "nalostta/fpga101",
+        "aech824/VGA-Controller-IP",
+        "hadi_sfr/VGA-Controller-verilog",
+        "nicholas_jackson/bmp_2_6bit_vga"
+      ]
+    },
+    {
+      "query": "VGA verilog",
+      "names": [
+        "x653/hack-fpga",
+        "daveant1/385-final-project",
+        "adamryman/fpga-vga-pong",
+        "SuperAmi3401/MIPS_SuperRacing_SingleCycleCPU",
+        "Johnnn/logic-design-alphabet",
+        "nalostta/fpga101",
+        "aech824/VGA-Controller-IP",
+        "hadi_sfr/VGA-Controller-verilog"
+      ]
+    },
+    {
+      "query": "video timing",
+      "names": [
+        "JoeBoll/washroom-stall-advertising-prior-art",
+        "hoelee/universal-video-transcode",
+        "ofazzito/Auto-Synced-Translated-Dubs"
+      ]
+    },
+    {
+      "query": "cocotb VGA",
+      "names": []
+    },
+    {
+      "query": "UVM I2S",
+      "names": []
+    },
+    {
+      "query": "CAN Verilog",
+      "names": [
+        "ohwr/project/libre-fdatool",
+        "shariethernet/RPHAX",
+        "jjchico/verilog-examples"
+      ]
+    },
+    {
+      "query": "CAN SystemVerilog",
+      "names": [
+        "mmunir24/qSVS",
+        "arash1902/qSVS"
+      ]
+    },
+    {
+      "query": "CAN bus FPGA",
+      "names": [
+        "ohwr/project/phase",
+        "ohwr/project/maroc_csa"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/mmunir24/qSVS",
+      "license": "bsd-2-clause",
+      "commit": "03500d64c891bc5de243270228fc954d097a83c4",
+      "entries": 15,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "i2s verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Gitee",
+      "query": "VGA Verilog",
+      "status": "HTTP 403"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 11891811 commit lookup",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 81857350 project lookup",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 51271162 project lookup",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 43300843 project lookup",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 10010248 project lookup",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "project 7414994 project lookup",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/zaaynn123/VGA_FPGA",
+    "commit": "cdb6c2caa74cc42a7987e1331f463236440bc44c",
+    "license": "MIT",
+    "archive_sha256": "7a01839c8f8041e6b44f116a4b5170c89775dd303a8ddba589f556c548f8d2c1"
+  }
+}

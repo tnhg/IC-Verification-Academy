@@ -1,0 +1,80 @@
+https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem @ d8a7f568b86a8aa46c794984ba4a63c55e11cc16
+2026-12-29T18:23:46.086655+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ make figures
+mkdir -p build
+iverilog -Wall -g2012 -s tb -o build/test rtl/*.sv tb/tb.sv
+vvp build/test
+VCD info: dumpfile build/soc.vcd opened for output.
+PASS writes=337 reads=332 APB completions=669 wait cycles=1294
+tb/tb.sv:176: $finish called at 73820000 (1ps)
+python3 scripts/trace.py
+EXIT 0
+VCD edges=7382 AW=338 W=338 AR=332 B=337 R=332 APB=669 waits=1294 RAM_masks=16
+VCD bytes=858156 sha256=5fa310341478b39bf330e0fb6d8b37237940473828443530500c286e3a875c86
+REGENERATED docs/write.svg 283ec126b4efa220ec7681be365bfc2b27f175ce33d0418e152d9e8dda09e307
+REGENERATED docs/read.svg 4d863406ec3a3f5436a2d960550507cc7931f4c517b06a252370a4ad6ba89bc8
+REGENERATED docs/gpio.svg aaa52fa409e1c15b6e44a9de31c25e1689811628e7566e58b28ff8ae495a71b9
+REGENERATED docs/errors.svg 10d3482a2753c3328d3251f601c8d9a8249939f84f66e469a91224c105d92922
+REGENERATED docs/timer.svg ef2af56ea1247a2b7ecc96057a86474c379a01dc0aebeed16f1986ddf673debe
+REGENERATED docs/reset.svg a0ba32541c9725a010e6f0bdec97e58f6c57626653119a8d5a57fc870c91ea8a
+
+$ iverilog -Wall -g2012 -s boundary -o boundary.vvp rtl/bridge.sv rtl/soc_top.sv boundary.sv
+EXIT 0
+
+$ vvp -N boundary.vvp +lanes
+LANES PASS merged=11bb33dd count_write=SLVERR pending_masked=1 clear=1
+boundary.sv:113: $finish called at 940000 (1ps)
+EXIT 0
+
+$ vvp -N boundary.vvp +sweep
+SWEEP PASS modes=2 reload=0..17 cases=36
+boundary.sv:113: $finish called at 12080000 (1ps)
+EXIT 0
+
+$ vvp -N boundary.vvp +snapshot
+SNAPSHOT PASS sample=8 extra_stall=10 live_after=0 pending=1
+boundary.sv:113: $finish called at 400000 (1ps)
+EXIT 0
+
+$ iverilog -Wall -g2012 -s timeline -o timeline.vvp rtl/bridge.sv rtl/soc_top.sv timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+TRACE tick=0 resetn=0 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=0->0 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=1 resetn=1 aw=1 w=1 b=0 axaddr=40001000 axdata=00000008 axstrb=f sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=0->0 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=2 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=0->0 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=3 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=0 ready=1 wr=1 addr=40001000 data=00000008 strb=f commit=0 reload=0->0 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=4 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=1 ready=1 wr=1 addr=40001000 data=00000008 strb=f commit=1 reload=0->8 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=5 resetn=1 aw=0 w=0 b=1 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=6 resetn=1 aw=1 w=1 b=0 axaddr=40001008 axdata=00000007 axstrb=1 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=7 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=8 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=0 ready=1 wr=1 addr=40001008 data=00000007 strb=1 commit=0 reload=8->8 count=0->0 run=0->0 pending=0->0 irq=0->0
+TRACE tick=9 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=1 ready=1 wr=1 addr=40001008 data=00000007 strb=1 commit=1 reload=8->8 count=0->8 run=0->1 pending=0->0 irq=0->0
+TRACE tick=10 resetn=1 aw=0 w=0 b=1 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=8->7 run=1->1 pending=0->0 irq=0->0
+TRACE tick=11 resetn=1 aw=1 w=1 b=0 axaddr=40001000 axdata=00000005 axstrb=f sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=7->6 run=1->1 pending=0->0 irq=0->0
+TRACE tick=12 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=8->8 count=6->5 run=1->1 pending=0->0 irq=0->0
+TRACE tick=13 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=0 ready=1 wr=1 addr=40001000 data=00000005 strb=f commit=0 reload=8->8 count=5->4 run=1->1 pending=0->0 irq=0->0
+TRACE tick=14 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=1 ready=1 wr=1 addr=40001000 data=00000005 strb=f commit=1 reload=8->5 count=4->3 run=1->1 pending=0->0 irq=0->0
+TRACE tick=15 resetn=1 aw=0 w=0 b=1 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=3->2 run=1->1 pending=0->0 irq=0->0
+TRACE tick=16 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=2->1 run=1->1 pending=0->0 irq=0->0
+TRACE tick=17 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=1->5 run=1->1 pending=0->1 irq=0->1
+TRACE tick=18 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=5->4 run=1->1 pending=1->1 irq=1->1
+TRACE tick=19 resetn=1 aw=1 w=1 b=0 axaddr=4000100c axdata=00000001 axstrb=1 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=4->3 run=1->1 pending=1->1 irq=1->1
+TRACE tick=20 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=3->2 run=1->1 pending=1->1 irq=1->1
+TRACE tick=21 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=0 ready=1 wr=1 addr=4000100c data=00000001 strb=1 commit=0 reload=5->5 count=2->1 run=1->1 pending=1->1 irq=1->1
+TRACE tick=22 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=1 ready=1 wr=1 addr=4000100c data=00000001 strb=1 commit=1 reload=5->5 count=1->5 run=1->1 pending=1->1 irq=1->1
+TRACE tick=23 resetn=1 aw=0 w=0 b=1 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=5->4 run=1->1 pending=1->1 irq=1->1
+TRACE tick=24 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=4->3 run=1->1 pending=1->1 irq=1->1
+TRACE tick=25 resetn=1 aw=1 w=1 b=0 axaddr=4000100c axdata=00000001 axstrb=1 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=3->2 run=1->1 pending=1->1 irq=1->1
+TRACE tick=26 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=2->1 run=1->1 pending=1->1 irq=1->1
+TRACE tick=27 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=0 ready=1 wr=1 addr=4000100c data=00000001 strb=1 commit=0 reload=5->5 count=1->5 run=1->1 pending=1->1 irq=1->1
+TRACE tick=28 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=1 en=1 ready=1 wr=1 addr=4000100c data=00000001 strb=1 commit=1 reload=5->5 count=5->4 run=1->1 pending=1->0 irq=1->0
+TRACE tick=29 resetn=1 aw=0 w=0 b=1 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=4->3 run=1->1 pending=0->0 irq=0->0
+TRACE tick=30 resetn=1 aw=0 w=0 b=0 axaddr=00000000 axdata=00000000 axstrb=0 sel=0 en=0 ready=1 wr=0 addr=00000000 data=00000000 strb=0 commit=0 reload=5->5 count=3->2 run=1->1 pending=0->0 irq=0->0
+TIMELINE PASS ticks=31 writes=5 expiry=17,22,27 simultaneous_clear=22 cleared=28
+timeline.sv:91: $finish called at 326000 (1ps)
+EXIT 0
+PASS apbtimer | upstream complete | 4 independent probes

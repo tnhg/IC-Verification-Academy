@@ -1,0 +1,224 @@
+https://github.com/Tomer-Harari/rv32i-core @ bde2b790bb6c4c7e750dbd729a6f4361f9a8a3e1
+2026-12-29T16:02:38.345891+00:00
+Scratch only: rv32i_core.sv: 'dmem_we   = is_store && !halted;' => 'dmem_we   = rst_n && is_store && !halted;'
+Scratch only: rv32i_core.sv: "&& (rd != 5'd0) && !halted;" => "&& (rd != 5'd0) && rst_n && !halted;"
+
+$ /mnt/d/codex_project/20261229-IC/labs/compute/.runtime/usr/bin/verilator_bin --version
+Verilator 4.038 2020-07-11 rev v4.036-114-g0cd4a57ad
+
+$ /mnt/d/codex_project/20261229-IC/labs/compute/.runtime/usr/bin/verilator_bin --lint-only -Wall --top-module rv32i_soc rtl/rv32i_core.sv rtl/rv32i_soc.sv
+LINT PASS rv32i_soc -Wall
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 --version
+Python 3.11.13
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 tools/gen_program.py
+-> /mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/rtl/program.mem (12 words)
+ROM original=12 padding=1012 fill=ECALL
+Scratch only: rv32i_core.sv: 'logic [31:0] load_v;\n    always_comb begin' => 'logic [31:0] load_v;\n    always @* begin'
+Scratch only: run.py: 'verilog_sources=[RTL' => 'sources=[RTL'
+Scratch only: test_core.py: '    return iss' => '    print(f"LOCKSTEP words={len(words)} retired={len(got)} writes={sum(r[2] for r in got)} stores={sum(r[5] for r in got)} regs=32 dmem=1024")\n    return iss'
+
+TB_SEED=0
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 tb/run.py
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 0
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_core.fibonacci_runs (1/3)
+                                                            fib(10) through the assembler: trace-exact and the right answer.
+LOCKSTEP words=12 retired=67 writes=44 stores=1 regs=32 dmem=1024
+   690.00ns INFO     cocotb.regression                  test_core.fibonacci_runs passed
+   690.00ns INFO     cocotb.regression                  running test_core.bubble_sort_runs (2/3)
+                                                            Sort 12 seeded values in data memory, verify order and trace.
+LOCKSTEP words=40 retired=531 writes=311 stores=64 regs=32 dmem=1024
+  6030.00ns INFO     cocotb.regression                  test_core.bubble_sort_runs passed
+  6030.00ns INFO     cocotb.regression                  running test_core.random_lockstep (3/3)
+                                                            ~450 constrained-random instructions covering the full ISA:
+LOCKSTEP words=451 retired=401 writes=309 stores=36 regs=32 dmem=1024
+ 10070.00ns INFO     cocotb.regression                  test_core.random_lockstep passed
+ 10070.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_core.fibonacci_runs       PASS         690.00           0.02      29583.25  **
+                                                        ** test_core.bubble_sort_runs     PASS        5340.00           0.04     119051.86  **
+                                                        ** test_core.random_lockstep      PASS        4040.00           0.04     114967.01  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0              10070.00           0.11      92083.64  **
+                                                        **************************************************************************************
+
+XML results
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="0" />
+    <testcase name="fibonacci_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="90" time="0.023324012756347656" sim_time_ns="690.0" ratio_time="29583.2456965286" />
+    <testcase name="bubble_sort_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="98" time="0.04485440254211426" sim_time_ns="5340.0" ratio_time="119051.85884454082" />
+    <testcase name="random_lockstep" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="108" time="0.0351405143737793" sim_time_ns="4040.0" ratio_time="114967.01377298323" />
+  </testsuite>
+</testsuites>
+
+TB_SEED=7
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 tb/run.py
+Skipping compilation of /mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/sim_build/sim.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 7
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_core.fibonacci_runs (1/3)
+                                                            fib(10) through the assembler: trace-exact and the right answer.
+LOCKSTEP words=12 retired=67 writes=44 stores=1 regs=32 dmem=1024
+   690.00ns INFO     cocotb.regression                  test_core.fibonacci_runs passed
+   690.00ns INFO     cocotb.regression                  running test_core.bubble_sort_runs (2/3)
+                                                            Sort 12 seeded values in data memory, verify order and trace.
+LOCKSTEP words=40 retired=533 writes=311 stores=66 regs=32 dmem=1024
+  6050.00ns INFO     cocotb.regression                  test_core.bubble_sort_runs passed
+  6050.00ns INFO     cocotb.regression                  running test_core.random_lockstep (3/3)
+                                                            ~450 constrained-random instructions covering the full ISA:
+LOCKSTEP words=451 retired=403 writes=316 stores=33 regs=32 dmem=1024
+ 10110.00ns INFO     cocotb.regression                  test_core.random_lockstep passed
+ 10110.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_core.fibonacci_runs       PASS         690.00           0.03      25291.84  **
+                                                        ** test_core.bubble_sort_runs     PASS        5360.00           0.05     109459.07  **
+                                                        ** test_core.random_lockstep      PASS        4060.00           0.04     102525.52  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0              10110.00           0.12      81557.32  **
+                                                        **************************************************************************************
+
+XML results
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="7" />
+    <testcase name="fibonacci_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="90" time="0.027281522750854492" sim_time_ns="690.0" ratio_time="25291.84335864787" />
+    <testcase name="bubble_sort_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="98" time="0.04896807670593262" sim_time_ns="5360.0" ratio_time="109459.06722431313" />
+    <testcase name="random_lockstep" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="108" time="0.03959989547729492" sim_time_ns="4060.0" ratio_time="102525.52313750045" />
+  </testsuite>
+</testsuites>
+
+TB_SEED=42
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 tb/run.py
+Skipping compilation of /mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/sim_build/sim.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 42
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_core.fibonacci_runs (1/3)
+                                                            fib(10) through the assembler: trace-exact and the right answer.
+LOCKSTEP words=12 retired=67 writes=44 stores=1 regs=32 dmem=1024
+   690.00ns INFO     cocotb.regression                  test_core.fibonacci_runs passed
+   690.00ns INFO     cocotb.regression                  running test_core.bubble_sort_runs (2/3)
+                                                            Sort 12 seeded values in data memory, verify order and trace.
+LOCKSTEP words=40 retired=521 writes=311 stores=54 regs=32 dmem=1024
+  5930.00ns INFO     cocotb.regression                  test_core.bubble_sort_runs passed
+  5930.00ns INFO     cocotb.regression                  running test_core.random_lockstep (3/3)
+                                                            ~450 constrained-random instructions covering the full ISA:
+LOCKSTEP words=451 retired=414 writes=327 stores=40 regs=32 dmem=1024
+ 10100.00ns INFO     cocotb.regression                  test_core.random_lockstep passed
+ 10100.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_core.fibonacci_runs       PASS         690.00           0.02      27889.81  **
+                                                        ** test_core.bubble_sort_runs     PASS        5240.00           0.04     117414.07  **
+                                                        ** test_core.random_lockstep      PASS        4170.00           0.04     109924.82  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0              10100.00           0.12      86371.19  **
+                                                        **************************************************************************************
+
+XML results
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="42" />
+    <testcase name="fibonacci_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="90" time="0.024740219116210938" sim_time_ns="690.0" ratio_time="27889.80957520623" />
+    <testcase name="bubble_sort_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="98" time="0.04462838172912598" sim_time_ns="5240.0" ratio_time="117414.07142666346" />
+    <testcase name="random_lockstep" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="108" time="0.03793501853942871" sim_time_ns="4170.0" ratio_time="109924.81776872749" />
+  </testsuite>
+</testsuites>
+
+TB_SEED=1234
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3 tb/run.py
+Skipping compilation of /mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/sim_build/sim.vvp
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 1234
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_core.fibonacci_runs (1/3)
+                                                            fib(10) through the assembler: trace-exact and the right answer.
+LOCKSTEP words=12 retired=67 writes=44 stores=1 regs=32 dmem=1024
+   690.00ns INFO     cocotb.regression                  test_core.fibonacci_runs passed
+   690.00ns INFO     cocotb.regression                  running test_core.bubble_sort_runs (2/3)
+                                                            Sort 12 seeded values in data memory, verify order and trace.
+LOCKSTEP words=40 retired=517 writes=311 stores=50 regs=32 dmem=1024
+  5890.00ns INFO     cocotb.regression                  test_core.bubble_sort_runs passed
+  5890.00ns INFO     cocotb.regression                  running test_core.random_lockstep (3/3)
+                                                            ~450 constrained-random instructions covering the full ISA:
+LOCKSTEP words=451 retired=409 writes=318 stores=32 regs=32 dmem=1024
+ 10010.00ns INFO     cocotb.regression                  test_core.random_lockstep passed
+ 10010.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_core.fibonacci_runs       PASS         690.00           0.03      24400.70  **
+                                                        ** test_core.bubble_sort_runs     PASS        5200.00           0.05     102718.29  **
+                                                        ** test_core.random_lockstep      PASS        4120.00           0.04     102243.81  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0              10010.00           0.13      76877.71  **
+                                                        **************************************************************************************
+
+XML results
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1234" />
+    <testcase name="fibonacci_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="90" time="0.028277873992919922" sim_time_ns="690.0" ratio_time="24400.702831222705" />
+    <testcase name="bubble_sort_runs" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="98" time="0.05062389373779297" sim_time_ns="5200.0" ratio_time="102718.29399242696" />
+    <testcase name="random_lockstep" classname="test_core" file="/mnt/d/codex_project/20261229-IC/labs/compute/.runs/core-h5jtzv4w/tb/test_core.py" lineno="108" time="0.04029583930969238" sim_time_ns="4120.0" ratio_time="102243.80657109217" />
+  </testsuite>
+</testsuites>
+
+$ iverilog -g2012 -s directed -DPROGRAM_FILE="rtl/program.mem" -o directed.vvp rtl/rv32i_core.sv rtl/rv32i_soc.sv directed.sv
+
+$ vvp directed.vvp
+RETIRE pc=00000000 instr=ff800093 x1=fffffff8
+RETIRE pc=00000004 instr=4020d113 x2=fffffffe
+RETIRE pc=00000008 instr=0020d193 x3=3ffffffe
+RETIRE pc=0000000c instr=00700013 no_write
+RETIRE pc=00000010 instr=00010233 x4=fffffffe
+RETIRE pc=00000014 instr=00000073 no_write
+SHIFT PASS srai=fffffffe srli=3ffffffe x0=00000000
+directed.sv:115: $finish called at 120000 (1ps)
+
+$ vvp directed.vvp +bytes
+RETIRE pc=00000000 instr=f8000093 x1=ffffff80
+STORE pc=00000004 addr=00000000 mask=0010 data=80808080
+RETIRE pc=00000008 instr=00100103 x2=ffffff80
+RETIRE pc=0000000c instr=00104183 x3=00000080
+STORE pc=00000010 addr=00000000 mask=1100 data=ff80ff80
+RETIRE pc=00000014 instr=00201203 x4=ffffff80
+RETIRE pc=00000018 instr=00205283 x5=0000ff80
+RETIRE pc=0000001c instr=00002303 x6=ff808078
+RETIRE pc=00000020 instr=00000073 no_write
+LANES PASS masks=0010,1100 word=ff808078
+directed.sv:115: $finish called at 150000 (1ps)
+
+$ vvp directed.vvp +reset
+RESET valid=0 dmem_we=0 word=12345678
+STORE pc=00000000 addr=00000000 mask=1111 data=00000000
+RETIRE pc=00000004 instr=00000073 no_write
+RESET PASS preserved=12345678 released=00000000
+directed.sv:115: $finish called at 80000 (1ps)
+PASS rv32i | 15 tests | 0 failed | 0 skipped

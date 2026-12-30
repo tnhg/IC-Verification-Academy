@@ -1,0 +1,13 @@
+ACCESS time=55000 addr=c data=00000002
+ACCESS time=85000 addr=4 data=0000005a
+IDLE time=90000 psel=0 data=0000005a
+TX time=3140000 stop=1 decoded=5a expected=5a
+apb_gap.sv:29: $finish called at 3140000 (1ps)
+EXIT 0
+ACCESS time=55000 addr=c data=00000002
+ACCESS time=85000 addr=4 data=0000005a
+IDLE time=90000 psel=0 data=000000c3
+TX time=3140000 stop=1 decoded=c3 expected=5a
+FATAL: apb_gap.sv:28: previous transfer not retained
+       Time: 3140000  Scope: apb_gap
+EXIT 1

@@ -1,0 +1,3 @@
+logs/** -text
+*.py text eol=lf
+*.in text eol=lf

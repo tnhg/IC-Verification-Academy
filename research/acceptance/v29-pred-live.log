@@ -1,0 +1,5 @@
+PASS normal | APB=10 published=7 stale_reads=0 UVM_ERROR=0 final=00000000
+PASS busy | APB=10 published=7 stale_reads=1 UVM_ERROR=1 final=00000000
+PASS quiet | APB=10 published=7 stale_reads=1 UVM_ERROR=0 final=00000000
+PASS alias | APB=10 published=6 stale_reads=1 UVM_ERROR=1 final=00000000
+PASS reset | APB=10 published=7 stale_reads=1 UVM_ERROR=1 final=00000000

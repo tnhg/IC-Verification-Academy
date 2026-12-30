@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/vrctsssundaram/power-island-sequencer",
+  "commit": "06d3d91d7b47a9cf04c588584b5c143ec414e211",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/vrctsssundaram/power-island-sequencer/zip/06d3d91d7b47a9cf04c588584b5c143ec414e211",
+  "archive_sha256": "b039382db2ebefefd0e0b889282835abdc34d323e81aa47c72c02ca640ffa29e",
+  "files": {
+    ".github/workflows/rtl.yml": "4d66e71f2f8abde6c0b4b0da633dd69a30a23d224e7f7dd973a3ff206c7ce253",
+    ".gitignore": "4be49384508072309303fd0ebf0a21dd8f3df70b750c2fd998c1ce8c1f5a7c0b",
+    "LICENSE": "ba622573b5fbfccf1c52254414c9e8b95830500540c97e8416e28bc9be497583",
+    "Makefile": "b0b58cb9d94dab28a26ca3da34b9d85eb75682887200b0d8afc7611eef7141e2",
+    "README.md": "3c6cada3ef771fe38fa171663c6320623c2f180efc41e95dee6bd05e1bcb603f",
+    "docs/DATASHEET.md": "6a452d31cfc79cc3373313ed8feca35ad226e98cae370a9e11d33491cc7a441e",
+    "docs/DESIGN.md": "04de647e53f2ca117f3a07440b54c08c90b7c1192838e2c745548f50cb6e6090",
+    "docs/RESULTS.md": "0339480eb3d7fe01aab68fe45a8395bc6b3c2f0b69172ac9e17e01d0991fdfb2",
+    "docs/TESTING.md": "1f6e9a68fa5cbee1541df2fdd4b6e4062eedb94c470feb72bca96e38d96aaae6",
+    "rtl/power_island_fsm.sv": "5965923affd99c7b837d2433d9f3c3b49fbf9d83a5ef7c905d9bb4c64afd5e39",
+    "tb/tb_power_island_fsm.sv": "3348a1bebff40970b83416548788c304477f26a3f18a33b80e512b3e70c95180"
+  }
+}

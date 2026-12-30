@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/tcheol/cache-controller",
+  "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/tcheol/cache-controller/zip/3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+  "archive_sha256": "74e1af6caf88f7b5b237c4fb39e696243eb63ef0e9bf86ba6dcde5a7a9f9dfb4",
+  "files": {
+    ".gitattributes": "64a4d572e259855ea4307c1e89842081f13703c5b9f9a4a2f2aa93057da70f6f",
+    ".github/workflows/ci.yml": "2a1e5d1a5c680f531ffd6979d548c4a47c37f662a405b568fb45235c4b4f4154",
+    ".gitignore": "1569f2b8ced65da81c8f4b0895a1b57e201bba331de7623eafa5ffa9f83b901b",
+    "LICENSE": "611d12e4d2e055644ae45f311599fb002f88ae61f70f30f3cb464993f361f5fc",
+    "README.md": "5092a937c9ffbc0817964365de51ff1e1596bd1a6e0659eb9e533ad4aa75d025",
+    "rtl/cache_controller.v": "6b21c294547ced436c7f578f56b0887eca083c35e419c199e1b1a1794ea2a403",
+    "sim/run.bat": "ddc93d10f4e7588ab5a201e7445cca8714656f4785c0e89b62f98ac30dbfb70c",
+    "sim/run.do": "8f26009002138d77f5c5f82a01d93365d4674dee5886e978332e6309172acdc8",
+    "sim/sweep.do": "7ae8c223ac3980513fa5d0dcba1a11b31233b12ba80a54bc69c81068fe1912ca",
+    "tb/main_memory.sv": "2dffb70afdcf5d9e49602fb780cc3d722518dce8883c835e56648ee6dd8579f4",
+    "tb/tb_cache_controller.sv": "201c51d099e54857d126448ffc3896b4cb241ced6d583f9cf33fbab646fee681"
+  }
+}

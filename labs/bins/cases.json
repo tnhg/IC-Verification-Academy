@@ -1,0 +1,121 @@
+[
+  {
+    "id": "bin-gate",
+    "title": "等四拍，应该采几次",
+    "lesson": "sv-sample",
+    "project": "uvm-bridge",
+    "week": 7,
+    "task": "桥接器先完成一笔等 4 拍的错误读，再看另一场独立的零等待错误写。搭出可复用的 APB 完成条件，只在传输完成时调用 sample()，包括出错的传输。",
+    "hint": "SETUP 时 PENABLE 为 0。WAIT 时 PREADY 为 0。没有被选中的从设备不能记账。错误响应也是一次完成。",
+    "rows": [
+      "读",
+      "写"
+    ],
+    "cols": [
+      "成功",
+      "错误"
+    ],
+    "starter": {
+      "gate": [
+        "sel"
+      ]
+    },
+    "reference": {
+      "gate": [
+        "sel",
+        "en",
+        "ready"
+      ]
+    }
+  },
+  {
+    "id": "bin-space",
+    "title": "空读和满写应不应该算",
+    "lesson": "sv-ignore",
+    "project": "syncfifo",
+    "week": 7,
+    "task": "深度 4 的同步 FIFO。统计每次获准操作与沿前占用量的交叉。让分母只保留可能发生的组合。同拍读写都获准时记两次。",
+    "hint": "输入请求和获准操作不同。沿前已空，读不会获准。沿前已满，写不会获准。尝试类覆盖可以保留这两个格子，本题统计的是获准操作。",
+    "rows": [
+      "读",
+      "写"
+    ],
+    "cols": [
+      "空 · 0",
+      "中间 · 1–3",
+      "满 · 4"
+    ],
+    "starter": {
+      "accepted": false,
+      "before": true,
+      "omit": []
+    },
+    "reference": {
+      "accepted": true,
+      "before": true,
+      "omit": [
+        0,
+        5
+      ]
+    }
+  },
+  {
+    "id": "bin-twice",
+    "title": "让每个合法格至少命中两次",
+    "lesson": "sv-at-least",
+    "project": "syncfifo",
+    "week": 8,
+    "task": "验证计划升级。保持四个合法格不变，把每格达到覆盖所需的命中数设为 2。在 12 拍内自己安排读写，补齐仍缺一次的格子。",
+    "hint": "满时读一次，剩 3 项。马上补写一项，就能再读一次满队列。想要两次从空开始写，先把队列读空，留一拍再次写入。",
+    "rows": [
+      "读",
+      "写"
+    ],
+    "cols": [
+      "空 · 0",
+      "中间 · 1–3",
+      "满 · 4"
+    ],
+    "starter": {
+      "least": 1,
+      "steps": "222211110000"
+    },
+    "reference": {
+      "least": 2,
+      "steps": "222212111123"
+    }
+  },
+  {
+    "id": "bin-waits",
+    "title": "哪四笔可以补齐这张交叉表",
+    "lesson": "sv-cross-plan",
+    "project": "uvm-bridge",
+    "week": 9,
+    "task": "从 34 笔真实交易开始，用方向、响应和等待拍数做三维交叉。短等待为 1 至 3 拍，长等待为 4 至 8 拍。预算只有四笔，从七条已实测的定向用例中补齐 12 格。",
+    "hint": "先设置 3 与 4 的分界。两个读错误用例可能命中同一格。选中格子查看对应的原始交易，缺少哪种就补哪种。",
+    "rows": [
+      "读成功",
+      "读错误",
+      "写成功",
+      "写错误"
+    ],
+    "cols": [
+      "零等待",
+      "短等待",
+      "长等待"
+    ],
+    "starter": {
+      "cut": 2,
+      "more": []
+    },
+    "reference": {
+      "cut": 3,
+      "more": [
+        "close-r0",
+        "close-r4",
+        "close-w3",
+        "close-w4"
+      ]
+    }
+  }
+]

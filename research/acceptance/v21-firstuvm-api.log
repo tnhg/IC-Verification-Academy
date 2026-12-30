@@ -1,0 +1,3 @@
+PASS RAM source commit, classroom and four logs, six /api/text files, 9 spans, 12 anchors
+PASS 38 malformed requests, origin, MIME, busy lock, stale binding and no simulator calls
+PASS isolated firstuvm HTTP API (no simulations)

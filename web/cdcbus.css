@@ -1,0 +1,53 @@
+#cdcbusLab{margin:20px 0;color:var(--body);font-size:14px;container-type:inline-size}
+#cdcbusLab,#cdcbusLab *{min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+#cdcbusLab h3{margin:0;color:var(--text)}
+#cdcbusLab p{margin:10px 0 14px;line-height:1.75;font-size:14px}
+#cdcbusLab button{font-size:13px;color:var(--body);font-weight:550;border:1px solid var(--border);border-radius:8px;padding:7px 10px;background:var(--card);min-height:36px}
+#cdcbusLab button:hover:not(:disabled){border-color:var(--blue)}
+#cdcbusLab button:disabled{cursor:default;opacity:.4}
+#cdcbusLab button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:currentColor}
+#cdcbusLab #cdcbusFault[aria-pressed=true]{background:var(--rose);color:var(--bad)}
+#cdcbusLab .cdButtons,#cdcbusLab .cdNav,#cdcbusLab .cdStats{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#cdcbusLab .cdNav{justify-content:space-between;margin-top:16px}
+#cdcbusLab .cdNav button{display:grid;place-content:center}
+#cdcbusNow{font-size:14px;font-variant-numeric:tabular-nums;color:var(--text)}
+#cdcbusRange{width:100%;margin:5px 0 8px;accent-color:var(--blue);height:26px;cursor:pointer}
+#cdcbusScope{background:var(--soft);border-radius:10px;padding:6px}
+#cdcbusScope svg{display:block;margin:0 auto;max-width:850px;height:auto}
+#cdcbusScope .src,#cdcbusScope .norm{color:var(--blue)}
+#cdcbusScope .dst{color:var(--green)}
+#cdcbusScope .mut{color:var(--bad)}
+#cdcbusScope text{fill:currentColor;text-anchor:middle;font:600 12px/1 Consolas,monospace}
+#cdcbusScope text.bold{font-weight:800;fill:var(--text)}
+#cdcbusScope .left text{text-anchor:start}
+#cdcbusScope .end{text-anchor:end}
+#cdcbusScope .dim{fill:var(--muted)}
+#cdcbusScope .edge,#cdcbusScope .signal{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#cdcbusScope .signal{stroke-width:2.2}
+#cdcbusScope .grid{fill:none;stroke:var(--green);stroke-dasharray:2 3;opacity:.55}
+#cdcbusScope .sample{fill:var(--green);stroke:var(--card);stroke-width:1}
+#cdcbusScope .gap{fill:var(--bad);opacity:.15}
+#cdcbusScope .now{fill:var(--blue);opacity:.12}
+#cdcbusScope .cursor{stroke:var(--text);stroke-width:1;stroke-dasharray:4 3}
+#cdcbusScope .cursorDot{stroke:var(--text);fill:var(--card);stroke-width:1.5}
+#cdcbusLab .cdCaption{font-size:12px;margin:6px 0;color:var(--body);line-height:1.65}
+#cdcbusFrame p,#cdcbusHalt{padding:12px 14px;background:var(--tint);border-radius:10px}
+#cdcbusFrame p.cdAlert,#cdcbusHalt{background:var(--rose);color:var(--bad)}
+#cdcbusLab .cdStats{justify-content:space-between;margin:13px 0;font-size:13px}
+#cdcbusLab .cdStats b{font:600 15px Consolas,monospace;color:var(--text)}
+#cdcbusLab .cdChain{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:5px;align-items:center;margin:7px 0;font-size:13px;font-variant-numeric:tabular-nums}
+#cdcbusLab .cdChain span{text-align:center;padding:6px 0;line-height:1.5;background:var(--soft);border-radius:7px}
+#cdcbusLab .cdChain strong{display:block}
+#cdcbusLab .cdChain .changed{color:var(--blue);background:var(--tint)}
+#cdcbusLab details{margin-top:13px;border-top:1px solid var(--border)}
+#cdcbusLab summary{padding:10px 0;font-weight:600;cursor:pointer}
+#cdcbusLab pre{white-space:pre-wrap;margin:0 0 14px;padding:12px;background:var(--soft);color:var(--body);border-radius:9px;font:13px/1.7 Consolas,monospace;word-break:break-all}
+@container (max-width:410px){
+ #cdcbusLab .cdButtons{display:grid;grid-template-columns:1fr 1fr}
+ #cdcbusLab .cdButtons button{padding:6px 2px}
+ #cdcbusLab .cdNav button{width:30px;padding:4px}
+ #cdcbusNow{font-size:12px}
+ #cdcbusLab .cdChain{gap:3px;grid-template-columns:repeat(4,1fr);font-size:12px}
+ #cdcbusLab .cdChain b{grid-column:1/-1}
+ #cdcbusLab .cdStats{font-size:12px}
+}

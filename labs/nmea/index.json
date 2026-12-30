@@ -1,0 +1,111 @@
+[
+  {
+    "id": "nmea",
+    "title": "NMEA 语句过滤与 FIFO 断言",
+    "subtitle": "接收方还在等待，数据就变了。怎样用一条断言在成交前抓住错误？",
+    "level": "进阶",
+    "tags": [
+      "SystemVerilog",
+      "SVA",
+      "功能覆盖",
+      "随机种子",
+      "FIFO"
+    ],
+    "minutes": 110,
+    "repo": "https://github.com/G1974/nmea0183-fpga",
+    "commit": "efe5dc0a90f7a573bba1227a7238025228c12f85",
+    "license": "MIT",
+    "tool": "Verilator 5.020 · GCC 10.5 · GNU Make",
+    "command": "python labs/nmea/run.py nmea",
+    "log": "logs/nmea.log",
+    "passed": 11,
+    "summary": "上游主测和溢出测试通过，主测命中 22/22 个激励桶。另用仿真器种子做了 8 轮各 1000 条随机语句，8 组覆盖计数各不相同，再加 1 个 26 拍 FIFO 自检，共计 11 项。还运行了上游严格静态检查、8 轮原始回归和短波形测试。原始回归只有 1 种覆盖计数分布，短跑命中 14/22 个桶，均不重复计分。另有一条注错证据。范围限于 RTL 仿真。",
+    "files": [
+      {
+        "path": "vendor/nmea/rtl/nmea_fifo.sv",
+        "note": "第 42–52 行区分暂存、提交和读出指针。第 68 行只有两侧同时同意才读。第 71–83 行决定整句提交、回滚或舍弃。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "第 13–15 行的断言检查停顿后的数据。第 37 行起看 A1、B2、C3 的输入以及两拍暂停，接着追踪回滚与复位。"
+      },
+      {
+        "path": "logs/nmea.fault.log",
+        "note": "只在临时副本把读条件的 && 换为 ||。对照 tick=4 和 tick=5 的 valid、ready、out。找到 a_hold_byte 报错的准确位置。"
+      },
+      {
+        "path": "vendor/nmea/tb/nmea_sva.sv",
+        "note": "共 13 条上游 SVA。第 50 行要求读有效在等待后仍成立，第 66–68 行把检查器绑定到三个模块。"
+      },
+      {
+        "path": "vendor/nmea/rtl/nmea_parser.sv",
+        "note": "第 267–285 行检查校验值和结尾，再提交数据。第 317–323 行报告错误并撤销未提交字节。"
+      },
+      {
+        "path": "vendor/nmea/tb/nmea_tb_pkg.sv",
+        "note": "第 76 行起定义激励计数。第 205 行先记录选中的结束符，随后注错可能改变真正发出的内容。第 244 行计算没有命中的桶。"
+      },
+      {
+        "path": "vendor/nmea/tb/tb_nmea_core.sv",
+        "note": "第 60 行起有三个期望队列。第 195 行设置随机种子。第 266–287 行检查队列、计数和覆盖缺口。"
+      },
+      {
+        "path": "vendor/nmea/sim/Makefile",
+        "note": "查 test、test_ovf、regress 和 wave，比较随机数量、FIFO 深度和输出速率。"
+      },
+      {
+        "path": "checks.py",
+        "note": "check_suite 分组核对激励统计和报文守恒。check_probe 用暂存列表和已提交列表独立预测每一拍的可见字节。"
+      },
+      {
+        "path": "run.py",
+        "note": "先完整运行上游仿真，再用 +verilator+seed+N 追加 8 轮。负例只编译和运行隔离副本中的 FIFO 探针。"
+      },
+      {
+        "path": "README.md",
+        "note": "准备 6 个便携依赖，查看上游原件、平台附加项、实测计分和限制。"
+      },
+      {
+        "path": "logs/coverage-gap.log",
+        "note": "有意把错误比例设为 0，考察覆盖门槛。看 502 条转发记录后面的错误与 Make 退出码。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "从传感器的一行文字开始",
+        "text": "设备经串口送来多条语句。接收器收到校验值和结束符后，才知道一整句是否有效。FIFO 先把字节排队暂存，校验成功再提交，读端才能看见。错误语句被撤销。输出太慢时，连有效的整句也可能因空间不足被丢弃。"
+      },
+      {
+        "title": "先读两个总数",
+        "text": "主测随机产生 2000 条，另有首尾各 1 条定向语句。日志里 1407 条有效加 595 条错误，合计 2002。溢出测试有 444 条有效，其中 342 条转发，102 条因缓冲区不足被丢弃。两条等式分别说明了什么？"
+      },
+      {
+        "title": "用短波形找覆盖缺口",
+        "text": "覆盖桶给某种场景记次数。搜索日志里的 n=20，数出 4 个缺失的小数位数桶和 4 个未命中的注错桶。上游要求随机数量达到 500 才检查所有桶，所以 14/22 的短跑仍能通过。回到 n=2000，确认每桶都有样本。"
+      },
+      {
+        "title": "核对随机种子",
+        "text": "比较 FILE sim/seed_1.log 和 FILE sim/seed_2.log。两行种子编号不同，22 个计数却相同。再比较带 +verilator+seed+1 和 +verilator+seed+2 的结果。8 组统计不同只说明样本构成有变化，无法证明所有路径都覆盖了。"
+      },
+      {
+        "title": "寻找第一个错误字节",
+        "text": "探针在 tick=3 提交 A1、B2、C3，tick=4 输出 A1，接收方还没准备好。下一拍必须继续提供 A1。注错组却在 tick=5 换成 B2，此时 valid 仍高。上游 a_rd_stable 单看有效信号，新增 a_hold_byte 还检查数据，因此立即报错。正常组到 tick=6 才交付 A1。"
+      },
+      {
+        "title": "复跑并对照证据",
+        "text": "首次运行先按 README.md 准备依赖。运行 python labs/nmea/run.py nmea，定位 COVERAGE 汇总。再运行 python labs/nmea/run.py nmea --fault，确认出现预期的 HOLD_VIOLATION tick=5。故障仿真到此终止。"
+      }
+    ],
+    "challenge": "读正常探针 tick=7～11。D4 暂存后，下一拍的 abort 和写 E5 同时出现。先预测 B2、C3、D4、E5、F6 中哪些会成交，再用 trace 验证。若只统计写入次数，会误算哪个字节？",
+    "quiz": {
+      "q": "tick=4 时 valid=1、ready=0、out=A1。下一拍仍暂停，valid=1、out=B2，复位一直无效。哪项检查能在此刻抓到变化？",
+      "options": [
+        "只检查下一拍 valid 是否仍是 1",
+        "检查下一拍 valid 仍有效且 $stable(rd_data) 成立",
+        "等握手后才比较已成交的字节数"
+      ],
+      "answer": 1,
+      "why": "等待期间发送方要保留已经给出的字节。第 5 拍有效信号没有撤回，数据却已改变。比较相邻采样点的数据即可立即报错。"
+    }
+  }
+]

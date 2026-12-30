@@ -1,0 +1,5 @@
+CHECKED normal | 42 samples, 15 reads, 2 repairs
+DETECTED blind | first=7 illegal=8 readback=9
+DETECTED stale | first=27 illegal=28 readback=29
+DETECTED steal | first=34 illegal=34 readback=35
+CHECKED matrix | 2304 collisions, 144 cancelled, 2160 repairs, 11856 doubles blocked

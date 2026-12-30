@@ -1,0 +1,4 @@
+PASS 320 16 samples, raw lines, witness, edits, no credit
+PASS 390 64 samples, raw lines, witness, edits, no credit
+PASS 1440 16 samples, raw lines, witness, edits, no credit
+PASS 6 malformed source/log responses rejected, D retained, healthy reload

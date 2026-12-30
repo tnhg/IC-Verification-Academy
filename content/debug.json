@@ -1,0 +1,656 @@
+[
+  {
+    "project": "spi-master",
+    "title": "全零帧为什么没报警",
+    "prompt": "测试先发 00 再发 01。找出最先能证明串行位序有问题的证据。",
+    "path": "labs/sv/spi/fault.log",
+    "lines": [
+      "Time Resolution for simulation is 1ps",
+      "Built simulation snapshot snapshot",
+      "Fatal: mode 0 bit 0 mismatch tx=01",
+      "$finish called at time : 805 ns"
+    ],
+    "answer": 2,
+    "hint": "00 从任意一端开始读都是 0，只有带不对称比特的输入才能暴露反序。",
+    "why": "检查器从低位开始解释，主机仍然从高位开始发。发送 01 时，采样序号 0 上分别期待 1、实际看到 0。这里的 bit 0 是采样序号，并非字节最低位的编号。",
+    "fix": "恢复 tx[7-samples]。用 80 和 01 做对称的方向检查，再执行四模式全字节遍历。"
+  },
+  {
+    "project": "pwm",
+    "title": "高电平拍数正确，脉冲却迟到了",
+    "prompt": "这个周期的拍号从 0 到 255，duty 为 64。要求从第 0 拍起连续拉高 64 拍。哪条最早出现的记录已经足以否定这次输出？",
+    "path": "labs/basics/logs/pwm.fault.log",
+    "lines": [
+      "ALL 8 TESTS PASSED",
+      "FRAME width=8 duty=64 next=192 high=64 first=1 last=64",
+      "FATAL: pulse_check.sv:50: PHASE_MISMATCH width=8 duty=64 slot=0 expected=1 got=0",
+      "EXIT 1"
+    ],
+    "answer": 1,
+    "hint": "看 first 和 last。完整周期的汇总行出现在检查器的 FATAL 之前。",
+    "why": "编号 0 至 63 才是预期高电平区间。第一次高电平实际落在 1，最后一次落在 64，整段推迟了一拍。紧随其后的致命错误进一步指出第 0 拍读到了 0。",
+    "fix": "在干净的项目副本重跑。检查 first=0、last=63，再核对 4 位全档切换和同步复位用例。保留相移负例防止检查器退化。"
+  },
+  {
+    "project": "uart",
+    "title": "测试全绿，字节却变了",
+    "prompt": "上游检查了发送结束和队列排空。你要找出哪条记录足以证明接收内容被破坏。",
+    "path": "labs/rtl/logs/mutation.log",
+    "lines": [
+      "TESTS=2 PASS=2 FAIL=0 SKIP=0",
+      "DETECTED: UART payload mismatch #1: got 01, expected 00"
+    ],
+    "answer": 1,
+    "hint": "发送和接收各两项通过，只说明这些检查没有发现问题。",
+    "why": "首字节 00 变成 01，异或差为 01。取下一笔数据继续比较差值，检查接收寄存器到并行出口的 bit 0。这里的故障是在临时副本的输出寄存器赋值处翻转这一位。",
+    "fix": "恢复接收寄存器赋值，保留独立的逐字节比较。再次跑完 64 组载荷并确认 992 个字节都相等。"
+  },
+  {
+    "project": "uvm-alu",
+    "title": "404 为什么变成了 8",
+    "prompt": "正常日志的第一笔加法是 206 + 198。输出宽度为 16 位。请定位能直接反映实际算术偏差的那一行。",
+    "path": "labs/uvm/faults/alu.fault.log",
+    "lines": [
+      "Running test add_test...",
+      "Fatal: PROBE_FAIL expected 0194 got 0008",
+      "$finish called at time : 55 ns",
+      "ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1"
+    ],
+    "answer": 1,
+    "hint": "0194 是十六进制的 404。若只截成八位，应看到 94。",
+    "why": "206 减 198 恰好是 8。检查操作码译码以及加法分支的操作符。故障副本把加号换成了减号。pending=1 是检查器在首个差异处终止后的状态。",
+    "fix": "恢复加法，再加 0+1 和 1+0 两个次序相反的样本。加法交换两端应该相等，减法则不同。"
+  },
+  {
+    "project": "uvm-bridge",
+    "title": "数据没错，响应不对",
+    "prompt": "正常记录的第 12 笔是读操作，地址 3ebe3f28，等待 1 拍，从设备报告错误。哪一行证明桥没有正确传递响应？",
+    "path": "labs/uvm/faults/bridge.fault.log",
+    "lines": [
+      "BRIDGE_TRACE n=10 write=0 addr=2716e56c wait=0 err=0",
+      "BRIDGE_TRACE n=11 write=0 addr=a33cc008 wait=3 err=0",
+      "Fatal: PROBE_FAIL response mapping",
+      "BRIDGE_CHECK n=11 writes=5 err=1 waits=39 pending=1"
+    ],
+    "answer": 2,
+    "hint": "err=1 说明链路上出现了一个从端错误。错误响应是合法的测试输入。",
+    "why": "前 11 笔已经完成。第 12 笔应该把 APB 的错误传播到 AXI 读响应，这次故障却强制返回成功。读取的数据值和响应状态要分开核对。",
+    "fix": "恢复按 PSLVERR 选择 RRESP 的分支。分别验证读写、成功与失败四个组合，不要只看 READ PASS。"
+  },
+  {
+    "project": "uvm-async",
+    "title": "只有最低位不一样",
+    "prompt": "下列记录来自同一轮 FIFO 读回。请先找到时间最早的数据偏差，然后比较其余两笔的异或差。",
+    "path": "labs/uvm/faults/async.fault.log",
+    "lines": [
+      "Running test fifo_random_test...",
+      "MISMATCH expected=1a got=1b",
+      "MISMATCH expected=c1 got=c0",
+      "MISMATCH expected=b9 got=b8"
+    ],
+    "answer": 1,
+    "hint": "从第一个偏差往前追。后续错误可能源于同一个原因。",
+    "why": "1A 异或 1B、C1 异或 C0、B9 异或 B8 的结果全为 01。固定的差值支持检查 bit 0 路径。比对写口、存储和读口能缩小范围。这里在读出端注入了异或 01。",
+    "fix": "移除临时异或。重跑随机、写快读慢、读快写慢以及定向自检，确认最终没有未匹配的读写。"
+  },
+  {
+    "project": "uvm-spi",
+    "title": "谁说零错误就够了",
+    "prompt": "混合语言仿真先跑搭建检查，再跑功能测试。哪个事件直接说明 GPIO 输出端口与预测不符？",
+    "path": "labs/uvm/faults/spi.fault.log",
+    "lines": [
+      "UVM_ERROR :    0",
+      "SPI_CHECK n=0 reads=0 writes=0 masked=0 enabled=0 clears=0 pending=0",
+      "Running test basic_test...",
+      "Fatal: PROBE_FAIL output pins differ from SPI writes"
+    ],
+    "answer": 3,
+    "hint": "先看每条报告属于哪个测试。第一组没有功能激励。",
+    "why": "搭建检查只确认环境能启动。后面的 basic_test 开始检查实际引脚，独立检查器检测到输出不一致。临时副本在 VHDL 顶层的 GPIO 输出赋值上加入了按位取反。",
+    "fix": "恢复原始端口映射。核对复位默认值以及写入后的引脚，完成 421 帧回归。"
+  },
+  {
+    "project": "cordic",
+    "title": "定点结果只偏了一个单位",
+    "prompt": "向量输出是 x、y、角度三个整数。逐位参考模型要求完全一致。哪行足以判断受影响的是哪一个字段？",
+    "path": "labs/bonus/logs/cordic.fault.log",
+    "lines": [
+      "running fold_and_stall (1/1)",
+      "fold_and_stall failed",
+      "AssertionError: POSITION_MISMATCH id=0 got=(-16387, 0, -1) expected=(-16388, 0, -1)",
+      "TESTS=1 PASS=0 FAIL=1 SKIP=0"
+    ],
+    "answer": 2,
+    "hint": "用例失败摘要只能定位到用例，不能定位到字段。",
+    "why": "逐项对齐实际与期望，只有 x 差了一个整数单位。数学容差可能允许细微偏差，逐位参考模型则能暴露这一类实现错误。先比较各级寄存器，再核对末级连线。",
+    "fix": "恢复原始输出。保留逐位比较和数学容差两套检查，重新跑边界角、停顿和复位场景。"
+  },
+  {
+    "project": "systolic",
+    "title": "首行在背压期间被下一行覆盖",
+    "prompt": "第 7 拍第一行结果已经有效，下游 ready 为 0。检查器必须保证该行在成交之前保持不变。哪一行直接给出了第一次变化的期望值和实收值？",
+    "path": "labs/newrtl/logs/systolic.fault.log",
+    "lines": [
+      "-s stream_checks -o checks.vvp",
+      "TRACE tick=7 out=0 ready=0 last=0 data=0301020101010001",
+      "FATAL: stream_checks.sv:87: STALL_CHANGED tick=8 expected=0301020101010001 got=0302020201020002",
+      "Time: 155000  Scope: stream_checks"
+    ],
+    "answer": 2,
+    "hint": "输出有效且等待时，下一拍仍然要维持数据、有效信号和行尾标记。找出同时列出 expected 和 got 的第一条记录。",
+    "why": "时钟使能在注错副本的流式阶段被强制打开，尽管第 7 拍没有接收，流水线仍向前走。第 8 拍数据被下一行替换。每个 16 位段的末位都从 1 变成了 2。",
+    "fix": "恢复受 out_blocked 控制的 pipe_en。重跑后应在第 7 到 11 拍保持第一行，直到第 12 拍 ready 为 1 才成交。再检查包尾处的两拍停顿，最终接收和发出均为 12 行。"
+  },
+  {
+    "project": "ram",
+    "title": "写入 4 号单元却改变了 0 号单元",
+    "prompt": "读地址固定为 0，初始值是 A0。哪条最早出现的记录已经证明另一个地址的写入改变了它？",
+    "path": "labs/peripheral/logs/ram.fault.log",
+    "lines": [
+      "PASS: simple_dual_port_ram",
+      "INIT wa=3 wd=a3 ra=0 expected=a0 got=a0",
+      "INIT wa=4 wd=a4 ra=0 expected=a0 got=a4",
+      "FATAL: ram_check.sv:57: INIT_MISMATCH wa=4 ra=0 expected=a0 got=a4"
+    ],
+    "answer": 2,
+    "hint": "wa 和 ra 是写地址和读地址。先比较逐笔 INIT 行中的 expected 与 got。",
+    "why": "写地址 4 在三位二进制中是 100。最高位被丢弃后，100 与 000 选中了同一位置。INIT 在致命错误报告前已经显示了首个差异。",
+    "fix": "恢复完整地址译码，比较 0 与 4、1 与 5 等成对地址。然后执行两种配置的全地址组合回归，检查所有非目标位置也保持正确。"
+  },
+  {
+    "project": "rv32i",
+    "title": "算术右移为什么变成了正数",
+    "prompt": "第一条指令已把 −8 写进 x1。在 PC 为 4 的位置执行 SRAI x2,x1,2。选择第一条同时列出写回位置、期望值和错误值的记录。",
+    "path": "labs/compute/logs/rv32i.fault.log",
+    "lines": [
+      "RETIRE pc=00000000 instr=ff800093 x1=fffffff8",
+      "RETIRE pc=00000004 instr=4020d113 x2=3ffffffe",
+      "FATAL: directed.sv:30: WRITEBACK pc=00000004 x2 expected=fffffffe got=3ffffffe",
+      "Time: 45000  Scope: directed.step"
+    ],
+    "answer": 2,
+    "hint": "找 WRITEBACK，确认目标寄存器是 x2，比较 expected 与 got 的最高两位。",
+    "why": "0xFFFFFFF8 算术右移两位要在左侧复制两个 1，结果为 0xFFFFFFFE。注错将算术移位改成逻辑移位，最高两位被填成了 0。",
+    "fix": "恢复对带符号操作数的算术右移。既检查负数，又检查正数，并确认逻辑右移仍补零。复跑手写指令和四组种子的完整测试。"
+  },
+  {
+    "project": "rr",
+    "title": "成交后又轮到同一路",
+    "prompt": "上游的 STARVATION 是刻意设置的另一项测试。只观察平台独立探针，从哪一行起就能证明轮询顺序发生偏差？",
+    "path": "labs/arbitration/logs/rr.fault.log",
+    "lines": [
+      "STEP 0 req=010 accept=1 expected=010 got=010",
+      "STEP 1 req=111 accept=0 expected=100 got=010",
+      "FATAL: rr_probe.sv:42: GRANT_MISMATCH step=1 req=111 accept=0 expected=100 got=010",
+      "Time: 31000 Scope: rr_probe.step"
+    ],
+    "answer": 1,
+    "hint": "先找第一行 expected 和 got 不同的记录。accept=0 时仍可以核对给出的授权。",
+    "why": "STEP 0 从 0 号开始，但获胜且成交的是 1 号。下一拍从 2 号开始，应选 100。故障电路用原起点加一，导致又选了 010。",
+    "fix": "用刚刚实际成交的端口更新下一优先级。在只有一路请求后恢复全请求，再插入连续停顿，检查未成交时起点保持不动。"
+  },
+  {
+    "project": "divider",
+    "title": "余数等于除数时漏减了一次",
+    "prompt": "对 13 ÷ 3 逐拍检查，选出第一行同时给出应得商、实得商、应得余数和实得余数的记录。",
+    "path": "labs/divider/logs/divider.fault.log",
+    "lines": [
+      "TRACE tick=1 count=3 q=0 r=1 done=0",
+      "TRACE tick=2 count=2 q=0 r=3 done=0",
+      "FATAL: probes.sv:42: STEP_MISMATCH tick=2 expected_q=1 expected_r=0 got_q=0 got_r=3",
+      "Time: 40000  Scope: probes.convert"
+    ],
+    "answer": 2,
+    "hint": "第二拍试算值等于 3，比较条件必须允许相等。",
+    "why": "TRACE 显示了拍号和实际值。紧接着的 STEP_MISMATCH 明确列出第二拍的期望值和错误值。试算值恰好等于除数时，应减一次，把 1 移入商。",
+    "fix": "恢复大于或等于判断。先回放 13 ÷ 3，再检查刚好整除和被除数更小的情况。复跑全部位宽的穷举、忙态输入与复位中断。"
+  },
+  {
+    "project": "seqdet",
+    "title": "第五个连续的 1 消失了",
+    "prompt": "探针按输入位输出 BIT 记录。选出第一条已经能确认漏报的 BIT 记录。",
+    "path": "labs/sequence/logs/seqdet.fault.log",
+    "lines": [
+      "BIT position=4 in=1 before=0 expected=1 got=1",
+      "BIT position=5 in=1 before=1 expected=1 got=0",
+      "FATAL: probe.sv:42: DETECT_MISMATCH position=5 run=5 expected=1 got=0",
+      "Time: 26000 Scope: probe.feed"
+    ],
+    "answer": 1,
+    "hint": "当前检查 Moore 重叠型，判断沿后输出 got 与同一位对应的 expected 是否相同。",
+    "why": "第四位使状态进入 S4。第五位仍是 1，最近四位也全为 1。沿前输出正确，但沿后错误回到 0，说明本次输入没有保住命中状态。",
+    "fix": "检查 S4 收到 1 的转移。恢复留在 S4 后，再用 11110 检查清空，用 11111111 检查重复命中。对不重叠型单独保留原来的判据。"
+  },
+  {
+    "project": "axigpio",
+    "title": "清中断和新事件发生在同一拍",
+    "prompt": "正常探针在 tick=3 看到 irq=1，tick=4 读回状态 1。哪条 TRACE 最早已经偏离正常行为？",
+    "path": "labs/axigpio/logs/axigpio.fault.log",
+    "lines": [
+      "TRACE tick=2 aw=1 w=0 b=0 ar=0 r=0 addr=044 data=00000000 strb=0 count=0 irq=0 rv=0 rd=00000000",
+      "TRACE tick=3 aw=0 w=1 b=0 ar=0 r=0 addr=000 data=00000001 strb=1 count=0 irq=0 rv=0 rd=00000000",
+      "TRACE tick=4 aw=0 w=0 b=1 ar=1 r=0 addr=044 data=00000000 strb=0 count=0 irq=0 rv=1 rd=00000000",
+      "FATAL: probes.sv:182: W1C_COLLISION tick=3 expected_irq=1 got_irq=0 expected_sts=00000001 got_sts=00000000"
+    ],
+    "answer": 1,
+    "hint": "地址先到，数据后到。第一个可见错误可能早于状态读回和测试台报错。",
+    "why": "第 2 拍保存地址 0x044，第 3 拍接收写数据和字节使能。硬件到期的优先级高于本次清除请求，此时引脚就该拉高。读回 0 和后续报警印证了该问题。",
+    "fix": "恢复先清旧状态、再并入本拍新事件的逻辑。分别验证单独清除、单独到期、同拍发生及下一次无新事件时清除。"
+  },
+  {
+    "project": "traffic",
+    "title": "两个方向互斥，为什么仍然提前亮绿灯",
+    "prompt": "选出第一处灯色和期望不同的 STEP 记录。两组三位值从左到右分别为南北、东西方向，位序为红黄绿。",
+    "path": "labs/traffic/logs/traffic.fault.log",
+    "lines": [
+      "STEP 5 ns=57 expected=010/100 got=010/100",
+      "STEP 6 ns=67 expected=010/100 got=010/100",
+      "STEP 7 ns=77 expected=100/100 got=100/001",
+      "FATAL: traffic_probe.sv:25: LIGHT_MISMATCH step=7 age=6 expected=100/100 got=100/001"
+    ],
+    "answer": 2,
+    "hint": "南北黄灯结束后，两个方向应当先同时红灯。",
+    "why": "前两行的南北黄灯都正确。到 77 ns，南北已红，东西却提前变绿。两个绿灯并没有同时亮，因此只检查互斥会漏检。",
+    "fix": "检查 NS_YELLOW 到底转入了哪个状态，恢复经过 ALL_RED_TO_EW 的路径，再对照反方向的全红持续时间、阶段为 1 拍和中途复位。"
+  },
+  {
+    "project": "axiswide",
+    "title": "被掩掉的字节挤进上一包",
+    "prompt": "第一包还有 44、55 两个字节。找出第一次真正成交、掩码却多选了 A1 的 TRACE。mv 和 mr 是输出侧的有效和接收信号。",
+    "path": "labs/axiswide/logs/axiswide.fault.log",
+    "lines": [
+      "TRACE tick=4 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=332211 mk=111 ml=0",
+      "TRACE tick=5 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=111 ml=1",
+      "TRACE tick=6 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=0 md=a15544 mk=111 ml=1",
+      "TRACE tick=7 sv=0 sr=1 sd=00000000 sk=0000 sl=0 mv=1 mr=1 md=a15544 mk=111 ml=1"
+    ],
+    "answer": 3,
+    "hint": "掩码需要是 011，还要在同一行看见 mv=1 和 mr=1。",
+    "why": "第 5 拍错误掩码已经出现，第 5、6 拍接收方还没有准备好。第 7 拍交付时，111 会把高位的 A1 计入第一包。检查器此时发现应该只接收低两字节。",
+    "fix": "恢复由包尾位置和可用字节数推导的掩码。验证尾拍从停顿到成交保持稳定，下一包从 A1 开始，另测包长刚好整除输出宽度的情况。"
+  },
+  {
+    "project": "ttt",
+    "title": "棋面没错，赢家却消失了",
+    "prompt": "X 位图按 8 到 0 排列，位置 2、4、6 是一条反对角线。选择已经成线、over 却没有置位的第一笔记录。",
+    "path": "labs/ttt/logs/ttt.fault.log",
+    "lines": [
+      "[MON] pos=0 new_game=0 | x=000000100 o=000000001 turn=0 over=0 illegal=0 winner=0",
+      "[MON] pos=4 new_game=0 | x=000010100 o=000000001 turn=1 over=0 illegal=0 winner=0",
+      "[MON] pos=1 new_game=0 | x=000010100 o=000000011 turn=0 over=0 illegal=0 winner=0",
+      "[MON] pos=6 new_game=0 | x=001010100 o=000000011 turn=1 over=0 illegal=0 winner=0"
+    ],
+    "answer": 3,
+    "hint": "把 x 最右边的一位编号为 0。位置 6 被占用之前，只有 2 和 4 在这条线上。",
+    "why": "第 48 笔的 x=001010100 已包含位置 2、4、6，winner、turn、over 却仍为 0、1、0。计分板期待的是 1、0、1，三个字段一共算一次交易失配。",
+    "fix": "检查八条获胜线是否全部列出。只恢复遗漏的反对角线，复跑同一串输入。还应测试由 O 在同一条线上获胜、同时完成两条线，以及最后一格落子时先判胜再判平的情况。"
+  },
+  {
+    "project": "nmea",
+    "title": "接收方暂停，队首却提前换了字节",
+    "prompt": "选出首次违反保持条件的采样行。上一拍有效且接收方没准备好，没有复位时，当前拍的数据必须保持。",
+    "path": "labs/nmea/logs/nmea.fault.log",
+    "lines": [
+      "TRACE tick=2 rst=0 wr=1 in=b2 commit=0 abort=0 ready=0 valid=0 out=00 ovf=0",
+      "TRACE tick=3 rst=0 wr=1 in=c3 commit=1 abort=0 ready=0 valid=0 out=00 ovf=0",
+      "TRACE tick=4 rst=0 wr=0 in=00 commit=0 abort=0 ready=0 valid=1 out=a1 ovf=0",
+      "TRACE tick=5 rst=0 wr=0 in=00 commit=0 abort=0 ready=0 valid=1 out=b2 ovf=0"
+    ],
+    "answer": 3,
+    "hint": "先找 ready=0 且 valid=1，再比较下一拍的 out。不要把触发检查的那拍当作报错拍。",
+    "why": "第 4 拍 A1 有效但未成交。到第 5 拍 valid 仍为 1，out 却变成了 B2。只查 valid 的断言在这两拍无法分辨两组，附加的数据保持检查能检出差异。",
+    "fix": "恢复 rd_valid 与 rd_ready 同时成立才前移读指针的条件。让读端连续暂停两拍，检查第 6 拍才第一次送走 A1，再看同步复位打断时是否正确清空。"
+  },
+  {
+    "project": "apbtimer",
+    "title": "写入新周期，为什么倒数反而变大",
+    "prompt": "以下按顺序截取故障组第 11 至 14 拍。运行中的 COUNT 每拍递减，只在到期或重写控制寄存器时装载。这笔写的是 RELOAD。请选出第一行违反规则的记录。",
+    "path": "labs/apbtimer/logs/apbtimer.fault.log",
+    "lines": [
+      "commit=0 reload=8->8 count=7->6 run=1->1 pending=0->0 irq=0->0",
+      "commit=0 reload=8->8 count=6->5 run=1->1 pending=0->0 irq=0->0",
+      "commit=0 reload=8->8 count=5->4 run=1->1 pending=0->0 irq=0->0",
+      "commit=1 reload=8->5 count=4->5 run=1->1 pending=0->0 irq=0->0"
+    ],
+    "answer": 3,
+    "hint": "逐行比较 count 箭头两侧。若沿前值大于 1 且没有重写控制寄存器，沿后应比沿前少 1。commit=1 只表示写入已被采纳。",
+    "why": "前三行分别是 7→6、6→5、5→4。第 14 拍写入 RELOAD=5，COUNT 应从 4 到 3，却提前装入 5。该拍是第一次错误，紧随的 COUNT_MISMATCH 报告确认了预期和实测值。",
+    "fix": "恢复运行中改写 RELOAD 时的正常倒数路径。用原版核对第 14 拍 COUNT=3、第 17 拍重装 5，再核对第 22 拍同拍到期与清除、第 28 拍单独清除。"
+  },
+  {
+    "project": "router2",
+    "title": "只有另一个出口就绪，B001 为什么被接收",
+    "prompt": "下面是注错组的沿前记录。每个出口只能存一个包。两位数右边是 0 号口，左边是 1 号口。I1 的 B001 要去 O0。选出第一次错误允许它进入 O0 的记录。",
+    "path": "labs/router2/logs/router2.fault.log",
+    "lines": [
+      "tick=1 rst=0 iv=11 ir=01 dest=00 i0=a001 i1=b001 ov=00 or=11 src=00 o0=0000 o1=0000 take=01 send=00",
+      "tick=2 rst=0 iv=11 ir=01 dest=01 i0=a002 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00",
+      "tick=3 rst=0 iv=10 ir=10 dest=00 i0=0000 i1=b001 ov=11 or=10 src=00 o0=a001 o1=a002 take=10 send=10",
+      "tick=4 rst=0 iv=01 ir=01 dest=01 i0=a003 i1=0000 ov=01 or=00 src=01 o0=b001 o1=0000 take=01 send=00"
+    ],
+    "answer": 2,
+    "hint": "先看 ov 和 or 的最低位，判断 O0 是否已经占满且下游不收。再看 ir 和 take 的高位，检查 I1 是否被错误放行。",
+    "why": "第 3 拍 ov=11、or=10，只有 O1 能送出旧包。O0 还要保留 A001，I1 却得到 ir=10、take=10。第 4 拍 O0 才显示 B001 并触发 HOLD_BROKEN。检查在上升沿前停止，最后一行的 take 不能计为成交。",
+    "fix": "恢复按每个目标出口独立判断空位的逻辑。先验证原版第 3 拍 take=00 和第 4 拍 O0 保持 A001，再确认第 5 拍 O0 能送出 A001 并接收 B001。"
+  },
+  {
+    "project": "rle",
+    "title": "第一段能带上尚未接收的帧尾吗",
+    "prompt": "第一帧有 256 个相同样本，只有第 256 个带帧尾。以下依次是注错组第 254–257 拍。sl 是输入尾位，take 表示输入交接条件。mv 为 1 时核对输出段长 mc 与尾位 ml。哪一行最早出现可见错误？",
+    "path": "labs/rle/logs/rle.fault.log",
+    "lines": [
+      "sl=0 mv=0 mr=1 md=a5a55a5a mc=253 ml=0 take=1 send=0 samples=253 runs=0",
+      "sl=0 mv=0 mr=1 md=a5a55a5a mc=254 ml=0 take=1 send=0 samples=254 runs=0",
+      "sl=1 mv=0 mr=1 md=a5a55a5a mc=255 ml=0 take=0 send=0 samples=255 runs=0",
+      "sl=1 mv=1 mr=0 md=a5a55a5a mc=255 ml=1 take=0 send=0 samples=255 runs=0"
+    ],
+    "answer": 3,
+    "hint": "先排除 mv=0 的行。再看已经接收的 samples 里是否包含第 256 个样本。下游暂停不会免除对有效内容的检查。",
+    "why": "第 256 拍已经出现 sl=1，但 take=0，输入尾样本尚未接收。第 257 拍 mv=1，长度 255 的旧段错误地带上 ml=1。此时 mr=0、send=0，检查器在上升沿前报告 EARLY_LAST，没有任何段被交付。",
+    "fix": "只在输入成功交接时保存该样本的 s_last。回归时核对第 257–259 拍第一段的 ml 都为 0，随后交付两段长度为 1 的尾段，分别结束两帧。"
+  },
+  {
+    "project": "power",
+    "title": "最后一拍应答被错判超时",
+    "prompt": "先看同一拍的两行。TRACE 是沿前，AFTER 是沿后。控制器从第 2 拍开始等 pg，共有 3 次机会。状态 1 等电源，2 等时钟，6 表示故障。选出第一次能直接看到状态不符合预期的记录。",
+    "path": "labs/power/logs/power.fault.log",
+    "lines": [
+      "AFTER tick=3 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0",
+      "TRACE tick=4 rst_n=1 limit=3 on=0 off=0 pg=1 ck=0 rd=0 fault=0 clear=0 state=1 pe=1 ce=0 rel=0 iso=1 ready=0 latched=0 events=0",
+      "AFTER tick=4 state=6 pe=0 ce=0 rel=0 iso=1 ready=0 latched=1 events=1",
+      "TRACE tick=5 rst_n=1 limit=3 on=0 off=0 pg=1 ck=0 rd=0 fault=0 clear=0 state=6 pe=0 ce=0 rel=0 iso=1 ready=0 latched=1 events=1"
+    ],
+    "answer": 2,
+    "hint": "第 4 拍是最后一次有效机会。看 pg、off 与 fault，再找本拍上升沿更新后的状态。",
+    "why": "第 4 拍沿前 pg=1 且没有停机或外部故障，应接受应答并转入状态 2。但本拍 AFTER 显示状态 6，事件数也多了 1。第 5 拍上升沿的 pg_progress 才报告 ACK_LOST，注错版没有第 5 拍 AFTER。",
+    "fix": "在 POWERING 阶段先处理有效应答，未收到时再判超时。复核早到、末拍到和晚到三种情况，并与原版第 18 拍真实无应答超时对照。"
+  },
+  {
+    "project": "syncfifo",
+    "title": "写入成功，却漏读了队首",
+    "prompt": "第 9 拍沿前有 C3、D4、E5，读输出仍保留 B2。两个请求同时有效，沿后应该读出 C3 并追加 F6。哪一行最早直接显示实际行为已经出错？",
+    "path": "labs/syncfifo/logs/syncfifo.fault.log",
+    "lines": [
+      "AFTER tick=8 count=3 full=0 empty=0 dout=b2 wp=5 rp=2 m0=e5 m1=b2 m2=c3 m3=d4",
+      "TRACE tick=9 rst_n=1 wr=1 rd=1 din=f6 count=3 full=0 empty=0 dout=b2 wp=5 rp=2",
+      "AFTER tick=9 count=4 full=1 empty=0 dout=b2 wp=6 rp=2 m0=e5 m1=f6 m2=c3 m3=d4",
+      "FATAL: timeline.sv:51: QUEUE_MISMATCH tick=9 expected_count=3 got_count=4 expected_data=c3 got_data=b2"
+    ],
+    "answer": 2,
+    "hint": "先区分 TRACE 沿前和 AFTER 沿后。确认读写都合法，再看沿后 rp 是否加一、dout 是否更新。",
+    "why": "第 9 拍沿前 count=3、full=0、empty=0。写入和读取都合法。AFTER 里 wp 增加到 6，rp 却仍为 2，dout 还是 B2，count 变成 4。检查器在同一拍随后报告 QUEUE_MISMATCH。",
+    "fix": "对照 sync_fifo.v 第 52–66 行。先判断读写都获准的情形并同时更新两个指针。恢复原版后重测第 9 拍，再回查第 1、6 拍，确保空时不读、满时不写。"
+  },
+  {
+    "project": "uartvote",
+    "title": "三个样本是 010，为什么读回了 9E",
+    "prompt": "8E1 帧发送 0x96，只故意干扰 D3 的中间采样。两个副本的 D3 同步样本都是 010。找出最早证明接收器违反多数投票规则的记录。",
+    "path": "labs/uartvote/logs/uartvote.fault.log",
+    "lines": [
+      "SAMPLE tick=4 cycle=292 os=8 wire=0 synced=1",
+      "SAMPLE tick=4 cycle=296 os=9 wire=0 synced=0",
+      "DECIDE tick=4 cycle=296 samples=010 vote=1 noisy=1",
+      "AFTER tick=10 cycle=680 shift=9e acc=1 par=0 valid=1 data=9e noise=1 error=1 frame=0 brk=0 overrun=0"
+    ],
+    "answer": 2,
+    "hint": "输入本来就有干扰。先看 0 和 1 谁占多数，再对照 DECIDE 行的 vote。",
+    "why": "cycle=292 的中间样本为 1，符合施加的干扰。cycle=296 收齐 010，两个 0 占多数，判决应为 0。注错版却给出 vote=1，D3 由此翻转。到 cycle=680 才读回 9E，同时 noise 和奇偶校验错误标志都为 1。",
+    "fix": "对照 uart_rx.v 第 119 行，将仅使用 s1 的临时改动还原为三点多数投票。复跑原版，检查 D3 的 vote=0、停止位后的 data=96、noise=1、error=0，再复核三点组合表。"
+  },
+  {
+    "project": "manchester",
+    "title": "收到 00，最早哪一拍就多收了",
+    "prompt": "发送输出经寄存器，正确的接收使能 dec 应等于上一拍的发送使能 delayed。试找出最早证明接收器违反该规则的一行。",
+    "path": "labs/manchester/logs/manchester.fault.log",
+    "lines": [
+      "TRACE tick=1 rst_n=1 en=0 delayed=0 dec=0 wire=0 slot=0",
+      "AFTER tick=1 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=0 locked=0 checked=0 errors=0 illegal=0",
+      "TRACE tick=2 rst_n=1 en=1 delayed=0 dec=1 wire=0 slot=0",
+      "AFTER tick=5 tx=1 next_slot=0 valid=1 bit=0 viol=1 sent=1 locked=0 checked=0 errors=0 illegal=0"
+    ],
+    "answer": 2,
+    "hint": "从沿前的 TRACE 找 dec 与 delayed，初始 0 和首半位 0 恰好相同。",
+    "why": "第 2 拍 delayed=0，dec 却已经为 1，错把初始的 0 收为首半位。第 5 拍在新半位 1 写出前又收到旧 0，拼成了 00，提前拉起 valid，触发 VALID_MISMATCH。",
+    "fix": "还原 link_top.v 第 81 行 u_dec 的使能连接为 en_d。复查第 2 拍 dec=0、第 3 拍 dec=1、第 6 拍才有效。确认最后第 29 拍 checked=3，错误计数均为 0。"
+  },
+  {
+    "project": "cachewb",
+    "title": "读回正确，写回却覆盖了另一个地址",
+    "prompt": "A=0x10 为脏行。第 13 拍请求同组 B=0x30，必须先把 A 写回。找出最早从外部接口看到错误写回地址的记录。",
+    "path": "labs/cachewb/logs/cachewb.fault.log",
+    "lines": [
+      "AFTER tick=12 ready=1 value=11ad33ef a=11223344 b=55667788 hits=1 misses=1 wb=0",
+      "TRACE tick=13 rst_n=1 cpu=1 we=0 addr=30 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000",
+      "TRACE tick=15 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=1 base=30 beat=0 ack=0 bus=11ad33ef",
+      "AFTER tick=17 ready=0 value=00000000 a=11223344 b=11ad33ef hits=1 misses=2 wb=1"
+    ],
+    "answer": 2,
+    "hint": "区分 CPU 的请求 addr、主存接口的写回 base 和确认 ack，三者作用不同。",
+    "why": "第 12 拍缓存读回 11AD33EF 正确，第 13 拍 CPU 请求 0x30 合法。第 15 拍 mem=1、wr=1 时目的地已经是 0x30，应该为 0x10。ack 仍为 0，因此第 17 拍才真正写错。",
+    "fix": "在 cache_controller.v 第 334 行恢复使用 victim_tag 拼接写回地址。核对第 15 拍 base=10，确认第 17 拍主存 A 变成 11AD33EF，B 仍为 55667788，再检查驱逐后的全区比对。"
+  },
+  {
+    "project": "vending",
+    "title": "已经付够 50，为什么没有出货",
+    "prompt": "价格和余额都是 50，库存还有 5 件。找出最早能从日志证明控制器误判付款条件的一行。",
+    "path": "labs/vending/logs/vending.fault.log",
+    "lines": [
+      "TRACE tick=20 rst_n=1 raw1=0 raw50=0 confirm=0 p1=0 p50=0 pc=1 balance=50 stock=5",
+      "AFTER tick=20 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0",
+      "AFTER tick=21 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=1 empty=0 dispense=0 decr=0 valid=0 change=0",
+      "AFTER tick=22 p1=0 p50=0 pc=0 balance=50 price=50 stock=5 low=0 empty=0 dispense=0 decr=0 valid=0 change=0"
+    ],
+    "answer": 2,
+    "hint": "先看余额、价格和库存，再检查哪一拍误报 low。出货信号会晚一拍出现。",
+    "why": "第 20 拍收到确认，库存非零。第 21 拍余额 50 等于价格 50，却报了 low=1。第 22 拍监测器才发现没有按时出货。",
+    "fix": "还原 main_controller.v 第 78 与 123 行的严格小于判断。检查恰付时第 22 拍出货、第 23 拍库存减一且 valid=1、change=0，再回归不足、超付和缺货记录。"
+  },
+  {
+    "project": "apbscore",
+    "title": "地址选 DATA0，读出的字却来自隔壁",
+    "prompt": "DATA0 已按字节更新到 11BB33DD，DATA1 保持 55667788。找出最早能从引脚证明读数据选错的一行。",
+    "path": "labs/apbscore/logs/apbscore.fault.log",
+    "lines": [
+      "TRACE tick=7 rstn=1 sel=1 en=0 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=00000000 irq=0 expect=00000000 count=3",
+      "TRACE tick=8 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=0 err=0 rd=00000000 irq=0 expect=00000000 count=3",
+      "AFTER tick=8 ready=1 rd=55667788",
+      "TRACE tick=9 rstn=1 sel=1 en=1 wr=0 addr=010 data=00000000 strb=0000 evt=0 ready=1 err=0 rd=55667788 irq=0 expect=11bb33dd count=4"
+    ],
+    "answer": 2,
+    "hint": "先确认第 8 拍上升沿是否成交，再看该沿之后、下一次采样之前的返回数据。",
+    "why": "第 8 拍 TRACE 的 ready=0，等待期间读数为零符合本项目。第 8 拍 AFTER 第一次出现 55667788，与 DATA1 相同。第 9 拍握手完成，独立检查器才比较有效读数据并报错。",
+    "fix": "还原 apb_regbank.sv 第 119 行的 data_q[data_idx]。复查等待一拍后 DATA0 读到 11BB33DD、DATA1 读到 55667788，再跑地址扫描、掩码和原版回归。"
+  },
+  {
+    "project": "credit",
+    "title": "满队列换入新数据，为什么越过了 B2",
+    "prompt": "第 8 拍以前队列为 B1、B2、C1。第 8 拍收 C2、发 B1。找出最早能从返回端证明顺序错误的实测行。",
+    "path": "labs/credit/logs/credit.fault.log",
+    "lines": [
+      "AFTER tick=7 credits=1 level=3 link=1 head=000000b1/f/0",
+      "TRACE tick=8 rst=0 valid=1 ready=1 in=000000c2/1/1 ret=1 credits=1 push=1 send=1 out=000000b1/f/0 level=3",
+      "AFTER tick=8 credits=1 level=3 link=1 head=000000c2/1/1",
+      "TRACE tick=9 rst=0 valid=0 ready=1 in=00000000/0/0 ret=0 credits=1 push=0 send=1 out=000000c2/1/1 level=3"
+    ],
+    "answer": 2,
+    "hint": "先从队首拿走 B1，再把 C2 放到队尾。哪条记录已经显示了换入后的新队首？",
+    "why": "第 7 拍归还后出现 B1。第 8 拍沿上发送 B1，同时接收 C2，沿后本应看到 B2/7/1，却提前出现 C2/1/1。第 9 拍实际送出 C2 时才触发 BEAT_MISMATCH。",
+    "fix": "还原 credit_bridge.sv 中只由 output_fire 控制的读指针前进条件。复测满队列同时进出、不同信用额度、非二次幂回绕和复位清空。"
+  },
+  {
+    "project": "cdcbus",
+    "title": "请求低了 6 ns，为什么接收端没发现",
+    "prompt": "源端只有等应答归零后才能结束忙碌。目的时钟在 54 和 64 ns 采样。找出第一条能用引脚直接证明发送端过早放行的记录。",
+    "path": "labs/cdcbus/logs/cdcbus.fault.log",
+    "lines": [
+      "AFTER tick=10 ns=54 edge=D send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1",
+      "TRACE tick=11 ns=57 edge=S send=0 din=00 busy=1 req=1 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1",
+      "AFTER tick=11 ns=57 edge=S send=0 din=00 busy=0 req=0 q1=1 q2=1 hold=a1 recv=0 dout=a1 ack=1 a1=1 a2=1",
+      "FLAG EARLY_IDLE tick=11 ns=57 expected=1 busy=0"
+    ],
+    "answer": 2,
+    "hint": "看 57 ns 沿前和沿后的 busy。返回的第二级同步信号 a2 仍为 1。",
+    "why": "57 ns 沿前一切正常，沿后 req 已低，a2 仍高，busy 却提前降为 0。63 ns 源端因此接收 B2，目的端跳过低电平。84 ns 是第二笔未按期送达的报错时间。",
+    "fix": "恢复 req_ack_sync.sv 内 S_WAIT_HI 到 S_WAIT_LO 的转移，在同步应答降为 0 后才清 busy。复跑多种相位和快慢比，分别核对交付数据和就绪时间。"
+  },
+  {
+    "project": "mesi",
+    "title": "只有一个 M，为什么仍然违反写权限约束",
+    "prompt": "三位状态按 C0、C1、C2 排列。C1 先写，随后 C1 和 C2 同时读。请在独立仿真中找出第一条能证明独占者未按规则降级的记录。",
+    "path": "labs/mesi/logs/mesi.fault.log",
+    "lines": [
+      "AFTER tick=1 state=IMI expected=IMI",
+      "TRACE tick=2 rst_n=1 rd=110 wr=000 state=IMI BusRd=100 BusRdX=000",
+      "AFTER tick=2 state=IMS expected=ISS",
+      "FATAL: probe.sv:55: NEXT_STATE tick=2 expected=ISS actual=IMS"
+    ],
+    "answer": 2,
+    "hint": "两份缓存都读同一行时，可以一起持有 S。看哪一行已观测到新的权限组合。",
+    "why": "第 2 拍沿前 C1 仍是唯一持有者。C2 的读缺失发出 BusRd，沿后应变为 ISS。实测 IMS，C1 仍为 M 而 C2 已持有 S。只看 M 的数量会漏掉这个错误。",
+    "fix": "恢复 mesi_cache_core.v 的 ST_M 分支，让其他缓存读这条线时本地状态降为 S。重新检查 P2、P8、覆盖见证及独立状态枚举。"
+  },
+  {
+    "project": "memuvm",
+    "title": "复位输出为零，存储内容也正确吗",
+    "prompt": "第 1 拍已把 58 写到地址 0。同步复位必须保留已写入的数据，cell0 是内部单元，model0 是参考值。请找出第一次能证明这条规则被违反的记录。",
+    "path": "labs/memuvm/logs/memuvm.fault.log",
+    "lines": [
+      "TRACE tick=5 ps=55001 rst_n=1 req=1 we=0 addr=f wdata=00 valid=1 data=c3 exp_valid=1 exp_data=c3 cell0=58 model0=58",
+      "TRACE tick=6 ps=65001 rst_n=0 req=0 we=0 addr=f wdata=00 valid=0 data=00 exp_valid=0 exp_data=00 cell0=58 model0=58",
+      "TRACE tick=7 ps=75001 rst_n=0 req=1 we=1 addr=0 wdata=a7 valid=0 data=00 exp_valid=0 exp_data=00 cell0=a7 model0=58",
+      "TRACE tick=8 ps=85001 rst_n=1 req=0 we=1 addr=0 wdata=a7 valid=0 data=00 exp_valid=0 exp_data=00 cell0=a7 model0=58"
+    ],
+    "answer": 2,
+    "hint": "先确认 rst_n=0。在单元 0 里，同一次采样得到的实值与预期值第一次不同是哪一拍？",
+    "why": "第 6 拍清除输出时，cell0 和 model0 仍为 58。第 7 拍复位仍有效，写请求却把 cell0 改成 A7。第 9 拍才出现引脚读回错误，下一拍又触发保持检查。",
+    "fix": "恢复 sync_memory.sv 中复位分支的原行为。只清除 rvalid 与 rdata，禁止复位期间向数组写数据。重跑三个种子和地址、数据、控制组合，再核对负例仍能被抓到。"
+  },
+  {
+    "project": "banks",
+    "title": "响应没取走，谁却又拿到许可",
+    "prompt": "每个客户端最多保留一份未交付响应。rv 为响应有效位，rr 为接收意愿。grant 为本拍许可，expect 为模型预测。最低位对应 C0。请标出最早能证明错误放行的一条记录。",
+    "path": "labs/banks/logs/banks.fault.log",
+    "lines": [
+      "TRACE tick=4 rst_n=1 valid=0101 we=0000 addr=00020000 wdata=00000000000000000000000000000000 rr=1111 rv=0110 rdata=00000000000000a0000000b100000000 grant=0101 expect=0101",
+      "AFTER tick=4 accepts=10 conflict=2 stall=0",
+      "TRACE tick=5 rst_n=1 valid=0011 we=0010 addr=00000401 wdata=0000000000000000000000e400000000 rr=1110 rv=0101 rdata=00000000000000c200000000000000a0 grant=0011 expect=0010",
+      "[55000] %Fatal: probe.sv:41: Assertion failed in probe: BANKS_SLOT tick=5 C0 grant=0011 expected=0010 stalled=0001"
+    ],
+    "answer": 2,
+    "hint": "先看 grant 和 expect 哪一位发生分歧，再核对该位的 rv 是否为 1 且 rr 为 0。",
+    "why": "第 4 拍许可 0101 与预期一致。第 5 拍 C0 的旧值 A0 仍在等待，rv 的最低位是 1，rr 的最低位是 0。实际许可 0011 比预期 0010 多放行了 C0。下一行是检测器报错。",
+    "fix": "关闭 BUG_READY_NO_STALL。在 scratchpad_top.sv 中，先用空槽或本拍可交付的条件筛选客户端，再送入各分区仲裁。复测第 5 拍阻塞和第 8 拍同拍复用，防止修复后浪费一拍。"
+  },
+  {
+    "project": "vga",
+    "title": "开关刚换，哪一列先露出白色",
+    "prompt": "独立短测在第 78 列采样后把开关改为纯白。图案只能在场同步有效期间更新，本帧仍应显示彩条。请找第一条能证明颜色已经错误的记录。",
+    "path": "labs/vga/logs/vga.fault.log",
+    "lines": [
+      "TRACE tick=2 ns=3200 frame=0 x=78 y=0 sw=0 active=1 hs=1 vs=1 rgb=ff expected=ff",
+      "TRACE tick=3 ns=3240 frame=0 x=79 y=0 sw=5 active=1 hs=1 vs=1 rgb=ff expected=ff",
+      "TRACE tick=4 ns=3280 frame=0 x=80 y=0 sw=5 active=1 hs=1 vs=1 rgb=ff expected=fc",
+      "FATAL: probe.v:64: RGB frame=0 x=80 y=0 actual=ff expected=fc"
+    ],
+    "answer": 2,
+    "hint": "sw 改变只表示输入换了。请找 rgb 与 expected 首次不一致的位置。",
+    "why": "第 79 列仍为白色 FF，输入虽然已变，输出仍符合预期。第 80 列应进入黄色 FC，故障输出却仍是 FF，下一行才记录检测器的终止信息。",
+    "fix": "恢复 vga_top.v 的场同步条件。用 -g2005 复跑原版八图，在第 0 帧核对黄色，再看第 1 帧的纯白和第 2 帧的棋盘格是否按窗口顺序出现。"
+  },
+  {
+    "project": "secded",
+    "title": "数据没变，为什么还报错",
+    "prompt": "独立短测向地址 3 写入 A5A51234，只翻转总校验位。有效读回应为原数据，且 corr 必须和期望 wc 一样为 1。找出第一条能够证明状态位出错的记录。",
+    "path": "labs/secded/logs/secded.fault.log",
+    "lines": [
+      "TRACE tick=11 ns=126 op=write mask=0000000000 raw=2ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0",
+      "TRACE tick=12 ns=136 op=flip mask=4000000000 raw=6ca5a51234 valid=0 data=a5a51234 corr=1 unc=0 want=a5a51234 wc=1 wu=0",
+      "TRACE tick=13 ns=146 op=read mask=0000000000 raw=6ca5a51234 valid=1 data=a5a51234 corr=0 unc=0 want=a5a51234 wc=1 wu=0",
+      "FATAL: timeline.sv:53: CORRECTED tick=13 data=a5a51234 got=0 expected=1"
+    ],
+    "answer": 2,
+    "hint": "只在 valid=1 时判断读结果。flip 那拍的 corr 可能沿用旧值。",
+    "why": "第 12 拍改变的是存储，valid=0。第 13 拍 data 正确，corr=0 却与 wc=1 不符。下一行是检查器报告。",
+    "fix": "恢复 secded_sram.sv 第 75 行的 fixed=1。复查总校验位单错、两个分组校验位双错和没有新读结果的空拍。"
+  },
+  {
+    "project": "apbi2s",
+    "title": "第三帧欠载，中断请求去哪了",
+    "prompt": "独立探针只使能 TX_UNDER。第 3 帧开始恰好写 1 清这个标志，规格要求同拍的新事件保留。下面哪一行最先证明引脚输出不符合预期？",
+    "path": "labs/apbi2s/logs/apbi2s.fault.log",
+    "lines": [
+      "APB step=19 tick=559 wr=0 addr=18 strb=0 data=00000001 irq_pre=0 irq_post=0",
+      "FRAME index=2 first=557 last=1061 left=1234 right=7e81 word=7e811234",
+      "APB step=20 tick=1065 wr=1 addr=18 strb=1 data=00000004 irq_pre=0 irq_post=0",
+      "IRQ_MISMATCH step=20 tick=1065 expected=1 actual=0"
+    ],
+    "answer": 2,
+    "hint": "第二帧最后一次采样在 tick=1061。下一帧边界是 1065。观察那一拍 ACCESS 完成前和完成后 1 ns 的 IRQ。",
+    "why": "第 19 步只有 TX_LOW，且被屏蔽。第二帧也正确。第 20 步开始新帧却无数据，TX_UNDER 应保留，irq_post 预期为 1，实测为 0。下一行是检查器报告。",
+    "fix": "在临时变体中恢复 apb_i2s.v 第 585 行的新事件优先逻辑。复查第 21 步读 PEND=5，以及无新事件时再次写 4 后第 23 步读 PEND=1。"
+  },
+  {
+    "project": "nec",
+    "title": "总长仍是 108 ms，哪里先错了",
+    "prompt": "第一帧地址 A5。检查地址反码字节的最低位，env 是实测包络，we 是应有的包络。找出最早有证据说明该位静默过长的一行。",
+    "path": "labs/nec/logs/nec.fault.log",
+    "lines": [
+      "TRACE tick=55125 rst_n=1 load=0 send=0 din=00 busy=1 env=0 ir=0 wb=1 we=0 wi=0",
+      "TRACE tick=56249 rst_n=1 load=0 send=0 din=00 busy=1 env=0 ir=0 wb=1 we=0 wi=0",
+      "TRACE tick=56250 rst_n=1 load=0 send=0 din=00 busy=1 env=0 ir=0 wb=1 we=1 wi=1",
+      "TRACE tick=57375 rst_n=1 load=0 send=0 din=00 busy=1 env=0 ir=0 wb=1 we=0 wi=0"
+    ],
+    "answer": 2,
+    "hint": "从第 55,125 拍进入静默。第 8 位应为 0，静默只能持续 1,125 拍。",
+    "why": "第 56,250 拍应当回到高电平，故障版 env 仍为 0。第 57,375 拍又暂时相同，检查器一直记录到复位后才报告。",
+    "fix": "恢复 project.v 第 95 行按 bit_count[3] 决定是否取反。对比 A5 与反码 5A，复测两帧的所有输出与忙期。"
+  },
+  {
+    "project": "spislave",
+    "title": "只有十五个上升沿，哪一拍最先出错",
+    "prompt": "往地址 04 的写操作少发了最后一位。we 和 q 分别是写脉冲、寄存器实测，ew 和 eq 是健康参考。找到第一个不符的采样点。",
+    "path": "labs/spislave/logs/spislave.fault.log",
+    "lines": [
+      "TRACE tick=268 cs_n=0 sclk=1 mosi=0 miso=0 we=0 addr=00 wd=00 q=00 em=0 ew=0 eq=00",
+      "TRACE tick=269 cs_n=0 sclk=1 mosi=0 miso=0 we=0 addr=00 wd=00 q=00 em=0 ew=0 eq=00",
+      "TRACE tick=270 cs_n=0 sclk=1 mosi=0 miso=0 we=1 addr=04 wd=52 q=00 em=0 ew=0 eq=00",
+      "TRACE tick=271 cs_n=0 sclk=1 mosi=0 miso=0 we=0 addr=00 wd=00 q=52 em=0 ew=0 eq=00"
+    ],
+    "answer": 2,
+    "hint": "第 268 拍才看到外部第 15 次 SCLK 上升。检查同步后的写使能，寄存器要到下一拍才会更新。",
+    "why": "第 270 拍 we=1，ew=0，写数据为 52。此时 q 仍为 00，到第 271 拍才变为 52。故障版把地址末位和七位数据拼在了一起。",
+    "fix": "恢复 spi_slave.v 第 88 行用 FRAME_END 减 1 与沿前计数比较。复测 15、16、17 位和撤选后的读回，确认只对完整写帧发一个脉冲。"
+  },
+  {
+    "project": "apbsram",
+    "title": "第一次读回正确，存储字却被改了",
+    "prompt": "写入地址 9 的 12345678 在忙时复位后仍应保留。现在连续发起两次读，mode=0，held=DEADBEEF。哪一行最早表明读操作错误地改写了 cell？",
+    "path": "labs/apbsram/logs/apbsram.fault.log",
+    "lines": [
+      "SRAM tick=34 phase=IDLE wr=0 addr=00 wdata=00000000 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678",
+      "SRAM tick=35 phase=SETUP wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=0 busy=1 done=0 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=00000000 cell=12345678",
+      "SRAM tick=36 phase=ACCESS wr=1 addr=04 wdata=00000002 prdata=00000000 ready=1 err=0 start=0 finish=1 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=deadbeef",
+      "SRAM tick=37 phase=SETUP wr=0 addr=10 wdata=00000000 prdata=12345678 ready=1 err=0 start=0 finish=0 busy=0 done=1 sticky_err=0 en=1 mode=0 word=009 held=deadbeef rdata=12345678 cell=deadbeef"
+    ],
+    "answer": 2,
+    "hint": "先看 finish，再比 cell 和 rdata。cell 是上升沿后 1 ns 观察到的实际存储字。",
+    "why": "第 36 拍读完成。读出的 rdata 仍是旧的 12345678，cell 却已变成 held 的 DEADBEEF。第 38 拍第一次主机读回仍正确，直到第 47 拍第二次读回才在总线完成沿报错。",
+    "fix": "对照 sram_ctrl.sv 第 23 行，在教学变体上恢复 done 与 wr 同时为真才写 SRAM 的条件。再用同一地址复读两次，并检查第一次读完成后 cell 保持不变。"
+  },
+  {
+    "project": "fir4",
+    "title": "暂停时，哪一拍先改坏了输入历史",
+    "prompt": "第 1、2 拍分别接收 8 和 −4。第 3、4 拍输入 16 被阻塞，到第 5 拍才能接收。z1 是最新接收的样本。找出第一行不应出现的历史。",
+    "path": "labs/fir4/logs/fir4.fault.log",
+    "lines": [
+      "AFTER tick=1 z1=8 z2=0 z3=0 v1=1 v2=0",
+      "AFTER tick=2 z1=-4 z2=8 z3=0 v1=1 v2=1",
+      "AFTER tick=3 z1=16 z2=-4 z3=8 v1=1 v2=1",
+      "AFTER tick=4 z1=16 z2=16 z3=-4 v1=1 v2=1"
+    ],
+    "answer": 2,
+    "hint": "比较第 2 拍之后的三格。没有 push 且没有复位时，三格都应保持。",
+    "why": "第 3 拍的 TRACE 有 iv=1、ir=0，故 AFTER 应保留 −4、8、0。日志出现了 16、−4、8。有效输出要到第 7 拍才错。",
+    "fix": "去掉注错副本阻塞时仍更新 z1、z2、z3 的分支。保留原第 38–43 行的 r1 与 in_valid 两道条件，复跑并确认第 7、8 拍输出均为 3。"
+  }
+]

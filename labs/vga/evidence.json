@@ -1,0 +1,16 @@
+{
+  "checks.py": "d54bda0e660e13e80a5854369e26d05a674313b052b6a2c5dcd5dca98bbf40d1",
+  "contract.py": "a2be39b61f05c0fba7d7bccd79417f7d1345588eb0d8a8963fb5ffb11737763c",
+  "logs/language.log": "b4e53e7434e6c789e9f096dfbbe251e7eb2c240e1f16ca1ec9033628494c4c32",
+  "logs/vga.fault.frames.json": "d3210923e1cec327c839469bc633fc8d4037fb1a81a6a8eb3227b8b24643dfe1",
+  "logs/vga.fault.frames.zip": "f16ce5a74a9161676cfd7a2aa98953611b0a8fc3918ca1bdd05d4192850342aa",
+  "logs/vga.fault.log": "8076f98a73769b968a2e7c7db0098524d4837b5b582e9a3f0452ee6d5b2e8e0d",
+  "logs/vga.frames.json": "ff20cbe78c0ca6092ff7645ea78943950b5cb2352dbb7a6686d0bfa5cfa7c30b",
+  "logs/vga.frames.zip": "a18abab9043ef766beb73992b88c9afd8890ae386a08b5810a098e1581030d7e",
+  "logs/vga.log": "b33fa5445abff203bd44001e606eef3f54f462b3ddfcf8bdc36242159b48ca12",
+  "pixels.py": "b663ff30939f8eb25c8a14544e603d041c042ad46b56b95028f1409afaeb67d1",
+  "probe.v": "68bf9dcde614bede46daed5fb81333d5b14a61bce34e4150391e98dd5f6ce2f0",
+  "run.py": "d188761a6c8830c3dfe6660c0017f4efd186fc0146419eefff7047e1b36f59ca",
+  "source.json": "d554dab672429fb7115b94b0b79c772a90903cf1a13bb173104abc206c57e9e7",
+  "startup.v": "c0f987613da0773d00d7876b086c6bfda9623b238afc618ab3105d62d13cd1cf"
+}

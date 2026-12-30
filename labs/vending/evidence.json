@@ -1,0 +1,13 @@
+{
+  "amounts.sv": "42bc1cf7a054fbc6da62c6ff1588f3efc0b460ea5c6bedfb372b90c9c9ffda80",
+  "buttons.sv": "0084118d526f8b17254bf5d4464c9a2fcef13c3d35af9f4832fbafb4da83b636",
+  "checks.py": "5f62ea0d8368459cba08daddffbefc8ee4faab805a947620ac7e7b6b13b3e1c8",
+  "logs/sales.txt": "7bcd357dc69e24ac66747748fa4889bbd7a589d62f94dc6969880a66f23c7ae3",
+  "logs/upstream.vcd.txt": "d38e02048f0fa6769bd3a4cdeddf5338fecf9959eefc3900892935a1381c66fb",
+  "logs/vending.fault.log": "1de357c9248db33750cf5a42ed2ac47912886fe56f280c5683143edfb65c063d",
+  "logs/vending.log": "7ec1d54d3104da0e273e201fdf29940dac14528d50a7f1806a8830c3d74aff42",
+  "run.py": "43fe3a413cdda0d7c13ea6b13cd0d75a5beea59fb3d9476f733f7ea36f3be7d3",
+  "sales.sv": "6e8f80253fd11ec7ed203b492d919f8047e4ceff7eab3762ca120a78fb95c65e",
+  "source.json": "8db13ac98f5b4182413c594cd56ca892833f60888deadbbb77fd8c1638785102",
+  "timeline.sv": "52123da562f37e5d39224ee9d63f37d9d0e1afc6a2b111de28c9c3922bf40049"
+}

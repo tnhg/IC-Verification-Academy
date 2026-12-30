@@ -1,0 +1,4 @@
+PASS invalid input, failure isolation, counts, and expected-fault separation
+PASS mutual exclusion, same-origin stop, finish running job, skip pending jobs
+PASS history restoration and interrupted work stays incomplete after restart
+PASS malformed and discontinuous samples rejected

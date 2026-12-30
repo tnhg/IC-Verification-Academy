@@ -1,0 +1,19 @@
+[
+  {
+    "id": "object-snapshot",
+    "title": "外层对象不同，历史数据就安全了吗",
+    "lesson": "uvm-object-copy",
+    "file": "src/object-snapshot.sv",
+    "log": "logs/object-snapshot.log",
+    "faultLog": "logs/object-snapshot-fault.log",
+    "question": "同一对象先后发布 0x11 和 0x22，订阅器每次都把原句柄放入 raw，再用 clone() 另存快照。正常组为 payload 新建子对象并复制值，两次发布都结束时，这两个队列各能读到什么？",
+    "options": [
+      "raw 为 11、22，快照为 11、22",
+      "raw 为 22、22，快照为 22、22",
+      "raw 为 22、22，快照为 11、22"
+    ],
+    "answer": 2,
+    "why": "数值按十六进制显示。raw 的两个元素指向同一对象。正常组每次 clone 都得到独立的 frame 和 payload。故障组只改 do_copy 中的一处分支，两份 frame 仍然独立，却共用同一个 payload，于是第一笔数据也跟着变成 22。",
+    "result": "RESULT archived=11 first=11 second=22 end_ns=2"
+  }
+]

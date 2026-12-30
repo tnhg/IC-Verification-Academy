@@ -1,0 +1,29 @@
+{
+  "repo": "https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem",
+  "commit": "d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem/zip/d8a7f568b86a8aa46c794984ba4a63c55e11cc16",
+  "archive_sha256": "121e3fece4f161c11a03006d8d81419b8bfa752ff1fc22f0885fc7baa6ecac67",
+  "files": {
+    ".github/workflows/verify.yml": "ca73ee0750d9d3efcf047efc741de22cf55bf433a7685cdbce12119a0d9c4c72",
+    ".gitignore": "020c2606e8ed484089c2083e0be438b9d0736bee1558a6b76af0d58bd23f69cf",
+    "LICENSE": "be6003cc463324dcf33a843e99b64019c7135cfba5f79c63d11799615b5607b4",
+    "Makefile": "257cd7947d46cab2c15555d64049fcc9c06224f964752b03bb2c764d673c887c",
+    "README.md": "07c2c7a7b01bbdde11e32a23aa42efb4031588caed1263c1e5a27e812d10fed0",
+    "docs/architecture.svg": "9d878b01305696057b91ae954d01a57c3c22b9e2af57c7226d262941d03dfcf5",
+    "docs/errors.svg": "10d3482a2753c3328d3251f601c8d9a8249939f84f66e469a91224c105d92922",
+    "docs/gpio.svg": "aaa52fa409e1c15b6e44a9de31c25e1689811628e7566e58b28ff8ae495a71b9",
+    "docs/overview.svg": "5463ab970828b214d7a75a08dba3fa7b9c5b10db36b3fd9ba4b65a2079a62645",
+    "docs/read.svg": "4d863406ec3a3f5436a2d960550507cc7931f4c517b06a252370a4ad6ba89bc8",
+    "docs/reset.svg": "a0ba32541c9725a010e6f0bdec97e58f6c57626653119a8d5a57fc870c91ea8a",
+    "docs/synthesis.txt": "87e554b034f0a0e9106a89b73b42f501f36e3d7682cb270bff3ba868e8690061",
+    "docs/timer.svg": "ef2af56ea1247a2b7ecc96057a86474c379a01dc0aebeed16f1986ddf673debe",
+    "docs/waveforms.md": "dd6eb49968abfb377c98d0a0a0e91be98d42565578843ce3f3e75b09f839e40d",
+    "docs/write.svg": "283ec126b4efa220ec7681be365bfc2b27f175ce33d0418e152d9e8dda09e307",
+    "docs/xc7.txt": "3d1e4457bb16c0f8b1c9c61bec3cffad1346d453a55c7b0ae675c12b454e49c2",
+    "rtl/bridge.sv": "8e1903915bd1945ccaa70b911ac18030b4a074c88be6cf2968fada6291cb86ff",
+    "rtl/soc_top.sv": "2015326e24f77e9a4a6c33887c1aa5e53d757003e918d9795746dd4ce7cfcbe1",
+    "scripts/trace.py": "83ba5e3cd93c4c94737920cfbbb5204ede2a9831602068ffa1e7cad6fd4e7bdd",
+    "tb/tb.sv": "0bbc52c9d5187273b757d836093688a1101f16b4f0c81bd641fafd9c4341c7ec"
+  }
+}

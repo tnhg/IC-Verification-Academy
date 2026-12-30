@@ -1,0 +1,5 @@
+PASS cdcbus three routes, breakpoint buttons, failure stop
+PASS cdcbus 47+19 events match both source logs
+PASS cdcbus 1440, 768, 390, 320 px, both themes, keyboard
+PASS cdcbus eight missing, swapped or altered logs blocked, then restored
+PASS cdcbus lesson bookmarks and note restoration at fault tick=13

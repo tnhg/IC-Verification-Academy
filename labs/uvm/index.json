@@ -1,0 +1,486 @@
+[
+  {
+    "id": "uvm-alu",
+    "title": "ALU 算术单元验证",
+    "subtitle": "跟着一条加法命令读懂工厂、驱动器和记分板。",
+    "level": "进阶",
+    "tags": [
+      "UVM",
+      "TLM",
+      "功能覆盖率"
+    ],
+    "minutes": 90,
+    "repo": "https://github.com/yzecharia/alu-uvm-testbench",
+    "commit": "b64fdf16bda2dfb3ab7eff975551c45f1d624c5c",
+    "license": "MIT",
+    "tool": "XSim 2023.2 · UVM 1.2",
+    "command": "python labs/uvm/run.py alu",
+    "log": "logs/alu.log",
+    "passed": 2,
+    "summary": "加法和随机测试各核对 10,000 笔结果与延迟，覆盖组读数分别为 74.50% 和 94.17%。两处 $fatal 调用已在教学副本中补上首参 1。运行使用 UVM 1.2，预编译库的 randc 警告见日志。",
+    "files": [
+      {
+        "path": "alu/rtl/alu.sv",
+        "note": "读 IDLE 分支，再数乘法到 DONE 的状态转换。"
+      },
+      {
+        "path": "alu/tb/alu_pkg.svh",
+        "note": "command_t 将操作码和两个 8 位数打包，result_t 留了 16 位。"
+      },
+      {
+        "path": "alu/tb/alu_tb_top.sv",
+        "note": "找到时钟、复位和传入 config_db 的接口实例。"
+      },
+      {
+        "path": "alu/tb/alu_classes/add_test.svh",
+        "note": "在创建环境前，把 random_tester 的工厂创建请求替换成 add_tester。"
+      },
+      {
+        "path": "alu/tb/alu_classes/random_test.svh",
+        "note": "对照 add_test，看这里没有注册替换时工厂创建的类型。留意 env_h 句柄与真实实例名 env。"
+      },
+      {
+        "path": "alu/tb/alu_classes/random_tester.svh",
+        "note": "追踪 get_op 与 get_operand。比较四种运算的取值范围，再找 add_tester 对同一方法的覆盖。"
+      },
+      {
+        "path": "alu/tb/alu_classes/add_tester.svh",
+        "note": "只重写 get_op，保留父类的随机操作数。"
+      },
+      {
+        "path": "alu/tb/alu_classes/base_tester.svh",
+        "note": "看 put_port_h.put 的阻塞点与 objection 的生命周期。"
+      },
+      {
+        "path": "alu/tb/alu_classes/env.svh",
+        "note": "区分发给驱动器的 cmd_f 和记分板内部同名的命令队列。"
+      },
+      {
+        "path": "alu/tb/alu_classes/driver.svh",
+        "note": "get 取出一条命令，再调接口任务 send_op。"
+      },
+      {
+        "path": "alu/tb/alu_if.sv",
+        "note": "观察 start 和 done 是怎样各自只上报一次的。"
+      },
+      {
+        "path": "alu/tb/alu_classes/command_monitor.svh",
+        "note": "找不到虚接口时触发 UVM_FATAL。对照 driver.svh 中直接调用的 $fatal，再看命令怎样送入分析端口。"
+      },
+      {
+        "path": "alu/tb/alu_classes/result_monitor.svh",
+        "note": "检查 build_phase 如何登记结果监视器。顺着 write_to_monitor 追到记分板。"
+      },
+      {
+        "path": "alu/tb/alu_classes/scoreboard.svh",
+        "note": "结果到达触发 write，从命令队列取出队首，按操作码计算期望值。"
+      },
+      {
+        "path": "alu/tb/alu_classes/coverage.svh",
+        "note": "观察操作码、两个操作数区间的交叉，以及进位表达式。"
+      },
+      {
+        "path": "checks/alu.sv",
+        "note": "平台的独立信号检查器，与原测试并行运行。"
+      },
+      {
+        "path": "run.py",
+        "note": "平台的 UVM 项目复跑脚本。搜索 ALU_CHECK，核对比较次数、未完成笔数和四种操作分布的准入条件。"
+      },
+      {
+        "path": "faults/alu.fault.log",
+        "note": "第 95 行是临时注错后的首次失败。结合末尾 DETECTED，区分用例失败和检查器成功捕获预期故障。"
+      },
+      {
+        "path": "alu/LICENSE",
+        "note": "上游 MIT 许可证和版权声明。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先手算第一笔加法",
+        "text": "从日志搜 ALU_TRACE sample=1，第一组输入为 206 和 198。和为 404，8 位只能保留 148。打开 alu_pkg.svh 找到 16 位 result_t，再核对实际结果。按同一方法算第二笔。"
+      },
+      {
+        "title": "把命令送进电路",
+        "text": "读 base_tester.svh 的 put，再对照 env.svh 的两条 connect 与 driver.svh 的 get。队列暂存命令，驱动器负责把数值换成接口上的 start 和 cmd。它使用普通组件与 TLM FIFO，这个项目没有独立 sequencer。"
+      },
+      {
+        "title": "现场数时钟周期",
+        "text": "把 DUT 接收 start 的上升沿记作第 0 拍。加法在该沿之后进入 DONE，下一上升沿能采到 done。乘法需再经过 MUL_C1 和 MUL_C2，要到第 3 拍才采到 done。看 checks/alu.sv 如何把这个差异写成检查。"
+      },
+      {
+        "title": "追踪真实结果",
+        "text": "打开 alu_if.sv。start 持续多拍时，new_command 防止重复上报。命令进入记分板的分析 FIFO，done 首次有效时结果触发 write。日志中第一组 ALU_CHECK 应为 10,000 次加法、0 笔未完成。"
+      },
+      {
+        "title": "解释两种通过率",
+        "text": "加法用例通过工厂固定操作码，仍随机操作数。另一用例覆盖四种运算。两者比对全对，但加法用例无法命中其他运算的交叉项。向同事解释为何覆盖率不能只看 PASS，并给极值 255 × 255 写一条定向测试计划。"
+      }
+    ],
+    "challenge": "在项目根目录执行 python labs/uvm/run.py alu --fault。它只在临时副本里把加法换成减法。先预测 206 和 198 的错误结果，再从 labs/uvm/.build/alu.fault.log 找第一次 PROBE_FAIL，写出期望值与实测值。",
+    "quiz": {
+      "q": "乘法运算时 start 连续保持多拍，记分板应该收到几条命令？",
+      "options": [
+        "每拍一条",
+        "只收一条",
+        "等 done 到来才收两条"
+      ],
+      "answer": 1,
+      "why": "接口只有在看到新的 start 时才通知命令监视器。持续为高代表同一条命令，重复入队会让后续结果错位。"
+    }
+  },
+  {
+    "id": "uvm-bridge",
+    "title": "AXI4-Lite 到 APB 总线桥",
+    "subtitle": "在两条总线之间追踪写入、等待周期和错误响应。",
+    "level": "挑战",
+    "tags": [
+      "UVM",
+      "AXI4-Lite",
+      "APB"
+    ],
+    "minutes": 150,
+    "repo": "https://github.com/Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+    "commit": "7ce5eb190bba83329d91e0daaacbb96f9e9a0db6",
+    "license": "MIT",
+    "tool": "XSim 2023.2 · UVM 1.2",
+    "command": "python labs/uvm/run.py bridge",
+    "log": "logs/bridge.log",
+    "passed": 1,
+    "summary": "单一测试包含 4 笔定向和 30 笔随机事务。14 写、20 读，累计等待 90 拍，2 次从端报错均映射正确。范围为单笔在途、写地址与数据同时送出、全字写。未覆盖独立通道乱序和部分字节写。预编译库的 randc 警告见日志。",
+    "files": [
+      {
+        "path": "bridge/tb/tests/axi_to_apb_base_test.sv",
+        "note": "先定位两个定向地址和 30 笔随机激励。"
+      },
+      {
+        "path": "bridge/tb/tests/axi_lite_seq_lib.sv",
+        "note": "在写后读序列里，跟着每一对 start_item 和 finish_item 走。"
+      },
+      {
+        "path": "bridge/tb/seq_items/axi_lite_seq_item.sv",
+        "note": "查看地址对齐与写选通信号约束。"
+      },
+      {
+        "path": "bridge/tb/seq_items/apb_seq_item.sv",
+        "note": "阅读 wait_cycles 的 dist 约束，逐值计算权重。"
+      },
+      {
+        "path": "bridge/tb/agents/axi_lite_agent.sv",
+        "note": "主动模式下创建 sequencer 和 driver，再连接两个端口。"
+      },
+      {
+        "path": "bridge/tb/agents/axi_lite_driver.sv",
+        "note": "驱动器同时发起写地址与写数据，分别等待握手。"
+      },
+      {
+        "path": "bridge/rtl/axi_to_apb_bridge.v",
+        "note": "按 ST_APB_SETUP、ST_APB_ACCESS、ST_AXI_WRESP 或 ST_AXI_RRESP 读状态机。"
+      },
+      {
+        "path": "bridge/tb/agents/apb_slave_driver.sv",
+        "note": "响应端可插入等待或错误，地址不存在时返回 0xDEADBEEF。"
+      },
+      {
+        "path": "bridge/tb/agents/apb_monitor.sv",
+        "note": "找出 PSEL、PENABLE、PREADY 同时有效才采样的条件。"
+      },
+      {
+        "path": "bridge/tb/agents/axi_lite_monitor.sv",
+        "note": "看写响应与读响应如何补全各自事务。"
+      },
+      {
+        "path": "bridge/tb/env/axi_to_apb_scoreboard.sv",
+        "note": "检查 compare_trans 怎样消费两个队列并比较地址和数据。"
+      },
+      {
+        "path": "bridge/tb/env/axi_to_apb_coverage.sv",
+        "note": "阅读读写类型和响应类型的交叉覆盖。"
+      },
+      {
+        "path": "checks/bridge.sv",
+        "note": "平台的独立信号检查器，与原测试并行运行。"
+      },
+      {
+        "path": "bridge/LICENSE",
+        "note": "上游 MIT 许可证和版权声明。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先画出一笔写后读",
+        "text": "看测试的前两条命令。先将 0xA5A51234 写到 0x1000，再从同一地址读回。搜日志中的 SCB_MATCH，核对首两条地址与数据。如果写响应报错，模型不会更新存储内容。"
+      },
+      {
+        "title": "从 AXI 握手读到 APB",
+        "text": "地址通道在 AWVALID 和 AWREADY 同时为 1 时交接，写数据还需 WVALID 和 WREADY。这个驱动器同步发两者。桥锁存后拉高 PSEL，下一阶段再拉高 PENABLE。把这几条线按拍画在纸上。"
+      },
+      {
+        "title": "确认等待时没有重复计数",
+        "text": "第一笔 BRIDGE_TRACE 标有 wait=7。只在 PSEL、PENABLE、PREADY 三者同为 1 的上升沿结束一次传输。前面 7 个等待周期里地址、方向、写数据应保持不变。检查 checks/bridge.sv 中 SETUP 与 ACCESS 两个分支。"
+      },
+      {
+        "title": "追踪故意制造的错误",
+        "text": "在日志找 err=1。第 12 笔是读，第 27 笔是写。APB 从端在完成时用 PSLVERR 表示失败，桥应在对应的 AXI RRESP 或 BRESP 返回 2。错误被正确转发也会通过，出错的读操作不比较数据。"
+      },
+      {
+        "title": "算清约束的权重",
+        "text": "查看 apb_seq_item.sv。区间后的 := 对每个值都分配同一权重，所以 0 拍、1 至 3 拍、4 至 8 拍的组权重依次为 50、105、75。原注释把每组写成 50%、35%、15%，与实际约束不同。若要按组分配，应在两个区间后用 :/。本例的 data_delay 虽有约束，驱动器只使用 addr_delay。"
+      },
+      {
+        "title": "像评审一样找盲点",
+        "text": "原记分板检查跨总线的一致性。平台检查器还从针脚重建地址到数据的映射，检查正常响应和空队列。写一行验证计划，说明若要覆盖 AW 和 W 错拍到达、部分写或响应反压，需要怎样修改激励和检查器。"
+      }
+    ],
+    "challenge": "执行 python labs/uvm/run.py bridge --fault。临时副本把所有读响应改成 OKAY。定位 labs/uvm/.build/bridge.fault.log 的首个 PROBE_FAIL，并解释正常读与报错写为什么都不能触发这个缺陷。",
+    "quiz": {
+      "q": "从端把 PREADY 拉低了 7 拍，随后在访问阶段拉高 1 拍。APB 监视器该上报多少次？",
+      "options": [
+        "1 次",
+        "7 次",
+        "8 次"
+      ],
+      "answer": 0,
+      "why": "只有 PSEL、PENABLE 和 PREADY 同时有效时才完成一笔 APB 传输。等待周期只延长本次访问。"
+    }
+  },
+  {
+    "id": "uvm-async",
+    "title": "双时钟 FIFO 验证",
+    "subtitle": "用两个时钟域的监视器，分清写入请求、真正入队和读回。",
+    "level": "挑战",
+    "tags": [
+      "UVM",
+      "CDC",
+      "SVA"
+    ],
+    "minutes": 150,
+    "repo": "https://github.com/Mahendr99ar/async-fifo-uvm",
+    "commit": "00e88d7953ab3ec5e8b3f91d53b68b8742597903",
+    "license": "MIT",
+    "tool": "XSim 2023.2 · UVM 1.2",
+    "command": "python labs/uvm/run.py async",
+    "log": "logs/async.log",
+    "passed": 4,
+    "summary": "3 个 UVM 测试各尝试写 500 次，分别核对 297、87、500 笔。独立 SV 自检顶层另核对 905 笔。XSim 忽略 4 条 cover property，平台检查器逐项补计。保留 4 条断言与覆盖组。仿真不评估物理亚稳态。预编译库的 randc 警告见日志。",
+    "files": [
+      {
+        "path": "async/tb/directed/tb_fifo_directed.sv",
+        "note": "先读不依赖 UVM 的写满、读空和并发读写参考模型。"
+      },
+      {
+        "path": "async/rtl/async_fifo.sv",
+        "note": "深度 16，数据宽 8 位。先看 wbinnext 与 rbinnext 的递增条件。"
+      },
+      {
+        "path": "async/rtl/sync_2ff.sv",
+        "note": "两个同步寄存器把指针传给另一个时钟域。"
+      },
+      {
+        "path": "async/tb/uvm/tb_top.sv",
+        "note": "两路独立时钟和复位，周期通过 plusarg 输入。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_tests.svh",
+        "note": "不同测试调整两边空闲拍数。观察等待队列清空与超时保护。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_seqs.svh",
+        "note": "写序列有次数上限，读序列在后台持续运行。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_wr_agent.svh",
+        "note": "对照驱动器的尝试写和监视器真正上报的写操作。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_rd_agent.svh",
+        "note": "只对有效读发布事务，读空单独记录。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_env.svh",
+        "note": "追踪写、读监视器到两个分析入口的连接。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_scoreboard.svh",
+        "note": "观察期望队列的 push_back、pop_front 和 check_phase。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_sva.sv",
+        "note": "看格雷码相邻变化和满写、空读时指针保持的断言。"
+      },
+      {
+        "path": "checks/async.sv",
+        "note": "平台的独立信号检查器，与原测试并行运行。"
+      },
+      {
+        "path": "async/LICENSE",
+        "note": "上游 MIT 许可证和版权声明。"
+      },
+      {
+        "path": "async/tb/uvm/fifo_if.sv",
+        "note": "读写两侧均在沿前 1step 采样，驱动输出延迟 1 ns。对照虚拟序列实验判断何时收到完成通知，何时真正成交。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "从一个两格队列开始",
+        "text": "在纸上画两格，连续写 A、B、C，再读三次。假设满时拒写、空时忽略读，预期只有 A、B 两条结果。用同样方法读 tb_fifo_directed 的 T1 与 T2，实际硬件有 16 格。"
+      },
+      {
+        "title": "把两个上升沿分开",
+        "text": "写时钟沿仅当 winc 且非 wfull 时接收。读时钟沿仅当 rinc 且非 rempty 时取走队首。不同域看到的指针经过同步会滞后，刚写入时读侧仍可能暂时显示空。不能凭两个时钟同一时刻的满空标志推算真实占用。"
+      },
+      {
+        "title": "给这次回归对账",
+        "text": "搜日志中的 fifo_full_test。写侧尝试 500 次，只接收 87 次，另 413 次发生在已满时。对应 reads accepted 与 matches 都应为 87。再换到 fifo_empty_test，解释读侧忽略 2914 次为什么没有造成数据丢失。"
+      },
+      {
+        "title": "读懂断言的时间关系",
+        "text": "在 fifo_sva.sv 中找到 a_no_write_when_full。前一拍已满却仍有请求，下一拍比较 wbin 是否保持。检查的是本时钟域的二进制指针。格雷码单比特变化也应在源时钟域检查，另一域可能跳过中间值。"
+      },
+      {
+        "title": "检查测试真的结束了",
+        "text": "写序列结束不代表读完。fifo_tests.svh 等待 pending 归零，并有限时保护。记分板还在 check_phase 拒绝残留数据和零比对。看 FIFO_CHECK 的 fill、blocked、drain、ignored，区分第一次进入满状态和连续多拍满写。"
+      }
+    ],
+    "challenge": "执行 python labs/uvm/run.py async --fault。临时副本翻转所有读数据的最低位。在 labs/uvm/.build/async.fault.log 找第一条 MISMATCH，将期望值与实测值做异或，检查是否等于 1。",
+    "quiz": {
+      "q": "写入尝试共 500 次，有 413 次被满标志挡住。全部读完后，记分板应完成多少次匹配？",
+      "options": [
+        "500",
+        "413",
+        "87"
+      ],
+      "answer": 2,
+      "why": "只把被硬件接受的事务放进参考队列。500 减 413 等于 87，读写两端都应核对到 87 笔。"
+    }
+  },
+  {
+    "id": "uvm-spi",
+    "title": "SPI 与 GPIO 寄存器验证",
+    "subtitle": "从一次引脚读写追到 UVM 寄存器模型，区分读回值、镜像值和中断清除。",
+    "level": "挑战",
+    "tags": [
+      "UVM",
+      "RAL",
+      "SPI"
+    ],
+    "minutes": 180,
+    "repo": "https://github.com/VladimirB5/uvm_vivado_test",
+    "commit": "0a69f6e33df5a910764c06a2ea206d08a050562b",
+    "license": "MIT",
+    "tool": "XSim 2023.2 · UVM 1.2",
+    "command": "python labs/uvm/run.py spi",
+    "log": "logs/spi.log",
+    "passed": 4,
+    "summary": "VHDL 电路与 SV 联合仿真。4 个功能用例核对 421 帧，另跑通 1 个空激励的搭建检查，不计入功能用例。教学副本加强了记分板对重复写和队列溢出的检查，修正 GPIO 输入日志标签。预编译库的 randc 警告见日志。",
+    "files": [
+      {
+        "path": "spi/TB/tb_top.sv",
+        "note": "在 SystemVerilog 顶层找 VHDL 实例和四种虚接口。"
+      },
+      {
+        "path": "spi/RTL/spi_gpio_top.vhdl",
+        "note": "读 data_rd 的地址选择、输入使能和 int_sts_c 的读清逻辑。"
+      },
+      {
+        "path": "spi/TB/tests/basic_test.sv",
+        "note": "一条综合路径依次触发引脚活动、寄存器访问和中断。"
+      },
+      {
+        "path": "spi/TB/spi/RAL/spi_ral.sv",
+        "note": "先看寄存器的访问策略，再看适配器的 reg2bus 和 bus2reg。"
+      },
+      {
+        "path": "spi/TB/spi/spi_env.sv",
+        "note": "找出寄存器映射、适配器、序列器和预测器怎样连在一起。"
+      },
+      {
+        "path": "spi/TB/spi/spi_driver.sv",
+        "note": "找到 1 位操作、3 位地址、8 位数据的发送顺序。"
+      },
+      {
+        "path": "spi/TB/spi/spi_monitor.sv",
+        "note": "独立采集 12 位总线帧，并在分析端口发布。"
+      },
+      {
+        "path": "spi/TB/spi/RAL/gpio2reg_predictor.sv",
+        "note": "GPIO 引脚变化怎样影响 gpio_in 与 int_sts 的镜像。"
+      },
+      {
+        "path": "spi/TB/tests/gpio_in_test.sv",
+        "note": "使能前检查 3 次，使能后检查 10 次。"
+      },
+      {
+        "path": "spi/TB/tests/gpio_out_test.sv",
+        "note": "绕过寄存器模型的调用入口，直接发起 100 对 SPI 写读。"
+      },
+      {
+        "path": "spi/TB/tests/gpio_out_RAL_test.sv",
+        "note": "改用寄存器对象写入，再用 mirror 和 UVM_CHECK 读回比较。"
+      },
+      {
+        "path": "spi/TB/spi_gpio_scoreboard.sv",
+        "note": "检查输出、上下拉设置和重复写。"
+      },
+      {
+        "path": "spi/TB/irq_scoreboard.sv",
+        "note": "分别比对中断上升、下降事件。"
+      },
+      {
+        "path": "checks/spi.sv",
+        "note": "平台的独立信号检查器，与原测试并行运行。"
+      },
+      {
+        "path": "spi/LICENSE",
+        "note": "上游 MIT 许可证和版权声明。"
+      },
+      {
+        "path": "spi/TB/spi/spi_sequence_item.sv",
+        "note": "对照操作类型、地址和数据字段。比对序列项的声明和实际引脚的传输顺序。"
+      },
+      {
+        "path": "spi/TB/irq/irq_item.sv",
+        "note": "第 12 行关闭时间戳的自动比较。第 27–47 行的 do_compare 单独检查两侧时间差是否超过允许范围。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "手拆一帧",
+        "text": "本设计的 SS 高有效，串行时钟的每个上升沿采 1 位。先发读写位，再发 3 位地址，最后 8 位数据，均为高位在先。在 basic_test 的 SPI_TRACE 找第 3 帧，写地址 0、数据 0x01，在线上应看到 0 000 00000001。"
+      },
+      {
+        "title": "追踪一次寄存器写入",
+        "text": "从 basic_test.sv 中 gpio_out.write 开始。spi_ral.sv 把 gpio_out 放在地址 0。适配器将抽象的 UVM_WRITE 转为 write=1 的事务，驱动器再取反，放到线上的写指示位是 0。解释为何不能直接把事务的 write 位接到 MOSI。"
+      },
+      {
+        "title": "分清请求和观测",
+        "text": "序列器发出请求，监视器独立采线并广播事务。spi_env.sv 将监视器接到预测器的 bus_in。第 4 帧读回 0x01，mirror(status, UVM_CHECK) 会用读取结果做检查。单独调用 get_mirrored_value 只返回当前模型状态，不产生额外的线上传输。"
+      },
+      {
+        "title": "解释一个看似矛盾的结果",
+        "text": "第 7 帧从地址 6 读到 0xFB，后面的 interrupt status 却显示 00。int_sts 字段是 RC，读操作带有清零副作用。帧里是清除前的值，后一次打印来自读取完成后的镜像。核对 IRQ SCOREBOARD 的两次事件及 SPI_CHECK 的 clears=1。"
+      },
+      {
+        "title": "找出两次有效的重复写",
+        "text": "在 gpio_out_RAL_test 中搜索 GPIO_STABLE。重复写相同值时，输出没有跳变也可能正确。教学副本同时检查上一笔期望输出和实际引脚，并对无法入队报错。向评审同事说明仅统计引脚跳变会漏掉哪类检查。"
+      },
+      {
+        "title": "写一个覆盖盲点",
+        "text": "gpio_in_test 只比较全关和全开。设计输入使能 0x55、输入 0xF0 的补充用例，等同步寄存器稳定后读地址 1。预期值是 0x50。说明这个用例比全开更容易发现哪几条错误连线。"
+      }
+    ],
+    "challenge": "执行 python labs/uvm/run.py spi --fault，在临时副本中反转 GPIO 输出引脚。查 labs/uvm/.build/spi.fault.log，解释为什么只读回内部寄存器可能漏掉引脚连线错误。",
+    "quiz": {
+      "q": "一次读清寄存器访问在 MISO 上返回 0xFB，访问完成后镜像为 0x00。哪种解释与项目一致？",
+      "options": [
+        "镜像为空，所以这次一定没有发出读请求",
+        "读操作返回旧状态，同时触发清零",
+        "GPIO 输入使能强制所有状态位归零"
+      ],
+      "answer": 1,
+      "why": "地址 6 的字段配置为 RC。总线传出旧值，随后硬件清状态，预测器更新镜像。检查材料要同时保留帧数据和操作后的状态。"
+    }
+  }
+]

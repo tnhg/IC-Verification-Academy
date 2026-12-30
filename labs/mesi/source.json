@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/nimishadeepak10/mesi-cache-coherence-verification",
+  "commit": "2a06a8d2186392b827b8d814404fe2fa47224d5d",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/nimishadeepak10/mesi-cache-coherence-verification/zip/2a06a8d2186392b827b8d814404fe2fa47224d5d",
+  "archive_sha256": "25e0f2c681b07329cbe3a1f12abed5caa6602b77c4d88432c9e3d0402db91bf3",
+  "files": {
+    ".gitignore": "669ccd5a7b9186433383462bebee95d5dfbe34ca64d10e6e6e32f5f8603bf9b8",
+    "LICENSE": "278f6541ed95317ed0d610283fed1092532a905c01d3cd0743f5ab8e070e128b",
+    "README.md": "25c48fecc6f8c438e791b79a588f96e45b534077958c435eab5c7503311e02f4",
+    "docs/verification_plan.md": "5a23d84f2c53e39223a7c1e3bf328073f4f8bd899d51d32efc7a7ccd72a41a05",
+    "formal/mesi_line.sby": "8c123ee1197151ba8eaa8a432296f7d1386f4d7cb6cbae48fa158c879a015ff3",
+    "formal/mesi_line_cover.sby": "b1154efd42e6d465d3b5261b6725e6f9973f9be603b02d4096f446150d3d3eb9",
+    "formal/mesi_multi_cache.sby": "b948f2916ee5828b4fc7b76843604a60e2bb31428f7b3b53e66603dbf495bb44",
+    "formal/mesi_multi_cache_cover.sby": "388e9dc8caca8666cc95cc10e50c5d9bc3980f0cc329e14041476f70b475ad10",
+    "rtl/mesi_cache_core.v": "b6905751156db9dd3f63232e4ead88ed8ba0ae1921b72f5ee5ce8587cd80119f",
+    "rtl/mesi_line.v": "b00ab83a4421bab56d698dc6b344d23e2e896b5625caff53902c6a3d61776745",
+    "rtl/mesi_multi_cache.v": "938b0077c3cf5f6cc63a59cd5abf3731c24681b0a29b162e0d61ed0e4268efaa"
+  }
+}

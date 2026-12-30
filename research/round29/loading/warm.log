@@ -1,0 +1,36 @@
+Chrome 159.0.8154.113 source f9c661949cf275a3613c17e17b008dcc2faa8fd04c776393aba9cf66e612c8e0
+live separate n=1 #1 http= 104 errors= 0 server_ms= {'/': [50], '/api/library': [43]}
+  ready=328ms painted=414 FCP=340 html=63 css=0@0-0 js=100@72-294 api=1@101-179 long=0 errors=[]
+live separate n=3 #1 http= 312 errors= 0 server_ms= {'/': [99, 98, 107], '/api/library': [43, 26, 40]}
+  ready=694ms painted=774 FCP=152 html=114 css=0@0-0 js=100@126-658 api=1@176-247 long=0 errors=[]
+  ready=690ms painted=770 FCP=180 html=115 css=0@0-0 js=100@124-655 api=1@176-244 long=0 errors=[]
+  ready=688ms painted=773 FCP=172 html=113 css=0@0-0 js=100@128-653 api=1@181-235 long=0 errors=[]
+live shared n=3 #1 http= 307 errors= 5 server_ms= {'/': [57, 76, 120], '/api/library': [49, 41, 38]}
+  ready=372ms painted=-1 FCP=144 html=72 css=0@0-0 js=100@89-331 api=1@119-182 long=0 errors=[]
+  ready=736ms painted=-1 FCP=272 html=140 css=0@0-0 js=100@220-701 api=1@335-398 long=0 errors=[]
+  ready=-1ms painted=-1 FCP=328 html=264 css=0@0-0 js=97@296-628 api=1@334-473 long=0 errors=['net::ERR_NO_BUFFER_SPACE http://127.0.0.1:57394/numeric.js', 'Failed to load resource: net::ERR_NO_BUFFER_SPACE', '课程载入失败 TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:57394/app.js', '0 /numeric.js', 'no usable home']
+live separate n=1 #2 http= 104 errors= 0 server_ms= {'/': [52], '/api/library': [43]}
+  ready=305ms painted=390 FCP=144 html=67 css=0@0-0 js=100@76-272 api=1@106-158 long=0 errors=[]
+live separate n=3 #2 http= 312 errors= 0 server_ms= {'/': [90, 102, 100], '/api/library': [39, 54, 32]}
+  ready=677ms painted=757 FCP=192 html=93 css=0@0-0 js=100@100-643 api=1@157-266 long=0 errors=[]
+  ready=694ms painted=781 FCP=164 html=117 css=0@0-0 js=100@129-661 api=1@184-273 long=0 errors=[]
+  ready=681ms painted=766 FCP=184 html=109 css=0@0-0 js=100@114-645 api=1@164-259 long=82 errors=[]
+live shared n=3 #2 http= 312 errors= 0 server_ms= {'/': [57, 66, 139], '/api/library': [53, 49, 39]}
+  ready=337ms painted=-1 FCP=180 html=63 css=0@0-0 js=100@66-302 api=1@110-185 long=0 errors=[]
+  ready=684ms painted=-1 FCP=276 html=127 css=0@0-0 js=100@217-647 api=1@305-367 long=0 errors=[]
+  ready=687ms painted=770 FCP=336 html=263 css=0@0-0 js=100@281-653 api=1@317-411 long=80 errors=[]
+live separate n=1 #3 http= 104 errors= 0 server_ms= {'/': [54], '/api/library': [28]}
+  ready=316ms painted=404 FCP=140 html=78 css=0@0-0 js=100@85-282 api=1@109-149 long=82 errors=[]
+live separate n=3 #3 http= 312 errors= 0 server_ms= {'/': [116, 113, 116], '/api/library': [39, 31, 41]}
+  ready=723ms painted=808 FCP=200 html=124 css=0@0-0 js=100@138-690 api=1@194-242 long=0 errors=[]
+  ready=714ms painted=798 FCP=192 html=126 css=0@0-0 js=100@141-678 api=1@177-243 long=82 errors=[]
+  ready=727ms painted=812 FCP=208 html=135 css=0@0-0 js=100@145-687 api=1@190-248 long=0 errors=[]
+live shared n=3 #3 http= 307 errors= 5 server_ms= {'/': [48, 63, 105], '/api/library': [41, 33, 53]}
+  ready=637ms painted=-1 FCP=352 html=223 css=0@0-0 js=100@261-603 api=1@416-499 long=0 errors=[]
+  ready=-1ms painted=-1 FCP=160 html=62 css=0@0-0 js=97@71-258 api=1@101-168 long=0 errors=['net::ERR_NO_BUFFER_SPACE http://127.0.0.1:62054/predScope.js', 'Failed to load resource: net::ERR_NO_BUFFER_SPACE', '课程载入失败 TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:62054/app.js', '0 /predScope.js', 'no usable home']
+  ready=591ms painted=678 FCP=224 html=115 css=0@0-0 js=100@166-486 api=1@270-318 long=84 errors=[]
+all files match: True
+source changed during run: False
+('live', 1, False) median/min/max 316 305 328
+('live', 3, False) median/min/max 694 677 727
+('live', 3, True) median/min/max 591 -1 736

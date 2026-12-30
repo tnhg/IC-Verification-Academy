@@ -1,0 +1,25 @@
+https://github.com/zaaynn123/VGA_FPGA @ cdb6c2caa74cc42a7987e1331f463236440bc44c
+2026-12-29T23:51:21.605085+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+$ iverilog -g2005 -Wall -s startup -o startup.vvp startup.v rtl/vga_timing.v rtl/test_pattern.v rtl/vga_top.v
+EXIT 0
+$ vvp -N startup.vvp
+BOOT ns=10 x=0 active=0 col=0 bars=ff colour=ff rgb=00
+BOOT ns=40 x=0 active=1 col=0 bars=ff colour=ff rgb=00
+BOOT ns=80 x=1 active=1 col=0 bars=ff colour=ff rgb=ff
+BOOT ns=120 x=2 active=1 col=0 bars=ff colour=ff rgb=ff
+BOOT PASS
+startup.v:25: $finish called at 120000 (1ps)
+EXIT 0
+$ iverilog -g2012 -Wall -s startup -o startup.vvp startup.v rtl/vga_timing.v rtl/test_pattern.v rtl/vga_top.v
+EXIT 0
+$ vvp -N startup.vvp
+BOOT ns=10 x=0 active=0 col=x bars=xx colour=xx rgb=00
+BOOT ns=40 x=0 active=1 col=x bars=xx colour=xx rgb=00
+BOOT ns=80 x=1 active=1 col=0 bars=ff colour=ff rgb=xx
+BOOT ns=120 x=2 active=1 col=0 bars=ff colour=ff rgb=ff
+FATAL: startup.v:23: FIRST_PIXEL actual=xx expected=ff
+       Time: 120000  Scope: startup
+EXIT 1
+CHECKED vga | Icarus 12.0 | -g2005 first=ff | -g2012 first=xx (unsupported)

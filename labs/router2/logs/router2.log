@@ -1,0 +1,166 @@
+https://github.com/avkcode/verilator-k8s @ cd387daa832be20d74dd8b98b861c3ede8ebf7e9
+2026-12-29T18:46:13.124198+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB verilator-5020 bb74ca8c32c73eb903ee91da64c8b58cfbe095c229967a95782108afb67bb3ca
+DEB libc6-base af36c7ac770770fe3d3c10e85d6bc538e76e57570ba7db7d397fb9f654783ef3
+
+$ verilator --version
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+EXIT 0
+
+$ g++ -dumpfullversion
+10.5.0
+EXIT 0
+ENV SIM_SEED=default
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+g++  -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -std=c++17 -O2   -Os -c -o sim_main.o ../sim_main.cpp
+g++ -Os  -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -std=c++17 -O2   -c -o verilated.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -std=c++17 -O2   -c -o verilated_threads.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /tmp/router2-j1j_v6vy/noble/usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vpacket_router.cpp Vpacket_router___024root__DepSet_h6acd5ecc__0.cpp Vpacket_router___024root__DepSet_hfd53a970__0.cpp Vpacket_router___024root__Slow.cpp Vpacket_router___024root__DepSet_h6acd5ecc__0__Slow.cpp Vpacket_router___024root__DepSet_hfd53a970__0__Slow.cpp Vpacket_router__Syms.cpp > Vpacket_router__ALL.cpp
+echo "" > Vpacket_router__ALL.verilator_deplist.tmp
+g++ -Os  -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -std=c++17 -O2   -c -o Vpacket_router__ALL.o Vpacket_router__ALL.cpp
+Archive ar -rcs Vpacket_router__ALL.a Vpacket_router__ALL.o
+g++     sim_main.o verilated.o verilated_threads.o Vpacket_router__ALL.a    -pthread -lpthread -latomic   -o Vpacket_router
+rm Vpacket_router__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1 cycles=2000 accepted=1813 delivered=1813 stalls=1394
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+ENV SIM_SEED=1234
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1234 cycles=2000 accepted=1743 delivered=1743 stalls=1553
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+ENV SIM_SEED=1000
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1000 cycles=2000 accepted=1781 delivered=1781 stalls=1452
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+ENV SIM_SEED=1001
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1001 cycles=2000 accepted=1762 delivered=1762 stalls=1444
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+ENV SIM_SEED=1002
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1002 cycles=2000 accepted=1788 delivered=1788 stalls=1429
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+ENV SIM_SEED=1003
+
+$ make -C sim run
+make: Entering directory '/tmp/router2-j1j_v6vy/sim'
+verilator -Wall --cc --exe --build -j 0 \
+	-CFLAGS "-std=c++17 -O2" \
+	--top-module packet_router packet_router.sv sim_main.cpp
+make[1]: Entering directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+make[1]: Nothing to be done for 'default'.
+make[1]: Leaving directory '/tmp/router2-j1j_v6vy/sim/obj_dir'
+./obj_dir/Vpacket_router
+PASS packet_router seed=1003 cycles=2000 accepted=1778 delivered=1778 stalls=1462
+make: Leaving directory '/tmp/router2-j1j_v6vy/sim'
+EXIT 0
+
+$ verilator -Wall --binary --timing --assert -j 4 --top-module replay packet_router.sv replay.sv
+make: Entering directory '/tmp/router2-j1j_v6vy/obj_dir'
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated_timing.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /tmp/router2-j1j_v6vy/noble/usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vreplay.cpp Vreplay___024root__DepSet_h325b5c9e__0.cpp Vreplay___024root__DepSet_habbe22bc__0.cpp Vreplay__main.cpp Vreplay___024root__Slow.cpp Vreplay___024root__DepSet_h325b5c9e__0__Slow.cpp Vreplay___024root__DepSet_habbe22bc__0__Slow.cpp Vreplay__Syms.cpp > Vreplay__ALL.cpp
+echo "" > Vreplay__ALL.verilator_deplist.tmp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vreplay__ALL.o Vreplay__ALL.cpp
+Archive ar -rcs Vreplay__ALL.a Vreplay__ALL.o
+g++ -pthread     verilated.o verilated_timing.o verilated_threads.o Vreplay__ALL.a    -pthread -lpthread -latomic   -o Vreplay
+rm Vreplay__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/router2-j1j_v6vy/obj_dir'
+EXIT 0
+VECTORS case=matrix cycles=1589 accepted=864 delivered=864 discarded=0 conflicts=72 holds=360 refills=312 sha256=ac54abf380d3311b30e5f777248c8d6cb0c9459bba6ffacc8372876f5ed7e482
+
+$ ./obj_dir/Vreplay +CASE=matrix +STEPS=1589
+REPLAY PASS cycles=1589 accepted=864 delivered=864 discarded=0
+- replay.sv:53: Verilog $finish
+EXIT 0
+VECTORS case=pressure cycles=2073 accepted=1291 delivered=1289 discarded=2 conflicts=483 holds=1470 refills=995 sha256=1fd6e780b368a0b5a3f0bc6d83175e2136d84388fb2cfa125a26ff5dc7393db6
+
+$ ./obj_dir/Vreplay +CASE=pressure +STEPS=2073
+REPLAY PASS cycles=2073 accepted=1291 delivered=1289 discarded=2
+- replay.sv:53: Verilog $finish
+EXIT 0
+
+$ verilator -Wall --binary --timing --assert -j 4 --top-module timeline packet_router.sv timeline.sv
+make: Entering directory '/tmp/router2-j1j_v6vy/obj_dir'
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated_timing.cpp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /tmp/router2-j1j_v6vy/noble/usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtimeline.cpp Vtimeline___024root__DepSet_hbad29e80__0.cpp Vtimeline___024root__DepSet_h431184e7__0.cpp Vtimeline__main.cpp Vtimeline___024root__Slow.cpp Vtimeline___024root__DepSet_hbad29e80__0__Slow.cpp Vtimeline___024root__DepSet_h431184e7__0__Slow.cpp Vtimeline__Syms.cpp > Vtimeline__ALL.cpp
+echo "" > Vtimeline__ALL.verilator_deplist.tmp
+g++ -Os -std=c++20 -fcoroutines -I.  -MMD -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include -I/tmp/router2-j1j_v6vy/noble/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtimeline__ALL.o Vtimeline__ALL.cpp
+Archive ar -rcs Vtimeline__ALL.a Vtimeline__ALL.o
+g++ -pthread     verilated.o verilated_timing.o verilated_threads.o Vtimeline__ALL.a    -pthread -lpthread -latomic   -o Vtimeline
+rm Vtimeline__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/router2-j1j_v6vy/obj_dir'
+EXIT 0
+
+$ ./obj_dir/Vtimeline
+TRACE tick=0 rst=1 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+TRACE tick=1 rst=0 iv=11 ir=01 dest=00 i0=a001 i1=b001 ov=00 or=11 src=00 o0=0000 o1=0000 take=01 send=00
+TRACE tick=2 rst=0 iv=11 ir=01 dest=01 i0=a002 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+TRACE tick=3 rst=0 iv=10 ir=00 dest=00 i0=0000 i1=b001 ov=11 or=10 src=00 o0=a001 o1=a002 take=00 send=10
+TRACE tick=4 rst=0 iv=11 ir=01 dest=01 i0=a003 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+TRACE tick=5 rst=0 iv=10 ir=10 dest=00 i0=0000 i1=b001 ov=11 or=01 src=00 o0=a001 o1=a003 take=10 send=01
+TRACE tick=6 rst=0 iv=11 ir=11 dest=10 i0=a004 i1=b002 ov=11 or=11 src=01 o0=b001 o1=a003 take=11 send=11
+TRACE tick=7 rst=0 iv=11 ir=00 dest=10 i0=a005 i1=b003 ov=11 or=00 src=10 o0=a004 o1=b002 take=00 send=00
+TRACE tick=8 rst=0 iv=11 ir=10 dest=10 i0=a005 i1=b003 ov=11 or=10 src=10 o0=a004 o1=b002 take=10 send=10
+TRACE tick=9 rst=0 iv=01 ir=01 dest=00 i0=a005 i1=0000 ov=11 or=01 src=10 o0=a004 o1=b003 take=01 send=01
+TRACE tick=10 rst=0 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=11 or=11 src=10 o0=a005 o1=b003 take=00 send=11
+TRACE tick=11 rst=0 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+TIMELINE PASS ticks=12 accepted=8 delivered=8
+- timeline.sv:75: Verilog $finish
+EXIT 0
+PASS router2 | upstream 6 seeds | 3 independent probes

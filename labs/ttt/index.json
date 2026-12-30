@@ -1,0 +1,166 @@
+[
+  {
+    "id": "ttt",
+    "title": "井字棋引擎与 UVM 计分板",
+    "subtitle": "随机走 500 步没发现的错误，为什么 48 笔定向操作就能抓住？",
+    "level": "进阶",
+    "tags": [
+      "UVM",
+      "参考模型",
+      "功能覆盖",
+      "变异测试"
+    ],
+    "minutes": 70,
+    "repo": "https://github.com/NnennaN123/uvm-tictactoe-verification",
+    "commit": "9ece07f4ea9d29547b73c478fb0d2c473f242120",
+    "license": "MIT",
+    "tool": "XSim 2023.2 · UVM 1.2",
+    "command": "python labs/ttt/run.py ttt",
+    "log": "logs/ttt.log",
+    "passed": 6,
+    "summary": "原版纯 SV 自检 23/23，4 组 UVM 分别检查 2、48、500、548 笔，全部匹配。平台另用引脚探针检查 5478 个可达棋面，累计 679274 次六字段比较。独立注错复跑上游 9 个变体，定向发现 9 个，随机发现 6 个。通过数含 1 组探针，工具自检与注错另计。上游 SPEC.md 为空，本课按 RTL 接口注释和可观察行为说明规则。",
+    "files": [
+      {
+        "path": "vendor/ttt/rtl/ttt_engine.sv",
+        "note": "第 1–19 行说明每个接口。第 23–27 行列出八条获胜线，最后一项正是格子 2、4、6。"
+      },
+      {
+        "path": "vendor/ttt/rtl/ttt_if.sv",
+        "note": "沿着接口找出驱动器负责的输入、监视器读取的输出。"
+      },
+      {
+        "path": "vendor/ttt/tb/ttt_top.sv",
+        "note": "在这里定位时钟、复位、接口实例和 config_db。"
+      },
+      {
+        "path": "vendor/ttt/tb/ttt_pkg.sv",
+        "note": "从第 67 行的驱动日志走到第 112 行的监视器，再到第 195 行附近的 write。第 416 行起是定向序列。"
+      },
+      {
+        "path": "vendor/ttt/tb/ttt_sanity.sv",
+        "note": "不用 UVM，先用 23 次比较检查复位、首行获胜、非法落子与平局。"
+      },
+      {
+        "path": "logs/one_move.mon",
+        "note": "上游 one_move 名字容易误导，实际先让 X 下在 4，再让 O 下在 0。"
+      },
+      {
+        "path": "logs/directed.mon",
+        "note": "上游 48 笔定向输入包含 8 次清盘。第 48 笔形成反对角线。"
+      },
+      {
+        "path": "logs/directed.fault.mon",
+        "note": "故意漏掉反对角线胜利条件，仅第 48 笔的三个字段出错。"
+      },
+      {
+        "path": "logs/random.mon",
+        "note": "默认种子产生 500 笔操作，观察越界、占用和终局后的重复尝试。"
+      },
+      {
+        "path": "logs/all.mon",
+        "note": "组合用例先执行 48 笔定向操作，再接 500 笔随机操作。它只有一个计分板实例。"
+      },
+      {
+        "path": "logs/ttt.fault.log",
+        "note": "搜索 mismatch on pos=6，核对 turn、winner 和 game_over。再搜第二组的 500 checks。"
+      },
+      {
+        "path": "vendor/ttt/tools/mutate.py",
+        "note": "九个可单独触发的故障。平台只读取变换表，每次在临时目录改一处。"
+      },
+      {
+        "path": "vendor/ttt/docs/MUTATION.md",
+        "note": "上游注错结果。平台重新实跑并逐一核对了 18 个计数。"
+      },
+      {
+        "path": "score.py",
+        "note": "用二维行列和两条对角线建立独立模型，逐条检查引脚记录、计分板诊断与功能覆盖。"
+      },
+      {
+        "path": "probe.py",
+        "note": "从空棋面出发，逐层枚举合法前缀。获胜或平局就停止扩展。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "通过真实引脚回放前缀，检查 16 个落点、空拍、清盘、清盘优先与复位。"
+      },
+      {
+        "path": "logs/probe.log",
+        "note": "查找 SCAN。每个棋面都考虑上一次操作留下的 illegal 为 0 或 1。"
+      },
+      {
+        "path": "README.md",
+        "note": "运行方法、已验证范围、注错统计和两个覆盖口径的差异。"
+      },
+      {
+        "path": "logs/mutations/occupied_check_removed.log",
+        "note": "移除占用检查。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/square_8_rejected.log",
+        "note": "错误拒绝位置 8。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/moves_after_game_over.log",
+        "note": "终局后仍能落子。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/draw_winner_wrong.log",
+        "note": "把平局判为 O 胜。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/draw_never_detected.log",
+        "note": "无法识别平局。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/turn_flips_after_x_win.log",
+        "note": "X 胜后错误换手。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/new_game_keeps_turn.log",
+        "note": "清盘后沿用原轮次。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "logs/mutations/illegal_not_flagged_after_game_over.log",
+        "note": "终局后落子未报非法。搜索 checks, 逐一核对两组 SCB 统计，先读定向，再读随机。"
+      },
+      {
+        "path": "vendor/ttt/LICENSE",
+        "note": "项目上游 MIT 许可。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先在纸上落两步",
+        "text": "从左上到右下逐行把九格编号为 0 到 8。日志位图最右一位代表格子 0。打开 one_move.mon，第一步 X 下在 4，所以 x=000010000，turn=1 表示下一手轮到 O。第二步 O 下在 0，o=000000001。"
+      },
+      {
+        "title": "分开命令与结果",
+        "text": "DRV 表示驱动器开始处理命令。它等到下降沿才改变引脚。DUT 在上升沿收下输入，监视器再等半拍读取更新后的输出。日志里的 @40000 表示 40000 ps，也就是 40 ns。对照第一条 DRV 与 MON 的时间，找出中间经过的上升沿。"
+      },
+      {
+        "title": "让计分板自己下棋",
+        "text": "监视器把本次输入和实测输出发给两个订阅者。计分板只把 pos 和 new_game 交给模型，再逐个比较两方位图、轮次、赢家、终局和非法标志。覆盖组件另记到达过哪些情况。试着解释为什么一次终局后的落子应保持赢家不变，同时拉高 illegal。"
+      },
+      {
+        "title": "预测第 48 笔",
+        "text": "最后一次清盘后依次走 2、0、4、1、6。在最后一手之前，O 有 0、1，X 有 2、4。X 走 6 即获胜。turn 在终局仍保持为 0，winner=1，over=1。对照 directed.fault.mon，定位哪个动作首次让实测结果分叉。"
+      },
+      {
+        "title": "复核误判与漏判",
+        "text": "同一处反对角线缺陷，定向测试产生 1 条 UVM_ERROR，随机测试为 0。前者有三个输出字段不符，但只错了一笔。组合测试在干净 RTL 上达到 100% 功能覆盖，覆盖组里仍没有专门统计八条获胜线的项。最后用探针确认同一棋面在上次落子非法时会怎样响应。"
+      }
+    ],
+    "challenge": "先预测 x=001010100、o=000000011 时是否胜出。运行 python labs/ttt/run.py ttt --fault，写下首错时刻、三个字段的期望与实测，再给出一条最短的反对角线获胜路径。最后说明怎样增加按赢家和获胜线交叉的覆盖点。",
+    "quiz": {
+      "q": "删除 2、4、6 这条获胜线的判断后，为什么 500 条随机操作仍可能全部通过？",
+      "options": [
+        "随机测试会自动关掉计分板",
+        "序列可能从未走到只靠这条线就能获胜的棋面",
+        "随机操作多于定向操作就不会有漏检"
+      ],
+      "answer": 1,
+      "why": "要暴露这处错误，合法落子必须完成该获胜线，还要排除同时由其他线获胜的情况。操作总数无法保证到达这种状态。"
+    }
+  }
+]

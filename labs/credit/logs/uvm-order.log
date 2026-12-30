@@ -1,0 +1,111 @@
+UVM_INFO /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_root.svh(457) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.2
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test cb_uvm_random_test...
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 95: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/2/0 expected d08ec002/2/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 185: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/e/0 expected 983e7200/e/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 275: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/8/0 expected 8365d01a/8/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 365: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/4/0 expected d97a5bb8/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 375: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/1/0 expected 1da5bf93/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 465: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/f/0 expected a538f37a/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 555: uvm_test_top.env.scoreboard [SB_MISMATCH] got 00000000/2/1 expected a00727d0/2/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 625: uvm_test_top.env.scoreboard [SB_MISMATCH] got d08ec002/6/1 expected 2adafe9f/6/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 645: uvm_test_top.env.scoreboard [SB_MISMATCH] got 983e7200/f/0 expected 3dffceb3/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 735: uvm_test_top.env.scoreboard [SB_MISMATCH] got 8365d01a/a/0 expected 0c5083bf/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 825: uvm_test_top.env.scoreboard [SB_MISMATCH] got d97a5bb8/d/0 expected 3c474e35/d/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 845: uvm_test_top.env.scoreboard [SB_MISMATCH] got 1da5bf93/f/0 expected 63b7d974/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 935: uvm_test_top.env.scoreboard [SB_MISMATCH] got a538f37a/7/0 expected 1dd46b4b/7/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 965: uvm_test_top.env.scoreboard [SB_MISMATCH] got a00727d0/a/0 expected 85084a55/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1015: uvm_test_top.env.scoreboard [SB_MISMATCH] got 2adafe9f/e/0 expected 7118cd84/e/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1105: uvm_test_top.env.scoreboard [SB_MISMATCH] got 3dffceb3/4/1 expected c00497e2/4/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1195: uvm_test_top.env.scoreboard [SB_MISMATCH] got 0c5083bf/1/0 expected 19330497/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1285: uvm_test_top.env.scoreboard [SB_MISMATCH] got 3c474e35/9/0 expected cd01f3c7/9/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1365: uvm_test_top.env.scoreboard [SB_MISMATCH] got 63b7d974/c/0 expected 830f2350/c/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1455: uvm_test_top.env.scoreboard [SB_MISMATCH] got 1dd46b4b/1/0 expected 6e801434/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1505: uvm_test_top.env.scoreboard [SB_MISMATCH] got 85084a55/4/1 expected 99b4a016/4/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1595: uvm_test_top.env.scoreboard [SB_MISMATCH] got 7118cd84/d/0 expected 1e11fc51/d/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1605: uvm_test_top.env.scoreboard [SB_MISMATCH] got c00497e2/4/0 expected a675b0e1/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1625: uvm_test_top.env.scoreboard [SB_MISMATCH] got 19330497/d/0 expected ebb0617c/d/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1715: uvm_test_top.env.scoreboard [SB_MISMATCH] got cd01f3c7/b/0 expected bd91f89d/b/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1775: uvm_test_top.env.scoreboard [SB_MISMATCH] got 830f2350/6/0 expected 1f5ea68a/6/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1845: uvm_test_top.env.scoreboard [SB_MISMATCH] got 6e801434/b/0 expected 638df34b/b/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1895: uvm_test_top.env.scoreboard [SB_MISMATCH] got 99b4a016/8/1 expected 0da7b3f0/8/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1905: uvm_test_top.env.scoreboard [SB_MISMATCH] got 1e11fc51/d/0 expected 28f63a40/d/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 1915: uvm_test_top.env.scoreboard [SB_MISMATCH] got a675b0e1/7/0 expected b916b601/7/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2005: uvm_test_top.env.scoreboard [SB_MISMATCH] got ebb0617c/1/0 expected 69dbfbdf/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2095: uvm_test_top.env.scoreboard [SB_MISMATCH] got bd91f89d/6/1 expected ea9756d7/6/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2185: uvm_test_top.env.scoreboard [SB_MISMATCH] got 1f5ea68a/a/0 expected 42648c7f/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2235: uvm_test_top.env.scoreboard [SB_MISMATCH] got 638df34b/6/0 expected dcb66370/6/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2325: uvm_test_top.env.scoreboard [SB_MISMATCH] got 0da7b3f0/8/1 expected c7fccc69/8/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2415: uvm_test_top.env.scoreboard [SB_MISMATCH] got 28f63a40/4/0 expected 6c3c4a68/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2465: uvm_test_top.env.scoreboard [SB_MISMATCH] got b916b601/b/1 expected c911c392/b/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2525: uvm_test_top.env.scoreboard [SB_MISMATCH] got 69dbfbdf/4/0 expected 8f6d0763/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2615: uvm_test_top.env.scoreboard [SB_MISMATCH] got ea9756d7/f/0 expected 6b4f5186/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2705: uvm_test_top.env.scoreboard [SB_MISMATCH] got 42648c7f/e/0 expected 75251911/e/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2765: uvm_test_top.env.scoreboard [SB_MISMATCH] got dcb66370/7/0 expected 74dc2f29/7/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2855: uvm_test_top.env.scoreboard [SB_MISMATCH] got c7fccc69/9/0 expected b2d37e59/9/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2905: uvm_test_top.env.scoreboard [SB_MISMATCH] got 6c3c4a68/f/1 expected 7fcfede0/f/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 2995: uvm_test_top.env.scoreboard [SB_MISMATCH] got c911c392/2/1 expected 4ecf3f88/2/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3085: uvm_test_top.env.scoreboard [SB_MISMATCH] got 8f6d0763/f/0 expected e2fb92e7/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3155: uvm_test_top.env.scoreboard [SB_MISMATCH] got 6b4f5186/1/0 expected d05a32a1/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3245: uvm_test_top.env.scoreboard [SB_MISMATCH] got 75251911/a/1 expected 9cd80b08/a/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3335: uvm_test_top.env.scoreboard [SB_MISMATCH] got 74dc2f29/5/0 expected 1cf0da57/5/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3365: uvm_test_top.env.scoreboard [SB_MISMATCH] got b2d37e59/a/0 expected 0db72bc0/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3455: uvm_test_top.env.scoreboard [SB_MISMATCH] got 7fcfede0/3/0 expected d82b3599/3/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3545: uvm_test_top.env.scoreboard [SB_MISMATCH] got 4ecf3f88/2/0 expected 6874f88a/2/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3605: uvm_test_top.env.scoreboard [SB_MISMATCH] got e2fb92e7/7/1 expected a2758a57/7/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3695: uvm_test_top.env.scoreboard [SB_MISMATCH] got d05a32a1/f/0 expected f1afc7a2/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3725: uvm_test_top.env.scoreboard [SB_MISMATCH] got 9cd80b08/a/0 expected 132d4f0d/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3795: uvm_test_top.env.scoreboard [SB_MISMATCH] got 1cf0da57/c/0 expected 110151fd/c/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3855: uvm_test_top.env.scoreboard [SB_MISMATCH] got 0db72bc0/7/0 expected a673507a/7/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 3935: uvm_test_top.env.scoreboard [SB_MISMATCH] got d82b3599/f/0 expected 7edf6988/f/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4005: uvm_test_top.env.scoreboard [SB_MISMATCH] got 6874f88a/8/0 expected 3badc23a/8/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4095: uvm_test_top.env.scoreboard [SB_MISMATCH] got a2758a57/f/1 expected 9aee4476/f/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4185: uvm_test_top.env.scoreboard [SB_MISMATCH] got f1afc7a2/a/0 expected 8a9d1f3e/a/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4275: uvm_test_top.env.scoreboard [SB_MISMATCH] got 132d4f0d/b/0 expected 5e17ad04/b/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4305: uvm_test_top.env.scoreboard [SB_MISMATCH] got 110151fd/1/0 expected 0a3d04cb/1/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4395: uvm_test_top.env.scoreboard [SB_MISMATCH] got a673507a/7/0 expected ebf2c76d/7/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4455: uvm_test_top.env.scoreboard [SB_MISMATCH] got 7edf6988/3/0 expected 694d8e9c/3/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4475: uvm_test_top.env.scoreboard [SB_MISMATCH] got 3badc23a/4/0 expected 4dd86828/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4495: uvm_test_top.env.scoreboard [SB_MISMATCH] got 9aee4476/4/0 expected 0da9bcfd/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4575: uvm_test_top.env.scoreboard [SB_MISMATCH] got 8a9d1f3e/1/1 expected b922ec7f/1/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4655: uvm_test_top.env.scoreboard [SB_MISMATCH] got 5e17ad04/4/0 expected 787eb20c/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4745: uvm_test_top.env.scoreboard [SB_MISMATCH] got 0a3d04cb/6/1 expected 19ff8005/6/1
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4835: uvm_test_top.env.scoreboard [SB_MISMATCH] got ebf2c76d/e/0 expected b085396f/e/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 4925: uvm_test_top.env.scoreboard [SB_MISMATCH] got 694d8e9c/3/0 expected 24dfb54b/3/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 5015: uvm_test_top.env.scoreboard [SB_MISMATCH] got 4dd86828/8/0 expected e893592f/8/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 5095: uvm_test_top.env.scoreboard [SB_MISMATCH] got 0da9bcfd/4/0 expected a773023b/4/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 5105: uvm_test_top.env.scoreboard [SB_MISMATCH] got b922ec7f/c/0 expected d9695e19/c/0
+UVM_ERROR tb/uvm/scoreboard/cb_scoreboard.sv(60) @ 5195: uvm_test_top.env.scoreboard [SB_MISMATCH] got 787eb20c/d/1 expected 5e376fd8/d/1
+UVM_INFO tb/uvm/scoreboard/cb_scoreboard.sv(78) @ 5205: uvm_test_top.env.scoreboard [SB_ACTIVITY] accepted_inputs=75 observed_outputs=75 pending=0
+UVM_INFO /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_report_server.svh(1009) @ 5205: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    3
+UVM_WARNING :    0
+UVM_ERROR :   75
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[SB_ACTIVITY]     1
+[SB_MISMATCH]    75
+[UVM/RELNOTES]     1
+
+- /tmp/credit-full-_i9xv6i5/uvm/src/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 5ns; walltime 1.052 s; speed 4.948 ns/s
+- Verilator: cpu 0.507 s on 1 threads; allocated 58 MB

@@ -1,0 +1,56 @@
+https://github.com/Galeon12/Dual-Port-RAM-Controller @ d5a1ee7f30d06dfbb910a0aea5444253d8471245
+MODE normal
+RTL timescale 1ns/1ps
+SHA256 b72ebae375673ea75efa7c8658053a2e755a571c0a049ac54509460d1d206332 rtl/simple_dual_port_ram.sv
+SHA256 64ca431e30c904aa1e17115d7c26dbef3a38734009900c6b68b210da4327e81e tb/tb_simple_dual_port_ram.sv
+SHA256 d9b9df3d19cd8e30aa4644758739186ff04e93dde11b7bf2cef785966222e97b ram_check.sv
+2026-12-29T16:00:11.297179+00:00
+Icarus Verilog version 11.0 (stable) ()
+$ bash scripts/run_sim.sh
+==> Compiling simple_dual_port_ram
+==> Running simulation
+PASS: simple_dual_port_ram
+EXIT 0
+$ iverilog -g2012 -Wall -s ram_check -Pram_check.AW=3 -Pram_check.DW=8 -o matrix rtl/simple_dual_port_ram.sv ram_check.sv
+EXIT 0
+$ vvp matrix
+INIT wa=0 wd=a0 ra=0 expected=a0 got=a0
+INIT wa=1 wd=a1 ra=0 expected=a0 got=a0
+INIT wa=2 wd=a2 ra=0 expected=a0 got=a0
+INIT wa=3 wd=a3 ra=0 expected=a0 got=a0
+INIT wa=4 wd=a4 ra=0 expected=a0 got=a0
+INIT wa=5 wd=a5 ra=0 expected=a0 got=a0
+INIT wa=6 wd=a6 ra=0 expected=a0 got=a0
+INIT wa=7 wd=a7 ra=0 expected=a0 got=a0
+EDGE en=0 wa=0 ra=0 wd=5f before=a0 after=a0
+EDGE en=0 wa=0 ra=1 wd=5f before=a1 after=a1
+EDGE en=1 wa=0 ra=0 wd=5f before=a0 after=5f
+EDGE en=1 wa=0 ra=1 wd=a0 before=a1 after=a1
+PASS RAM words=8 bits=8 combinations=128 disabled=64 same=8 other=56 scan_reads=1040
+EXIT 0
+$ iverilog -g2012 -Wall -s ram_check -Pram_check.AW=4 -Pram_check.DW=13 -o matrix rtl/simple_dual_port_ram.sv ram_check.sv
+EXIT 0
+$ vvp matrix
+INIT wa=0 wd=15a0 ra=0 expected=15a0 got=15a0
+INIT wa=1 wd=15a1 ra=0 expected=15a0 got=15a0
+INIT wa=2 wd=15a2 ra=0 expected=15a0 got=15a0
+INIT wa=3 wd=15a3 ra=0 expected=15a0 got=15a0
+INIT wa=4 wd=15a4 ra=0 expected=15a0 got=15a0
+INIT wa=5 wd=15a5 ra=0 expected=15a0 got=15a0
+INIT wa=6 wd=15a6 ra=0 expected=15a0 got=15a0
+INIT wa=7 wd=15a7 ra=0 expected=15a0 got=15a0
+INIT wa=8 wd=15a8 ra=0 expected=15a0 got=15a0
+INIT wa=9 wd=15a9 ra=0 expected=15a0 got=15a0
+INIT wa=10 wd=15aa ra=0 expected=15a0 got=15a0
+INIT wa=11 wd=15ab ra=0 expected=15a0 got=15a0
+INIT wa=12 wd=15ac ra=0 expected=15a0 got=15a0
+INIT wa=13 wd=15ad ra=0 expected=15a0 got=15a0
+INIT wa=14 wd=15ae ra=0 expected=15a0 got=15a0
+INIT wa=15 wd=15af ra=0 expected=15a0 got=15a0
+EDGE en=0 wa=0 ra=0 wd=0a5f before=15a0 after=15a0
+EDGE en=0 wa=0 ra=1 wd=0a5f before=15a1 after=15a1
+EDGE en=1 wa=0 ra=0 wd=0a5f before=15a0 after=0a5f
+EDGE en=1 wa=0 ra=1 wd=15a0 before=15a1 after=15a1
+PASS RAM words=16 bits=13 combinations=512 disabled=256 same=16 other=240 scan_reads=8224
+EXIT 0
+PASS ram | 3 tests | 0 failed | 640 address/enable combinations

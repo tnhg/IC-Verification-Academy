@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/VisVegetal/Vending-Machine",
+  "commit": "42d8df2d908f43f61eb25f438023372c5e2834cf",
+  "license": "MIT",
+  "archive": "https://codeload.github.com/VisVegetal/Vending-Machine/zip/42d8df2d908f43f61eb25f438023372c5e2834cf",
+  "archive_sha256": "1257dc0194aaa24495b2b9d22ecea4784f31ac1e2a4c87a2f313c78c563124fa",
+  "files": {
+    ".gitignore": "ac6e00ad00f55d8ac6085c76af7e006ebdfbc29957e0ab38f53f8d7041a2eb18",
+    "LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+    "Makefile": "cd493f9f99036c79ed8082ee350c4882c1a6cd6edd1ce76b464a2d36426e1abf",
+    "README.md": "a01164a917ec2f208f0a625f29a5b95d40ef7debe600c9752832fa9491fcbefc",
+    "sim/tb_vending_machine.v": "0d64f516183d6195ff83da489a803a2f403514c3eadbe5c7c1d2b37eca3a72dd",
+    "src/bcd_converter.v": "736f64c12e13ffc3e2bc58bc5e1353c2f946f6639ee973825618c8c33a51faac",
+    "src/change_calculator.v": "394c24fbeaa8fb34a0619b99622365aac707de6e0e1a28f7784cfe5f5d673cc9",
+    "src/debouncer.v": "27db8a6a415719322ccac5aecfc549246b65ab45688916584c2ed589fbf1444d",
+    "src/main_controller.v": "9ec56ff1e2f4ec76b3009453b99ee9d081da9f3f986d22e2c2da1fbcf72f5ed1",
+    "src/price_rom.v": "91faffe863da8133e67cfc511e3f2969b2a451c5d9aae21ecf27371643ceb867",
+    "src/stock_ram.v": "a4864ba6d1a9bd3b39b13e7ee9889217a19603b5912348c319e807e513420a5d",
+    "src/vending_machine_top.v": "aaf4839c24fb6727e8e9ea7a20337feabe354edfa4aab7a91a46858e464d378b"
+  }
+}

@@ -1,0 +1,117 @@
+LAB keep-word SHA256 7d581fe33a419d61981c0377ef1513079998fa76ced34a8fc453d4927acf9022
+$ xvlog -sv work.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "work.sv" into library work
+INFO: [VRFC 10-311] analyzing module lesson
+INFO: [VRFC 10-311] analyzing module packet_router
+INFO: [VRFC 10-311] analyzing module fault_router
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off lesson -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -mt off lesson -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.packet_router
+Compiling module work.fault_router
+Compiling module work.lesson
+Built simulation snapshot sim
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BEGIN fault=0
+TRACE tick=0 rst=1 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+PINS valid=0 ready=1 take=0 src=0 data=0000
+TRACE tick=1 rst=0 iv=11 ir=01 dest=00 i0=a001 i1=b001 ov=00 or=11 src=00 o0=0000 o1=0000 take=01 send=00
+PINS valid=0 ready=1 take=1 src=0 data=0000
+TRACE tick=2 rst=0 iv=11 ir=01 dest=01 i0=a002 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+PINS valid=1 ready=0 take=0 src=0 data=a001
+TRACE tick=3 rst=0 iv=10 ir=00 dest=00 i0=0000 i1=b001 ov=11 or=10 src=00 o0=a001 o1=a002 take=00 send=10
+PINS valid=1 ready=0 take=0 src=0 data=a001
+
+Time: 45 ns Started: 35 ns Scope: /lesson File: work.sv Line:19
+HIT tick=3 ns=45
+TRACE tick=4 rst=0 iv=11 ir=01 dest=01 i0=a003 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+PINS valid=1 ready=0 take=0 src=0 data=a001
+
+Time: 55 ns Started: 45 ns Scope: /lesson File: work.sv Line:19
+HIT tick=4 ns=55
+TRACE tick=5 rst=0 iv=10 ir=10 dest=00 i0=0000 i1=b001 ov=11 or=01 src=00 o0=a001 o1=a003 take=10 send=01
+PINS valid=1 ready=1 take=1 src=0 data=a001
+
+Time: 65 ns Started: 55 ns Scope: /lesson File: work.sv Line:19
+HIT tick=5 ns=65
+TRACE tick=6 rst=0 iv=11 ir=11 dest=10 i0=a004 i1=b002 ov=11 or=11 src=01 o0=b001 o1=a003 take=11 send=11
+PINS valid=1 ready=1 take=1 src=1 data=b001
+TRACE tick=7 rst=0 iv=11 ir=00 dest=10 i0=a005 i1=b003 ov=11 or=00 src=10 o0=a004 o1=b002 take=00 send=00
+PINS valid=1 ready=0 take=0 src=0 data=a004
+TRACE tick=8 rst=0 iv=11 ir=10 dest=10 i0=a005 i1=b003 ov=11 or=10 src=10 o0=a004 o1=b002 take=10 send=10
+PINS valid=1 ready=0 take=0 src=0 data=a004
+
+Time: 95 ns Started: 85 ns Scope: /lesson File: work.sv Line:19
+HIT tick=8 ns=95
+TRACE tick=9 rst=0 iv=01 ir=01 dest=00 i0=a005 i1=0000 ov=11 or=01 src=10 o0=a004 o1=b003 take=01 send=01
+PINS valid=1 ready=1 take=1 src=0 data=a004
+
+Time: 105 ns Started: 95 ns Scope: /lesson File: work.sv Line:19
+HIT tick=9 ns=105
+TRACE tick=10 rst=0 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=11 or=11 src=10 o0=a005 o1=b003 take=00 send=11
+PINS valid=1 ready=1 take=0 src=0 data=a005
+TRACE tick=11 rst=0 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+PINS valid=0 ready=1 take=0 src=0 data=a005
+END ticks=12
+$finish called at time : 126 ns : File "work.sv" Line 58
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:12:56 2026...
+EXIT 0
+$ xsim sim -sv_seed 1 -testplusarg FAULT -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BEGIN fault=1
+TRACE tick=0 rst=1 iv=00 ir=00 dest=00 i0=0000 i1=0000 ov=00 or=11 src=00 o0=0000 o1=0000 take=00 send=00
+PINS valid=0 ready=1 take=0 src=0 data=0000
+TRACE tick=1 rst=0 iv=11 ir=01 dest=00 i0=a001 i1=b001 ov=00 or=11 src=00 o0=0000 o1=0000 take=01 send=00
+PINS valid=0 ready=1 take=1 src=0 data=0000
+TRACE tick=2 rst=0 iv=11 ir=01 dest=01 i0=a002 i1=b001 ov=01 or=00 src=00 o0=a001 o1=0000 take=01 send=00
+PINS valid=1 ready=0 take=0 src=0 data=a001
+TRACE tick=3 rst=0 iv=10 ir=10 dest=00 i0=0000 i1=b001 ov=11 or=10 src=00 o0=a001 o1=a002 take=10 send=10
+PINS valid=1 ready=0 take=1 src=0 data=a001
+
+Time: 45 ns Started: 35 ns Scope: /lesson File: work.sv Line:19
+HIT tick=3 ns=45
+TRACE tick=4 rst=0 iv=01 ir=01 dest=01 i0=a003 i1=0000 ov=01 or=00 src=01 o0=b001 o1=0000 take=01 send=00
+PINS valid=1 ready=0 take=0 src=1 data=b001
+
+Time: 55 ns Started: 45 ns Scope: /lesson File: work.sv Line:19
+FAIL tick=4 ns=55
+END ticks=5
+$finish called at time : 56 ns : File "work.sv" Line 58
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 03:13:00 2026...
+EXIT 0

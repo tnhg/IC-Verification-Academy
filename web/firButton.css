@@ -1,0 +1,42 @@
+#firButtonLab{container-type:inline-size;color:var(--body);font-variant-numeric:tabular-nums;line-height:1.6;font-size:14px;margin:18px 0 26px;padding:clamp(10px,2vw,18px);background:var(--card);border:1px solid var(--border);border-radius:14px}
+#firButtonLab,#firButtonLab *{min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+#firButtonLab h3,#firButtonLab h4,#firButtonLab b{color:var(--text);margin:0}
+#firButtonLab h3{font-size:17px}
+#firButtonLab h4{font-size:15px}
+#firButtonLab p{font-size:14px;margin:10px 0;line-height:1.7}
+#firButtonLab small,#firButtonLab .fbCompare span{font-size:12px}
+#firButtonLab button{font:inherit;font-size:13px;line-height:1.4;background:var(--card);color:var(--text);border:1px solid var(--border);min-height:38px;padding:6px 5px;border-radius:8px;cursor:pointer}
+#firButtonLab button:disabled{opacity:.5;cursor:default}
+#firButtonLab button[aria-pressed=true],#firButtonLab button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#firButtonLab button:focus-visible,#firButtonLab summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#firButtonLab .fbHead,#firButtonLab .fbNav,#firButtonSteps{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+#firButtonSteps button{flex:1}
+#firButtonLab .fbCases,#firButtonLab .fbCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+#firButtonLab .fbCases{grid-template-columns:repeat(5,minmax(0,1fr))}
+#firButtonLab .fbCompare>div{display:grid;align-content:start;justify-items:center;border-radius:9px;border:1px solid var(--border);text-align:center;padding:7px 4px}
+#firButtonLab .fbCompare b{font-size:16px;line-height:1.5;margin:4px 0}
+#firButtonLab .fbCompare>div:last-child b{color:var(--blue)}
+#firButtonLab .fbBits b{font:600 15px/1.6 ui-monospace,Consolas,monospace;white-space:nowrap}
+#firButtonLab .fbNav{margin:10px 0}
+#firButtonLab .fbNav button{padding:6px 12px}
+#firButtonWave{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:30px 30px 20px;align-items:center;font-size:12px;margin-top:8px}
+#firButtonWave svg{grid-column:2;grid-row:1/3;display:block;overflow:visible;width:100%;height:60px}
+#firButtonWave path{vector-effect:non-scaling-stroke}
+#firButtonWave>div{position:relative;height:20px}
+#firButtonWave>div span{white-space:nowrap;position:absolute;transform:translateX(-50%)}
+#firButtonLab #firButtonExplain{padding:8px 10px;border-left:3px solid var(--blue);background:var(--tint)}
+#firButtonLab summary{color:var(--blue);font-size:13px;cursor:pointer;padding:6px 0}
+#firButtonLab #firButtonRaw b{display:block;font-size:13px;margin:8px 0 4px}
+#firButtonLab #firButtonRaw pre{font-size:12px;line-height:1.65;background:var(--tint);color:var(--text);border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+#firButtonLab .fbScope{display:block;margin-top:8px}
+@container (max-width:470px){
+  #firButtonLab .fbCases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #firButtonShort{grid-column:1/-1}
+}
+@container (max-width:290px){
+  #firButtonLab button,#firButtonLab .fbNav button{padding:6px 2px;font-size:12px}
+  #firButtonLab .fbCompare b{font-size:14px}
+  #firButtonLab .fbBits b{font-size:12px}
+  #firButtonLab .fbCompare small{font-size:11px}
+  #firButtonSteps{gap:3px}
+}

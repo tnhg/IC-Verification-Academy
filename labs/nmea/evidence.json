@@ -1,0 +1,11 @@
+{
+  "source.json": "1c58e1e17b5fb14d608e3eaafd622e5363fe9c136beec47849003b216db09cbe",
+  "packages.json": "a40e4f4b6feb3af76797446c4e2c97bcb0b87b6c8af2d51e841d3373ff5788fc",
+  "runtime.py": "30aa28599d5dfe70c924e716e5ad4dcc717f0a422791660d2f520846d48b8b78",
+  "run.py": "405137c1693389f492be8f342b73a6c55c3674b9417a147c4dc1208fd0bf8b5d",
+  "checks.py": "af97124a1b1a2f6e4dead3fd9d0b1a6e78c3f695d663a711e81ec8b21e86db44",
+  "probe.sv": "4004f9b88c2e5d3dde037ee2db80766de477e0cfc9c5269f9ad507f3feb4ea36",
+  "logs/nmea.log": "f9ad3944399d03b30e02333e2177515546e060ca447bb7cd25b39c78a311379a",
+  "logs/nmea.fault.log": "8a39ccd9d820f690bfdb498d544058f9663a5405f686fdba2fdc71f3d702c4f0",
+  "logs/coverage-gap.log": "56976cf8f1e1eec0402bc39b5a3c8910be8c66a3c19ffc907faa8509952d24e4"
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "repo": "AkashaaW/verilog-digital-pattern-detector",
+    "commit": "cf0e1ad5c6184eb247955008203e9cbb7cf25987",
+    "zip_sha256": "b89ddc8d7c34bd3ceabd77dc2ad28ad91eb2071001516de5b28a68712e6e5853",
+    "files": 17,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench/tb_piso.v",
+      "testbench/tb_prng.v",
+      "testbench/tb_sequence_detector.v",
+      "testbench/tb_top_module.v"
+    ]
+  },
+  {
+    "repo": "alizbeeb5/Traffic-Light-Controller-FSM",
+    "commit": "bd1772f330ccd93c67052f2e0272c5c0585ca254",
+    "zip_sha256": "65b4c90c3e9565d8370d1ccee3124549c5e55223acd45c2707ecab63780e1810",
+    "files": 8,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench.sv"
+    ]
+  },
+  {
+    "repo": "armaanpatelofficial/Verilog-Traffic-Light-Controller",
+    "commit": "365975c0c4e1fdab1e6821e7293fa3af0e14298e",
+    "zip_sha256": "fee1f8720aecea2f6064d7df563b500dc3bf35b52afa3d0dbd6ac4bb4c613468",
+    "files": 5,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench.sv"
+    ]
+  },
+  {
+    "repo": "Atm06/Project_Traffic-lights-Simlator",
+    "commit": "cf942380dbf59dec1d7d8b417d12d464f3c0bfcf",
+    "zip_sha256": "5588aade45ed9ac32091ad656b835b94c4cfed26c21c7c4c30fe166c31aa9a81",
+    "files": 4,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench.sv"
+    ]
+  },
+  {
+    "repo": "AvNcoder/universal-shift-register",
+    "commit": "c971cece15aec01adedaa68a333db73db37ba16e",
+    "zip_sha256": "8a488b35bb731b4f75905bbaa6edc7b7a768289f647eca15efe8cea822e73bf7",
+    "files": 21,
+    "license_file": "LICENSE",
+    "tests": [
+      "W10_ShiftPIPO/TB_W10.v",
+      "W11_SPISPO_all/TB_W11.v",
+      "W7_ShiftSISO/TB_W7.v",
+      "W8_ShiftSIPO/TB_W8.v",
+      "W9_ShiftPISO/TB_W9.v"
+    ]
+  },
+  {
+    "repo": "Chaitanya-Mucherla/Traffic-Light-Controller",
+    "commit": "6b082470f72e4c3180fa7fe81ac25be785dc821f",
+    "zip_sha256": "a08d2c7c2ca3699363087526867deeace7d737d76a512d0734fdaa3496ab8e8c",
+    "files": 4,
+    "license_file": "LICENSE",
+    "tests": [
+      "tlc_tb.v"
+    ]
+  },
+  {
+    "repo": "DavidS1mi/Traffic-Light-System",
+    "commit": "1a85457fa236b361eef260ba75f0315ce7f99776",
+    "zip_sha256": "879e81a45d2eb6de29977847cfd61c701fd4864dea37eb39d8772b8d0063cf22",
+    "files": 11,
+    "license_file": "LICENSE",
+    "tests": [
+      "traffic_tb.sv"
+    ]
+  },
+  {
+    "repo": "dwayneburton/Traffic-FSM",
+    "commit": "c467b184da9e5b1804ff899995969f6bd4dc15ae",
+    "zip_sha256": "d7c7c9400130df05cb7442759f7068b6b54de6762964dda68c689b8aaf605524",
+    "files": 7,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb/traffic_tb.sv"
+    ]
+  },
+  {
+    "repo": "frhnbadar/traffic_light_fsm",
+    "commit": "8664a9fce292882855533aa789bdfdecb1e0a7e9",
+    "zip_sha256": "484a7d21c46fc991aa7fd35bb8b96561a9b071bf39cdea5e904bc1d7123ad5d9",
+    "files": 11,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb/traffic_light_fsm_tb.sv"
+    ]
+  },
+  {
+    "repo": "Harsh-infinity27/Traffic_light_controller_Iverilog",
+    "commit": "86b8f01da64b04b071abf9aa43b033b7430f007b",
+    "zip_sha256": "76e36cbbd637d38099857012106bc4f48dfa35782cf0dd6bbeb4630961459d1c",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": []
+  },
+  {
+    "repo": "HJBhullar/FPGA__TRAFFIC_LIGHT_CONTROLLER",
+    "commit": "b2f37aa5ae1e55a890512bd82f27365272386d81",
+    "zip_sha256": "f2472d8d03eca1163129eebc4157f0339becd1c7c1b9e88db4c76270afa1cb37",
+    "files": 13,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb/tb_traffic_light_controller.sv",
+      "tb/traffic_light_top_tb.sv"
+    ]
+  },
+  {
+    "repo": "iglesias-daniel/sv-traffic-light-fsm",
+    "commit": "40f5dda48d6396cd71f3eb306c4dab3aa9a06ad7",
+    "zip_sha256": "684c7c831175f599afef931578086c37b5d8caab404f8212925b4ccc1777a95a",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb/traffic_light_tb.sv"
+    ]
+  },
+  {
+    "repo": "ijsukhmani13-star/carpark-occupancy-fpga",
+    "commit": "2b2477297cccd0470ca3491f781ec9f16ee33216",
+    "zip_sha256": "30650ee8f6f3b58c3a17e3709451f366aa718b4e0f3466bcabf92358b23d288c",
+    "files": 24,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb_carpark_fsm.sv",
+      "tb_carpark_top.sv",
+      "tb_occupancy_counter.sv"
+    ]
+  },
+  {
+    "repo": "isha-girdhar/Traffic-Light-Controller-Verilog",
+    "commit": "9bcf41878d27a06cdce8c5f5957e347804ed55c3",
+    "zip_sha256": "8e3d46e727563b2f549a570e1fb531762580c8fec6e8ba248dc27f68b24cddeb",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": [
+      "traffic_light_controller_tb.v"
+    ]
+  },
+  {
+    "repo": "itsmanali/Verilog-Traffic-Light-Controller",
+    "commit": "30eeb6dc8ddde929b9f0a3a7a0bd1c581c2546bf",
+    "zip_sha256": "bc78adece4dfefe814a077c394327aef71a42202eb6b2334e5572e012caa2d24",
+    "files": 4,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench.sv"
+    ]
+  },
+  {
+    "repo": "johnathan-convertino-afrl/piso",
+    "commit": "be77c0451dbc9444598c88927d3071eae8b57519",
+    "zip_sha256": "33924146cd7a431dd3ea91330ec54964abd370afd108bd093ba3d8b6f44cea55",
+    "files": 251,
+    "license_file": "LICENSE.md",
+    "tests": [
+      "tb/tb_cocotb.py",
+      "tb/tb_cocotb.v",
+      "tb/tb_piso.v"
+    ]
+  },
+  {
+    "repo": "johnathan-convertino-afrl/sipo",
+    "commit": "94a205b3444ca1cc5591be0c17fc97a2f6eeee67",
+    "zip_sha256": "fce0db84f49b51c22cfc6b0b2a8a805b21dec5faad7c2463b7400245901d2057",
+    "files": 252,
+    "license_file": "LICENSE.md",
+    "tests": [
+      "tb/tb_cocotb.py",
+      "tb/tb_cocotb.v",
+      "tb/tb_sipo.v"
+    ]
+  },
+  {
+    "repo": "MatheenShaik269/Smart_4Way_Traffic_Light_Controller",
+    "commit": "93e6c5e522c2fa785acd4cd1a881b52c55e5ca4b",
+    "zip_sha256": "61513b98f6b38877a178cc756d5f326e56cd1d700afe279a1fb682a2f3152872",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": [
+      "traffic_light_controller_tb.v"
+    ]
+  },
+  {
+    "repo": "mukulsarswat/Traffic_Light_Controller",
+    "commit": "74f09f12fa515da13a7b56dbe8559a5c4facfed7",
+    "zip_sha256": "b2cde570b12c5336a0cc574ae40c4edb28cff7ced287aa87a1251de0f95612f0",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb_traffic_light_controller.v"
+    ]
+  },
+  {
+    "repo": "nguyenvohoang-1248/verilog-Traffic-light-controller",
+    "commit": "778892cd37afcece3560edb9ff374c1ca73ab682",
+    "zip_sha256": "adb90ec001ba7d1c896ee4dab4a9da2d738ef7bea9ad6e4243077133d6a2954f",
+    "files": 7,
+    "license_file": "LICENSE",
+    "tests": [
+      "Testbench/traffic_light_tb.v"
+    ]
+  },
+  {
+    "repo": "NishDananjaya/Traffic-Light-Controller",
+    "commit": "91a7a5c0fe0fdf416e614f272565af6ad8c3c20a",
+    "zip_sha256": "fd1c6feef6a544c6288661519a6721d8cf1fba935531e655895a0c3d8e1566eb",
+    "files": 7,
+    "license_file": "LICENSE",
+    "tests": [
+      "Assignment_4_tb.sv"
+    ]
+  },
+  {
+    "repo": "PooravK/ShiftRegisters",
+    "commit": "3d084f99cc36c80a8903e6e8184a01b7567e6fe3",
+    "zip_sha256": "750da2525f57a6150c5dba3763517fdba79341a2014585039b0ec20eb537b1f1",
+    "files": 9,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb_PIPO.v",
+      "tb_PISO.v",
+      "tb_SIPO.v",
+      "tb_SISO.v"
+    ]
+  },
+  {
+    "repo": "saiv9/Traffic-Light-Controller-Verilog",
+    "commit": "277729f348e749a46e6ce79f2bcaea2b67af4a09",
+    "zip_sha256": "29280cb7f007c068d6d31a148ce89b5454860fbceef32419d98d9a36913d11f7",
+    "files": 14,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb/tb_traffic_light_controller.v"
+    ]
+  },
+  {
+    "repo": "shreyasharma091874-cloud/Traffic-Light-Controller-Verilog",
+    "commit": "fd2486d4cf6cf5f11e5b689a7f229991f1d9bdb8",
+    "zip_sha256": "42d68d7723247903557817b4827ffb07a870c1c699be5aca68c4cf23224741ba",
+    "files": 4,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb_traffic_light.v"
+    ]
+  },
+  {
+    "repo": "silvy47/Traffic-jam-fsm",
+    "commit": "d387c9072c83db05b5bdaf2e52b1b071589194df",
+    "zip_sha256": "da889084ee0ab36cd5d8cf39591b3c9d606070f13120fd3074fd3794d292e167",
+    "files": 6,
+    "license_file": "LICENSE",
+    "tests": [
+      "traffic_light_fsm_tb.v"
+    ]
+  },
+  {
+    "repo": "snehulmistry/PISO",
+    "commit": "e7058dec3598daeef3eb0c0cd9f03afc7506b052",
+    "zip_sha256": "5335a12ae18715290246b0e10e26544a9e5a84ed4c1c3d2c0abf5937da46fa62",
+    "files": 8,
+    "license_file": "LICENSE",
+    "tests": [
+      "piso_tb.v"
+    ]
+  },
+  {
+    "repo": "snehulmistry/SIPO",
+    "commit": "57f2eb7dbfd82267d653f9f04e71983de8756409",
+    "zip_sha256": "f5f6af37d62cc7d46d1135ec9d9d343ec7fad3f3d5ac05757beff216e7bad050",
+    "files": 14,
+    "license_file": "LICENSE",
+    "tests": [
+      "4-bit-SIPO/sipo_tb.v",
+      "sipo_tb.v"
+    ]
+  },
+  {
+    "repo": "sparkletron/piso",
+    "commit": "e65739eab1d4e1f8ca277b012f1bcb4b52e51204",
+    "zip_sha256": "fa6de3d7943d6ea358e1c6fcfd8ce72034453f36157c8175cafd6ac989d728b6",
+    "files": 251,
+    "license_file": "LICENSE.md",
+    "tests": [
+      "tb/tb_cocotb.py",
+      "tb/tb_cocotb.v",
+      "tb/tb_piso.v"
+    ]
+  },
+  {
+    "repo": "sparkletron/sipo",
+    "commit": "94a205b3444ca1cc5591be0c17fc97a2f6eeee67",
+    "zip_sha256": "fce0db84f49b51c22cfc6b0b2a8a805b21dec5faad7c2463b7400245901d2057",
+    "files": 252,
+    "license_file": "LICENSE.md",
+    "tests": [
+      "tb/tb_cocotb.py",
+      "tb/tb_cocotb.v",
+      "tb/tb_sipo.v"
+    ]
+  },
+  {
+    "repo": "tawfeek202/FSM-Based-Switch-Debouncer",
+    "commit": "1cd069c3df1bbe1b0a64026842e946fd796b876e",
+    "zip_sha256": "4de6f374e3affe5c67b888e2a29f3082411fc088947acdf52ebeb26165d243d9",
+    "files": 5,
+    "license_file": "LICENSE",
+    "tests": [
+      "tb_Debouncer.v"
+    ]
+  },
+  {
+    "repo": "upadhyepratiiksha-dot/verilog-traffic-signal-controller",
+    "commit": "81fec81eebd4c31fbda551f899706842d7d24723",
+    "zip_sha256": "55088ad2359ef6af9b12fc30fe29bd9affc3f24a21ad2f6c36223c77e100f19d",
+    "files": 5,
+    "license_file": "LICENSE",
+    "tests": [
+      "traffic_light_controller_tb.v"
+    ]
+  },
+  {
+    "repo": "V1c704/TRAFFIC-LIGHT-",
+    "commit": "3cc81ef08a820ef88e04da52c73b25057f32e6f1",
+    "zip_sha256": "69988deb7ef9183bbcf89a1b121a57a3a4b8468db24e335083bd102a74a5aec6",
+    "files": 11,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench.sv"
+    ]
+  },
+  {
+    "repo": "vansh260506/Traffic-Light-FSM",
+    "commit": "068cbbac278470ba0ab16a3de901439e8312ea54",
+    "zip_sha256": "62abfa28a96d069aaddc771282aab78ab92af5ec39a6da4e325a6cae9a5fcc13",
+    "files": 4,
+    "license_file": "LICENSE",
+    "tests": [
+      "Testbench.sv"
+    ]
+  },
+  {
+    "repo": "VismayaHarish/Traffic-Light-Controller-FSM",
+    "commit": "9aedc3954fc28132f2faac7b9926f87394b52ee8",
+    "zip_sha256": "f15c5824c200aa6f6fd013961b8f4b811873499a901454f3fe358a4d24d05035",
+    "files": 10,
+    "license_file": "LICENSE",
+    "tests": [
+      "testbench/tb_traffic_light.v",
+      "testbench/traffic_lights_tb.v"
+    ]
+  },
+  {
+    "repo": "vohoangnguyennnn/traffic-light-controller",
+    "commit": "169952d58b6c3cdb78437b97912adc17db8e1d75",
+    "zip_sha256": "5d492ab9f981454d1b5f40890b0c927b07c8170e4ffa0ea6a9db21bdbfb949c5",
+    "files": 8,
+    "license_file": "LICENSE",
+    "tests": [
+      "Testbench/traffic_light_tb.v"
+    ]
+  },
+  {
+    "repo": "Vutukuri-Harshini/Traffic-light-controller",
+    "commit": "48785accdc1dd37853fec446e61f51d7aaf86d06",
+    "zip_sha256": "a7a6d89671d8452a203ce511cfb6186fb6a82f73a3a4634ea15701bb3e58f394",
+    "files": 5,
+    "license_file": "LICENSE",
+    "tests": [
+      "tlc_tb.v"
+    ]
+  },
+  {
+    "repo": "yasemin232/SerialtoParallelConverter",
+    "commit": "6a2db2f7d37e09aa808da2ede7bef06eb14bc117",
+    "zip_sha256": "2582889e53c950bb7cf464b55b1c450e10762950006d0da0e69a14565d78232f",
+    "files": 7,
+    "license_file": "LICENSE",
+    "tests": [
+      "serial_to_parallel_tb.v"
+    ]
+  }
+]

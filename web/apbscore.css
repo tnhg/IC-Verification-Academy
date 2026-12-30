@@ -1,0 +1,87 @@
+#apbscoreLab {
+  --mono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;
+  gap:10px;padding:clamp(12px,1.4vw,18px);margin:20px 0;overflow-wrap:anywhere;
+  color:var(--body);font-size:14px;background:var(--card);border:1px solid var(--border);border-radius:14px
+}
+#apbscoreLab [hidden],#apbscoreLab #apbscoreCompare:empty {display:none!important}
+#apbscoreLab h3,#apbscoreLab h4,#apbscoreLab b {color:var(--text);margin:0}
+#apbscoreLab h4 {font-size:16px}
+#apbscoreLab small {font-size:13px}
+#apbscoreLab p {font-size:14px;line-height:1.65;white-space:normal;margin:0}
+#apbscoreLab .asHead,#apbscoreLab h3,#apbscoreLab .asNav,#apbscoreLab .asStops,
+#apbscoreLab #apbscoreRequest,#apbscoreLab #apbscoreSummary,#apbscoreLab .asTests {
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap
+}
+#apbscoreLab .asHead,#apbscoreLab .asNav,#apbscoreLab #apbscoreRequest,
+#apbscoreLab #apbscoreSummary {justify-content:space-between}
+#apbscoreLab button,#apbscoreLab select {
+  font:inherit;min-height:38px;padding:4px 7px;border-radius:8px;cursor:pointer;min-width:0;
+  font-weight:550;gap:4px;color:var(--body);background:var(--card);border:1px solid var(--border)
+}
+#apbscoreLab button:not(:disabled):hover,#apbscoreLab [aria-pressed=true],#apbscoreLab [aria-current=step] {
+  background:var(--tint);color:var(--blue);border-color:var(--blue)
+}
+#apbscoreLab button:disabled {opacity:.5;cursor:default}
+#apbscoreLab .ic,#apbscoreLab summary,#apbscoreLab #apbscoreReset {color:var(--blue)}
+#apbscoreLab #apbscoreReset {border:0;font-size:13px}
+#apbscoreLab #apbscoreRange {
+  accent-color:var(--blue);width:100%;min-width:0;height:24px;cursor:pointer;padding:0;
+  margin:-5px 0;border:none;box-shadow:none
+}
+#apbscoreLab .asStops {gap:4px}
+#apbscoreLab .asStops button {flex:1 1 auto;padding:3px;font-size:13px;min-height:35px}
+#apbscoreLab .asModes,#apbscoreLab #apbscoreModel,#apbscoreLab #apbscoreCompare,
+#apbscoreLab .asFilters {display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#apbscoreLab .asModes {grid-template-columns:repeat(4,minmax(0,1fr))}
+#apbscoreLab .asFilters {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#apbscoreLab .asFilters label {display:grid;gap:3px;min-width:0;font-size:13px}
+#apbscoreLab .asFilters select {width:100%;max-width:100%;font-size:14px}
+#apbscoreLab .asTests label {display:flex;align-items:center;gap:6px;min-height:36px;padding-right:5px;cursor:pointer}
+#apbscoreLab .asTests input {margin:0;width:17px;height:17px;accent-color:var(--blue);cursor:pointer}
+#apbscoreLab #apbscoreSignals {display:grid;gap:1px;background:var(--soft);border-radius:10px;padding:6px}
+#apbscoreLab #apbscoreSignals>div {display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));align-items:center;font:13px var(--mono)}
+#apbscoreLab #apbscoreSignals b {font-weight:500;padding:5px 0;text-align:center}
+#apbscoreLab #apbscoreSignals [data-on=true]{color:var(--green);background:var(--mint)}
+#apbscoreLab #apbscoreSignals [data-now=true]{background:var(--tint);color:var(--blue);font-weight:700;box-shadow:inset 2px 0 var(--blue)}
+#apbscoreLab #apbscoreRequest {font-size:13px}
+#apbscoreLab #apbscoreModel>div,#apbscoreLab #apbscoreCompare>div {
+  display:grid;gap:4px;text-align:center;background:var(--soft);border-radius:9px;padding:7px 2px
+}
+#apbscoreLab #apbscoreModel b,#apbscoreLab #apbscoreCompare b {font:600 17px var(--mono)}
+#apbscoreLab #apbscoreCompare [data-error=true],#apbscoreLab #apbscoreHalt,
+#apbscoreLab #apbscoreSummary[data-status=bad] {color:var(--bad);background:var(--rose)}
+#apbscoreLab #apbscoreCompare [data-error=true] b {color:inherit}
+#apbscoreLab #apbscoreHalt,#apbscoreLab #apbscoreSummary {padding:10px;border-radius:9px}
+#apbscoreLab #apbscoreSummary {background:var(--mint)}
+#apbscoreLab #apbscoreSummary[data-status=empty] {background:var(--soft)}
+#apbscoreLab #apbscoreMatrix {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding-top:10px;border-top:1px solid var(--border)}
+#apbscoreLab #apbscoreTable>div {display:grid;grid-template-columns:1.8fr 1fr 1fr .8fr;gap:2px;padding:5px 0;
+  border-bottom:1px solid var(--border);font:13px var(--mono);text-align:right}
+#apbscoreLab #apbscoreTable>div:first-child {font-family:inherit;font-weight:600}
+#apbscoreLab #apbscoreTable>div span:first-child {text-align:left}
+#apbscoreLab #apbscoreTable [data-failed=true] span:last-child {color:var(--bad);font-weight:bold}
+#apbscoreLab #apbscoreBins {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#apbscoreLab #apbscoreBins button {padding:3px;font:13px var(--mono);background:var(--soft);border:1px dashed var(--border)}
+#apbscoreLab #apbscoreBins [data-hit=true] {background:var(--mint);border:1px solid transparent;color:var(--text)}
+#apbscoreLab #apbscoreBins [aria-pressed=true],#apbscoreLab #apbscoreBins button:hover {
+  border:1px solid var(--blue);background:var(--tint);color:var(--blue);font-weight:700
+}
+#apbscoreLab #apbscoreBucket {font-size:13px}
+#apbscoreLab summary {cursor:pointer;font-size:13px}
+#apbscoreLab details p {font-size:13px;margin:5px 0}
+#apbscoreLab details code {display:block;white-space:pre-wrap;word-break:break-all;font:12px/1.5 var(--mono);
+  padding:7px;background:var(--soft);color:var(--body);margin:4px 0;border-radius:6px}
+@container (max-width:500px){
+  #apbscoreLab .asModes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #apbscoreLab #apbscoreBins {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container (max-width:315px){
+  #apbscoreLab .asNav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #apbscoreLab .asNav strong {grid-row:1;grid-column:1/-1;text-align:center}
+  #apbscoreLab .asFilters {grid-template-columns:minmax(0,1fr)}
+  #apbscoreLab #apbscoreSignals>div {font-size:12px;grid-template-columns:54px repeat(7,minmax(0,1fr))}
+  #apbscoreLab #apbscoreBins {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #apbscoreLab #apbscoreTable>div {font-size:12px;grid-template-columns:90px repeat(3,minmax(0,1fr))}
+}
+#apbscoreLab #apbscorePick {max-width:100%;width:100%;text-overflow:ellipsis;font-size:13px}

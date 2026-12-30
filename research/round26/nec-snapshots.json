@@ -1,0 +1,408 @@
+{
+  "round": "round26",
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIPs for static screening after git tree checks. License labels are preliminary. GitLab and Gitee return up to 50 names per term.",
+  "github": [
+    {
+      "repo": "https://github.com/afifmoh6923/can-asic",
+      "commit": "61d1d456c9d9e226aad4d44e424fc7ccbb2419a3",
+      "files": 48,
+      "archive_sha256": "96f7b35cddc2d1e939150aa81fb8f0efc469acf95715526824fe6e4761b04e2a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/allenblade-commits/Hexadecimal-Keypad-Scanner-using-Verilog-Public",
+      "commit": "8464c0bc1ba7c6ef7c3d9a5d100e722ffccb11ca",
+      "files": 6,
+      "archive_sha256": "e0ec8c8e9a5c01b1b52f954cc88b07cb4547abf314cbded69c6e3f73fc103931",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/andrekandore/--ttihp25b--tt_um_andrekandore_CAN_CTRL",
+      "commit": "6490871aa0ba666549a049c5418f1b45307eac65",
+      "files": 18,
+      "archive_sha256": "b28ccf096a9122a3462a851a2bad6b0e0732f3f59868df4e7c2e8aef4d5059f5",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/andrekandore/ttihp25b--tt_um_andrekandore_CAN_CTRL",
+      "commit": "b6812bdefee4207c60514f7af6233c615461d823",
+      "files": 22,
+      "archive_sha256": "87aa7c48edb4b5b5e774c5c1f909531ee6c3675595f1668314d877f9a201e5b5",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/benpayne/tt07_ps2_decoder",
+      "commit": "b55a541d8773bd300bf9255ef50cc2235942f1c9",
+      "files": 19,
+      "archive_sha256": "57a4b66afb8ce9903a2acd3a3987313227c78dc2dbfc3db20ef6c7231eed140b",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/benpayne/tt08-ps2-68k",
+      "commit": "a1691c78f5e5c58e79b57d67b1867b62f78c7867",
+      "files": 22,
+      "archive_sha256": "96478c422e6d464c08aea79589274f5fe6b7486fcea7cd8dc247ca1bceb68ea8",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/bristol-silicon/periph-rotary",
+      "commit": "10d4ab97966e4f0161d539253a81e17eeb0884f5",
+      "files": 36,
+      "archive_sha256": "e34fa2b0504241a4b3e5a1a071a14bbcc289373cfd76bf6d27f50d27adfc3a5b",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/depaya2000/PS2-Keyboard-Interface-FPGA",
+      "commit": "2d2e86ac067d8a800499d18c583e07a53271396b",
+      "files": 148,
+      "archive_sha256": "981d1b52167c3c9b9b16fb21b38873124c9a42208e4f434f9dd35287ccf678a7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/dg3vw/tt_rotary_encoder",
+      "commit": "63ff8d652cde55775ff2391e7579a01106e47164",
+      "files": 22,
+      "archive_sha256": "0ca9e598cabe6eb79c05d04b659ea2a0fec72ecdcb0a711ec0560dc5d6320839",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/dpiegdon/verilog-can",
+      "commit": "0744cb837db7a55c21d9d546fde1f30fc26de00f",
+      "files": 26,
+      "archive_sha256": "baee52754eccabb818ea389a42a263d7f7b36aeed683c7f37457d9a0ec09c03c",
+      "license": "unknown"
+    },
+    {
+      "repo": "https://github.com/faramire/TT08-rotary-encoder-WS2812B",
+      "commit": "2c862dda73a8edf372cdf47c51cf926e36af8848",
+      "files": 20,
+      "archive_sha256": "954e09df9d1a9ab9f2b6e9ede601b3f2e71a5fa798f4982d8c148c6373accbb5",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/kitune-san/KFPS2IRKB",
+      "commit": "5812164f5eb1112488ab4d4632fdec78f176af56",
+      "files": 9,
+      "archive_sha256": "38cb82825abe2e388a170fa52459afd38b695e8865cbe028ab01ab7fc8135ac7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/matthewpoh-ops/ttgf-ir-remote",
+      "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+      "files": 22,
+      "archive_sha256": "3aea805dc7b1c43bcfeef5b025e9336848b1d6a3658b2be7fae7892a8dc198ab",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/OpenMicrochips/TT08_P455-rotary-encoder-WS2812B",
+      "commit": "2c862dda73a8edf372cdf47c51cf926e36af8848",
+      "files": 20,
+      "archive_sha256": "ca1be7e8b51a8661c9ab62ed8aaaa7c990be7c6f0fd2e429140e07aaa4a4bd59",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/spark2k06/KFPS2IRKB",
+      "commit": "d47ddd5d774c6a6fc9206428d4d599b79de8da57",
+      "files": 7,
+      "archive_sha256": "129ac37c6e8652d61d662077b0ee986ec8e6c4e8ec47965d7a9175b0da90e020",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/swaathir0105/quadrature-encoder-fpga",
+      "commit": "32b0827f81817f3bf17b70298458707ec8e1c7cd",
+      "files": 37,
+      "archive_sha256": "a70bb9a37ebecccff42ebb052a4b525db5ae4fb070cd16f9aacd4f529cd6cd80",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Willmac16/fpga-can",
+      "commit": "980ee22493d569dddaffefeffee1812bc47263fa",
+      "files": 7,
+      "archive_sha256": "30577271f30de58cda541e99a431725509d5261e12d09129432056d7e4bfbcbd",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "PS/2 keyboard",
+      "names": [
+        "uesser-group/ue6502",
+        "x653/hack-fpga",
+        "Prankiman/OS-skeleton",
+        "evaddnomaid/ps2tousb",
+        "jeroentaverne/ps2msx",
+        "daveant1/385-final-project",
+        "hkzlab-retrocomputing/AKAB_Reloaded"
+      ]
+    },
+    {
+      "query": "PS2 keyboard",
+      "names": [
+        "teamknox/gbckeyboard",
+        "JZJisawesome/stm32basic",
+        "PositiverHeld/mac-plus-ps2",
+        "SayidHosseini/DE2-115_VHDL_PS2-CLCD",
+        "MaximilienLIX/Arduino-PS2Keyboard",
+        "amirrassafi/PS2-keyboard-vhdl"
+      ]
+    },
+    {
+      "query": "PS2 verilog",
+      "names": [
+        "nalostta/fpga101"
+      ]
+    },
+    {
+      "query": "PS2 vhdl",
+      "names": [
+        "SayidHosseini/DE2-115_VHDL_PS2-CLCD",
+        "amirrassafi/PS2-keyboard-vhdl"
+      ]
+    },
+    {
+      "query": "PS2 FPGA",
+      "names": [
+        "SayidHosseini/DE2-115_VHDL_PS2-CLCD"
+      ]
+    },
+    {
+      "query": "PS2 cocotb",
+      "names": []
+    },
+    {
+      "query": "keyboard verilog",
+      "names": [
+        "x653/hack-fpga",
+        "daveant1/385-final-project"
+      ]
+    },
+    {
+      "query": "keyboard vhdl",
+      "names": [
+        "amirrassafi/PS2-keyboard-vhdl"
+      ]
+    },
+    {
+      "query": "PS/2 receiver",
+      "names": []
+    },
+    {
+      "query": "CAN controller vhdl",
+      "names": []
+    },
+    {
+      "query": "CAN controller verilog",
+      "names": []
+    },
+    {
+      "query": "CAN FPGA",
+      "names": [
+        "ezercanemircan/fpga-sayisal-tasarim_labs_230207057_emircan-ezercan",
+        "MartinHanl/hdl-make",
+        "rockchipkou/fpgalar-ile-sayisal-tasarima-giris-230208004-turkay-yildirim-255103055-yagmur-canalp-230208066-furkan-harmankaya",
+        "csfilehub/hdl-make",
+        "Training_Academic/fpga-embedded-systems/2025-2026/ortam-kontrolu",
+        "pvantrap/hdlmake",
+        "beneot/hdl-make",
+        "sirazenkov/hdl-make",
+        "tgingold-cern/hdl-make",
+        "csantosb/hdl-make",
+        "dejfson/hdl-make",
+        "cameronweston1/hdl-make",
+        "vborshch/hdl-make",
+        "ohwr/Lacsapix/hdl-make",
+        "ohwr/bkoropoff/hdl-make",
+        "ohwr/project/pcie-fmc-soc-vdas",
+        "ohwr/project/nanofip-test-board",
+        "ohwr/project/hdl-make",
+        "ohwr/project/hicce-fmc-128",
+        "ohwr/project/fmc-adc-250m12b2cha",
+        "ohwr/project/fmc-adc2m18b2ch-dac500k20b1ch",
+        "ohwr/project/fmc-adc10m16b2ch-dac50m16b1ch",
+        "ohwr/project/amc-cpu-com6",
+        "ohwr/project/maroc_csa",
+        "ohwr/project/fmc-adc-400k18b4cha-iso",
+        "ESRGv3/teeod",
+        "xlogic/systemd/flexlm",
+        "shariethernet/RPHAX",
+        "stwendy/SoftMC",
+        "kugelblitz.ee05/deepcalo-with-hls-4-ml",
+        "juliadiffeq/AutoOffload-jl"
+      ]
+    },
+    {
+      "query": "CAN HDL",
+      "names": [
+        "MartinHanl/hdl-make",
+        "csfilehub/hdl-make",
+        "pvantrap/hdlmake",
+        "beneot/hdl-make",
+        "sirazenkov/hdl-make",
+        "tgingold-cern/hdl-make",
+        "csantosb/hdl-make",
+        "dejfson/hdl-make",
+        "cameronweston1/hdl-make",
+        "vborshch/hdl-make",
+        "ohwr/Lacsapix/hdl-make",
+        "ohwr/bkoropoff/hdl-make",
+        "ohwr/project/hdl-make",
+        "ohwr/project/libre-fdatool",
+        "ohwr/project/img-proc-core-lib",
+        "ohwr/project/mock-turtle",
+        "mriscoc/sbahdlobf_W",
+        "OMGhozlan/CanVHDL"
+      ]
+    },
+    {
+      "query": "CAN-bus RTL",
+      "names": []
+    },
+    {
+      "query": "CAN controller SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "NEC Verilog",
+      "names": []
+    },
+    {
+      "query": "NEC IR FPGA",
+      "names": [
+        "chili-chips/openCologne",
+        "Babar.sultan/wr-switch-hdl",
+        "jxnu-group1/connectfpga",
+        "sebastian.owarzany/wr-switch-hdl",
+        "mmolin11/TFM-AMC-FPGAs-Industria-Conectada",
+        "technosystem/wr-switch-hdl",
+        "xibif/xibif-connection",
+        "km3net_bc/wr-switch-hdl",
+        "ohwr/kblantos/wr-switch-hdl",
+        "ohwr/project/etherbone-core",
+        "ohwr/project/fmc-mtlu",
+        "ohwr/project/phase",
+        "ohwr/project/wr-switch-hdl",
+        "ohwr/project/fmc-adc-1g8b2cha",
+        "ohwr/project/fmc-adc-250m12b2cha",
+        "ohwr/project/powec",
+        "ohwr/project/fmc-adc2m18b2ch-dac500k20b1ch",
+        "ohwr/project/fmc-adc10m16b2ch-dac50m16b1ch",
+        "ohwr/project/spietbox",
+        "ohwr/project/afc",
+        "ohwr/project/amc-cpu-com6",
+        "ohwr/project/e-bone",
+        "ohwr/project/afck",
+        "ohwr/project/fmc-72chopt480-8chopt1600",
+        "ohwr/project/fmc-adc-400k18b4cha-iso",
+        "ohwr/project/fmc-adc-500m14b4cha",
+        "hasecilu/VGA",
+        "chei-dronelab/DevCAM/singlecamera",
+        "adimasw/rj45tousbuart",
+        "valinet/fpga",
+        "timofonic/umdkv2-lx9",
+        "DigitalDesign/TanksFPGAConnector"
+      ]
+    },
+    {
+      "query": "NEC infrared verilog",
+      "names": []
+    },
+    {
+      "query": "NEC IR VHDL",
+      "names": []
+    },
+    {
+      "query": "IR remote VHDL",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/OMGhozlan/CanVHDL",
+      "license": null,
+      "commit": "55d3df84c30dc91a48e8cce54e9ffdbeebb87a15",
+      "entries": 100,
+      "limit_reached": true
+    },
+    {
+      "repo": "https://gitlab.com/SayidHosseini/DE2-115_VHDL_PS2-CLCD",
+      "license": null,
+      "commit": "b0dde2910b5f8c036128330d047542213841de47",
+      "entries": 9,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/jeroentaverne/ps2msx",
+      "license": null,
+      "commit": "5a4075cd8f17d819a22bf3aa213c205f73437840",
+      "entries": 85,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/PositiverHeld/mac-plus-ps2",
+      "license": "apache-2.0",
+      "commit": "bb073a5cd3dfcbd5cb9539650a2b408b2a838f51",
+      "entries": 11,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/evaddnomaid/ps2tousb",
+      "license": null,
+      "commit": "72d2baca73b13d1d0322e03ea7352608b924263d",
+      "entries": 1,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/amirrassafi/PS2-keyboard-vhdl",
+      "license": null,
+      "commit": "eecea8671f4e31093daed2140cefb4c53d4bcdd4",
+      "entries": 3,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "ps2 keyboard verilog",
+      "names": []
+    },
+    {
+      "query": "CAN 控制器 Verilog",
+      "names": []
+    },
+    {
+      "query": "NEC 红外 Verilog",
+      "names": []
+    },
+    {
+      "query": "矩阵键盘 Verilog",
+      "names": []
+    },
+    {
+      "query": "正交编码 Verilog",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "ps2 keyboard verilog",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "GitLab",
+      "query": "IR remote FPGA",
+      "status": "HTTP 429"
+    },
+    {
+      "platform": "Codeberg",
+      "query": "nec ir verilog",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/matthewpoh-ops/ttgf-ir-remote",
+    "commit": "3d07f7c786021c629152b09ce5c33f3676368fc2",
+    "license": "Apache-2.0",
+    "archive_sha256": "b0c051347ba31f9488ae009b231b403de112d61629c04410690625f546090e1c"
+  }
+}

@@ -1,0 +1,114 @@
+`timescale 1ns/1ps
+module classroom;
+  import uvm_pkg::*;
+  `include "uvm_macros.svh"
+
+  class beat extends uvm_sequence_item;
+    `uvm_object_utils(beat)
+    bit [1:0] lane;
+    logic [7:0] data;
+    logic last;
+    int unsigned stamp;
+
+    function new(string name="beat");
+      super.new(name);
+    endfunction
+
+    function void load_values(bit [1:0] l, logic [7:0] d, logic end_bit, int unsigned when_ns);
+      lane = l;
+      data = d;
+      last = end_bit;
+      stamp = when_ns;
+    endfunction
+
+    virtual function void do_copy(uvm_object rhs);
+      beat src;
+      super.do_copy(rhs);
+      if (!$cast(src, rhs)) begin
+        `uvm_fatal("TYPE", "Expected a beat")
+        return;
+      end
+@write-copy@
+    endfunction
+
+    virtual function bit do_compare(uvm_object rhs, uvm_comparer comparer);
+      beat other;
+      if (!$cast(other, rhs)) return 0;
+      if (!super.do_compare(rhs, comparer)) return 0;
+@write-compare@
+    endfunction
+  endclass
+
+  class collector extends uvm_subscriber #(beat);
+    beat history[$];
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    virtual function void write(beat t);
+      beat snap;
+@write-keep@
+    endfunction
+  endclass
+
+  class lab_test extends uvm_test;
+    `uvm_component_utils(lab_test)
+    collector sink;
+    uvm_analysis_port #(beat) ap;
+    int checked, mismatches;
+
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      sink = new("sink", this);
+      ap = new("ap", this);
+    endfunction
+
+    function void connect_phase(uvm_phase phase);
+      super.connect_phase(phase);
+      ap.connect(sink.analysis_export);
+    endfunction
+
+    function void build_reply(beat req, beat rsp);
+@write-reply@
+    endfunction
+
+    function void inspect_beat(beat got, bit [1:0] l, logic [7:0] d, logic e, int unsigned s);
+      if (got == null) `uvm_fatal("NULL_BEAT", "Empty handle")
+      checked++;
+      if ({got.lane,got.data,got.last,got.stamp} !== {l,d,e,s}) mismatches++;
+      $display("OBS %0d %0d %0d %08b %b %0d", checked, $time, got.lane, got.data, got.last, got.stamp);
+    endfunction
+
+    function void inspect_reply(beat got, bit [1:0] l, logic [7:0] d, logic e, int seq_id, int txn_id);
+      checked++;
+      if (got.lane !== l || got.data !== d || got.last !== e ||
+          got.get_sequence_id() != seq_id || got.get_transaction_id() != txn_id) mismatches++;
+      $display("OBS %0d %0d %0d %08b %b %0d %0d", checked, $time, got.lane, got.data,
+               got.last, got.get_sequence_id(), got.get_transaction_id());
+    endfunction
+
+    function void inspect_match(bit observed, bit expected_match);
+      checked++;
+      if (observed != expected_match) mismatches++;
+      $display("OBS %0d %0d %b", checked, $time, observed);
+    endfunction
+
+    task run_phase(uvm_phase phase);
+      beat a, b;
+      phase.raise_objection(this);
+      a = new("producer");
+      b = new("receiver");
+@trials@
+      $display("SUMMARY @id@ checks=%0d mismatches=%0d ns=%0d", checked, mismatches, $time);
+      if (mismatches > 0) `uvm_error("CONTENT", "Observed values differ from the contract")
+      phase.drop_objection(this);
+    endtask
+  endclass
+
+  initial run_test("lab_test");
+  initial #200ns $fatal(1, "WATCHDOG unfinished lab");
+endmodule

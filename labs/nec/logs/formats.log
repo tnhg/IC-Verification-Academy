@@ -1,0 +1,107 @@
+https://github.com/matthewpoh-ops/ttgf-ir-remote @ 3d07f7c786021c629152b09ce5c33f3676368fc2
+2026-12-30T00:53:49.767950+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.11.13 pytest 8.4.2 cocotb 2.1.0
+RTL force BEGIN
+$ make -B
+rm -f results.xml
+mkdir -p sim_build/rtl
+/tmp/v26-nec-c99svg5y/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/tmp/v26-nec-c99svg5y/test/../src -f sim_build/rtl/cmds.f  /tmp/v26-nec-c99svg5y/test/../src/project.v /tmp/v26-nec-c99svg5y/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=26      \
+	 /tmp/v26-nec-c99svg5y/bin/vvp -m /tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/tmp/v26-nec-c99svg5y/python/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /tmp/v26-nec-c99svg5y/python/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 26
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_a_tv_understands_it (1/4)
+                                                            Send three different buttons; decode each like a TV would.
+68074500.00ns INFO     cocotb.tb                          TV decoded address 0x00, command 0x45
+176081000.00ns INFO     cocotb.tb                          TV decoded address 0x04, command 0x08
+284087500.00ns INFO     cocotb.tb                          TV decoded address 0xA5, command 0xFF
+324025000.00ns INFO     cocotb.regression                  test.test_a_tv_understands_it passed
+324025000.00ns INFO     cocotb.regression                  running test.test_carrier_is_38khz (2/4)
+                                                            Bursts flash at about 38 kHz, and the LED is dark between bursts.
+324303000.00ns INFO     cocotb.tb                          Carrier: 38462 Hz
+337037500.00ns INFO     cocotb.regression                  test.test_carrier_is_38khz passed
+337037500.00ns INFO     cocotb.regression                  running test.test_one_frame_per_press (3/4)
+                                                            A frame takes 108 ms, and pressing SEND during it does nothing.
+445050000.00ns INFO     cocotb.tb                          Frame took 108.000 ms
+495050000.00ns INFO     cocotb.regression                  test.test_one_frame_per_press passed
+495050000.00ns INFO     cocotb.regression                  running test.test_switches_can_change_mid_frame (4/4)
+                                                            The chip takes a snapshot at SEND, so a Pi can set up the next
+671126000.00ns INFO     cocotb.regression                  test.test_switches_can_change_mid_frame passed
+671126000.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test.test_a_tv_understands_it             PASS   324025000.00           7.15   45292792.64  **
+                                                        ** test.test_carrier_is_38khz                PASS    13012500.00           0.32   40738759.94  **
+                                                        ** test.test_one_frame_per_press             PASS   158012500.00           3.36   46958218.58  **
+                                                        ** test.test_switches_can_change_mid_frame   PASS   176076000.00           3.87   45543659.92  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                     671126000.00          14.71   45637337.23  **
+                                                        *************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+EXIT 0
+$ python -m cocotb_tools.check_results results.xml
+EXIT 0
+WAVE tb.fst bytes=47081 sha256=852a656f9e321126c2531fbe179414759bb69742458820641629684f16f33e74
+XML force.xml sha256=89cebf79e7a360710ca15955c816d4ceee3e0491359bac9bde9fee0dffef2cac
+RTL force END
+README copy: only tb.fst -> tb.vcd in test/tb.v
+RTL vcd BEGIN
+$ make -B FST=
+rm -f results.xml
+mkdir -p sim_build/rtl
+/tmp/v26-nec-c99svg5y/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/tmp/v26-nec-c99svg5y/test/../src -f sim_build/rtl/cmds.f  /tmp/v26-nec-c99svg5y/test/../src/project.v /tmp/v26-nec-c99svg5y/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=26      \
+	 /tmp/v26-nec-c99svg5y/bin/vvp -m /tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/tmp/v26-nec-c99svg5y/python/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /tmp/v26-nec-c99svg5y/python/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 26
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /tmp/v26-nec-c99svg5y/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_a_tv_understands_it (1/4)
+                                                            Send three different buttons; decode each like a TV would.
+68074500.00ns INFO     cocotb.tb                          TV decoded address 0x00, command 0x45
+176081000.00ns INFO     cocotb.tb                          TV decoded address 0x04, command 0x08
+284087500.00ns INFO     cocotb.tb                          TV decoded address 0xA5, command 0xFF
+324025000.00ns INFO     cocotb.regression                  test.test_a_tv_understands_it passed
+324025000.00ns INFO     cocotb.regression                  running test.test_carrier_is_38khz (2/4)
+                                                            Bursts flash at about 38 kHz, and the LED is dark between bursts.
+324303000.00ns INFO     cocotb.tb                          Carrier: 38462 Hz
+337037500.00ns INFO     cocotb.regression                  test.test_carrier_is_38khz passed
+337037500.00ns INFO     cocotb.regression                  running test.test_one_frame_per_press (3/4)
+                                                            A frame takes 108 ms, and pressing SEND during it does nothing.
+445050000.00ns INFO     cocotb.tb                          Frame took 108.000 ms
+495050000.00ns INFO     cocotb.regression                  test.test_one_frame_per_press passed
+495050000.00ns INFO     cocotb.regression                  running test.test_switches_can_change_mid_frame (4/4)
+                                                            The chip takes a snapshot at SEND, so a Pi can set up the next
+671126000.00ns INFO     cocotb.regression                  test.test_switches_can_change_mid_frame passed
+671126000.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test.test_a_tv_understands_it             PASS   324025000.00           7.30   44405194.98  **
+                                                        ** test.test_carrier_is_38khz                PASS    13012500.00           0.32   40392341.70  **
+                                                        ** test.test_one_frame_per_press             PASS   158012500.00           3.44   45939830.79  **
+                                                        ** test.test_switches_can_change_mid_frame   PASS   176076000.00           3.93   44771977.24  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                     671126000.00          14.99   44764081.83  **
+                                                        *************************************************************************************************
+VCD info: dumpfile tb.vcd opened for output.
+EXIT 0
+$ python -m cocotb_tools.check_results results.xml
+EXIT 0
+WAVE tb.vcd bytes=72552142 sha256=347f546220d01834fc6d28c6f71161b7e842d386a2c99a78ecca7d4b4102a3c5
+XML vcd.xml sha256=ad494e0823ea8854f6d0d12ada053bc497fd074ecb16012615d101c20ee6ae21
+RTL vcd END
+PASS formats | make -B FST and VCD | same 4 upstream tests in each mode

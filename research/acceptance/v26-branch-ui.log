@@ -1,0 +1,6 @@
+PASS 325 Verilator .dat + results + HTML, 275 branch pairs, 50 absent, 24 SKIP, Icarus rows
+PASS 320 source/instance, four pages, shortcuts, SKIP, absent, both, judgments, quiz and IRQ link
+PASS 390 source/instance, four pages, shortcuts, SKIP, absent, both, judgments, quiz and IRQ link
+PASS 13 × 25 selections, names, PASS/SKIP, page IDs, arm counts and all displayed evidence lines
+PASS 1440 source/instance, four pages, shortcuts, SKIP, absent, both, judgments, quiz and IRQ link
+PASS 12 corruptions covering all 5 inputs, quarantine and restore

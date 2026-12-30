@@ -1,0 +1,97 @@
+SOURCE src/fixture.sv SHA256 0ac22be1a64f98e913d5add1a78705c1be36b94febead636e68da1e5e1463397
+SOURCE src/drn-path.sv SHA256 cc93fdad51fe3bc43a334119d5b4df22aefdef11630b0cdc44219a4e0162eb60
+SOURCE src/drn-overlap.sv SHA256 b9abc737a627bc179909605df10511b4eac767832df05115b5e318f18a8dd0fd
+SOURCE src/drn-rearm.sv SHA256 47135bbfb442779c1524a44814ce1ef7728cab07d76812f3157696551bf46d1d
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s drn_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s drn_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.fixture
+Built simulation snapshot drn_lab
+EXIT 0
+test.args
+-testplusarg CASE=drn-rearm
+-testplusarg FAULT
+$ xsim drn_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/drn_lab/xsim_script.tcl
+# xsim {drn_lab} -testplusarg CASE=drn-rearm -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test drain_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+DRN_BEGIN ns=0 case=drn-rearm fault=1
+DRN_CFG ns=0 at=A delay_ns=8
+DRN_EDGE ns=0 op=raise at=A a=1 b=0 own=0 total=1
+DRN_SEND ns=0 id=1 data=35 pending=1
+DRN_EDGE ns=4 op=drop at=A a=0 b=0 own=0 total=1
+DRN_CHECK ns=6 id=1 expected=35 actual=35 pending=0
+DRN_EDGE ns=9 op=raise at=uvm_test_top a=0 b=0 own=1 total=2
+DRN_SEND ns=9 id=2 data=6c pending=1
+DRN_EDGE ns=10 op=drop at=uvm_test_top a=0 b=0 own=0 total=1
+DRN_ALL ns=12 at=A from=A parent_total=1
+DRN_TOP ns=12 from=A total=0 pending=1
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 12000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT sent=2 compared=1 pending=1 wrong=0 end_ns=12
+UVM_ERROR fixture.sv(108) @ 12000: uvm_test_top [DRAIN_CHECK] incomplete or incorrect responses for drn-rearm
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 12000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[DRAIN_CHECK]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 12 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 04:27:07 2026...
+EXIT 0

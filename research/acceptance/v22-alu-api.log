@@ -1,0 +1,99 @@
+PASS five invalid requests and project binding refused
+add_test
+base.normal
+ALU_CHECK n=10000 add=10000 and=0 xor=0 mul=0 pending=0
+random_test
+base.normal
+ALU_CHECK n=10000 add=2442 and=2759 xor=2523 mul=2276 pending=0
+add_test
+base.fault
+Fatal: PROBE_FAIL expected 0194 got 0008
+ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1
+random_test
+base.fault
+Fatal: PROBE_FAIL expected 0174 got 0052
+ALU_CHECK n=1 add=1 and=0 xor=1 mul=0 pending=1
+add_test
+inline.normal
+AT_REQ ns=45 id=1 op=0 a=206 b=198
+AT_RES ns=55 id=1 done=1 result=0194
+AT_REQ ns=75 id=2 op=0 a=255 b=160
+AT_RES ns=85 id=2 done=1 result=019f
+AT_REQ ns=105 id=3 op=0 a=66 b=81
+AT_RES ns=115 id=3 done=1 result=0093
+AT_REQ ns=135 id=4 op=0 a=208 b=47
+AT_RES ns=145 id=4 done=1 result=00ff
+AT_REQ ns=165 id=5 op=0 a=161 b=111
+AT_RES ns=175 id=5 done=1 result=0110
+ALU_CHECK n=10000 add=10000 and=0 xor=0 mul=0 pending=0
+random_test
+inline.normal
+AT_REQ ns=45 id=1 op=2 a=125 b=124
+AT_RES ns=55 id=1 done=1 result=0001
+AT_REQ ns=75 id=2 op=0 a=227 b=145
+AT_RES ns=85 id=2 done=1 result=0174
+AT_REQ ns=105 id=3 op=2 a=81 b=208
+AT_RES ns=115 id=3 done=1 result=0081
+AT_REQ ns=135 id=4 op=3 a=161 b=111
+AT_RES ns=165 id=4 done=1 result=45cf
+AT_REQ ns=185 id=5 op=2 a=227 b=192
+AT_RES ns=195 id=5 done=1 result=0023
+ALU_CHECK n=10000 add=2442 and=2759 xor=2523 mul=2276 pending=0
+add_test
+inline.fault
+AT_REQ ns=45 id=1 op=0 a=206 b=198
+AT_RES ns=55 id=1 done=1 result=0008
+Fatal: PROBE_FAIL expected 0194 got 0008
+ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1
+random_test
+inline.fault
+AT_REQ ns=45 id=1 op=2 a=125 b=124
+AT_RES ns=55 id=1 done=1 result=0001
+AT_REQ ns=75 id=2 op=0 a=227 b=145
+AT_RES ns=85 id=2 done=1 result=0052
+Fatal: PROBE_FAIL expected 0174 got 0052
+ALU_CHECK n=1 add=1 and=0 xor=1 mul=0 pending=1
+add_test
+side.normal
+PIN_REQ ns=45 id=1 op=0 a=109 b=107
+PIN_RES ns=50 id=1 done=1 result=00d8
+PIN_REQ ns=75 id=2 op=0 a=26 b=98
+PIN_RES ns=80 id=2 done=1 result=007c
+PIN_REQ ns=105 id=3 op=0 a=232 b=1
+PIN_RES ns=110 id=3 done=1 result=00e9
+PIN_REQ ns=135 id=4 op=0 a=60 b=5
+PIN_RES ns=140 id=4 done=1 result=0041
+PIN_REQ ns=165 id=5 op=0 a=32 b=161
+PIN_RES ns=170 id=5 done=1 result=00c1
+ALU_CHECK n=10000 add=10000 and=0 xor=0 mul=0 pending=0
+PIN_TOTAL accepted=10000 returned=10000
+random_test
+side.normal
+PIN_REQ ns=45 id=1 op=0 a=247 b=109
+PIN_RES ns=50 id=1 done=1 result=0164
+PIN_REQ ns=75 id=2 op=0 a=18 b=248
+PIN_RES ns=80 id=2 done=1 result=010a
+PIN_REQ ns=105 id=3 op=0 a=1 b=60
+PIN_RES ns=110 id=3 done=1 result=003d
+PIN_REQ ns=135 id=4 op=1 a=32 b=161
+PIN_RES ns=140 id=4 done=1 result=0020
+PIN_REQ ns=165 id=5 op=2 a=9 b=162
+PIN_RES ns=170 id=5 done=1 result=00ab
+ALU_CHECK n=10000 add=2367 and=2362 xor=2605 mul=2666 pending=0
+PIN_TOTAL accepted=10000 returned=10000
+add_test
+side.fault
+PIN_REQ ns=45 id=1 op=0 a=109 b=107
+PIN_RES ns=50 id=1 done=1 result=0002
+Fatal: PROBE_FAIL expected 00d8 got 0002
+ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1
+PIN_TOTAL accepted=1 returned=1
+random_test
+side.fault
+PIN_REQ ns=45 id=1 op=0 a=247 b=109
+PIN_RES ns=50 id=1 done=1 result=008a
+Fatal: PROBE_FAIL expected 0164 got 008a
+ALU_CHECK n=0 add=1 and=0 xor=0 mul=0 pending=1
+PIN_TOTAL accepted=1 returned=1
+PASS 6 builds | 12 ALU UVM runs | 6 negative controls | confirmed command and return timing
+

@@ -1,0 +1,47 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/spi/Verilog/source/SPI_Master.v" into library work
+INFO: [VRFC 10-311] analyzing module SPI_Master
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/sv/.spi-lkps71b_/reversed.sv" into library work
+INFO: [VRFC 10-311] analyzing module spi_checker
+INFO: [VRFC 10-311] analyzing module mode_sweep
+
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -s snapshot mode_sweep 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.SPI_Master(CLKS_PER_HALF_BIT=4)
+Compiling module work.spi_checker_default
+Compiling module work.SPI_Master(SPI_MODE=1,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=1)
+Compiling module work.SPI_Master(SPI_MODE=2,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=2)
+Compiling module work.SPI_Master(SPI_MODE=3,CLKS_PER_H...
+Compiling module work.spi_checker(MODE=3)
+Compiling module work.mode_sweep
+Built simulation snapshot snapshot
+
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snapshot/xsim_script.tcl
+# xsim {snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Fatal: mode 0 bit 0 mismatch tx=01
+Time: 805 ns  Iteration: 1  Process: /mode_sweep/modes[0].check_mode/Always21_6  Scope: mode_sweep.\modes[0].check_mode   File: D:/codex_project/20261229-IC/labs/sv/.spi-lkps71b_/reversed.sv Line: 25
+$finish called at time : 805 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:20:20 2026...
+
+DETECTED intentional fault | reversed check, byte 01 bit 0

@@ -1,0 +1,57 @@
+SHA256 78867d46c9035a48bcf3e882f61853912f473135030ac8e9895442eaae27030b src/miso-release.sv
+DUT https://github.com/XhovaniM8/spi-register-slave @ 3f3cad908f17d679aca7bd360ec0430fa99fe560
+RTL 27d047f512c961504b740c22735c369ed63e6ccf7ab8ff3c464ae5b93a20bc7f rtl/spi_slave.v
+RTL 1785001721366f7a983217fd3eb5b68704ea9198d50e9be66336379298a5a21a rtl/spi_regs.v
+RTL 994a18ea4f644d49384a9059da9573b45b67eb169950b31c27af92a52d37ef8f rtl/baby_spi_top.v
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v28-lessons/.build/miso-release-hkoo68xv/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module spi_slave
+INFO: [VRFC 10-311] analyzing module spi_regs
+INFO: [VRFC 10-311] analyzing module baby_spi_top
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.spi_slave_default
+Compiling module work.spi_regs
+Compiling module work.baby_spi_top
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+OBS ns=121 cs_n=0 pin=0 seen=0 want=0 bits=00 neq=0 strict=0
+OBS ns=761 cs_n=0 pin=1 seen=1 want=1 bits=11 neq=0 strict=0
+OBS ns=1401 cs_n=1 pin=z seen=z want=z bits=00 neq=x strict=0
+OBS ns=1411 cs_n=1 pin=z seen=0 want=z bits=00 neq=x strict=1
+OBS ns=1421 cs_n=1 pin=z seen=1 want=z bits=10 neq=x strict=1
+OBS ns=1431 cs_n=1 pin=z seen=z want=z bits=00 neq=x strict=0
+RESULT loose=0 binary=1 strict=2
+$finish called at time : 1431 ns : File "D:/codex_project/20261229-IC/.work/v28-lessons/.build/miso-release-hkoo68xv/exercise.sv" Line 50
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:39:26 2026...
+

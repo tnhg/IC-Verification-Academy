@@ -1,0 +1,18 @@
+#edgeScope{margin:14px 0;padding:13px 15px;border:1px solid var(--border);border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+#edgeScope summary{cursor:pointer;color:var(--blue);font-weight:650;line-height:1.65}
+#edgeScope p{font-size:14px;line-height:1.8;margin:.75em 0}
+#esPanel{padding:14px;background:var(--soft);border-radius:10px}
+#esNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#esNumbers span{padding:9px 2px;text-align:center;border:1px solid var(--border);border-radius:9px;background:var(--card);font-size:13px}
+#esNumbers b{display:block;color:var(--blue);font-size:22px;line-height:1.5}
+#esNumbers small{font-size:12px;font-variant-numeric:tabular-nums}
+#esNumbers span:last-child b{color:var(--green)}
+#edgeScope [hidden]{display:none}
+#edgeScope button{border:1px solid var(--border);color:var(--blue);padding:9px 14px;border-radius:9px;font-weight:600;min-height:40px}
+#edgeScope button:hover,#edgeScope button[aria-pressed=true]{border-color:currentColor;background:var(--soft)}
+#edgeScope pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;line-height:1.65;padding:12px;background:var(--soft);border-radius:9px;font-size:13px}
+#edgeScope .esChoices{display:flex;gap:8px}
+#edgeScope .esChoices button{flex:1}
+#esAnswer:empty{display:none}
+#esBody>details{padding:12px 0 8px}
+@media(max-width:480px){#edgeScope,#esPanel{padding:10px}#esNumbers{gap:4px}#esNumbers span{font-size:12px}}

@@ -1,0 +1,13 @@
+BUILD x12
+PASS x12 3 baseline and 3 detected. See .runs/x12.log
+BUILD a31
+PASS a31 3 baseline and 3 detected. See .runs/a31.log
+BUILD a31-legacy
+PASS a31-legacy 3 baseline and 3 detected. See .runs/a31-legacy.log
+BUILD v32
+PASS v32 3 baseline and 3 detected. See .runs/v32.log
+BUILD a31-readme
+PASS a31-readme 3 baseline and 3 detected. See .runs/a31-readme.log
+PASS flagbridge: 5 builds, 15 normal + 15 detected, 150 V22 rows, 180 stamp and 120 IRQ records; 2 original lint rejections.
+PASS flagbridge: 5 builds, 15 normal + 15 detected, 150 V22 rows, 180 stamp and 120 IRQ records; 2 original lint rejections.
+PASS flagbridge: rejected 148 mutations independently of archived log hashes.

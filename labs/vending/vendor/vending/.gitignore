@@ -1,0 +1,36 @@
+# ---- Simulation artifacts ----
+*.out
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.vpd
+*.vcd.gz
+*.evcd
+
+# ---- Synthesis / implementation artifacts ----
+build/
+*.rpt
+*.bit
+*.bin
+*.xci
+*.jou
+*.log
+*.dmp
+*.sr
+*.xst
+*.ngc
+*.ngd
+*.bitstream
+
+# ---- Editor / OS noise ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- OneDrive / cloud-sync duplicates ----
+desktop.ini

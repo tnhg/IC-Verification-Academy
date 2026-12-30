@@ -1,0 +1,72 @@
+277729f348e749a46e6ce79f2bcaea2b67af4a09
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+TB_SHA256 2e8f9c09ff0da0bbfa0a3be1fefbbb46d183eb652184f4d7040b18a64cccece3
+CASE original RTL_SHA256 2b3c375412928c4ca2aeebddd8ed9a6460dc76ea2892d9e21a1f19083243ce30
+LIGHT step=1 ns=21 got=001/100
+LIGHT step=2 ns=27 got=001/100
+LIGHT step=3 ns=37 got=001/100
+LIGHT step=4 ns=47 got=001/100
+LIGHT step=5 ns=57 got=010/100
+LIGHT step=6 ns=67 got=010/100
+LIGHT step=7 ns=77 got=100/100
+CHECK rules=000 alarm=0
+CHECK rules=001 alarm=0
+CHECK rules=010 alarm=0
+CHECK rules=011 alarm=0
+CHECK rules=100 alarm=0
+CHECK rules=101 alarm=0
+CHECK rules=110 alarm=0
+CHECK rules=111 alarm=0
+first_check.sv:33: $finish called at 77000 (1ps)
+CASE early RTL_SHA256 898aaefb387da801af97c6854f0e303d9ec7ff19b0993963756f4b0b0116fe36
+LIGHT step=1 ns=21 got=001/100
+LIGHT step=2 ns=27 got=001/100
+LIGHT step=3 ns=37 got=001/100
+LIGHT step=4 ns=47 got=001/100
+LIGHT step=5 ns=57 got=010/100
+LIGHT step=6 ns=67 got=010/100
+LIGHT step=7 ns=77 got=100/001
+CHECK rules=000 alarm=0
+CHECK rules=001 alarm=0
+CHECK rules=010 alarm=0
+CHECK rules=011 alarm=0
+CHECK rules=100 alarm=1
+CHECK rules=101 alarm=1
+CHECK rules=110 alarm=1
+CHECK rules=111 alarm=1
+first_check.sv:33: $finish called at 77000 (1ps)
+CASE late RTL_SHA256 7580b233e9dc9c1dd09a9df32d81044b18e471da649fca8ce180b3aeb44b68f1
+LIGHT step=1 ns=21 got=001/100
+LIGHT step=2 ns=27 got=001/100
+LIGHT step=3 ns=37 got=001/100
+LIGHT step=4 ns=47 got=001/100
+LIGHT step=5 ns=57 got=010/100
+LIGHT step=6 ns=67 got=010/100
+LIGHT step=7 ns=77 got=010/100
+CHECK rules=000 alarm=0
+CHECK rules=001 alarm=0
+CHECK rules=010 alarm=1
+CHECK rules=011 alarm=1
+CHECK rules=100 alarm=0
+CHECK rules=101 alarm=0
+CHECK rules=110 alarm=1
+CHECK rules=111 alarm=1
+first_check.sv:33: $finish called at 77000 (1ps)
+CASE both RTL_SHA256 16799da6c36ca19d7d5dad783928eed5abe156a442a32303baa6f1f18e5addf7
+LIGHT step=1 ns=21 got=001/100
+LIGHT step=2 ns=27 got=001/100
+LIGHT step=3 ns=37 got=001/100
+LIGHT step=4 ns=47 got=001/100
+LIGHT step=5 ns=57 got=010/100
+LIGHT step=6 ns=67 got=010/100
+LIGHT step=7 ns=77 got=001/001
+CHECK rules=000 alarm=0
+CHECK rules=001 alarm=1
+CHECK rules=010 alarm=1
+CHECK rules=011 alarm=1
+CHECK rules=100 alarm=1
+CHECK rules=101 alarm=1
+CHECK rules=110 alarm=1
+CHECK rules=111 alarm=1
+first_check.sv:33: $finish called at 77000 (1ps)

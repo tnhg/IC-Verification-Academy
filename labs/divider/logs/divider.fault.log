@@ -1,0 +1,15 @@
+https://github.com/NDeekshitha25/Sequential-Restoring-Divider @ 6f6ba7d734315738e32ba3e8538aa9f8c6c3bdea
+2026-12-29T16:20:21.689308+00:00
+Scratch only: divider.sv 'count_d    = D_WIDTH;' => 'count_d    = D_WIDTH[$clog2(D_WIDTH+1)-1:0];'
+Scratch only: divider.sv "accum_d    = next_accum - {1'b0, divisor_q};" => "accum_d    = D_WIDTH'(next_accum - {1'b0, divisor_q});"
+Scratch only: divider.sv "next_accum >= {1'b0, divisor_q}" => "next_accum > {1'b0, divisor_q}"
+Scratch only: divider.sv 'always_comb begin' => 'always @* begin'
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/iverilog -B /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl -g2012 -DDISABLE_WAVES -f scale.f -s probes -Pprobes.W=4 -o probe4.vvp rtl/divider.sv probes.sv
+
+$ /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/bin/vvp -M /mnt/d/codex_project/20261229-IC/labs/newrtl/.runtime/icarus/lib/ivl probe4.vvp +trace
+TRACE tick=1 count=3 q=0 r=1 done=0
+TRACE tick=2 count=2 q=0 r=3 done=0
+FATAL: probes.sv:42: STEP_MISMATCH tick=2 expected_q=1 expected_r=0 got_q=0 got_r=3
+       Time: 40000  Scope: probes.convert
+DETECTED divider | STEP_MISMATCH tick=2 expected_q=1 expected_r=0 got_q=0 got_r=3

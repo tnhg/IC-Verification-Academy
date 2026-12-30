@@ -1,0 +1,40 @@
+2026-12-29T17:15:20.726169+00:00
+https://github.com/saiv9/Traffic-Light-Controller-Verilog @ 277729f348e749a46e6ce79f2bcaea2b67af4a09
+MODE fault
+SHA256 898aaefb387da801af97c6854f0e303d9ec7ff19b0993963756f4b0b0116fe36 rtl/traffic_light_controller.v
+SHA256 14c397e77607701f2df47e792cb04437f3eb65cd5d60f9890cdbf005af95f715 tb/tb_traffic_light_controller.v
+SHA256 e4afb7771f5a80d8a20fa1c53562578350daf87d1cdb6e1ee12b2bf32382df92 traffic_probe.sv
+SHA256 8e2a2e3425fc8531675fd38ec8043f43ab2606fff6a35456032b31dde8f9dd9b scripts/run_sim.sh
+SHA256 524255605307a0817bd5051a48f8e38808b1475a63db325a84396ff83922caf1 scripts/render_waveform.py
+SCRATCH ONLY: NS_YELLOW -> EW_GREEN (skip ALL_RED_TO_EW)
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Upstream -Wall diagnostic expected only for the untimed RTL module.
+$ iverilog -g2012 -Wall -s tb_traffic_light_controller -o build/traffic_sim rtl/traffic_light_controller.v tb/tb_traffic_light_controller.v
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module traffic_light_controller declared here: rtl/traffic_light_controller.v:3
+EXIT 0
+$ vvp build/traffic_sim
+VCD info: dumpfile build/traffic_light_controller.vcd opened for output.
+FAIL at 77000: NS=100 EW=001 expected NS=100 EW=100
+FATAL: tb/tb_traffic_light_controller.v:40:
+       Time: 77000  Scope: tb_traffic_light_controller.expect_cycles
+EXIT 1
+$ iverilog -g2012 -s traffic_probe -Ptraffic_probe.G=4 -Ptraffic_probe.Y=2 -Ptraffic_probe.R=1 -o probe.vvp rtl/traffic_light_controller.v traffic_probe.sv
+EXIT 0
+$ vvp probe.vvp
+CONFIG green=4 yellow=2 all_red=1 period=14
+STEP 1 ns=21 expected=001/100 got=001/100
+STEP 2 ns=27 expected=001/100 got=001/100
+STEP 3 ns=37 expected=001/100 got=001/100
+STEP 4 ns=47 expected=001/100 got=001/100
+STEP 5 ns=57 expected=010/100 got=010/100
+STEP 6 ns=67 expected=010/100 got=010/100
+STEP 7 ns=77 expected=100/100 got=100/001
+FATAL: traffic_probe.sv:25: LIGHT_MISMATCH step=7 age=6 expected=100/100 got=100/001
+       Time: 77000  Scope: traffic_probe.check_lights
+EXIT 1
+VCD without date SHA256 40f6a18277853caed59e800e0cc72cdc72f00d0fbc672a54028406a38bcc775f
+DETECTED traffic | LIGHT_MISMATCH step=7 age=6 expected=100/100 got=100/001

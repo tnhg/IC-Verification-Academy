@@ -1,0 +1,696 @@
+FLAGBRIDGE x12
+SOURCE fixture.sv 1a7f8f5391542184e246359d90bdf3e69ff6acdc47a9270779901d94674bdc32
+SOURCE fld-compare.sv b4439d7190fc18dfda086700b188a72002a55f640912eeb02424d66cf33f8b98
+SOURCE fld-print.sv 7f19149eac417f8d4b9d49f3ac8d7621a83da9d0e9d907d608f7b6474eea7bea
+SOURCE fld-pack.sv 73e8582520615e9150810149edcbc7a79c4dfda1de328fd41c1751236b1473a0
+SOURCE irq_if.sv d9b1a6bf8e528beb521683feb0dec1a95a519227cbac12b9f2778acd36cb683f
+SOURCE irq_item.sv ca73fe052a1e2120c811baf94d5c167b20645c6578186a8a12667c3b227da78d
+SOURCE irq_monitor.sv dc159b7cff6991b466bc48135a8588eac0e84662c62ed1aada209de6db77e441
+SOURCE irq_pkg.svh ecbab052f1fd12bc27dfe0f45a4f90e34e2f84090924f99dcb025cf363c4e3d7
+SOURCE bridge.sv 684394c00a53225f82207556a9db459b359de6c725caf3a3f16351d50e7d84f0
+SOURCE flags.svh 5d321dcd1721b24f16cd38514482317ebd3e90727aad788f898ba3e07018ee7d
+SOURCE explicit_pkg.sv cc702ebb5df8c7fb7b81cba7601e0a47d150a8f8b625da6a30465d04f237b195
+$ xvlog -sv -L uvm -i . irq_if.sv irq_pkg.svh explicit_pkg.sv bridge.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "irq_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "irq_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "explicit_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -timescale 1ns/1ps -L uvm fixture -s field_bridge -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -L uvm fixture -s field_bridge -mt 4
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.irq_pkg
+Compiling package work.explicit_pkg
+Compiling module work.fixture
+Built simulation snapshot field_bridge
+EXIT 0
+SIM fld-compare normal
+test.args
+-testplusarg CASE=fld-compare
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-compare -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-compare fault=0
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=2 n=2 want=1 got=1 bad=0
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  address: 'h5  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=0 text_equal=0 packed_equal=0 bits=12 stream=110110100101
+FLD_CHECK ns=3 n=3 want=0 got=0 bad=0
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  address: 'h2  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=12 stream=101001011010
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=12 stream=001010100101
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:10 2026...
+EXIT 0
+SIM fld-compare fault
+test.args
+-testplusarg CASE=fld-compare
+-testplusarg FAULT
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-compare -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-compare fault=1
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=2 n=2 want=1 got=1 bad=0
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  address: 'h5  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=1 text_equal=0 packed_equal=0 bits=12 stream=110110100101
+FLD_CHECK ns=3 n=3 want=0 got=1 bad=1
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  address: 'h2  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=12 stream=101001011010
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=12 stream=001010100101
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=3 text_equal=2 packed_equal=2 bits=12 mismatches=1 first=3 end_ns=5
+UVM_ERROR bridge.sv(159) @ 5000: uvm_test_top [FLD_CHECK] field policy disagrees for fld-compare
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[FLD_CHECK]     1
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:13 2026...
+EXIT 0
+SIM fld-print normal
+test.args
+-testplusarg CASE=fld-print
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-print -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-print fault=0
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=2 n=2 want=1 got=1 bad=0
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  address: 'h5  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=0 text_equal=0 packed_equal=0 bits=12 stream=110110100101
+FLD_CHECK ns=3 n=3 want=0 got=0 bad=0
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  address: 'h2  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=12 stream=101001011010
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=12 stream=001010100101
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:17 2026...
+EXIT 0
+SIM fld-print fault
+test.args
+-testplusarg CASE=fld-print
+-testplusarg FAULT
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-print -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-print fault=1
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=2 n=2 want=1 got=1 bad=0
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=0 text_equal=1 packed_equal=0 bits=12 stream=110110100101
+FLD_CHECK ns=3 n=3 want=0 got=1 bad=1
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=12 stream=101001011010
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=12 stream=001010100101
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=2 text_equal=3 packed_equal=2 bits=12 mismatches=1 first=3 end_ns=5
+UVM_ERROR bridge.sv(159) @ 5000: uvm_test_top [FLD_CHECK] field policy disagrees for fld-print
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[FLD_CHECK]     1
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:21 2026...
+EXIT 0
+SIM fld-pack normal
+test.args
+-testplusarg CASE=fld-pack
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-pack -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-pack fault=0
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=1 bits=12 stream=101010100101
+FLD_CHECK ns=2 n=2 want=1 got=1 bad=0
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  address: 'h5  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=0 text_equal=0 packed_equal=0 bits=12 stream=110110100101
+FLD_CHECK ns=3 n=3 want=0 got=0 bad=0
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  address: 'h2  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=12 stream=101001011010
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=12 stream=001010100101
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=2 text_equal=2 packed_equal=2 bits=12 mismatches=0 first=0 end_ns=5
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:24 2026...
+EXIT 0
+SIM fld-pack fault
+test.args
+-testplusarg CASE=fld-pack
+-testplusarg FAULT
+$ xsim field_bridge -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/field_bridge/xsim_script.tcl
+# xsim {field_bridge} -testplusarg CASE=fld-pack -testplusarg FAULT -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test field_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+FLD_BEGIN ns=0 case=fld-pack fault=1
+FLD_LEGACY ns=0 source=5a copied=5a equal=1 bits=8
+FB_BASE version=UVM-1.2 bits=0 size=0
+FB_FLAG kind=legacy_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+FB_FLAG kind=explicit_stamp source=5a start=cc equal=1 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@368 vs. probe@367
+FB_FLAG kind=default_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@374 vs. probe@373
+FB_FLAG kind=compare_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@380 vs. probe@379
+FB_FLAG kind=copy_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9338) @ 0: reporter [MISCMP] Miscompare for probe.stamp: lhs = 'h5a : rhs = 'hcc
+UVM_INFO <uvm>/xlnx_uvm_package.sv(9362) @ 0: reporter [MISCMP] 1 Miscompare(s) for object probe@386 vs. probe@385
+FB_FLAG kind=zero_stamp source=5a start=cc equal=0 copied=5a bits=8 size=8 delta=8
+FB_IRQ kind=irq_item tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=irq_item tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000001 start=1 before=1 copied=2000001 asserted=1 after=1
+FB_IRQ kind=explicit_irq tol=2000000 source=2000002 start=1 before=0 copied=2000002 asserted=1 after=1
+FLD_BASE ns=0 write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=0 n=0 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_INPUT ns=1 n=1 edit=none write=1 addr=2 value=a5 stamp=11
+FLD_PRINT ns=1 n=1 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=1 n=1 equal=1 text_equal=1 packed_equal=1 bits=20 stream=10101010010100010001
+FLD_CHECK ns=1 n=1 want=1 got=1 bad=0
+FLD_INPUT ns=2 n=2 edit=stamp write=1 addr=2 value=a5 stamp=22
+FLD_PRINT ns=2 n=2 text=tx: { write: 'h1  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=2 n=2 equal=1 text_equal=1 packed_equal=0 bits=20 stream=10101010010100100010
+FLD_CHECK ns=2 n=2 want=1 got=0 bad=1
+FLD_INPUT ns=3 n=3 edit=address write=1 addr=5 value=a5 stamp=11
+FLD_PRINT ns=3 n=3 text=tx: { write: 'h1  address: 'h5  value: 'ha5  }
+
+FLD_VIEW ns=3 n=3 equal=0 text_equal=0 packed_equal=0 bits=20 stream=11011010010100010001
+FLD_CHECK ns=3 n=3 want=0 got=0 bad=0
+FLD_INPUT ns=4 n=4 edit=value write=1 addr=2 value=5a stamp=11
+FLD_PRINT ns=4 n=4 text=tx: { write: 'h1  address: 'h2  value: 'h5a  }
+
+FLD_VIEW ns=4 n=4 equal=0 text_equal=0 packed_equal=0 bits=20 stream=10100101101000010001
+FLD_CHECK ns=4 n=4 want=0 got=0 bad=0
+FLD_INPUT ns=5 n=5 edit=write write=0 addr=2 value=a5 stamp=11
+FLD_PRINT ns=5 n=5 text=tx: { write: 'h0  address: 'h2  value: 'ha5  }
+
+FLD_VIEW ns=5 n=5 equal=0 text_equal=0 packed_equal=0 bits=20 stream=00101010010100010001
+FLD_CHECK ns=5 n=5 want=0 got=0 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 5000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT rows=5 equal=2 text_equal=2 packed_equal=1 bits=20 mismatches=1 first=2 end_ns=5
+UVM_ERROR bridge.sv(159) @ 5000: uvm_test_top [FLD_CHECK] field policy disagrees for fld-pack
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 5000: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :    1
+UVM_FATAL :    0
+** Report counts by id
+[FLD_CHECK]     1
+[MISCMP]     8
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 5 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:51:28 2026...
+EXIT 0

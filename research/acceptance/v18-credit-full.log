@@ -1,0 +1,13 @@
+Started 2026-12-30T05:59:56.6338811+08:00
+Running lint
+Running test
+Running regression
+Running uvm-smoke
+Running uvm-test
+Running uvm-regression
+Running coverage
+Running mutation-test
+Running uvm-mutation-test
+Full upstream evidence collected
+PASS credit full | 14 directed | UVM smoke 1 + random 11 + 6 targeted tests | covergroup 52/52 | mutations 5/5 + 5/5
+Finished 2026-12-30T06:12:39.4692862+08:00

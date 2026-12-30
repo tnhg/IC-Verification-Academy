@@ -1,0 +1,52 @@
+https://github.com/tcheol/cache-controller @ 3d34592fa1ee771b68270c36dc8f1c8941d91d8d
+2026-12-29T20:49:17.030427+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Temporary RTL: writeback victim_tag -> req_tag, sha256=f227168024f8ee3fe6608bb9254ff5b7e3c4aa176a3c8f656f16ebafa00901e2
+
+$ iverilog -g2012 -Wall -DCACHE_ASSERT -s probe -Pprobe.WAYS=1 -Pprobe.SETS=2 -Pprobe.WORDS=4 -o probe.vvp rtl/cache_controller.v probe.sv
+rtl/cache_controller.v:161: warning: @* is sensitive to all 4 words in array 'tag_ram'.
+EXIT 0
+
+$ vvp -N probe.vvp +mode=2 +count=40
+TRACE tick=0 rst_n=0 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=0 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=0 wb=0
+TRACE tick=1 rst_n=1 cpu=1 we=1 addr=10 data=deadbeef be=0101 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=1 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=0 wb=0
+TRACE tick=2 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=2 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=3 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=3 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=4 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=0 ack=0 bus=11223344
+AFTER tick=4 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=5 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=0 ack=1 bus=11223344
+AFTER tick=5 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=6 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=1 ack=1 bus=04151617
+AFTER tick=6 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=7 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=2 ack=0 bus=04191a1b
+AFTER tick=7 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=8 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=2 ack=1 bus=04191a1b
+AFTER tick=8 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=9 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=0 base=10 beat=3 ack=1 bus=041d1e1f
+AFTER tick=9 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=10 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=10 ready=1 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=11 rst_n=1 cpu=1 we=0 addr=10 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=11 ready=0 value=00000000 a=11223344 b=55667788 hits=0 misses=1 wb=0
+TRACE tick=12 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=12 ready=1 value=11ad33ef a=11223344 b=55667788 hits=1 misses=1 wb=0
+TRACE tick=13 rst_n=1 cpu=1 we=0 addr=30 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=13 ready=0 value=00000000 a=11223344 b=55667788 hits=1 misses=1 wb=0
+TRACE tick=14 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=0 wr=0 base=00 beat=0 ack=0 bus=00000000
+AFTER tick=14 ready=0 value=00000000 a=11223344 b=55667788 hits=1 misses=2 wb=1
+TRACE tick=15 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=1 base=30 beat=0 ack=0 bus=11ad33ef
+AFTER tick=15 ready=0 value=00000000 a=11223344 b=55667788 hits=1 misses=2 wb=1
+TRACE tick=16 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=1 base=30 beat=0 ack=0 bus=11ad33ef
+AFTER tick=16 ready=0 value=00000000 a=11223344 b=55667788 hits=1 misses=2 wb=1
+TRACE tick=17 rst_n=1 cpu=0 we=0 addr=00 data=00000000 be=0000 mem=1 wr=1 base=30 beat=0 ack=1 bus=11ad33ef
+AFTER tick=17 ready=0 value=00000000 a=11223344 b=11ad33ef hits=1 misses=2 wb=1
+FATAL: probe.sv:76: WRITEBACK_ADDRESS tick=17 expected=00000010 actual=00000030 data=11ad33ef
+       Time: 186000  Scope: probe
+EXIT 1
+FAULT WRITE 00000030 11ad33ef
+DETECTED cachewb | WRITEBACK_ADDRESS tick=17 expected=00000010 actual=00000030 data=11ad33ef

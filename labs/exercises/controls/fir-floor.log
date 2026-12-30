@@ -1,0 +1,52 @@
+TESTBENCH control fir-floor
+SOURCE 7270ae7caccb3fe7fa0eca9b3a1968f82d615ec91442c80901b854a90c5da709
+CHANGED 7ce9495598596464734f6815c127bee58681a45b0a1a1f730f09334cb53ccd03
+DUT https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+RTL 08d39ac240239c809dd37ef025aa7e6c8bcd33b0d37b5dc2b01e5a9217e58368 rtl/fir4.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/.work/v30-fixed/.build/controls/fir-floor-rwjgw0nm/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module fir_math
+INFO: [VRFC 10-311] analyzing module fir4
+INFO: [VRFC 10-311] analyzing module experiment
+
+EXIT 0
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.fir_math_default
+Compiling module work.fir_math(OPT=1)
+Compiling module work.experiment
+Built simulation snapshot sim
+
+EXIT 0
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+POINT ns=1 w=-262144 taps=-32768,-32768,-32768,-32768 raw=-1073741824 shift=-32768 div=-32768
+Fatal: Wrong conversion w=-262143
+Time: 2 ns  Iteration: 0  Process: /experiment/Initial15_0  Scope: experiment.Block18_2.Block19_3  File: D:/codex_project/20261229-IC/.work/v30-fixed/.build/controls/fir-floor-rwjgw0nm/exercise.sv Line: 29
+$finish called at time : 2 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 10:30:03 2026...
+
+EXIT 0

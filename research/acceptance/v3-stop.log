@@ -1,0 +1,4 @@
+PASS second tab disables both builders even after changing selection
+PASS auto credit after leaving report, note retained, no credit to other profile
+PASS actual UVM bridge completed, pending mutation skipped, one report only
+PASS reselect only unfinished tasks without automatic submission

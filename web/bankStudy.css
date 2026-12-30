@@ -1,0 +1,25 @@
+#bankStudy{margin:20px 0 28px;padding:20px;border-radius:14px;border:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
+#bankStudy h3{margin:0 0 10px;font-size:19px}
+#bankStudy p{font-size:14px;margin:8px 0 14px;line-height:1.75}
+#bankStudy label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;color:var(--body);font-size:14px;font-weight:600}
+#bankStudy select,#bankStudy button{min-width:0;max-width:100%;font-size:14px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:9px;line-height:1.55;height:auto;padding:8px 11px;white-space:normal}
+#bankStudy button:hover{border-color:var(--blue);color:var(--blue)}
+#bankStudy input[type=range]{display:block;flex:1 1 180px;min-width:0;max-width:100%;height:30px;margin:0;accent-color:var(--blue)}
+.bsBtns,.bsAxis{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.bsBtns{flex-wrap:wrap;justify-content:start;margin:12px 0}
+.bsTwin,#bsPaths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0 16px}
+.bsTwin section,#bsPaths>div{background:var(--soft);padding:14px;border-radius:12px;min-width:0}
+.bsLegend{font-size:13px;color:var(--body);line-height:1.75}.bsLegend b:before{content:"";display:inline-block;width:7px;height:12px;background:#ce7512;border:1px solid var(--text);margin:0 4px;vertical-align:middle}
+.bsTwin small{font-size:12px;color:var(--body)}
+.bsTwin strong{display:block;font-size:24px;font-weight:700;line-height:1.7}
+.bsBars{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));align-items:end;gap:1px;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 25%);height:112px;margin:4px 0}
+.bsBars i{display:block;height:calc(var(--n)*3.125%);background:var(--blue);border-radius:2px 2px 0 0}
+#bsBars1 i{background:#138777}
+.bsBars .bsMarked,#bsBars1 .bsMarked{background:#ce7512;outline:1px solid var(--text)}
+#bsPaths>div{padding:10px 14px;background:var(--tint);font-size:14px}
+#bankStudy .bsTwin p,#bankStudy #bsPaths p{margin-bottom:0}
+#bankStudy details{border-top:1px solid var(--border);padding:12px 0;color:var(--body)}
+#bankStudy summary{cursor:pointer;font-weight:600;color:var(--text);line-height:1.6}
+#bsLine{padding:10px;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--soft);color:var(--body);font-size:13px}
+#bsCost{font-weight:600}
+@media(max-width:680px){#bankStudy{padding:12px}.bsTwin,#bsPaths{grid-template-columns:1fr;gap:8px}.bsBars{height:96px}#bsLoad{width:100%}.bsTwin section{padding:10px}#bankStudy button{min-height:40px}}

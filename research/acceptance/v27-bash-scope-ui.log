@@ -1,0 +1,4 @@
+PASS 1440 uvm-bash-flip five predictions, pairs, source and log lines, no credit
+PASS 320 uvm-bash-mask five predictions, pairs, source and log lines, no credit
+PASS 390 job-bash-review five predictions, pairs, source and log lines, no credit
+PASS six separate corrupt files refused and clean evidence recovered

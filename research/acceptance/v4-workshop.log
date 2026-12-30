@@ -1,0 +1,20 @@
+PASS 22 invalid expressions/requests rejected with guidance
+PASS fire (8, 1, 1, 4) first={'index': 4, 'rst_n': '0', 'valid': '1', 'ready': '1', 'want': '0', 'got': '1'}
+PASS write-hit (128, 8, 8, 1) first={'index': 1, 'we': '0', 'wa': '000', 'ra': '000', 'want': '0', 'got': '1'}
+PASS strict (64, 4, 32, 3) first={'index': 3, 'observed': '0x', 'expected': '00', 'want': '0', 'got': 'x'}
+PASS response (32, 2, 2, 17) first={'index': 17, 'err': '1', 'resp': '00', 'want': '0', 'got': '1'}
+PASS one-grant (64, 13, 14, 9) first={'index': 9, 'req': '001', 'grant': '000', 'want': '0', 'got': '1'}
+PASS div-check (61440, 240, 1680, 385) first={'index': 385, 'n': '0000', 'd': '0010', 'q': '1000', 'r': '0000', 'want': '0', 'got': '1'}
+PASS Icarus standalone downloads 30, audited 61736 truth vectors
+PASS XSim download fire starter
+PASS XSim download fire solution
+PASS XSim download write-hit starter
+PASS XSim download write-hit solution
+PASS XSim download strict starter
+PASS XSim download strict solution
+PASS XSim download response starter
+PASS XSim download response solution
+PASS XSim download one-grant starter
+PASS XSim download one-grant solution
+PASS XSim download div-check starter
+PASS XSim download div-check solution

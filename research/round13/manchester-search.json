@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"PS/2\" \"keyboard\" language:SystemVerilog size:<500",
+      "names": [
+        "LispEngineer/symbolics-console-kbdm",
+        "tallenintegsys/ps2ctrlr",
+        "porzell/PS2_Keyboard",
+        "JPflat/ps2_keyboard_controller",
+        "kitune-san/KFPS2IRKB",
+        "retroSoC/ps2",
+        "openecos-projects/apb4-ps2-keyboard-controller",
+        "jmanosu/AudioSynthesizer",
+        "AlnetharyT/ps2-interface",
+        "spark2k06/KFPS2IRKB",
+        "ArmishRehan/PS-2-port",
+        "razanjiryis/angry-birds-fpga"
+      ]
+    },
+    {
+      "query": "\"PS2\" \"keyboard\" language:SystemVerilog size:<500",
+      "names": [
+        "retroSoC/ps2",
+        "porzell/PS2_Keyboard",
+        "tallenintegsys/ps2ctrlr",
+        "JPflat/ps2_keyboard_controller",
+        "alexhatzi/fpga-lab-4",
+        "openecos-projects/apb4-ps2-keyboard-controller",
+        "AlnetharyT/ps2-interface",
+        "ArmishRehan/PS-2-port",
+        "uop2020-advanced-digital/fpga-sudoku-player",
+        "PHATVP22VT/Minesweeper-with-Nexys-A7-100T-by-using-System-Verilog"
+      ]
+    },
+    {
+      "query": "\"PS/2\" \"controller\" language:Verilog license:mit size:<1200",
+      "names": []
+    },
+    {
+      "query": "PS2 \"host\" language:verilog size:<1200",
+      "names": [
+        "freecores/ps2_host_controller",
+        "routertl-mirrors/snapshot-ps2_host_controller",
+        "sadman-uddin-ahmed/fpga-ps2-keyboard-host-controller"
+      ]
+    },
+    {
+      "query": "\"scan code\" \"testbench\" language:verilog size:<1200",
+      "names": []
+    },
+    {
+      "query": "\"scan code\" language:systemverilog license:mit",
+      "names": []
+    },
+    {
+      "query": "\"PS/2\" language:verilog license:apache-2.0",
+      "names": [
+        "byte-me404/jku-tt06-ps2-morse-encoder",
+        "alex-hatzi/TTO-PS2-Keyboard",
+        "benpayne/tt07_ps2_decoder",
+        "benpayne/tt08-ps2-68k",
+        "nagu04/CDM_PYTHON_GAME"
+      ]
+    },
+    {
+      "query": "\"PS/2\" \"keyboard\" language:VHDL license:mit",
+      "names": [
+        "ress/VHDL-Pong",
+        "maniekx86/kbc_8042_vhdl",
+        "okfatma/FPGA-ALTERA-DE2-70-PS2-Application",
+        "lin-zk/Eano",
+        "Kalache-abdesattar/PS-2-to-LCD-Display-Controller",
+        "BrahimOeh/crazy-kong-fpga-de2",
+        "Canberk-Ziya-Aydin/fpga-enigma-machine",
+        "Fincarson/FNAF4_with_FPGA",
+        "kasi09/VHDL-Pong",
+        "vipinvc51288/VHDL-Pong",
+        "majk-p/VHDL-Pong",
+        "FollySoft/VHDL-Pong",
+        "hiostreas/VHDL-Pong",
+        "5ky9uy/VHDL-Pong",
+        "RallyX26/VHDL-Pong",
+        "DanielFaria1701/FPGA-Space-Invaders",
+        "ezra1702/Minesweeper-FPGA-Basys-3-VHDL-Implementation"
+      ]
+    },
+    {
+      "query": "\"ps/2\" language:SystemVerilog license:mit size:<2000",
+      "names": [
+        "kitune-san/KFPS2IRKB",
+        "AlnetharyT/ps2-interface",
+        "feipenghhq/PS2_controller",
+        "porzell/PS2_Keyboard",
+        "spark2k06/KFPS2IRKB"
+      ]
+    },
+    {
+      "query": "ps2 keyboard iverilog in:readme license:mit size:<150",
+      "names": []
+    },
+    {
+      "query": "\"PS/2\" keyboard testbench in:readme language:verilog license:mit size:<300",
+      "names": [
+        "Kxvinnnn/-hdmi-nes-demo",
+        "Abdullah-Hasnain/ludo-fpga-game",
+        "Mohamed-Dwidar1/NTI_Deliverables",
+        "cp-chula-coursework/2110597-GRAPH-SYS-ARCH",
+        "SYCKORE5/VerilogProjects",
+        "Cyitron/RTL-project-repository"
+      ]
+    },
+    {
+      "query": "\"PS/2\" \"cocotb\" in:readme license:mit size:<150",
+      "names": [
+        "AlnetharyT/ps2-interface"
+      ]
+    },
+    {
+      "query": "\"Manchester encoder\" \"decoder\" language:verilog size:<1000",
+      "names": [
+        "alxlcv/differential_manchester",
+        "z04061/manchester-codec",
+        "vaishnave-m113/Manchester-_encoder_-decoder",
+        "Tejasswat/manchester-communication-system"
+      ]
+    },
+    {
+      "query": "\"Manchester\" language:SystemVerilog license:mit",
+      "names": []
+    },
+    {
+      "query": "\"Manchester\" language:VHDL license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"Manchester\" \"iverilog\" in:readme size:<300 license:mit",
+      "names": [
+        "abdess-el/puf-lumen",
+        "vishrutsharma777/manchester-encoding"
+      ]
+    },
+    {
+      "query": "\"biphase\" \"testbench\" in:readme license:mit size:<300",
+      "names": []
+    },
+    {
+      "query": "\"Manchester\" \"cocotb\" in:readme size:<500 license:apache-2.0",
+      "names": [
+        "AbijahKaj/loom-pio-chip",
+        "ArkaKhorchidian/tt-protocol-emulator",
+        "a-lalit/jpe30-hardcaml-asic",
+        "WayneHsieh9/Jane-Street-Protocol-Emulator",
+        "a-lalit/jpe23-hardcaml-asic",
+        "Duarte-Diamantino/ttsky-lifi-tx",
+        "vardhan1609/tinytape_jane",
+        "kaikino/core-asic",
+        "raghuavy/protocol-emulator-asic",
+        "qong022/ttihp-protocol-emulator",
+        "jacksparrowoffice/ttihp-verilog-template",
+        "KienDepZaiOk/Jane-Street-ASIC",
+        "aadams2006/PinSeq",
+        "dijonkitchen/mimic",
+        "Dom0Nom/js-asic-protocol-emulator",
+        "elqmausam/loom",
+        "Vidhyarth05/ttihp-wirecut",
+        "hashinisraq/chameleon-asic",
+        "aegalvan/ttihp-metal4-gear",
+        "Aishwary-Kumar-25/Jane-Street-PS",
+        "NiharJani2002/metronome",
+        "kashif/jane-street-protocol-emulator",
+        "yesMohanHere/ttihp-chronos4",
+        "RV-crtl/ttihp-edgeloom"
+      ]
+    },
+    {
+      "query": "\"serializer\" \"self-checking\" in:readme language:verilog license:mit size:<500",
+      "names": [
+        "ArwaKantoush/UART_Transmitter",
+        "avinashkollu-git/uart-controller",
+        "VaishnaviMudaliar/ccsds-telemetry",
+        "yeshwant1105/uart-verification-verilog",
+        "greec-d/verilog-uart-transceiver",
+        "Adityaaditya0/AMBA-APB3-UART-Controller-IP-in-pure-Verilog-with-16-deep-FIFOs-16x-oversampling-testbench.",
+        "yeshwant1105/spi-verification-verilog",
+        "Dev3885/UART-verilog",
+        "Chaitanya-Mucherla/Verilog-UART-Implementation",
+        "nish-karsh/huffman-codec-verilog",
+        "Haneen-Shahin/UART_TX_Project",
+        "Manav783/uart",
+        "Akshaya2428/uart-tranreceiver-verilog",
+        "Sukanya705/uart_verilog",
+        "ShahdSherif146/Low-Power-Configurable-Multi-Clock-Digital-System-RTL-to-GDS",
+        "124107157-KV/UART",
+        "vahidiarsalan-star/systolic-array-asic",
+        "arpitsingh7634/SPI_Master_Slave",
+        "fadhelhdz/viterbi-codec",
+        "konark-icdesign/adaptive-noise-canceller-rtl",
+        "Keerthiabeestitha/UART-integrated-with-synchronous-fifo",
+        "navyasairigapu/spi-dual-port-ram-verilog",
+        "imeesam/UART-Transceiver-RTL",
+        "theharshupatil/sfp_snoop",
+        "iamparv7043/Design-of-AMBA-APB-Slave-UART-Wrapper",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-",
+        "hiten17906/fpga_accident_detector",
+        "sreelakshmitb/4port-packet-switch-fpga",
+        "Turtlely/mnist-accelerator",
+        "dhjsh88/uncertainty-aware-reinspection-scheduler"
+      ]
+    },
+    {
+      "query": "\"parallel to serial\" \"iverilog\" in:readme license:mit size:<200",
+      "names": [
+        "Muniem-Amjad/UART",
+        "7supriyo/4-Bit-Universal-Shift-Register-in-Verilog",
+        "snehulmistry/PISO",
+        "vivekrai97709/TX_UART",
+        "Nikhitha-1320/UART_with_FIFO_buffer",
+        "akifgulsoy/rtl-beginner-examples",
+        "Adityaaditya0/AMBA-APB3-UART-Controller-IP-in-pure-Verilog-with-16-deep-FIFOs-16x-oversampling-testbench.",
+        "HariKrishna0088/VLSI-UART-Transceiver-Verilog",
+        "Tanaya-ctrl/Design-and-Implementation-of-high-Speed-UART-with-Metastability-Handling-"
+      ]
+    },
+    {
+      "query": "\"PISO\" \"self-checking\" in:readme language:SystemVerilog license:mit size:<200",
+      "names": [
+        "Baungarten-CINVESTAV/RTLChallenge_FIMPES"
+      ]
+    },
+    {
+      "query": "\"SIPO\" \"cocotb\" in:readme language:verilog license:mit size:<200",
+      "names": []
+    },
+    {
+      "query": "\"serial to parallel\" \"self-checking\" in:readme language:Verilog license:mit size:<200",
+      "names": [
+        "Abhi-programmer24/UART_Protocol_Verilog",
+        "na9endra21/UART-Tx-Rx-verilog",
+        "vivekrai97709/RX_UART",
+        "adityakumar45127/UART-Transmitter-and-Receiver",
+        "HariKrishna0088/VLSI-UART-Transceiver-Verilog"
+      ]
+    },
+    {
+      "query": "\"deserializer\" \"testbench\" language:verilog size:<200",
+      "names": []
+    },
+    {
+      "query": "\"serdes\" \"iverilog\" in:readme language:systemverilog license:mit size:<200",
+      "names": []
+    }
+  ]
+}

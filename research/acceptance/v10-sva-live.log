@@ -1,0 +1,6 @@
+PASS XSim original + modified no-entry 17 ticks, failure 3
+PASS XSim original + modified keep-word 17 ticks, failure 4
+PASS XSim original + modified flush-run 523 ticks, failure 257
+PASS XSim original + modified idle-count 523 ticks, failure 257
+PASS bounded grammar, unsupported inputs, origin, concurrency, source-only counterexamples
+PASS real vacuity and timing error controls

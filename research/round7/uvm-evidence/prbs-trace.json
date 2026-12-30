@@ -1,0 +1,497 @@
+[
+  {
+    "test": "pr-prbs_clean_test_d0",
+    "checkpoints": [
+      {
+        "timePs": 41055000,
+        "mode": 7,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 82175000,
+        "mode": 15,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 123455000,
+        "mode": 31,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 12072,
+    "reportedErrors": 0
+  },
+  {
+    "test": "pr-prbs_clean_test_d3",
+    "checkpoints": [
+      {
+        "timePs": 41135000,
+        "mode": 7,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 82335000,
+        "mode": 15,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 123695000,
+        "mode": 31,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 12072,
+    "reportedErrors": 0
+  },
+  {
+    "test": "pr-prbs_clean_test_d7",
+    "checkpoints": [
+      {
+        "timePs": 41135000,
+        "mode": 7,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 82335000,
+        "mode": 15,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 123695000,
+        "mode": 31,
+        "errors": 0,
+        "expected": 0,
+        "bits": 4024,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 12072,
+    "reportedErrors": 0
+  },
+  {
+    "test": "pr-prbs_error_test_d0",
+    "checkpoints": [
+      {
+        "timePs": 21935000,
+        "mode": 7,
+        "errors": 17,
+        "expected": 17,
+        "bits": 2112,
+        "lossCount": 0
+      },
+      {
+        "timePs": 41265000,
+        "mode": 7,
+        "errors": 22,
+        "expected": 22,
+        "bits": 4048,
+        "lossCount": 0
+      },
+      {
+        "timePs": 66805000,
+        "mode": 7,
+        "errors": 27,
+        "expected": 27,
+        "bits": 6600,
+        "lossCount": 0
+      },
+      {
+        "timePs": 84645000,
+        "mode": 15,
+        "errors": 13,
+        "expected": 13,
+        "bits": 1696,
+        "lossCount": 0
+      },
+      {
+        "timePs": 111425000,
+        "mode": 15,
+        "errors": 28,
+        "expected": 28,
+        "bits": 4376,
+        "lossCount": 0
+      },
+      {
+        "timePs": 122995000,
+        "mode": 15,
+        "errors": 39,
+        "expected": 39,
+        "bits": 5528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 148525000,
+        "mode": 31,
+        "errors": 14,
+        "expected": 14,
+        "bits": 2440,
+        "lossCount": 0
+      },
+      {
+        "timePs": 177095000,
+        "mode": 31,
+        "errors": 34,
+        "expected": 34,
+        "bits": 5304,
+        "lossCount": 0
+      },
+      {
+        "timePs": 205525000,
+        "mode": 31,
+        "errors": 47,
+        "expected": 47,
+        "bits": 8144,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 20272,
+    "reportedErrors": 113
+  },
+  {
+    "test": "pr-prbs_error_test_d3",
+    "checkpoints": [
+      {
+        "timePs": 22015000,
+        "mode": 7,
+        "errors": 17,
+        "expected": 17,
+        "bits": 2112,
+        "lossCount": 0
+      },
+      {
+        "timePs": 41345000,
+        "mode": 7,
+        "errors": 22,
+        "expected": 22,
+        "bits": 4048,
+        "lossCount": 0
+      },
+      {
+        "timePs": 66885000,
+        "mode": 7,
+        "errors": 27,
+        "expected": 27,
+        "bits": 6600,
+        "lossCount": 0
+      },
+      {
+        "timePs": 84725000,
+        "mode": 15,
+        "errors": 13,
+        "expected": 13,
+        "bits": 1696,
+        "lossCount": 0
+      },
+      {
+        "timePs": 111505000,
+        "mode": 15,
+        "errors": 28,
+        "expected": 28,
+        "bits": 4376,
+        "lossCount": 0
+      },
+      {
+        "timePs": 123075000,
+        "mode": 15,
+        "errors": 39,
+        "expected": 39,
+        "bits": 5528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 148605000,
+        "mode": 31,
+        "errors": 14,
+        "expected": 14,
+        "bits": 2440,
+        "lossCount": 0
+      },
+      {
+        "timePs": 177175000,
+        "mode": 31,
+        "errors": 34,
+        "expected": 34,
+        "bits": 5304,
+        "lossCount": 0
+      },
+      {
+        "timePs": 205605000,
+        "mode": 31,
+        "errors": 47,
+        "expected": 47,
+        "bits": 8144,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 20272,
+    "reportedErrors": 113
+  },
+  {
+    "test": "pr-prbs_error_test_d7",
+    "checkpoints": [
+      {
+        "timePs": 22015000,
+        "mode": 7,
+        "errors": 17,
+        "expected": 17,
+        "bits": 2112,
+        "lossCount": 0
+      },
+      {
+        "timePs": 41345000,
+        "mode": 7,
+        "errors": 22,
+        "expected": 22,
+        "bits": 4048,
+        "lossCount": 0
+      },
+      {
+        "timePs": 66885000,
+        "mode": 7,
+        "errors": 27,
+        "expected": 27,
+        "bits": 6600,
+        "lossCount": 0
+      },
+      {
+        "timePs": 84805000,
+        "mode": 15,
+        "errors": 13,
+        "expected": 13,
+        "bits": 1696,
+        "lossCount": 0
+      },
+      {
+        "timePs": 111585000,
+        "mode": 15,
+        "errors": 28,
+        "expected": 28,
+        "bits": 4376,
+        "lossCount": 0
+      },
+      {
+        "timePs": 123155000,
+        "mode": 15,
+        "errors": 39,
+        "expected": 39,
+        "bits": 5528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 148685000,
+        "mode": 31,
+        "errors": 14,
+        "expected": 14,
+        "bits": 2440,
+        "lossCount": 0
+      },
+      {
+        "timePs": 177255000,
+        "mode": 31,
+        "errors": 34,
+        "expected": 34,
+        "bits": 5304,
+        "lossCount": 0
+      },
+      {
+        "timePs": 205685000,
+        "mode": 31,
+        "errors": 47,
+        "expected": 47,
+        "bits": 8144,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 20272,
+    "reportedErrors": 113
+  },
+  {
+    "test": "pr-prbs_lol_test_d0",
+    "checkpoints": [
+      {
+        "timePs": 11055000,
+        "mode": 7,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 28815000,
+        "mode": 7,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 39935000,
+        "mode": 15,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 58495000,
+        "mode": 15,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 69775000,
+        "mode": 31,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 87775000,
+        "mode": 31,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 7656,
+    "reportedErrors": 24
+  },
+  {
+    "test": "pr-prbs_lol_test_d3",
+    "checkpoints": [
+      {
+        "timePs": 11135000,
+        "mode": 7,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 28975000,
+        "mode": 7,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 40095000,
+        "mode": 15,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 58735000,
+        "mode": 15,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 70015000,
+        "mode": 31,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 88015000,
+        "mode": 31,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 7656,
+    "reportedErrors": 24
+  },
+  {
+    "test": "pr-prbs_lol_test_d7",
+    "checkpoints": [
+      {
+        "timePs": 11135000,
+        "mode": 7,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 28975000,
+        "mode": 7,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 40175000,
+        "mode": 15,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 58815000,
+        "mode": 15,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      },
+      {
+        "timePs": 70095000,
+        "mode": 31,
+        "errors": 3,
+        "expected": 3,
+        "bits": 1024,
+        "lossCount": 0
+      },
+      {
+        "timePs": 88175000,
+        "mode": 31,
+        "errors": 5,
+        "expected": 5,
+        "bits": 1528,
+        "lossCount": 0
+      }
+    ],
+    "reportedBits": 7656,
+    "reportedErrors": 24
+  }
+]

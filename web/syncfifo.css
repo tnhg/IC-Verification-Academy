@@ -1,0 +1,106 @@
+#syncfifoLab{
+  --sf-mono:Consolas,"Liberation Mono",monospace;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  container-type:inline-size;padding:clamp(11px,1.4vw,18px);
+  border:1px solid var(--border);border-radius:14px;margin:20px 0;
+  background:var(--card);color:var(--body);font-size:14px;overflow-wrap:anywhere
+}
+#syncfifoLab [hidden]{display:none!important}
+#syncfifoLab button{
+  min-height:38px;font-weight:550;font-size:14px;border-radius:8px;
+  border:1px solid var(--border);padding:4px 7px;background:var(--card);gap:4px
+}
+#syncfifoLab button:disabled{opacity:.5;cursor:default}
+#syncfifoLab button:not(:disabled):hover,#syncfifoLab [aria-current=step],#syncfifoLab [aria-pressed=true]{
+  background:var(--tint);color:var(--blue);border-color:var(--blue)
+}
+#syncfifoLab #syncfifoFault[aria-pressed=true],#syncfifoLab #syncfifoAsk [aria-pressed=true]:not(:disabled){
+  color:var(--bad);background:var(--rose);border-color:var(--bad)
+}
+#syncfifoLab p{font-size:14px;margin:0;white-space:normal;line-height:1.65}
+#syncfifoLab .sfTitle,#syncfifoLab h3,#syncfifoLab .sfSub,#syncfifoLab label,#syncfifoLab .sfNav{
+  display:flex;align-items:center;gap:6px
+}
+#syncfifoLab h3,#syncfifoLab b{color:var(--text)}
+#syncfifoLab h3 .ic,#syncfifoLab summary,#syncfifoLab label,#syncfifoLab #syncfifoDiff{color:var(--blue)}
+#syncfifoLab .sfTitle,#syncfifoLab .sfSub{justify-content:space-between;flex-wrap:wrap}
+#syncfifoLab #syncfifoDiff{border:0;font-size:13px}
+#syncfifoLab .sfSub span,#syncfifoLab .sfFoot,#syncfifoLab details p,#syncfifoLab label{font-size:13px}
+#syncfifoLab input,#syncfifoLab label,#syncfifoLab summary{accent-color:var(--blue);cursor:pointer}
+#syncfifoLab input[type=checkbox]{height:16px;width:16px;margin:0}
+#syncfifoLab .sfMode,#syncfifoLab .sfPointers,#syncfifoLab .sfCompare,#syncfifoLab .sfJump,
+#syncfifoLab .sfPins,#syncfifoLab .sfChoose,#syncfifoLab .sfSlots,#syncfifoLab .sfRows{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px
+}
+#syncfifoLab .sfPins,#syncfifoLab .sfJump{grid-template-columns:repeat(6,minmax(0,1fr))}
+#syncfifoLab .sfChoose,#syncfifoLab .sfSlots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#syncfifoLab .sfJump button,#syncfifoLab .sfChoose button{font-size:13px;padding:4px 0}
+#syncfifoLab .sfJump button:not([aria-current=step]):not(:hover){background:var(--soft);border-color:transparent}
+#syncfifoLab .sfJump b{font:700 15px/1 var(--sf-mono);color:inherit}
+#syncfifoLab .sfNav button{min-width:55px}
+#syncfifoLab .sfNav label{flex:1;min-width:0}
+#syncfifoLab .sfNav strong{white-space:nowrap;min-width:47px;text-align:center}
+#syncfifoLab .sfNav input{min-width:0;flex:1;margin:0;min-height:32px}
+#syncfifoLab .sfPins>span{text-align:center;border-radius:6px;background:var(--soft);padding:5px 0;font-size:13px}
+#syncfifoLab .sfPins b{font:700 15px/1 var(--sf-mono);color:inherit}
+#syncfifoLab .sfPins [data-active=true]{background:var(--tint);color:var(--blue)}
+#syncfifoLab .sfPins span:first-child[data-active=true]{color:var(--bad);background:var(--rose)}
+#syncfifoLab .sfRows{grid-template-columns:minmax(0,1fr)}
+#syncfifoLab .sfQueue{display:grid;grid-template-columns:1.15fr repeat(4,1fr) 1.3fr;gap:5px}
+#syncfifoLab .sfQueue>div,#syncfifoLab .sfSlots>div,#syncfifoLab .sfCompare>div{
+  background:var(--soft);border-radius:8px;text-align:center;
+  font-size:13px;padding:5px 0;display:flex;align-items:center;justify-content:center;flex-direction:column
+}
+#syncfifoLab .sfQueue small,#syncfifoLab .sfSlots small{font-size:12px;color:inherit}
+#syncfifoLab .sfQueue [data-live=no]{border:1px dashed var(--border);background:var(--card)}
+#syncfifoLab .sfQueue strong,#syncfifoLab .sfSlots strong,#syncfifoLab .sfCompare strong{
+  color:inherit;font:700 18px/1.35 var(--sf-mono)
+}
+#syncfifoLab [data-valid=true],#syncfifoLab [data-sample=post]>div:not([data-live=no]){background:var(--tint);color:var(--blue)}
+#syncfifoLab [data-valid=true] small{font-weight:600}
+#syncfifoLab [data-valid=false]{color:var(--body)}
+#syncfifoLab [data-valid=false] strong{font-weight:400}
+#syncfifoLab #syncfifoResult,#syncfifoLab #syncfifoAsk,#syncfifoLab #syncfifoLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#syncfifoLab #syncfifoExplain,#syncfifoLab #syncfifoHalt,#syncfifoLab #syncfifoAsk{padding:9px 12px;border-radius:9px;background:var(--tint)}
+#syncfifoLab #syncfifoHalt,#syncfifoLab[data-mode=fault][data-tick="9"] #syncfifoExplain{background:var(--rose);color:var(--bad)}
+#syncfifoLab #syncfifoAsk{background:var(--warm)}
+#syncfifoLab #syncfifoAsk [aria-pressed=true]:disabled{opacity:1;background:var(--mint);color:var(--text);border-color:var(--green)}
+#syncfifoLab #syncfifoTip:empty,#syncfifoLab #syncfifoContrast:empty,#syncfifoLab #syncfifoAfter:empty{display:none}
+#syncfifoLab .sfSlots>div{flex-direction:row;gap:6px}
+#syncfifoLab .sfPointers>div{display:flex;align-items:center;gap:7px;justify-content:center;font-size:13px;flex-wrap:wrap}
+#syncfifoLab .sfPointers span{font:14px/1.5 var(--sf-mono)}
+#syncfifoLab .sfBits{background:var(--soft);border-radius:4px;padding:0 5px}
+#syncfifoLab .sfBits strong{color:var(--blue);margin-left:2px;text-decoration:underline;text-underline-offset:2px}
+#syncfifoLab .sfCompare{margin-top:6px}
+#syncfifoLab .sfCompare>div{background:var(--mint)}
+#syncfifoLab .sfCompare>div:last-child{background:var(--rose);color:var(--bad)}
+#syncfifoLab .sfCompare strong{font-size:16px}
+#syncfifoLab details{padding-top:6px;border-top:1px solid var(--border)}
+#syncfifoLab summary{font-weight:600;line-height:2.3}
+#syncfifoLab .sfRaw>div{padding:8px 10px;border-radius:8px;background:var(--soft);margin-top:6px}
+#syncfifoLab .sfRaw b{font-size:12px}
+#syncfifoLab .sfRaw code{display:block;font:13px/1.6 var(--sf-mono);margin-top:4px;background:none;white-space:pre-wrap;overflow-wrap:anywhere}
+@container (max-width:650px){
+  #syncfifoLab .sfPins{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #syncfifoLab .sfSlots>div{flex-direction:column;gap:0}
+  #syncfifoLab .sfJump button{flex-direction:column}
+  #syncfifoLab .sfPointers>div{display:grid;grid-template-columns:repeat(2,max-content);gap:3px 9px;justify-items:center}
+}
+@container (max-width:400px){
+  #syncfifoLab .sfJump{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #syncfifoLab .sfJump button{flex-direction:row}
+  #syncfifoLab button{font-size:13px;padding:4px 3px;gap:2px}
+  #syncfifoLab .sfQueue,#syncfifoLab .sfNav,#syncfifoLab .sfChoose{gap:3px}
+  #syncfifoLab .sfQueue small,#syncfifoLab .sfQueue>div,#syncfifoLab .sfPins>span{font-size:12px}
+  #syncfifoLab .sfNav button{min-width:43px}
+  #syncfifoLab .sfNav label{gap:3px}
+  #syncfifoLab .sfNav .ic{display:none}
+  #syncfifoLab .sfCompare strong{font-size:14px}
+}
+@container (max-width:300px){
+  #syncfifoLab .sfChoose,#syncfifoLab .sfPins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #syncfifoLab .sfCompare{grid-template-columns:minmax(0,1fr)}
+  #syncfifoLab .sfSub span{font-size:12px}
+  #syncfifoLab .sfNav label{flex-direction:column;gap:0}
+  #syncfifoLab .sfNav input{width:100%}
+}

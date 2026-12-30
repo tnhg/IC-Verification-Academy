@@ -1,0 +1,114 @@
+SPI 0a69f6e33df5a910764c06a2ea206d08a050562b normal
+SOURCE TB/irq/irq_if.sv SHA256 d9b1a6bf8e528beb521683feb0dec1a95a519227cbac12b9f2778acd36cb683f
+SOURCE TB/irq/irq_item.sv SHA256 ca73fe052a1e2120c811baf94d5c167b20645c6578186a8a12667c3b227da78d
+SOURCE TB/irq/irq_monitor.sv SHA256 dc159b7cff6991b466bc48135a8588eac0e84662c62ed1aada209de6db77e441
+SOURCE TB/irq/irq_pkg.svh SHA256 ecbab052f1fd12bc27dfe0f45a4f90e34e2f84090924f99dcb025cf363c4e3d7
+SOURCE probe.sv SHA256 cae9449f154ff108638a79e175cffed39ff86028795a50170d24f44d43d8ca06
+$ xvlog -sv -L uvm -i . TB/irq/irq_if.sv TB/irq/irq_pkg.svh probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "TB/irq/irq_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "TB/irq/irq_pkg.svh" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module probe
+EXIT 0
+$ xelab -timescale 1ns/1ps -L uvm probe -s irq_lab -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps -L uvm probe -s irq_lab -mt 4
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.irq_pkg
+Compiling module work.irq_if
+Compiling module work.probe
+Built simulation snapshot irq_lab
+EXIT 0
+$ xsim irq_lab -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/irq_lab/xsim_script.tcl
+# xsim {irq_lab} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES]
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test irq_probe...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+IRQ_UNITS tolerance=2000000 rise=31 fall=32 high_flags=10 low_flags=01
+IRQ_INPUT id=1 tag=same pred_ps=10000000 actual_ps=10000000 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=0
+IRQ_RESULT id=1 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=2 tag=late_in pred_ps=10000000 actual_ps=11999999 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=1999999
+IRQ_RESULT id=2 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=3 tag=late_edge pred_ps=10000000 actual_ps=12000000 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=2000000
+IRQ_RESULT id=3 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=4 tag=late_out pred_ps=10000000 actual_ps=12000001 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=2000001
+IRQ_RESULT id=4 f_compare=0 f_direct=0 f_count=0 r_compare=0 r_direct=0 r_count=0 want_f=0 want_r=0 bad=0
+IRQ_INPUT id=5 tag=early_in pred_ps=10000000 actual_ps=8000001 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=1999999
+IRQ_RESULT id=5 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=6 tag=early_edge pred_ps=10000000 actual_ps=8000000 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=2000000
+IRQ_RESULT id=6 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=7 tag=early_out pred_ps=10000000 actual_ps=7999999 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=2000001
+IRQ_RESULT id=7 f_compare=0 f_direct=0 f_count=0 r_compare=0 r_direct=0 r_count=0 want_f=0 want_r=0 bad=0
+IRQ_INPUT id=8 tag=asserted_only pred_ps=10000000 actual_ps=10000000 pred_flags=10 actual_flags=00 pred_tol=2000000 actual_tol=2000000 delta=0
+IRQ_RESULT id=8 f_compare=0 f_direct=0 f_count=1 r_compare=0 r_direct=0 r_count=1 want_f=0 want_r=0 bad=0
+IRQ_INPUT id=9 tag=deaserted_only pred_ps=10000000 actual_ps=10000000 pred_flags=10 actual_flags=11 pred_tol=2000000 actual_tol=2000000 delta=0
+IRQ_RESULT id=9 f_compare=0 f_direct=0 f_count=1 r_compare=0 r_direct=0 r_count=1 want_f=0 want_r=0 bad=0
+IRQ_INPUT id=10 tag=opposite pred_ps=10000000 actual_ps=10000000 pred_flags=10 actual_flags=01 pred_tol=2000000 actual_tol=2000000 delta=0
+IRQ_RESULT id=10 f_compare=0 f_direct=0 f_count=1 r_compare=0 r_direct=0 r_count=1 want_f=0 want_r=0 bad=0
+IRQ_INPUT id=11 tag=unequal_tol pred_ps=10000000 actual_ps=11500000 pred_flags=10 actual_flags=10 pred_tol=1000000 actual_tol=2000000 delta=1500000
+IRQ_RESULT id=11 f_compare=0 f_direct=0 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=0 want_r=1 bad=0
+IRQ_INPUT id=12 tag=basic_rise pred_ps=156751000 actual_ps=156785000 pred_flags=10 actual_flags=10 pred_tol=2000000 actual_tol=2000000 delta=34000
+IRQ_RESULT id=12 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+IRQ_INPUT id=13 tag=basic_fall pred_ps=181785000 actual_ps=179805000 pred_flags=01 actual_flags=01 pred_tol=2000000 actual_tol=2000000 delta=1980000
+IRQ_RESULT id=13 f_compare=1 f_direct=1 f_count=0 r_compare=1 r_direct=1 r_count=0 want_f=1 want_r=1 bad=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 0: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+IRQ_TOTAL rows=13 mismatches=0 first=0 end_ps=33
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 0: reporter [UVM/REPORT/SERVER]
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 33 ps : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:22:17 2026...
+EXIT 0

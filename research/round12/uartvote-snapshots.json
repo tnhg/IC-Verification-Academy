@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub ZIP of the default branch, a separate fixed ZIP for the selected repository. License labels for other repositories are discovery hints only. GitLab and Gitee queries request the first 50 results per phrase. GitLab trees request 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/AhmedSobhy01/uart-verilog",
+      "commit": "44aa541616b49e4df1ed1a66eb2111f99ac33b8b",
+      "files": 13,
+      "archive_sha256": "f8906f8bcf6f64f8ec1ebe70d01cb66f9923ed100a402a14c5c266f686e1bc5a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Aleksandar1567/uart-receiver-verilog",
+      "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+      "files": 19,
+      "archive_sha256": "8095d5d29b56500f16e2e64904d875c7ffcceda874fe3c5f939d0f1fa7f281b1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AlnetharyT/ps2-interface",
+      "commit": "0b1cfe553933c97501a4785ff23fab94cfe10790",
+      "files": 38,
+      "archive_sha256": "4d122c8b01c4598ca0268c7a8bbfe632ef4f70c1ce85050edd34177f1c9d7984",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/amrutbasti/Parameterized-UART-IP",
+      "commit": "b1092185a5c35a2dc9fa5bbc9c2e13a61de8db49",
+      "files": 15,
+      "archive_sha256": "deed8f29262bf76cc46b62524a5d5edf0d41c95b756467b481a772892e61c85b",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/arghyajitkar7-blip/verilog-uart-transceiver",
+      "commit": "a113ee541be5eb7cedc78e52ebbe23cfb6db0830",
+      "files": 5,
+      "archive_sha256": "78667f2894c9e6e8ae2153b1b13ada582d21ace42e25f375ec457796363d2a54",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ArwaKantoush/UART_Transmitter",
+      "commit": "bc08cb2a39d520c1e97523c4673db2e438733113",
+      "files": 12,
+      "archive_sha256": "51acc7723b50ab237683eaeb814bb6a97a3bd390de4e64c9650dff631231746a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Dev3885/UART-verilog",
+      "commit": "d71c9cdd63dbd023a5e660f48bee04555eb9af98",
+      "files": 12,
+      "archive_sha256": "8d6c6eb5d1c0257d9fa9a929b4fa5a24e6005af26dc2c48ec36c54c3558dcba1",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/devnull-star/Design-and-Verification-of-UART-Transmitter-and-Receiver-in-Verilog-",
+      "commit": "a422132c4d3ad07e54212c087e5b548c113ef54f",
+      "files": 11,
+      "archive_sha256": "50a546398d6539a66cbbd89d7750561b79a31cd9dbee7a940ba5e7c1bb002282",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Dimakdrshv/UART_Controller",
+      "commit": "34dd9b82dddf608b81fbd7e5304155dd15bff4f9",
+      "files": 15,
+      "archive_sha256": "b4050c0b8544f5ac2b1444538dc0d7c351652e981cd113d7038277bd91ddcadb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/dishak14/Layered-TB-for-SPC",
+      "commit": "ca925c50c8e383bca93b19802ba202aa8d4018f0",
+      "files": 13,
+      "archive_sha256": "99eacee6dc6b7085b27d80c64083b0a7d60410bc25157837942bb5dee6858d68",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/djennati/verilog-uart-txrx",
+      "commit": "12692390c2638c548880d4291b4a25b1ea762f9f",
+      "files": 8,
+      "archive_sha256": "406c8bae452673937918c6239ecaedcc8b067ba1fae23c5fd0d81774399d339a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/E-yantra-AOT/UART-TX-RX",
+      "commit": "0971d7515b22fe8d0c3cdb248e7d5e9333fbb3b7",
+      "files": 27,
+      "archive_sha256": "b1fb24e901d6051042cdfd3a05be52901407fb5ff05f39464214d1b833155c5f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Essam-Elkholy/UART_TX",
+      "commit": "8a15c5f6d4176edd61699178f07d4857b79ad368",
+      "files": 22,
+      "archive_sha256": "66acc114d836c25b5a1260a5bf4b672b9529fdf1ad21622d31d35a93c6fa6dd4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/feipenghhq/PS2_controller",
+      "commit": "97c4e77c1b828995fed89bcb0fe86b2b25c12398",
+      "files": 26,
+      "archive_sha256": "03d5d12b2d7f8b724611df9be45d3268e0cd0c4628a1b414930b2007b138aac4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/gowtham-t-03/uart_async_serial_protocol_with_parity_check",
+      "commit": "40b7c262cabac4a85e370106e6f62181180002f1",
+      "files": 4,
+      "archive_sha256": "d6ee9f3df31bfe51d947195df99d41ddb90948c13d5cbf51bd8627d6df803c78",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Haneen-Shahin/UART_TX_Project",
+      "commit": "9766277a92ae0b687fa7e758ab32342a3e72de60",
+      "files": 14,
+      "archive_sha256": "423ea14e3b07916c88abda13bcd453201d48a0acbe84dbd0de086f9d5a75e940",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/harikrishnareddy117/apb-uart-ip",
+      "commit": "aba77d84113ded659fad9827d1a074493031a3f0",
+      "files": 4,
+      "archive_sha256": "face6ab983b3cdfde11871127576afbc8df1d1ff824b36a1e37ea456478ccebf",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/huzaifa07mcs/Uart-IP-Core",
+      "commit": "4cd433c416193d5cb5d1bf21cf09ad1e83115155",
+      "files": 21,
+      "archive_sha256": "d76a4376faa020d8af7f2517cbe53c64e3b3f2c836a8c340bc3276076ea35799",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jeevananthan9507/UART_protocol",
+      "commit": "c05d4c034834df994603a2fd0c6d225a58150a6d",
+      "files": 14,
+      "archive_sha256": "d7fd0610c127fa9811fa3a3b226b0f938bca76729e43e8fd2815dc6dcd8809fc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Keerthiabeestitha/UART-integrated-with-synchronous-fifo",
+      "commit": "9abb7b5c5f0a61655223cb942bc66be73b2c2df9",
+      "files": 9,
+      "archive_sha256": "ab4d38c623d87dbd5c8cb6703a1d999bd97ad7d7341250b73184574f1bc69833",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kitune-san/KFPS2IRKB",
+      "commit": "5812164f5eb1112488ab4d4632fdec78f176af56",
+      "files": 9,
+      "archive_sha256": "38cb82825abe2e388a170fa52459afd38b695e8865cbe028ab01ab7fc8135ac7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Kotesh000/UART",
+      "commit": "183fa0223ccab7ec12aa71c38242bbfa1c30a3ee",
+      "files": 15,
+      "archive_sha256": "5ad33656a0af8398abf81f4ada3ea275ffacdcd4305a13e8f116a80daa1c2fc4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kulp/tappy",
+      "commit": "ff5e23dc0d135d48fa29c0dbbc0b50a46bfb381f",
+      "files": 8,
+      "archive_sha256": "bff185b7df96f5d7e941ecff55b957b31e104c0331e27268e181ba208980d504",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/larianov/uart_vhdl",
+      "commit": "f4c7c22768684f2b9c1dc9cc27cb94ddf4d86fb6",
+      "files": 22,
+      "archive_sha256": "2dac07f36951f64e851db4e584d637bf8f1388405faa232ba39915cbb4cbc5ad",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MatheenShaik269/UART_WITH_ASYNCHRONOUS_FIFO",
+      "commit": "099a2af07803054f6c4db338e46d8a241b13d583",
+      "files": 11,
+      "archive_sha256": "d0ab5d8e58bb96bfbae2558fcfd4b5872b2435929a5f1d3364f089aee762ff70",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/mayukhmali-das-instruct-sota-v1/Serial-Communication-using-Verilog",
+      "commit": "13774f6ba8a4a3cb114c628e82fd9c70f3309b46",
+      "files": 5,
+      "archive_sha256": "03fd31364a37febf4e51a15b619fed80a7dc1dce49176b1ae8202e95a9552577",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/McCiocco/ssem-simulator",
+      "commit": "1f28edc2ae16d255b35444dcd8f6b77463867ba5",
+      "files": 21,
+      "archive_sha256": "044fa563bf7647dcc2dd98598a4d326db3c2333baea77b1e752c2144a0fa58d4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Muhad33/verilog-uart",
+      "commit": "018ebe78b532bd001b269a4694d58307c87026b5",
+      "files": 18,
+      "archive_sha256": "d462716a72293b70255204fde5a15c75b569e8247536de33c93beb9d04b11e74",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ovictoraurelio/driver-keyboardPS2",
+      "commit": "ff4a711e32b687e8abb06d59a5f094856f77d98e",
+      "files": 8,
+      "archive_sha256": "6cfa5011fe9f76cc1bcdf57adb1011da9ac6dd87acdf59cef1e08f49fb6ede8f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/porzell/PS2_Keyboard",
+      "commit": "a1c62e631b5540b92cd9cdf1c8df2926ba0e6a76",
+      "files": 3,
+      "archive_sha256": "463a0fbbb0cf9ed12e337180bdc2698f1cd4bbab7024885ceea2751b2fdc236f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Pratham7767/Uart-Core",
+      "commit": "390e0ed1b330d7cf517610ed9708ad62cff0dcf5",
+      "files": 10,
+      "archive_sha256": "91758df41184dce11486864e06abb335f0e4337f7e23895c401eb79a80f9c9ba",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rajdeep13-coder/UART-TX_RX-Verilog",
+      "commit": "0971d7515b22fe8d0c3cdb248e7d5e9333fbb3b7",
+      "files": 27,
+      "archive_sha256": "2e17a16071be196946dfcf5a8bfa6bfdb858e6242f95f5c0d578dc28b97ec074",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sashinth16/UART-Transceiver",
+      "commit": "06dfc5d1ab24f439c44dd9466cef947e22489b30",
+      "files": 28,
+      "archive_sha256": "478bc856b9b654af753676be106aa492d1cd853bdc1bfbed940d6ac0d8c1dbaf",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SchrodingersCAT2102/uart-rx-verilog",
+      "commit": "6050a95dc1768305a979f82bb321b49f2359c635",
+      "files": 9,
+      "archive_sha256": "a187f5a76a5409329a6b6b9049a5fb67e96f62dde78587238f199049836cd3aa",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/SchrodingersCAT2102/uart-tx-verilog",
+      "commit": "901c1056e213bbb33f194bd6ac14c440e63c7d46",
+      "files": 7,
+      "archive_sha256": "2bb7231598b2fa745560052780ca3f8c151d1686575c720a41562b4b1ca54a18",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ShauryaVermarpr/uart_async_serial_protocol_with_parity_check",
+      "commit": "40b7c262cabac4a85e370106e6f62181180002f1",
+      "files": 4,
+      "archive_sha256": "d6ee9f3df31bfe51d947195df99d41ddb90948c13d5cbf51bd8627d6df803c78",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/smartfoxdata/ps2_ascii",
+      "commit": "d729f9390075c09450a3e3a3f85e3325bc4480ad",
+      "files": 3,
+      "archive_sha256": "de1d2d92a7c1a102eb63e2d0205ae89950d984d2b8a71762286dcde1cad98a1a",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sn9490/UART-with-Fifo-Rtl-Design-",
+      "commit": "a031e9d44a904c0555b2c9a1ba982f79c16af8a6",
+      "files": 14,
+      "archive_sha256": "363cf1a2bf684f1a02c2df0da2a0284d11fb28384100a089c72732c82e324edd",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/TanmayGupta749/UART-Verilog",
+      "commit": "68eba2379c682e173ad5538bd41358e2e9195e23",
+      "files": 11,
+      "archive_sha256": "77f6284c4978055fd78d258165989ff0ce0facf90706a8c77b739924928e0b1d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/uma-gandlure/UART_with_FIFO_buffer",
+      "commit": "f17ab177e1eeae7dd5bbb69f7920761cb648f600",
+      "files": 12,
+      "archive_sha256": "a7691fb0be06cf97bfecfb735df90bfbebbded54aafbaad33e2a5a32696c28f6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VaradaGovind/uart-16bit-verilog",
+      "commit": "c52de88fec1f6bdc00bc8fa7d2569b1ef7117be7",
+      "files": 38,
+      "archive_sha256": "b589f6e09b78e7f5b9627024251421b5f69e9e18faac425e6f4801f69fb98c79",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/viniciuskant/uart",
+      "commit": "052683bd69f63f6610d20f52b16f3b12a76915ef",
+      "files": 11,
+      "archive_sha256": "7570bb148d3d9260c12a86fe42c0dc0e88e06dfbfa4e65b96e9938b3169c2c80",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vishrutsharma777/manchester-encoding",
+      "commit": "303153ed639a060edf928f36cc238112378adfd7",
+      "files": 20,
+      "archive_sha256": "cf34eb015b7d33107ad2d2bc62cebc9814d50720f5f7626ce9dd06815700f61e",
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "i2s verilog",
+      "names": []
+    },
+    {
+      "query": "manchester decoder",
+      "names": []
+    },
+    {
+      "query": "NEC decoder",
+      "names": [
+        "getmcraft/minecraft-version-decoder",
+        "jerogt/avr-ir-necdecoder"
+      ]
+    },
+    {
+      "query": "piso verilog",
+      "names": []
+    },
+    {
+      "query": "ps2 verilog",
+      "names": [
+        "nalostta/fpga101"
+      ]
+    },
+    {
+      "query": "ps2 vhdl",
+      "names": [
+        "SayidHosseini/DE2-115_VHDL_PS2-CLCD",
+        "amirrassafi/PS2-keyboard-vhdl"
+      ]
+    },
+    {
+      "query": "PS/2 receiver",
+      "names": []
+    },
+    {
+      "query": "quadrature encoder",
+      "names": [
+        "icam-mechatronics/pico2w/03_pio_quadrature_encoder",
+        "conalhsmith/Helicopter-Project",
+        "sendie61/dual_encoder"
+      ]
+    },
+    {
+      "query": "uart cocotb",
+      "names": []
+    },
+    {
+      "query": "uart iverilog",
+      "names": []
+    },
+    {
+      "query": "uart parity",
+      "names": [
+        "penguins_can_fly/rp2040-uart9",
+        "32954/uart"
+      ]
+    },
+    {
+      "query": "uart verification",
+      "names": [
+        "hanane-group1315252/uart-verification",
+        "ana-pgodoy/uart-verification"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/nalostta/fpga101",
+      "commit": "bb3271851086404c18e586e0219116477aa584f5",
+      "license": null,
+      "files": 0,
+      "first_tree_page_only": true
+    },
+    {
+      "repo": "https://gitlab.com/sendie61/dual_encoder",
+      "commit": "203e25fd8b5d0377379df56327ca3b006111d5c5",
+      "license": null,
+      "files": 75,
+      "first_tree_page_only": true
+    },
+    {
+      "repo": "https://gitlab.com/amirrassafi/PS2-keyboard-vhdl",
+      "commit": "eecea8671f4e31093daed2140cefb4c53d4bcdd4",
+      "license": null,
+      "files": 3,
+      "first_tree_page_only": false
+    },
+    {
+      "repo": "https://gitlab.com/32954/uart",
+      "commit": "8a06322c14a6460577366f29583433f09a6a47d3",
+      "license": "bsd-2-clause",
+      "files": 12,
+      "first_tree_page_only": false
+    },
+    {
+      "repo": "https://gitlab.com/ana-pgodoy/uart-verification",
+      "commit": "5279f7bb5e0b1a3b8c95a16e1560c6231191ff97",
+      "license": null,
+      "files": 26,
+      "first_tree_page_only": false
+    },
+    {
+      "repo": "https://gitlab.com/hanane-group1315252/uart-verification",
+      "commit": "c0673219d0006a794c4cac8cb571310a2383ad90",
+      "license": null,
+      "files": 18,
+      "first_tree_page_only": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "PS2 Verilog",
+      "names": []
+    },
+    {
+      "query": "UART Verilog",
+      "names": []
+    },
+    {
+      "query": "串口奇偶校验",
+      "names": []
+    },
+    {
+      "query": "串并转换",
+      "names": []
+    },
+    {
+      "query": "串行解码",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "ps2 verilog",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/Aleksandar1567/uart-receiver-verilog",
+    "commit": "991fd7c52769dd830b940211674890d0226aca8c",
+    "license": "MIT",
+    "archive_sha256": "a64f38daae3159d01c02c9674cdb7317a37f6f832293b32d0da4f6b7a386d779"
+  }
+}

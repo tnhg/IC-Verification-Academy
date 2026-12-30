@@ -1,0 +1,11 @@
+PASS 320px vsq-ready, 13 times, decision 89, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 320px vsq-join, 9 times, decision 45, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 320px vsq-stop, 10 times, decision 63, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 390px vsq-ready, 13 times, decision 89, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 390px vsq-join, 9 times, decision 45, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 390px vsq-stop, 10 times, decision 63, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 1440px vsq-ready, 13 times, decision 89, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 1440px vsq-join, 9 times, decision 45, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 1440px vsq-stop, 10 times, decision 63, read 152, both logs, fixture, mini challenge, prediction and UVM source
+PASS 12 independent fixture, source, normal and fault evidence corruptions and recovery
+PASS dual-sequencer UI, source topic, job review and no simulation requests

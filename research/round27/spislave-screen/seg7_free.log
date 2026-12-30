@@ -1,0 +1,41 @@
+$ sby -f formal/seg7_free.sby
+SBY  9:16:06 [formal/seg7_free_free] Removing directory '/tmp/seg7p-u0gfdsoq/src/formal/seg7_free_free'.
+SBY  9:16:06 [formal/seg7_free_free] Copy '/tmp/seg7p-u0gfdsoq/src/src/tt_um_kouskos56_seg7.v' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_free_free/src/tt_um_kouskos56_seg7.v'.
+SBY  9:16:06 [formal/seg7_free_free] Copy '/tmp/seg7p-u0gfdsoq/src/formal/seg7_props.svh' to '/tmp/seg7p-u0gfdsoq/src/formal/seg7_free_free/src/seg7_props.svh'.
+SBY  9:16:06 [formal/seg7_free_free] engine_0: smtbmc bitwuzla
+SBY  9:16:06 [formal/seg7_free_free] base: starting process "cd formal/seg7_free_free/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:16:06 [formal/seg7_free_free] base: finished (returncode=0)
+SBY  9:16:06 [formal/seg7_free_free] prep: starting process "cd formal/seg7_free_free/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:16:06 [formal/seg7_free_free] prep: finished (returncode=0)
+SBY  9:16:06 [formal/seg7_free_free] smt2: starting process "cd formal/seg7_free_free/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:16:06 [formal/seg7_free_free] smt2: finished (returncode=0)
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: starting process "cd formal/seg7_free_free; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: starting process "cd formal/seg7_free_free; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: ##   0:00:00  Status: passed
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: finished (returncode=0)
+SBY  9:16:06 [formal/seg7_free_free] engine_0.induction: Status returned by engine for induction: pass
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: finished (returncode=0)
+SBY  9:16:06 [formal/seg7_free_free] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  9:16:06 [formal/seg7_free_free] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:06 [formal/seg7_free_free] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:16:06 [formal/seg7_free_free] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  9:16:06 [formal/seg7_free_free] summary: engine_0 (smtbmc bitwuzla) returned pass for induction
+SBY  9:16:06 [formal/seg7_free_free] summary: engine_0 did not produce any traces
+SBY  9:16:06 [formal/seg7_free_free] summary: successful proof by k-induction.
+SBY  9:16:06 [formal/seg7_free_free] DONE (PASS, rc=0)
+EXIT 0

@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-30",
+  "scope": "First 30 public repositories per GitHub connector query. Discovery only.",
+  "results": [
+    {
+      "query": "\"synchronous fifo\" \"iverilog\" license:mit size:<500",
+      "names": [
+        "sindhelohitaksh/sync-fifo-verilog",
+        "10-TUX/Sync-FIFO",
+        "ishitavaid6/sync-fifo",
+        "Varsha-art126/rustdv_fifo"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" \"cocotb\" license:mit size:<500",
+      "names": [
+        "MohamedTahaElshishtawy/fifo-verification"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" \"verilator\" license:mit size:<500",
+      "names": [
+        "FLASHICON/synchronous-fifo-ip",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "b-ston3/param-sync-fifo"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" \"self-checking\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Vigg07/Synchronous-FIFO",
+        "CurcanRazvan/synchronous-fifo-verification",
+        "spandanbs/Synchronous-FIFO-RTL-Verification",
+        "SutejVedula/Parameterized-Synchronous-FIFO",
+        "ngquochung19/sync-fifo-systemverilog",
+        "x-Muthanna-x/fifo-rtl-verification",
+        "guhaneshS12/sync-fifo",
+        "b-ston3/param-sync-fifo",
+        "Rithikrkm/UVM-1.2-Verification-Environment-for-a-Parameterized-Synchronous-FIFO",
+        "umutcanaykut/sync-fifo-verification",
+        "Aakash-Bhardwaj/fifo-sv-core",
+        "ivanchen401-alt/parameterized-sync-fifo",
+        "rushiwade/FIFO-verification-using-assertion-"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" \"self-checking\" language:Verilog license:mit size:<500",
+      "names": [
+        "AbhigyanPS/Synchronous-FIFO",
+        "iiy9/uart-fifo",
+        "mpmadhan/Synchronous-FIFO",
+        "Satish535-V/Synchronous-FIFO-Using-Verilog",
+        "Grogu17/synchronous_fifo",
+        "Pranjal-0307/RTL-FIFO-Verification",
+        "sindhelohitaksh/sync-fifo-verilog",
+        "INIYA-1010/SYNC_FIFO",
+        "AshakiranaV/sync-fifo",
+        "rahul-6266/verilog-fifo",
+        "Keerthiabeestitha/UART-integrated-with-synchronous-fifo",
+        "Radhika-Narute/Verilog-RTL-16x8-FIFO",
+        "dsatvaya/RTL-FIFO-Verification",
+        "partialHuman/Transactional_FIFO",
+        "nithesh259/verilog-sync-fifo-ppa",
+        "ishitavaid6/sync-fifo"
+      ]
+    },
+    {
+      "query": "\"fifo\" \"non-power-of-two\" language:SystemVerilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"fifo\" \"arbitrary depth\" language:SystemVerilog size:<500",
+      "names": [
+        "xueruihaha352/async-fifo"
+      ]
+    },
+    {
+      "query": "\"fifo\" \"non-power-of-two\" language:Verilog size:<500",
+      "names": [
+        "Nitishkumar-eng/Synchronous-FIFO"
+      ]
+    },
+    {
+      "query": "\"fifo\" \"arbitrary depth\" language:Verilog size:<500",
+      "names": [
+        "EthansuLi/FIFO-of-arbitrary-depth-FIFO",
+        "EthansuLi/FIFO-IP-with-adjustable-input-and-output-bit-width-and-arbitrary-depth-FIFO-IP"
+      ]
+    },
+    {
+      "query": "\"sync fifo\" \"iverilog\" size:<500",
+      "names": [
+        "ishitavaid6/sync-fifo",
+        "messak-amine/synchronous-fifo-sv",
+        "sindhelohitaksh/sync-fifo-verilog",
+        "10-TUX/Sync-FIFO",
+        "shreekanthkapparagaon/parameterized-sync-fifo"
+      ]
+    },
+    {
+      "query": "\"sync fifo\" \"self-checking\" license:mit size:<500",
+      "names": [
+        "Vigg07/Synchronous-FIFO",
+        "ngquochung19/sync-fifo-systemverilog",
+        "guhaneshS12/sync-fifo",
+        "b-ston3/param-sync-fifo",
+        "sindhelohitaksh/sync-fifo-verilog",
+        "INIYA-1010/SYNC_FIFO",
+        "AshakiranaV/sync-fifo",
+        "CurcanRazvan/synchronous-fifo-verification",
+        "spandanbs/Synchronous-FIFO-RTL-Verification",
+        "SutejVedula/Parameterized-Synchronous-FIFO",
+        "umutcanaykut/sync-fifo-verification",
+        "AbhigyanPS/Synchronous-FIFO",
+        "ishitavaid6/sync-fifo",
+        "ivanchen401-alt/parameterized-sync-fifo",
+        "Satish535-V/Synchronous-FIFO-Using-Verilog",
+        "nithesh259/verilog-sync-fifo-ppa",
+        "mpmadhan/Synchronous-FIFO",
+        "Grogu17/synchronous_fifo",
+        "Rithikrkm/UVM-1.2-Verification-Environment-for-a-Parameterized-Synchronous-FIFO",
+        "Keerthiabeestitha/UART-integrated-with-synchronous-fifo"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" \"SVA\" license:mit size:<500",
+      "names": [
+        "ashishkommineni/synchronous-fifo-uvm-verification",
+        "CurcanRazvan/synchronous-fifo-verification",
+        "yeshwant1105/systemverilog-assertions-verification",
+        "Hrithik-cmd/Synchronous_FIFO_Verification_SystemVerilog",
+        "b-ston3/param-sync-fifo",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "spunkycurative/fifo_design_verification_sv",
+        "NitinRajvanshi/Parameterized_sync_fifo_verification_Electronics",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM"
+      ]
+    },
+    {
+      "query": "\"skid buffer\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "felipx/pipeline_skid_buffer",
+        "bilalmthl/AXI4-Lite-Crossbar",
+        "tinumathew-stuff/High-Throughput-AXI4-DMA-Controller",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"skid buffer\" language:Verilog license:mit size:<500",
+      "names": [
+        "bmartini/skid-buffer",
+        "mk1057493329/skid-buffer",
+        "shanyinshuiyue/skid-buffer",
+        "manxoh/skid-buffer"
+      ]
+    },
+    {
+      "query": "\"skid buffer\" \"iverilog\" size:<500",
+      "names": []
+    },
+    {
+      "query": "\"skid buffer\" \"verilator\" size:<500",
+      "names": [
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"elastic buffer\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "ameetgohil/elastic-buffer",
+        "matztron/qy_elastic_buffer"
+      ]
+    },
+    {
+      "query": "\"elastic pipeline\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"fifo\" \"fall-through\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"fifo\" \"FWFT\" language:Verilog license:mit size:<500",
+      "names": [
+        "zhengzhideakang/Verilog--standardFIFO2FWFTFIFO"
+      ]
+    },
+    {
+      "query": "\"queue\" \"ready/valid\" language:SystemVerilog size:<500",
+      "names": []
+    },
+    {
+      "query": "\"fifo\" \"SVA\" license:apache-2.0 size:<500",
+      "names": [
+        "SharfEnjoyer/Asynchrony-FIFO",
+        "SAKB-sakb/SyncFifo",
+        "khg1/AsyncFIFO"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" language:SystemVerilog license:apache-2.0 size:<500",
+      "names": [
+        "iammadhav2005/Synchronous-FIFO---RTL-Design",
+        "Yousseffekramy/SV-Verification-of-a-Synchronous-FIFO",
+        "alemanmig/FIFO_Exercise_1",
+        "SAKB-sakb/SyncFifo"
+      ]
+    },
+    {
+      "query": "\"synchronous fifo\" language:Verilog license:apache-2.0 size:<500",
+      "names": [
+        "bharathc0605/tt-synchronous-fifo",
+        "dimaldonadom/synchronous-FIFO-tiny-tapeout",
+        "QuasarCrypt/sync-fifo",
+        "teekamkhandelwal/Verilog_based_some_application_projects",
+        "basuavronil/8-bit-synchronous-FIFO-ASIC-design-for-Tiny-Tapeout-SKY130"
+      ]
+    }
+  ],
+  "unique": 68
+}

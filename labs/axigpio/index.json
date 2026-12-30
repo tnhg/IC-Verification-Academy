@@ -1,0 +1,44 @@
+[
+  {
+    "id": "axigpio",
+    "title": "AXI4-Lite 外设与中断优先级",
+    "subtitle": "定时器到期的同一拍，软件恰好在清中断。沿总线查出这次事件有没有丢失。",
+    "level": "进阶",
+    "tags": ["SystemVerilog", "AXI4-Lite", "GPIO", "寄存器", "W1C"],
+    "minutes": 90,
+    "repo": "https://github.com/Nexatiron/AXI4-Lite-Peripheral-Testbench",
+    "commit": "aa13c1b716692e1709f5e1244eec5aa8639d5d86",
+    "license": "MIT",
+    "tool": "Icarus 12.0 · GNU Make",
+    "command": "python labs/axigpio/run.py axigpio",
+    "log": "logs/axigpio.log",
+    "passed": 12,
+    "summary": "上游 9 组场景共通过 856 项检查，协议错误为 0。平台再用 12 位地址和 32 位 GPIO 检查 48 组字节使能与写入顺序、半笔写入中途复位与越界地址、定时器到期与清中断同拍，共 3 项。原始 RTL 无修改。另跑过 3 组参数静态检查、结构检查和波形生成，重复仿真与注错不计入 12 项。",
+    "files": [
+      {"path":"vendor/axigpio/rtl/axi4l_gpio_timer.v","note":"第 117 行的 wr_fire 决定何时真正写入。第 122 行展开字节使能，第 137 行检查高地址位，避免把 0x104 当作 0x004。"},
+      {"path":"vendor/axigpio/rtl/timer_core.v","note":"第 63 行判断定时器到期，第 66 行生成写 1 清零的掩码。第 134 行决定同一拍的软件清除与硬件事件谁优先。"},
+      {"path":"vendor/axigpio/rtl/gpio_core.v","note":"追踪 gpio_in 到 sync1_q 和 sync2_q，再看上升沿和电平两种中断。持续有效的电平不会被写 1 消除。"},
+      {"path":"vendor/axigpio/tb/tb_axi4l_gpio_timer.sv","note":"第 219 行起分别安排地址和数据，第 756 行起让计数器每拍溢出，反复尝试清除。第 775 行起做 200 轮随机写读。"},
+      {"path":"vendor/axigpio/tb/axi4l_protocol_checker.sv","note":"搜 r_prev_stall。上拍读数据有效但接收方没准备好，本拍直到握手仍须保持原数据。"},
+      {"path":"probes.sv","note":"搜 lanes、recover、collision。第三项先让计数器只到期一次，再读取状态，防止下一次到期掩盖错误。"},
+      {"path":"run.py","note":"搜 OLD 和 NEW 对比两条赋值语句，再看 check_upstream 与 check_collision 如何拒绝无关失败。"},
+      {"path":"logs/axigpio.fault.log","note":"上游只有第 7 组出现 1 项错误，协议错误仍为 0。对照正常日志中 tick=3 的 irq 和 tick=4 的 rd。"},
+      {"path":"logs/axigpio.all.log","note":"额外的上游 Makefile 运行记录，包含三组参数 lint、结构检查、波形末时刻与清理结果。"}
+    ],
+    "steps": [
+      {"title":"先拆开一笔写入","text":"写地址通道 AW 说明写到哪里，写数据通道 W 提供数据和有效字节，写响应通道 B 告知是否成功。每个通道只在上升沿 VALID 和 READY 同为 1 时完成传输。地址和数据可以先后送达，只有两部分都收齐，这个外设才会修改寄存器。"},
+      {"title":"动手算一次部分写入","text":"GPIO 输出原为 0x12345678。写入 0xAABBCCDD，若 WSTRB 为二进制 0101，只更新第 0 和第 2 字节，最低字节从 78 变 DD，第 2 字节从 34 变 BB，结果是 0x12BB56DD。独立测试把 16 种掩码与地址先到、数据先到、同时到达分别组合。"},
+      {"title":"排除复位遗留和地址别名","text":"只有地址到达时复位，再只发数据，不能收到写响应。再次复位后换成只发地址，也不应提前响应。随后写入完整数据 0x71B2C498。访问高位不同的 0x104 和未对齐的 0x005 都应返回 SLVERR，原先在 0x004 写入的值必须保留。"},
+      {"title":"让软件和硬件恰好同拍动作","text":"状态寄存器 0x044 的最低位表示定时器到期。W1C 表示软件写 1 请求清除该位。先把重载值设成 2，再在 tick=0 写控制字 0x29，启动一次性倒计时并允许中断。tick=1 后计数为 1，tick=2 后计数为 0。这一拍先送出状态寄存器地址。"},
+      {"title":"读懂日志里两个相邻的时刻","text":"tick=3 的上升沿看到旧计数已经为 0，产生到期事件，本拍也收到写数据 1。这个外设规定硬件事件优先，边沿之后 irq 应为 1。tick=4 发出读取请求，边沿后 rv=1、rd=00000001。tick=5 才接收返回数据。tick=6 再写 1 时已没有新事件，清除应当成功。"},
+      {"title":"让两类检查器各自给出结论","text":"运行 python labs/axigpio/run.py axigpio --fault。脚本在临时副本里交换清除与置位的顺序。读写握手依然合法，协议检查器继续报告零错误。上游第 7 组检查失败，独立探针在 tick=3 发现 irq 为 0，tick=4 也读到 0。由此能定位功能错误发生在状态更新这一步。"}
+    ],
+    "challenge": "把清除动作推迟一个时钟周期，假定到期事件只发生一次。分别写出正确设计和注错设计在到期拍、下一拍的 irq。解释为什么只读最后的状态可能漏掉同拍优先级错误。",
+    "quiz": {
+      "q": "正常版和注错版都报告零个 AXI 协议错误。哪个观测能证明本次到期事件被错误地清除了？",
+      "options": ["写地址比写数据早到一拍","写响应为 OKAY","同拍到期后 irq 仍为 0，紧接着读回的到期标志也为 0"],
+      "answer": 2,
+      "why": "本例已开启中断，且没有第二次到期。器件规定新事件优先，所以同拍清除后仍须看到中断和状态位。地址、数据的相对先后以及 OKAY 响应只能说明总线传输情况。"
+    }
+  }
+]

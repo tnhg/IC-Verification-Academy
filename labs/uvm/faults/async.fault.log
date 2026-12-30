@@ -1,0 +1,486 @@
+project=async commit=00e88d7953ab3ec5e8b3f91d53b68b8742597903
+NEGATIVE CONTROL rtl/async_fifo.sv: assign rdata = mem[rbin[ASIZE-1:0]]; -> assign rdata = mem[rbin[ASIZE-1:0]] ^ 8'h01;
+ced7a5c2a20c8aa41f263732de2dac7a2c080f4e87d0b1922ed5acf13dc51dc6 lab_probe.sv
+92f0021e57294c8a57751f53960936e708f32cd2b996ff7f21ac119a876a9f01 rtl/async_fifo.sv
+5e132a54dfd9595ed798d391baf4a649df636fdff597bc6220c67d5e920f9823 rtl/sync_2ff.sv
+8a51a38b748c801973d6b3e63a6353558ffe6bc571849a59d3d618932c719adc tb/directed/tb_fifo_directed.sv
+014b69265695920f53beada7c6895acf728718ab1b6279572bb6fcbea4ea04aa tb/uvm/fifo_env.svh
+69262c3f702fe6ea176b3142c6c9e3960edea514ba6f3d7b37fae5cf82558ce3 tb/uvm/fifo_if.sv
+4696ecf63b7b571c69c5bd2b0bed6152697b24428d94919b56facc735c24f48a tb/uvm/fifo_items.svh
+7428e644a8af70debb3ab5bb57e95c4aec8518865ccf3c40e57a659efa967b10 tb/uvm/fifo_pkg.sv
+82082f742f0d266ecc69829323dfbfbfe6233d90012f56c230684d3d645d1e01 tb/uvm/fifo_rd_agent.svh
+4fa89df7a176c9ce7b25cb347ad9feb563f23b544462af7720bbb462dc514bc9 tb/uvm/fifo_scoreboard.svh
+2b3278bddcae5d9455991c57e782ca36906bc182af12f1c37112d6f6cb600c2f tb/uvm/fifo_seqs.svh
+cfe8ada1d5d667ea66c1c6b5b12a47fe7e91d5b227d98069cf3d1bd360b0950c tb/uvm/fifo_sva.sv
+f0fdf17c2387637b51dcf085bd068c253fba8bd74addfcfdf8d00b89485f9fd4 tb/uvm/fifo_tests.svh
+6a9712147b6c731fe69d401fa8e44bbde398be6abf649cb0eade74fa85ed015a tb/uvm/fifo_wr_agent.svh
+321973586d6fa7919ff1d1c17253fd64b365e991674608d9be7604fe7c28665b tb/uvm/tb_top.sv
+
+$ xvlog -sv -L uvm -i tb/uvm rtl/sync_2ff.sv rtl/async_fifo.sv tb/uvm/fifo_if.sv tb/uvm/fifo_pkg.sv tb/uvm/fifo_sva.sv tb/uvm/tb_top.sv tb/directed/tb_fifo_directed.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/rtl/sync_2ff.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_2ff
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/rtl/async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_sva.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_sva
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/directed/tb_fifo_directed.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_fifo_directed
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_sva.sv" Line 37 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_sva.sv" Line 38 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_sva.sv" Line 39 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+WARNING: [XSIM 43-4127] File "D:/codex_project/20261229-IC/labs/uvm/.build/async-xmg1aie_/tb/uvm/fifo_sva.sv" Line 40 : The "System Verilog Cover" is not supported yet for simulation. The statement will be ignored.
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package work.fifo_pkg
+Compiling module work.wdrv_cb
+Compiling module work.wmon_cb
+Compiling module work.rdrv_cb
+Compiling module work.rmon_cb
+Compiling module work.fifo_if
+Compiling module work.sync_2ff
+Compiling module work.fifo_sva
+Compiling module work.async_fifo_default
+Compiling module work.tb_top
+Compiling module work.lab_probe
+Built simulation snapshot uvm_lab
+
+
+plus.args
+-testplusarg UVM_TESTNAME=fifo_random_test
+-testplusarg WCLK_PERIOD=10
+-testplusarg RCLK_PERIOD=17
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=fifo_random_test -testplusarg WCLK_PERIOD=10 -testplusarg RCLK_PERIOD=17 -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+tb_top: WCLK_PERIOD overridden
+tb_top: RCLK_PERIOD overridden
+tb_top: wclk=10ns rclk=17ns
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test fifo_random_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               fifo_random_test        -     @341 
+  env                      fifo_env                -     @354 
+    ragt                   rd_agent                -     @372 
+      drv                  rd_driver               -     @548 
+        rsp_port           uvm_analysis_port       -     @567 
+        seq_item_port      uvm_seq_item_pull_port  -     @557 
+      mon                  rd_monitor              -     @577 
+        ap                 uvm_analysis_port       -     @586 
+      sqr                  uvm_sequencer           -     @411 
+        rsp_export         uvm_analysis_export     -     @420 
+        seq_item_export    uvm_seq_item_pull_imp   -     @538 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    sb                     fifo_scoreboard         -     @381 
+      rd_imp               uvm_analysis_imp_rd     -     @400 
+      wr_imp               uvm_analysis_imp_wr     -     @390 
+    wagt                   wr_agent                -     @363 
+      drv                  wr_driver               -     @741 
+        rsp_port           uvm_analysis_port       -     @760 
+        seq_item_port      uvm_seq_item_pull_port  -     @750 
+      mon                  wr_monitor              -     @770 
+        ap                 uvm_analysis_port       -     @779 
+      sqr                  uvm_sequencer           -     @604 
+        rsp_export         uvm_analysis_export     -     @613 
+        seq_item_export    uvm_seq_item_pull_imp   -     @731 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+--------------------------------------------------------------
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO tb/uvm/fifo_tests.svh(46) @ 0: uvm_test_top [TEST] fifo_random_test: 500 writes, wr_delay=[0:3] rd_delay=[0:3]
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 213000: uvm_test_top.env.sb [SB] MISMATCH expected=1a got=1b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 264000: uvm_test_top.env.sb [SB] MISMATCH expected=c1 got=c0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 332000: uvm_test_top.env.sb [SB] MISMATCH expected=b9 got=b8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 383000: uvm_test_top.env.sb [SB] MISMATCH expected=81 got=80
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 434000: uvm_test_top.env.sb [SB] MISMATCH expected=dd got=dc
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 502000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 553000: uvm_test_top.env.sb [SB] MISMATCH expected=af got=ae
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 570000: uvm_test_top.env.sb [SB] MISMATCH expected=e3 got=e2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 621000: uvm_test_top.env.sb [SB] MISMATCH expected=76 got=77
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 638000: uvm_test_top.env.sb [SB] MISMATCH expected=32 got=33
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 706000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 774000: uvm_test_top.env.sb [SB] MISMATCH expected=71 got=70
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 842000: uvm_test_top.env.sb [SB] MISMATCH expected=57 got=56
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 893000: uvm_test_top.env.sb [SB] MISMATCH expected=f9 got=f8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 927000: uvm_test_top.env.sb [SB] MISMATCH expected=72 got=73
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 995000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1029000: uvm_test_top.env.sb [SB] MISMATCH expected=9e got=9f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1080000: uvm_test_top.env.sb [SB] MISMATCH expected=67 got=66
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1148000: uvm_test_top.env.sb [SB] MISMATCH expected=5e got=5f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1182000: uvm_test_top.env.sb [SB] MISMATCH expected=30 got=31
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1199000: uvm_test_top.env.sb [SB] MISMATCH expected=b5 got=b4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1233000: uvm_test_top.env.sb [SB] MISMATCH expected=d0 got=d1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1301000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1352000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1369000: uvm_test_top.env.sb [SB] MISMATCH expected=55 got=54
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1420000: uvm_test_top.env.sb [SB] MISMATCH expected=97 got=96
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1454000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1488000: uvm_test_top.env.sb [SB] MISMATCH expected=85 got=84
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1539000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1573000: uvm_test_top.env.sb [SB] MISMATCH expected=f9 got=f8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1624000: uvm_test_top.env.sb [SB] MISMATCH expected=c2 got=c3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1692000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1709000: uvm_test_top.env.sb [SB] MISMATCH expected=ce got=cf
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1760000: uvm_test_top.env.sb [SB] MISMATCH expected=82 got=83
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1777000: uvm_test_top.env.sb [SB] MISMATCH expected=88 got=89
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1845000: uvm_test_top.env.sb [SB] MISMATCH expected=1e got=1f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1862000: uvm_test_top.env.sb [SB] MISMATCH expected=f4 got=f5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1896000: uvm_test_top.env.sb [SB] MISMATCH expected=92 got=93
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1947000: uvm_test_top.env.sb [SB] MISMATCH expected=2a got=2b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 1981000: uvm_test_top.env.sb [SB] MISMATCH expected=21 got=20
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2049000: uvm_test_top.env.sb [SB] MISMATCH expected=c8 got=c9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2117000: uvm_test_top.env.sb [SB] MISMATCH expected=6f got=6e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2134000: uvm_test_top.env.sb [SB] MISMATCH expected=fc got=fd
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2151000: uvm_test_top.env.sb [SB] MISMATCH expected=f3 got=f2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2185000: uvm_test_top.env.sb [SB] MISMATCH expected=31 got=30
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2236000: uvm_test_top.env.sb [SB] MISMATCH expected=a2 got=a3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2287000: uvm_test_top.env.sb [SB] MISMATCH expected=4d got=4c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2338000: uvm_test_top.env.sb [SB] MISMATCH expected=61 got=60
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2389000: uvm_test_top.env.sb [SB] MISMATCH expected=d4 got=d5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2423000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2440000: uvm_test_top.env.sb [SB] MISMATCH expected=e7 got=e6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2491000: uvm_test_top.env.sb [SB] MISMATCH expected=4f got=4e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2542000: uvm_test_top.env.sb [SB] MISMATCH expected=e got=f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2576000: uvm_test_top.env.sb [SB] MISMATCH expected=c0 got=c1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2593000: uvm_test_top.env.sb [SB] MISMATCH expected=bb got=ba
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2627000: uvm_test_top.env.sb [SB] MISMATCH expected=e1 got=e0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2678000: uvm_test_top.env.sb [SB] MISMATCH expected=c got=d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2695000: uvm_test_top.env.sb [SB] MISMATCH expected=31 got=30
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2729000: uvm_test_top.env.sb [SB] MISMATCH expected=59 got=58
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2763000: uvm_test_top.env.sb [SB] MISMATCH expected=2c got=2d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2831000: uvm_test_top.env.sb [SB] MISMATCH expected=60 got=61
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2899000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 2933000: uvm_test_top.env.sb [SB] MISMATCH expected=d0 got=d1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3001000: uvm_test_top.env.sb [SB] MISMATCH expected=34 got=35
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3069000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3120000: uvm_test_top.env.sb [SB] MISMATCH expected=b1 got=b0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3188000: uvm_test_top.env.sb [SB] MISMATCH expected=a6 got=a7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3239000: uvm_test_top.env.sb [SB] MISMATCH expected=e4 got=e5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3273000: uvm_test_top.env.sb [SB] MISMATCH expected=1b got=1a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3307000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3341000: uvm_test_top.env.sb [SB] MISMATCH expected=a6 got=a7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3358000: uvm_test_top.env.sb [SB] MISMATCH expected=3d got=3c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3426000: uvm_test_top.env.sb [SB] MISMATCH expected=66 got=67
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3443000: uvm_test_top.env.sb [SB] MISMATCH expected=3e got=3f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3494000: uvm_test_top.env.sb [SB] MISMATCH expected=1f got=1e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3562000: uvm_test_top.env.sb [SB] MISMATCH expected=f6 got=f7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3630000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3681000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3715000: uvm_test_top.env.sb [SB] MISMATCH expected=1a got=1b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3749000: uvm_test_top.env.sb [SB] MISMATCH expected=f7 got=f6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3817000: uvm_test_top.env.sb [SB] MISMATCH expected=41 got=40
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3885000: uvm_test_top.env.sb [SB] MISMATCH expected=41 got=40
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3902000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3953000: uvm_test_top.env.sb [SB] MISMATCH expected=96 got=97
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3970000: uvm_test_top.env.sb [SB] MISMATCH expected=25 got=24
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 3987000: uvm_test_top.env.sb [SB] MISMATCH expected=68 got=69
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4004000: uvm_test_top.env.sb [SB] MISMATCH expected=9 got=8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4072000: uvm_test_top.env.sb [SB] MISMATCH expected=e got=f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4123000: uvm_test_top.env.sb [SB] MISMATCH expected=d2 got=d3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4191000: uvm_test_top.env.sb [SB] MISMATCH expected=f6 got=f7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4225000: uvm_test_top.env.sb [SB] MISMATCH expected=3e got=3f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4259000: uvm_test_top.env.sb [SB] MISMATCH expected=84 got=85
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4276000: uvm_test_top.env.sb [SB] MISMATCH expected=33 got=32
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4327000: uvm_test_top.env.sb [SB] MISMATCH expected=72 got=73
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4361000: uvm_test_top.env.sb [SB] MISMATCH expected=93 got=92
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4395000: uvm_test_top.env.sb [SB] MISMATCH expected=2e got=2f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4463000: uvm_test_top.env.sb [SB] MISMATCH expected=41 got=40
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4531000: uvm_test_top.env.sb [SB] MISMATCH expected=16 got=17
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4599000: uvm_test_top.env.sb [SB] MISMATCH expected=55 got=54
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4616000: uvm_test_top.env.sb [SB] MISMATCH expected=fe got=ff
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4667000: uvm_test_top.env.sb [SB] MISMATCH expected=7e got=7f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4718000: uvm_test_top.env.sb [SB] MISMATCH expected=2 got=3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4769000: uvm_test_top.env.sb [SB] MISMATCH expected=23 got=22
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4803000: uvm_test_top.env.sb [SB] MISMATCH expected=a got=b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4871000: uvm_test_top.env.sb [SB] MISMATCH expected=cb got=ca
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4939000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4973000: uvm_test_top.env.sb [SB] MISMATCH expected=c8 got=c9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 4990000: uvm_test_top.env.sb [SB] MISMATCH expected=86 got=87
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5007000: uvm_test_top.env.sb [SB] MISMATCH expected=9 got=8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5024000: uvm_test_top.env.sb [SB] MISMATCH expected=b8 got=b9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5092000: uvm_test_top.env.sb [SB] MISMATCH expected=f8 got=f9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5160000: uvm_test_top.env.sb [SB] MISMATCH expected=11 got=10
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5211000: uvm_test_top.env.sb [SB] MISMATCH expected=47 got=46
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5245000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5296000: uvm_test_top.env.sb [SB] MISMATCH expected=97 got=96
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5347000: uvm_test_top.env.sb [SB] MISMATCH expected=4b got=4a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5415000: uvm_test_top.env.sb [SB] MISMATCH expected=e7 got=e6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5483000: uvm_test_top.env.sb [SB] MISMATCH expected=95 got=94
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5534000: uvm_test_top.env.sb [SB] MISMATCH expected=4f got=4e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5602000: uvm_test_top.env.sb [SB] MISMATCH expected=bb got=ba
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5619000: uvm_test_top.env.sb [SB] MISMATCH expected=31 got=30
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5687000: uvm_test_top.env.sb [SB] MISMATCH expected=7f got=7e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5721000: uvm_test_top.env.sb [SB] MISMATCH expected=47 got=46
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5789000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5823000: uvm_test_top.env.sb [SB] MISMATCH expected=56 got=57
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5840000: uvm_test_top.env.sb [SB] MISMATCH expected=9a got=9b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5874000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5908000: uvm_test_top.env.sb [SB] MISMATCH expected=57 got=56
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5942000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 5959000: uvm_test_top.env.sb [SB] MISMATCH expected=aa got=ab
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6027000: uvm_test_top.env.sb [SB] MISMATCH expected=97 got=96
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6078000: uvm_test_top.env.sb [SB] MISMATCH expected=96 got=97
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6146000: uvm_test_top.env.sb [SB] MISMATCH expected=a6 got=a7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6180000: uvm_test_top.env.sb [SB] MISMATCH expected=46 got=47
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6197000: uvm_test_top.env.sb [SB] MISMATCH expected=a3 got=a2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6214000: uvm_test_top.env.sb [SB] MISMATCH expected=fc got=fd
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6265000: uvm_test_top.env.sb [SB] MISMATCH expected=2f got=2e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6333000: uvm_test_top.env.sb [SB] MISMATCH expected=c0 got=c1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6384000: uvm_test_top.env.sb [SB] MISMATCH expected=a3 got=a2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6418000: uvm_test_top.env.sb [SB] MISMATCH expected=df got=de
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6452000: uvm_test_top.env.sb [SB] MISMATCH expected=e1 got=e0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6503000: uvm_test_top.env.sb [SB] MISMATCH expected=1 got=0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6571000: uvm_test_top.env.sb [SB] MISMATCH expected=69 got=68
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6639000: uvm_test_top.env.sb [SB] MISMATCH expected=a5 got=a4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6673000: uvm_test_top.env.sb [SB] MISMATCH expected=e2 got=e3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6724000: uvm_test_top.env.sb [SB] MISMATCH expected=90 got=91
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6775000: uvm_test_top.env.sb [SB] MISMATCH expected=4e got=4f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6826000: uvm_test_top.env.sb [SB] MISMATCH expected=c9 got=c8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6860000: uvm_test_top.env.sb [SB] MISMATCH expected=a5 got=a4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6877000: uvm_test_top.env.sb [SB] MISMATCH expected=ae got=af
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6945000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 6979000: uvm_test_top.env.sb [SB] MISMATCH expected=11 got=10
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7030000: uvm_test_top.env.sb [SB] MISMATCH expected=5b got=5a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7064000: uvm_test_top.env.sb [SB] MISMATCH expected=1e got=1f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7115000: uvm_test_top.env.sb [SB] MISMATCH expected=dc got=dd
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7166000: uvm_test_top.env.sb [SB] MISMATCH expected=3e got=3f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7234000: uvm_test_top.env.sb [SB] MISMATCH expected=2d got=2c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7302000: uvm_test_top.env.sb [SB] MISMATCH expected=5d got=5c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7336000: uvm_test_top.env.sb [SB] MISMATCH expected=90 got=91
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7387000: uvm_test_top.env.sb [SB] MISMATCH expected=a got=b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7421000: uvm_test_top.env.sb [SB] MISMATCH expected=18 got=19
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7455000: uvm_test_top.env.sb [SB] MISMATCH expected=93 got=92
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7489000: uvm_test_top.env.sb [SB] MISMATCH expected=8e got=8f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7506000: uvm_test_top.env.sb [SB] MISMATCH expected=bf got=be
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7574000: uvm_test_top.env.sb [SB] MISMATCH expected=a9 got=a8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7591000: uvm_test_top.env.sb [SB] MISMATCH expected=55 got=54
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7642000: uvm_test_top.env.sb [SB] MISMATCH expected=e7 got=e6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7676000: uvm_test_top.env.sb [SB] MISMATCH expected=c5 got=c4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7744000: uvm_test_top.env.sb [SB] MISMATCH expected=f4 got=f5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7761000: uvm_test_top.env.sb [SB] MISMATCH expected=94 got=95
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7812000: uvm_test_top.env.sb [SB] MISMATCH expected=ca got=cb
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7846000: uvm_test_top.env.sb [SB] MISMATCH expected=ba got=bb
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7863000: uvm_test_top.env.sb [SB] MISMATCH expected=79 got=78
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7914000: uvm_test_top.env.sb [SB] MISMATCH expected=8f got=8e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 7965000: uvm_test_top.env.sb [SB] MISMATCH expected=b9 got=b8
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8033000: uvm_test_top.env.sb [SB] MISMATCH expected=f0 got=f1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8067000: uvm_test_top.env.sb [SB] MISMATCH expected=9f got=9e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8135000: uvm_test_top.env.sb [SB] MISMATCH expected=76 got=77
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8152000: uvm_test_top.env.sb [SB] MISMATCH expected=67 got=66
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8169000: uvm_test_top.env.sb [SB] MISMATCH expected=cb got=ca
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8203000: uvm_test_top.env.sb [SB] MISMATCH expected=ee got=ef
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8254000: uvm_test_top.env.sb [SB] MISMATCH expected=f7 got=f6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8288000: uvm_test_top.env.sb [SB] MISMATCH expected=93 got=92
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8322000: uvm_test_top.env.sb [SB] MISMATCH expected=45 got=44
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8390000: uvm_test_top.env.sb [SB] MISMATCH expected=e6 got=e7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8441000: uvm_test_top.env.sb [SB] MISMATCH expected=51 got=50
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8458000: uvm_test_top.env.sb [SB] MISMATCH expected=43 got=42
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8475000: uvm_test_top.env.sb [SB] MISMATCH expected=66 got=67
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8509000: uvm_test_top.env.sb [SB] MISMATCH expected=a2 got=a3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8560000: uvm_test_top.env.sb [SB] MISMATCH expected=d got=c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8594000: uvm_test_top.env.sb [SB] MISMATCH expected=71 got=70
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8611000: uvm_test_top.env.sb [SB] MISMATCH expected=33 got=32
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8645000: uvm_test_top.env.sb [SB] MISMATCH expected=3c got=3d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8713000: uvm_test_top.env.sb [SB] MISMATCH expected=69 got=68
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8781000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8832000: uvm_test_top.env.sb [SB] MISMATCH expected=9a got=9b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8849000: uvm_test_top.env.sb [SB] MISMATCH expected=9c got=9d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8883000: uvm_test_top.env.sb [SB] MISMATCH expected=f1 got=f0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8900000: uvm_test_top.env.sb [SB] MISMATCH expected=ef got=ee
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 8968000: uvm_test_top.env.sb [SB] MISMATCH expected=6d got=6c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9002000: uvm_test_top.env.sb [SB] MISMATCH expected=53 got=52
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9070000: uvm_test_top.env.sb [SB] MISMATCH expected=b4 got=b5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9104000: uvm_test_top.env.sb [SB] MISMATCH expected=fb got=fa
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9138000: uvm_test_top.env.sb [SB] MISMATCH expected=cb got=ca
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9189000: uvm_test_top.env.sb [SB] MISMATCH expected=78 got=79
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9206000: uvm_test_top.env.sb [SB] MISMATCH expected=35 got=34
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9257000: uvm_test_top.env.sb [SB] MISMATCH expected=d7 got=d6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9274000: uvm_test_top.env.sb [SB] MISMATCH expected=30 got=31
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9325000: uvm_test_top.env.sb [SB] MISMATCH expected=ec got=ed
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9359000: uvm_test_top.env.sb [SB] MISMATCH expected=2c got=2d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9410000: uvm_test_top.env.sb [SB] MISMATCH expected=26 got=27
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9427000: uvm_test_top.env.sb [SB] MISMATCH expected=de got=df
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9495000: uvm_test_top.env.sb [SB] MISMATCH expected=3d got=3c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9512000: uvm_test_top.env.sb [SB] MISMATCH expected=29 got=28
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9563000: uvm_test_top.env.sb [SB] MISMATCH expected=68 got=69
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9614000: uvm_test_top.env.sb [SB] MISMATCH expected=dd got=dc
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9648000: uvm_test_top.env.sb [SB] MISMATCH expected=2e got=2f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9665000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9682000: uvm_test_top.env.sb [SB] MISMATCH expected=53 got=52
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9750000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9767000: uvm_test_top.env.sb [SB] MISMATCH expected=e3 got=e2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9818000: uvm_test_top.env.sb [SB] MISMATCH expected=3a got=3b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9835000: uvm_test_top.env.sb [SB] MISMATCH expected=56 got=57
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9886000: uvm_test_top.env.sb [SB] MISMATCH expected=99 got=98
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9903000: uvm_test_top.env.sb [SB] MISMATCH expected=91 got=90
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9937000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9954000: uvm_test_top.env.sb [SB] MISMATCH expected=c1 got=c0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 9971000: uvm_test_top.env.sb [SB] MISMATCH expected=64 got=65
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10005000: uvm_test_top.env.sb [SB] MISMATCH expected=2 got=3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10039000: uvm_test_top.env.sb [SB] MISMATCH expected=a0 got=a1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10073000: uvm_test_top.env.sb [SB] MISMATCH expected=4b got=4a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10141000: uvm_test_top.env.sb [SB] MISMATCH expected=f2 got=f3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10175000: uvm_test_top.env.sb [SB] MISMATCH expected=2d got=2c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10209000: uvm_test_top.env.sb [SB] MISMATCH expected=36 got=37
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10243000: uvm_test_top.env.sb [SB] MISMATCH expected=d4 got=d5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10311000: uvm_test_top.env.sb [SB] MISMATCH expected=86 got=87
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10328000: uvm_test_top.env.sb [SB] MISMATCH expected=cc got=cd
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10362000: uvm_test_top.env.sb [SB] MISMATCH expected=4d got=4c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10413000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10430000: uvm_test_top.env.sb [SB] MISMATCH expected=f1 got=f0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10447000: uvm_test_top.env.sb [SB] MISMATCH expected=50 got=51
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10464000: uvm_test_top.env.sb [SB] MISMATCH expected=ef got=ee
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10481000: uvm_test_top.env.sb [SB] MISMATCH expected=40 got=41
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10498000: uvm_test_top.env.sb [SB] MISMATCH expected=63 got=62
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10532000: uvm_test_top.env.sb [SB] MISMATCH expected=a8 got=a9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10566000: uvm_test_top.env.sb [SB] MISMATCH expected=81 got=80
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10634000: uvm_test_top.env.sb [SB] MISMATCH expected=ca got=cb
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10651000: uvm_test_top.env.sb [SB] MISMATCH expected=8d got=8c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10719000: uvm_test_top.env.sb [SB] MISMATCH expected=d1 got=d0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10787000: uvm_test_top.env.sb [SB] MISMATCH expected=fe got=ff
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10855000: uvm_test_top.env.sb [SB] MISMATCH expected=ff got=fe
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10889000: uvm_test_top.env.sb [SB] MISMATCH expected=c6 got=c7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10940000: uvm_test_top.env.sb [SB] MISMATCH expected=3b got=3a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10957000: uvm_test_top.env.sb [SB] MISMATCH expected=dc got=dd
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 10991000: uvm_test_top.env.sb [SB] MISMATCH expected=fb got=fa
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11042000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11076000: uvm_test_top.env.sb [SB] MISMATCH expected=dd got=dc
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11110000: uvm_test_top.env.sb [SB] MISMATCH expected=e3 got=e2
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11144000: uvm_test_top.env.sb [SB] MISMATCH expected=e5 got=e4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11178000: uvm_test_top.env.sb [SB] MISMATCH expected=36 got=37
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11246000: uvm_test_top.env.sb [SB] MISMATCH expected=a7 got=a6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11280000: uvm_test_top.env.sb [SB] MISMATCH expected=e2 got=e3
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11314000: uvm_test_top.env.sb [SB] MISMATCH expected=57 got=56
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11331000: uvm_test_top.env.sb [SB] MISMATCH expected=6c got=6d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11399000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11433000: uvm_test_top.env.sb [SB] MISMATCH expected=a6 got=a7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11501000: uvm_test_top.env.sb [SB] MISMATCH expected=73 got=72
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11569000: uvm_test_top.env.sb [SB] MISMATCH expected=97 got=96
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11637000: uvm_test_top.env.sb [SB] MISMATCH expected=e7 got=e6
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11705000: uvm_test_top.env.sb [SB] MISMATCH expected=13 got=12
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11756000: uvm_test_top.env.sb [SB] MISMATCH expected=4a got=4b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11824000: uvm_test_top.env.sb [SB] MISMATCH expected=e1 got=e0
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11892000: uvm_test_top.env.sb [SB] MISMATCH expected=7d got=7c
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11960000: uvm_test_top.env.sb [SB] MISMATCH expected=3f got=3e
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 11977000: uvm_test_top.env.sb [SB] MISMATCH expected=e4 got=e5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12045000: uvm_test_top.env.sb [SB] MISMATCH expected=ca got=cb
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12079000: uvm_test_top.env.sb [SB] MISMATCH expected=66 got=67
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12147000: uvm_test_top.env.sb [SB] MISMATCH expected=a8 got=a9
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12164000: uvm_test_top.env.sb [SB] MISMATCH expected=f6 got=f7
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12181000: uvm_test_top.env.sb [SB] MISMATCH expected=4c got=4d
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12215000: uvm_test_top.env.sb [SB] MISMATCH expected=b got=a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12266000: uvm_test_top.env.sb [SB] MISMATCH expected=db got=da
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12334000: uvm_test_top.env.sb [SB] MISMATCH expected=b5 got=b4
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12402000: uvm_test_top.env.sb [SB] MISMATCH expected=df got=de
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12453000: uvm_test_top.env.sb [SB] MISMATCH expected=0 got=1
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12521000: uvm_test_top.env.sb [SB] MISMATCH expected=84 got=85
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12589000: uvm_test_top.env.sb [SB] MISMATCH expected=8a got=8b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12623000: uvm_test_top.env.sb [SB] MISMATCH expected=5a got=5b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12674000: uvm_test_top.env.sb [SB] MISMATCH expected=f4 got=f5
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12742000: uvm_test_top.env.sb [SB] MISMATCH expected=5e got=5f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12759000: uvm_test_top.env.sb [SB] MISMATCH expected=1a got=1b
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12776000: uvm_test_top.env.sb [SB] MISMATCH expected=60 got=61
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12844000: uvm_test_top.env.sb [SB] MISMATCH expected=5e got=5f
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12878000: uvm_test_top.env.sb [SB] MISMATCH expected=9b got=9a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12895000: uvm_test_top.env.sb [SB] MISMATCH expected=40 got=41
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12946000: uvm_test_top.env.sb [SB] MISMATCH expected=4b got=4a
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(38) @ 12963000: uvm_test_top.env.sb [SB] MISMATCH expected=11 got=10
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 13165000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR tb/uvm/fifo_scoreboard.svh(53) @ 13165000: uvm_test_top.env.sb [SB] no transactions were checked
+UVM_INFO tb/uvm/fifo_rd_agent.svh(99) @ 13165000: uvm_test_top.env.ragt.mon [RDMON] reads accepted=297 ignored(empty)=5  coverage=100.0%
+UVM_INFO tb/uvm/fifo_rd_agent.svh(102) @ 13165000: uvm_test_top.env.ragt.mon [RDMON]   cp_rinc=100.0% cp_rempty=100.0% x_inc_empty=100.0%
+UVM_INFO tb/uvm/fifo_scoreboard.svh(58) @ 13165000: uvm_test_top.env.sb [SB] matches=0 mismatches=297 peak_occupancy(model)=16
+UVM_INFO tb/uvm/fifo_wr_agent.svh(110) @ 13165000: uvm_test_top.env.wagt.mon [WRMON] writes accepted=297 dropped(full)=203  coverage=100.0%
+UVM_INFO tb/uvm/fifo_wr_agent.svh(113) @ 13165000: uvm_test_top.env.wagt.mon [WRMON]   cp_winc=100.0% cp_wfull=100.0% x_inc_full=100.0% cp_data=100.0%
+
+==============================================
+  fifo_random_test : FAILED
+==============================================
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 13165000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   12
+UVM_WARNING :    0
+UVM_ERROR :  298
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RDMON]     2
+[RNTST]     1
+[SB]   299
+[TEST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[WRMON]     2
+
+FIFO_CHECK fill=197 blocked=203 drain=1 ignored=5
+$finish called at time : 13165 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 23:12:30 2026...
+
+DETECTED intentional fault | [SB] MISMATCH expected=

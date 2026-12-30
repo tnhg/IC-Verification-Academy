@@ -1,0 +1,30 @@
+name: Simulation
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Create sim folder
+        run: mkdir -p sim
+
+      - name: Directed testbench
+        run: |
+          iverilog -g2012 -o sim/apb_tb.vvp rtl/*.sv tb/apb_tb.sv
+          vvp sim/apb_tb.vvp | tee sim/apb_tb.txt
+          grep -q "ALL TESTS PASSED" sim/apb_tb.txt
+
+      - name: Bug-injection check (directed testbench)
+        run: bash scripts/break_apb.sh directed
+
+      - name: Random regression with reference model
+        run: python3 scripts/run_random.py --seeds 200
+
+      - name: Bug-injection check (random testbench)
+        run: bash scripts/break_apb.sh random

@@ -1,0 +1,47 @@
+https://github.com/zaaynn123/VGA_FPGA @ cdb6c2caa74cc42a7987e1331f463236440bc44c
+2026-12-29T23:51:27.825106+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+MUTANT REMOVE_VSYNC_GATE 4780af099beaefa53ebf3c4edb4135f53d34399b7b3b74ef56b30f0142ce27b4
+$ make test
+mkdir -p build
+iverilog -g2005 -Wall -o build/vga_tb sim/vga_top_tb.v rtl/vga_timing.v rtl/test_pattern.v rtl/vga_top.v
+cd build && vvp -n vga_tb
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 147)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 148)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 149)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 150)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 151)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 152)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 153)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 154)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 155)
+FAIL visible pixel RGB332: got 0, expected 255 (line 275, pixel 156)
+checked 8 patterns: 2457601 visible pixels, 930400 blanking pixels
+FAILED with 991863 errors
+FATAL: sim/vga_top_tb.v:186: 
+       Time: 151200115000  Scope: vga_top_tb
+make: *** [Makefile:12: test] Error 1
+EXIT 2
+ARCHIVE vga.fault.frames.zip sha256=f16ce5a74a9161676cfd7a2aa98953611b0a8fc3918ca1bdd05d4192850342aa
+ROWS vga.fault.frames.json sha256=d3210923e1cec327c839469bc633fc8d4037fb1a81a6a8eb3227b8b24643dfe1
+PPM k=0 changed=140797 first=(3,240) sha256=1ea5f5de393bd338c1fb94bf00d157176c823d3ed9b4fbb21f98d4fd6ec5cdff
+PPM k=1 changed=123723 first=(32,240) sha256=1dd393490f6b2418799c5b06774f5a9e90ab8b99d0a8fd5f5378610bb1ec04bd
+PPM k=2 changed=76784 first=(3,240) sha256=42351ad9bc331413057cffc08364ad04d8c6b3877fcd869006ecf69c8d500a45
+PPM k=3 changed=76800 first=(32,240) sha256=f55d08313919109101ec4d2324e9cd7de587e60383224dd3fd4cb5d398005239
+PPM k=4 changed=151368 first=(1,241) sha256=eb9f6d91aa1bdf0269d33829cb7e6ac9893d7ed02d410a8a7a9a72ffdbe2a4bf
+PPM k=5 changed=153597 first=(3,240) sha256=c9629b7bd48fd07e1f5ecb137f5ee8fc99e5b9bbe2cb3bfd10a913ace6d90d1a
+PPM k=6 changed=153597 first=(3,240) sha256=4f30fc5a98a0f944f9025060e03fa2d1f5da3398778c192a2dfb1c1402332e09
+PPM k=7 changed=115197 first=(3,240) sha256=b1c2c9a49557ecb717120d388f8838e077dc279bfa6ff81c428a555acd3a68e1
+$ iverilog -g2005 -Wall -s probe -o probe.vvp probe.v rtl/vga_timing.v rtl/test_pattern.v rtl/vga_top.v
+EXIT 0
+$ vvp -N probe.vvp
+TRACE tick=0 ns=3120 frame=0 x=76 y=0 sw=0 active=1 hs=1 vs=1 rgb=ff expected=ff
+TRACE tick=1 ns=3160 frame=0 x=77 y=0 sw=0 active=1 hs=1 vs=1 rgb=ff expected=ff
+TRACE tick=2 ns=3200 frame=0 x=78 y=0 sw=0 active=1 hs=1 vs=1 rgb=ff expected=ff
+TRACE tick=3 ns=3240 frame=0 x=79 y=0 sw=5 active=1 hs=1 vs=1 rgb=ff expected=ff
+TRACE tick=4 ns=3280 frame=0 x=80 y=0 sw=5 active=1 hs=1 vs=1 rgb=ff expected=fc
+FATAL: probe.v:64: RGB frame=0 x=80 y=0 actual=ff expected=fc
+       Time: 3280000  Scope: probe
+EXIT 1
+DETECTED vga | upstream=991863 RGB errors first=(3,240) | probe tick=4 x=80 y=0 FF instead of FC

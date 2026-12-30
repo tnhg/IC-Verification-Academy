@@ -1,0 +1,46 @@
+SOURCE src/compile_attempt.sv SHA256 ff54bdea8d7a4a144d2f98014f1c844ef768a99788917137f1748e8723840428
+SOURCE src/check_repair.sv SHA256 4755f777888c792b396283a58496a5aa9c9ca3b72b8aca26783ea54238bc7d88
+$ xvlog -sv src/compile_attempt.sv src/check_repair.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "src/compile_attempt.sv" into library work
+INFO: [VRFC 10-311] analyzing module compile_attempt
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "src/check_repair.sv" into library work
+INFO: [VRFC 10-311] analyzing module check_repair
+EXIT 0
+$ xelab -timescale 1ns/1ps check_repair -s triage_demo
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -timescale 1ns/1ps check_repair -s triage_demo 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.compile_attempt
+Compiling module work.check_repair
+Built simulation snapshot triage_demo
+EXIT 0
+$ xsim triage_demo -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/triage_demo/xsim_script.tcl
+# xsim {triage_demo} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+PROBE valid=0 ready=0 accepted=0
+PROBE valid=0 ready=1 accepted=0
+PROBE valid=1 ready=0 accepted=0
+PROBE valid=1 ready=1 accepted=1
+RECHECK samples=4
+$finish called at time : 4 ns : File "src/check_repair.sv" Line 14
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 05:04:40 2026...
+EXIT 0

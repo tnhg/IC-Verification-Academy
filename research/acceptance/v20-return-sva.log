@@ -1,0 +1,40 @@
+PASS 320px same-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 ack=1。实际检查拍为 2、4、6。
+PASS 320px next-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 7 拍采到 ack=1。实际检查拍为 3、5、7。
+PASS 320px backpressure normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 data=42。实际检查拍为 3、4、7。
+PASS 320px reset-guard normal feedback after wrong/right [True, True] | 正常组 · 2 次检查全部通过 第 8 拍采到 ack=1。实际检查拍为 6、8。第 2 拍触发的检查被第 3 拍的复位取消。
+PASS 320px tick 2 expected 触发 | 2 — 触发
+PASS 320px tick 3 expected 通过+触发 | 3 通过 触发
+PASS 320px tick 4 expected 违例+待定 | 4 违例 待定
+PASS 320px origin in property URL | /properties/keep-word/from-lesson-sva
+PASS 320px return to SVA lesson 8 | [['回到原课', '#/lesson/sva'], ['配套原理', '#/lesson/sva-hold'], ['断言评审', '#/lesson/job-sva-review']]
+PASS 320px origin in chart URL | /assertions/backpressure/from-properties-idle-count
+PASS 320px return from chart to property 4 | ['SVA 编程', '回到原题 · 没有接收时，计数能变吗', '动手写 SVA · 没有接收时，计数能变吗', '回到原题', '回到原题']
+PASS 320px primary lesson retains canonical URL and return link
+PASS 320px portfolio 10/1 to lesson, property, chart reload and back to the same step
+PASS 390px same-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 ack=1。实际检查拍为 2、4、6。
+PASS 390px next-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 7 拍采到 ack=1。实际检查拍为 3、5、7。
+PASS 390px backpressure normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 data=42。实际检查拍为 3、4、7。
+PASS 390px reset-guard normal feedback after wrong/right [True, True] | 正常组 · 2 次检查全部通过 第 8 拍采到 ack=1。实际检查拍为 6、8。第 2 拍触发的检查被第 3 拍的复位取消。
+PASS 390px tick 2 expected 触发 | 2 — 触发
+PASS 390px tick 3 expected 通过+触发 | 3 通过 触发
+PASS 390px tick 4 expected 违例+待定 | 4 违例 待定
+PASS 390px origin in property URL | /properties/keep-word/from-lesson-sva
+PASS 390px return to SVA lesson 8 | [['回到原课', '#/lesson/sva'], ['配套原理', '#/lesson/sva-hold'], ['断言评审', '#/lesson/job-sva-review']]
+PASS 390px origin in chart URL | /assertions/backpressure/from-properties-idle-count
+PASS 390px return from chart to property 4 | ['SVA 编程', '回到原题 · 没有接收时，计数能变吗', '动手写 SVA · 没有接收时，计数能变吗', '回到原题', '回到原题']
+PASS 390px primary lesson retains canonical URL and return link
+PASS 390px portfolio 10/1 to lesson, property, chart reload and back to the same step
+PASS 1440px same-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 ack=1。实际检查拍为 2、4、6。
+PASS 1440px next-cycle normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 7 拍采到 ack=1。实际检查拍为 3、5、7。
+PASS 1440px backpressure normal feedback after wrong/right [True, True] | 正常组 · 3 次检查全部通过 第 4 拍采到 data=42。实际检查拍为 3、4、7。
+PASS 1440px reset-guard normal feedback after wrong/right [True, True] | 正常组 · 2 次检查全部通过 第 8 拍采到 ack=1。实际检查拍为 6、8。第 2 拍触发的检查被第 3 拍的复位取消。
+PASS 1440px tick 2 expected 触发 | 2 — 触发
+PASS 1440px tick 3 expected 通过+触发 | 3 通过 触发
+PASS 1440px tick 4 expected 违例+待定 | 4 违例 待定
+PASS 1440px origin in property URL | /properties/keep-word/from-lesson-sva
+PASS 1440px return to SVA lesson 8 | [['回到原课', '#/lesson/sva'], ['配套原理', '#/lesson/sva-hold'], ['断言评审', '#/lesson/job-sva-review']]
+PASS 1440px origin in chart URL | /assertions/backpressure/from-properties-idle-count
+PASS 1440px return from chart to property 4 | ['SVA 编程', '回到原题 · 没有接收时，计数能变吗', '动手写 SVA · 没有接收时，计数能变吗', '回到原题', '回到原题']
+PASS 1440px primary lesson retains canonical URL and return link
+PASS 1440px portfolio 10/1 to lesson, property, chart reload and back to the same step
+PASS SVA feedback, overlapping obligations and both task origins without simulation

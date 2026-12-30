@@ -1,0 +1,10 @@
+Started 2026-12-30T01:22:40+08:00
+axigpio PASS 2.0 s
+axigpio DETECTED 2.8 s
+axiswide PASS 63.3 s
+axiswide DETECTED 1.6 s
+seqdet PASS 12.1 s
+seqdet DETECTED 7.4 s
+traffic PASS 9.5 s
+traffic DETECTED 2.6 s
+All selected checks passed 2026-12-30T01:24:22+08:00

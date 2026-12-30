@@ -1,0 +1,117 @@
+PASS 192 snapshot files, 50 source anchors and quizzes.
+OK add_test verified 10000 values and latencies
+OK random_test verified 10000 values and latencies
+OK axi_to_apb_base_test 34 verified, 2 injected errors mapped, 90 wait cycles
+OK fifo_random_test 297 matched, 203 blocked writes, 5 ignored reads
+OK fifo_full_test 87 matched, 413 blocked writes, 3 ignored reads
+OK fifo_empty_test 500 matched, 0 blocked writes, 2914 ignored reads
+OK tb_fifo_directed writes = reads = 905
+OK base_test smoke only, no bus stimulus
+OK basic_test 7 frames, 4 reads, 3 writes, 1 IRQ clears
+OK gpio_in_test 14 frames, 13 reads, 1 writes, 0 IRQ clears
+OK gpio_out_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK gpio_out_RAL_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK uart: 6 tests, 17 upstream files
+OK wishbone: 19 tests, 52 upstream files
+OK i2c: 9 tests, 34 upstream files
+OK lfsr: 63 tests, 52 upstream files
+OK UART bit-flip negative control (excluded from test totals)
+OK MUX repeated 50 times, VVP exit 0 with non-empty traces (excluded from test totals)
+PASS nibble-order  RESULT original=10110110 swapped=01101011
+PASS edge-count  RESULT transfers=2
+PASS four-state  RESULT logical=x case_eq=0 bits=1001
+PASS carry-width  RESULT narrow=6 wide=262 late=6
+PASS clock-step  RESULT a=7 b=2
+PASS queue-order  RESULT first=33 last=22 remaining=11
+PASS task-args  RESULT original=3 total=18
+PASS port-view  RESULT waiting=0 ready=73
+PASS handle-copy  RESULT a=9 alias=9 saved=6
+PASS aligned-addr  RESULT addr=0x14
+PASS score-drain  RESULT accepted=3 matched=2 mismatches=0 pending=1
+PASS cross-bins  RESULT full=100% write=100% cross=75%
+PASS line-mask  RESULT hit=1 miss=0 unsure=x other=1
+PASS point-weight  RESULT flag=100% pos=50% group=75%
+PASS typed-slot  RESULT ok=1 s=go n=37
+OK apbtimer: 20 originals, 669 APB transfers, 6 exact plots, 4 probes, 2 synthesis jobs, wrong reload detected on tick 14
+OK RR: 47 pinned files, 15 upstream configurations + 3 checks, starvation and sparse grant detected
+PASS same-cycle ap_same first violation at cycle 4
+PASS next-cycle ap_next first violation at cycle 7
+PASS backpressure ap_hold first violation at cycle 4
+PASS reset-guard ap_reset first violation at cycle 8
+PASS assertions: 8 logs, 22 completed checks, 4 intended violations, 76 invalid transcripts rejected
+OK axigpio: 9 original files, 9 upstream scenarios, 856 checks, 3 probes, W1C fault caught twice, upstream lint + synth + wave + clean
+OK axiswide: 53 original files, 1255 simulator receipts, 68 lint sets, 4 independent probes, masked tail fault detected on transfer
+OK PWM: 7 pinned source files, 8 upstream + 3 independent checks, delayed pulse detected
+OK CORDIC: 8 pinned source files, 9 upstream + 2 directed tests, one negative control
+PASS close-r0 normal + negative control
+PASS close-w3 normal + negative control
+PASS close-r2 normal + negative control
+PASS close-w4 normal + negative control
+PASS close-r8 normal + negative control
+PASS close-w0 normal + negative control
+PASS close-r4 normal + negative control
+BASELINE 34 samples 8/12 cells | WITH DIRECTED TESTS 12/12 cells
+MINIMUM close-r0 close-w3 close-w4 close-r8
+MINIMUM close-r0 close-w3 close-w4 close-r4
+OK rv32i: 13 pinned files, lint, 12 CI tests (3997 retires), 3 SV checks, baseline and SRAI fault
+PASS cfg-route RESULT hits0=1 hits1=1 last0=a5 last1=3c negative_control=detected
+PASS cfg-type RESULT hits0=0 hits1=1 last0=00 last1=3c negative_control=detected
+PASS cfg-handle RESULT hits0=1 hits1=0 last0=72 last1=00 negative_control=detected
+PASS cfg-refresh RESULT hits0=1 hits1=1 last0=a5 last1=3c negative_control=detected
+OK divider: 4 upstream files, 6 tests, 65532 independent pairs, raw comparison and fault
+PASS write-copy starter 4 / 8 first 2
+PASS write-copy solution 8 / 8 first None
+PASS write-compare starter 8 / 12 first 2
+PASS write-compare solution 12 / 12 first None
+PASS write-keep starter 0 / 6 first 1
+PASS write-keep solution 6 / 6 first None
+PASS write-reply starter 0 / 6 first 1
+PASS write-reply solution 6 / 6 first None
+OK systolic: 14 source files, 6 upstream + 2 SV tests, model self-check and stall detection
+OK nmea: 20 source files, 13 bound assertions, 19 coverage reports, 26 probe ticks, changed byte detected at tick 5
+PASS object-snapshot RESULT archived=11 first=11 second=22 end_ns=2 negative_control=detected
+OK RAM: upstream CI, 640 enable/address combinations, alias 4 -> 0 detected
+PASS reset-kinds RESULT hard=12 before=ab/9a soft=34/34 negative_control=detected
+PASS reset-fields RESULT desired=b3 mirrored=a3 hi_get_reset=b needs_update=1 negative_control=detected
+PASS reset-check RESULT model_only=3c/a5 after_pin=3c status=UVM_IS_OK final_mirror=3c negative_control=detected
+PASS cross-id by_id_first=0 fifo_first=4 events=6
+PASS same-id by_id_first=3 fifo_first=3 events=4
+PASS unexpected by_id_first=2 fifo_first=2 events=3
+PASS duplicate by_id_first=4 fifo_first=4 events=5
+PASS missing by_id_first=6 fifo_first=4 events=5
+PASS bad-data by_id_first=4 fifo_first=3 events=4
+PASS report-filter RESULT checked=3 matched=3 mismatched=0 detail_count=1 negative_control=detected
+PASS report-action RESULT id_count=3 info_delta=3 quit=1 negative_control=detected
+PASS report-catcher RESULT demoted=1 caught=1 id_count=1 errors=0 quit=0 negative_control=detected
+PASS seq-arb RESULT first=90 second=10 end_ns=12 negative_control=detected
+PASS seq-done RESULT finish_ns=40 accept_ns=35 seen_at_return=1 negative_control=detected
+PASS seq-id RESULT first=11/a1 second=22/a2 end_ns=8 negative_control=detected
+OK SEQDET: 8 pinned files, 4 corrected cocotb + 4 sweeps (40960 bits), mutant at sample 32 / bit 5, 3 original false rejections excluded
+PASS ALU signoff: 6 XSim runs, 45 output samples, 44 comparison records, 5 controls and 1 accepted run
+PASS drive-pattern-starter first [4, None, None] keep [2, 3, 4]
+PASS drive-pattern-directed first [7, 9, 6] keep [2, 3, 4, 5, 6, 7, 8, 9]
+PASS drive-ram-starter first [None, None, None] keep None
+PASS drive-ram-directed first [2, 3, 3] keep [2, 3]
+PASS drive-rr-starter first [2, None, None] keep [1, 2]
+PASS drive-rr-directed first [3, 4, 3] keep [2, 3, 4]
+PASS drive-pwm-starter first [4, None, None] keep [1, 2, 3, 4]
+PASS drive-pwm-directed first [1, 1, 5] keep [1, 2, 3, 4, 5]
+OK FIRST CHECK: 4 RTL runs, 28 samples, all 32 alarm results
+OK TRAFFIC: 14 pinned files, upstream TB plus 5 sweeps, 80 restart positions, fault detected twice at 77 ns, matching VCD and PNG evidence
+SCAN boards=5478 anchors=219120 moves=175296 idle=10956 clear=10956 both=10956 reset=10956 recovery=219120 checks=679274
+occupied_check_removed directed=4 random=329
+square_8_rejected directed=6 random=213
+moves_after_game_over directed=2 random=114
+draw_winner_wrong directed=2 random=0
+draw_never_detected directed=2 random=0
+turn_flips_after_x_win directed=4 random=42
+new_game_keeps_turn directed=31 random=266
+anti_diagonal_missed directed=1 random=0
+illegal_not_flagged_after_game_over directed=3 random=163
+OK TTT 18 source files, 4 UVM tests + SV sanity + board scan, 18 mutation counts, 8 parser negatives
+PASS 120 lessons, 23 projects, 1492 normal cases, 20 fault cases, 29 exercises, 209 terms, 12 weeks.
+PASS 4 SVA pairs and 6 scoreboard traces
+PASS 7 directed bridge pairs on a 34 transaction baseline
+PASS 6 checker exercises, templates and lesson links
+PASS 4 stimulus plans, 4 UVM coding labs, 6 verdicts, 66 classroom exercises
+PASS local HTTP checks

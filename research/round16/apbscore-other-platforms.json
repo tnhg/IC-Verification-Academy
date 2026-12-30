@@ -1,0 +1,103 @@
+[
+  {
+    "platform": "GitLab",
+    "query": "SystemVerilog scoreboard",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "GitLab",
+    "query": "functional coverage",
+    "status": "HTTP 200",
+    "names": [
+      "joao.rafael3/qa-automation-engineer-assessment",
+      "Iryna_Korolova/react-courses-app-hw5",
+      "cover-rest/odftoolkit",
+      "esobrinoz/ng-code-challengue",
+      "mdanhaq/rpg_characters",
+      "nresare/coverage-lab",
+      "Elpra/fpga-verification-days-2020-examples/functional-coverage-example",
+      "N3X15/php-code-coverage"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "APB verification",
+    "status": "HTTP 200",
+    "names": [
+      "ahmed-ramsey-shahin/APB_Protocol",
+      "Samarpana/ai_apb_ral_design_verification",
+      "milovan_puric/uvm-training-apb-slave-verification"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "SystemVerilog verification",
+    "status": "HTTP 200",
+    "names": [
+      "Hussain1479/systemverilog-for-design-and-verification",
+      "hunjra4757/systemverilog-for-design-and-verification",
+      "usman1515/systemverilog-for-design-and-verification",
+      "JaberDara/fifo_uvm_verification",
+      "JaberDara/ALU-Unit-Verification",
+      "lvcargnini/uvm-testbench-tutorial-simple-adder"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "uvm testbench",
+    "status": "HTTP 200",
+    "names": [
+      "nvzheit/uvmgen-yaml",
+      "ahmed-ramsey-shahin/APB_Protocol",
+      "rigo93acosta/learn_uvm_pyuvm",
+      "jayparmar717/UVM_PISO_TB",
+      "jayparmar717/UVM_FIFO_TB",
+      "lvcargnini/uvm-testbench-tutorial-simple-adder",
+      "Game_of_Codes/SpecEx"
+    ]
+  },
+  {
+    "platform": "GitLab",
+    "query": "cocotb coverage",
+    "status": "HTTP 200",
+    "names": [
+      "khelilsoft/tassili-dv-demo"
+    ]
+  },
+  {
+    "platform": "Codeberg",
+    "query": "SystemVerilog scoreboard",
+    "status": "HTTP 429"
+  },
+  {
+    "platform": "Gitee",
+    "query": "自动化验证 SystemVerilog",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "APB UVM",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "功能覆盖率",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "SystemVerilog scoreboard",
+    "status": "HTTP 200",
+    "names": []
+  },
+  {
+    "platform": "Gitee",
+    "query": "验证记分板",
+    "status": "HTTP 200",
+    "names": []
+  }
+]

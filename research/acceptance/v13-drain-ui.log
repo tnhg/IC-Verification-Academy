@@ -1,0 +1,10 @@
+PASS 320 drn-path rows=10+10 fixture, jumps, timeline, predictions and course links
+PASS 320 drn-overlap rows=17+16 fixture, jumps, timeline, predictions and course links
+PASS 320 drn-rearm rows=14+14 fixture, jumps, timeline, predictions and course links
+PASS 390 drn-path rows=10+10 fixture, jumps, timeline, predictions and course links
+PASS 390 drn-overlap rows=17+16 fixture, jumps, timeline, predictions and course links
+PASS 390 drn-rearm rows=14+14 fixture, jumps, timeline, predictions and course links
+PASS 1360 drn-path rows=10+10 fixture, jumps, timeline, predictions and course links
+PASS 1360 drn-overlap rows=17+16 fixture, jumps, timeline, predictions and course links
+PASS 1360 drn-rearm rows=14+14 fixture, jumps, timeline, predictions and course links
+PASS source topic, job links and four independent evidence corruptions

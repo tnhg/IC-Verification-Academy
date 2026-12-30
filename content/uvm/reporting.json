@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-report-filter",
+    "title": "少了逐笔日志，检查还在运行吗",
+    "subtitle": "从 `uvm_info 的两个条件追到桥接器的 SCB_MATCH",
+    "minutes": 18,
+    "file": "core/src/macros/uvm_message_defines.svh",
+    "line": 130,
+    "end": 158,
+    "body": [
+      {
+        "title": "先区分报告级别和详细程度",
+        "text": "UVM_INFO 表示一条信息，UVM_HIGH 表示只有在较高的日志详细程度下才需要它。点开桥接器的 axi_to_apb_scoreboard.sv，第 73、84 行用 SCB_MATCH 标识逐笔信息，详细程度是 UVM_HIGH。第 99 行打印比较总数，只要求 UVM_LOW。两类信息可以有不同的可见性。"
+      },
+      {
+        "title": "第 134–135 行有两个条件",
+        "text": "从第 155 行的 `uvm_info 回到第 130 行。报告对象查询当前严重级别和 ID 对应的阈值，要求阈值大于或等于消息的详细程度，同时动作不能是 UVM_NO_ACTION。uvm_object_globals.svh 第 386–387 行把 UVM_MEDIUM 定为 200，UVM_HIGH 定为 300。阈值为 300 时，要求 300 的消息恰好能过第一关。"
+      },
+      {
+        "title": "看清哪些语句在条件外面",
+        "text": "桥接器记分板在第 72、83 行先执行 match_count++，随后才调用报告宏。假设有效阈值降到 UVM_MEDIUM，逐笔宏里的 $sformatf 不会执行，宏前的计数仍会增加。不要在消息参数中调用会弹出队列元素或改变比较计数的函数，否则调试日志开关也会改变验证结果。"
+      },
+      {
+        "title": "用三项实测记录核对",
+        "text": "在 labs/uvm/logs/bridge.log 搜索 UVM_VERBOSITY=UVM_HIGH。能找到 34 条逐笔 SCB_MATCH 信息，SCB_REPORT 的总数也是 34，另有 34 行 BRIDGE_TRACE。最后一项来自 checks/bridge.sv 第 63 行的 $display，独立于 UVM 报告过滤。项目使用 XSim UVM 1.2，这里的宏展开取自精读版 2020.3.1。降低阈值的结果是源码推演。"
+      },
+      {
+        "title": "把缺失证据单独列出来",
+        "text": "本平台的 labs/uvm/run.py 要求逐笔 SCB_MATCH 记录齐全。若某轮只剩总数和引脚记录，先标记逐笔证据缺失，再检查输出设置和测试是否完整结束。即使两个总数相等，也还要对照方向、地址和响应错误。"
+      }
+    ],
+    "pitfall": "全文搜索 SCB_MATCH 时，末尾按 ID 统计的那一行也会命中。只数带 READ PASS 或 WRITE PASS 的逐笔信息，再单独核对汇总。",
+    "exercise": "在基线中找第 12 个 BRIDGE_TRACE，写下方向、地址、等待拍数和错误位。去记分板第 78–90 行看为什么这一笔能打印 READ PASS。再对照 faults/bridge.fault.log 中第 11 笔之后的 PROBE_FAIL 和 pending，判断是过滤了信息，还是检查器提前终止了这次仿真。",
+    "quiz": {
+      "q": "假设 SCB_MATCH 的有效阈值是 UVM_MEDIUM，消息要求 UVM_HIGH。它前面的比较分支已成功执行，动作仍为 UVM_DISPLAY。该分支会怎样？",
+      "options": [
+        "计数和逐笔信息都消失",
+        "计数增加，逐笔信息不打印",
+        "计数不变，逐笔信息照常打印"
+      ],
+      "answer": 1,
+      "why": "比较成功后先执行宏外的计数语句。200 小于 300，宏内部的报告调用才被跳过。要定位实际阈值，可再查 uvm_report_handler.svh 第 525–539 行的严重级别与 ID 组合、单独 ID 和默认值。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/macros/uvm_message_defines.svh#L130-L158"
+  },
+  {
+    "id": "uvm-report-action",
+    "title": "297 次失配，为什么有 298 条错误",
+    "subtitle": "区分严重级别计数、报告 ID 计数和触发退出的计数",
+    "minutes": 21,
+    "file": "core/src/base/uvm_report_server.svh",
+    "line": 689,
+    "end": 787,
+    "body": [
+      {
+        "title": "先把三个数字写在纸上",
+        "text": "打开 labs/uvm/faults/async.fault.log。这次故障把 FIFO 读数据最低位翻转。记分板报告 matches=0、mismatches=297，UVM_ERROR 总数是 298，报告 ID 为 SB 的消息有 299 条。先找每个数字在数什么，再判断有没有重复比较。"
+      },
+      {
+        "title": "第 695–696 行给同一条报告记两次账",
+        "text": "一条消息进入默认服务器的 execute_report_message，就分别按最终严重级别和 ID 增加统计。例如一条 ID 为 SB 的 UVM_ERROR 对这两项各加 1。一条同 ID 的 UVM_INFO 也增加 SB 统计，但不会增加 UVM_ERROR。两个维度交叉，不能相加得到事件总数。"
+      },
+      {
+        "title": "从源码还原 297、298 和 299",
+        "text": "在异步 FIFO 的 fifo_scoreboard.svh 第 38–39 行，每次数据不符都会发一条 SB 错误并增加 n_mismatch。本轮有 297 条。第 52–53 行判断的是 n_match 是否为 0，又发了一条错误，所以共有 298 条。第 58 行再用同一个 SB 标识打印一次信息级汇总，ID 计数就到了 299。"
+      },
+      {
+        "title": "第 746 和 770 行处理不同动作",
+        "text": "UVM_DISPLAY 决定是否向终端打印。UVM_COUNT 作用于 quit_count，后者用于判断是否达到退出阈值。第 771 行还要求最大退出计数不为 0，才会增加 quit_count。第 774–786 行达到阈值后追加 UVM_EXIT 并进入退出处理。前面的严重级别与 ID 统计不依赖这两个动作。"
+      },
+      {
+        "title": "手推一次只显示、不累计退出次数的配置",
+        "text": "设一条错误已经进入执行函数，动作只有 UVM_DISPLAY，退出阈值为 5。严重级别和 ID 各加 1，终端能看见消息，quit_count 保持原值。实际配置要查 uvm_report_handler.svh 第 458–461 行及各项覆盖设置。这里按 2020.3.1 默认服务器推演，FIFO 的三个数来自本地 UVM 1.2 实测。"
+      }
+    ],
+    "pitfall": "故障日志里的 no transactions were checked 容易被理解为一次比较都没做。该记分板触发它的条件是成功匹配数为零。本轮确实比较了 297 笔，只是全部失败。",
+    "exercise": "在 faults/async.fault.log 中先数带 [SB] MISMATCH 的 UVM_ERROR 明细，再找唯一的零匹配错误和 SB 汇总信息。随后只看 logs/async.log 的 fifo_random_test 段，解释为什么匹配 297 笔，SB 的 ID 计数却只有 1。不要把后续两个测试的报告也加进来。",
+    "quiz": {
+      "q": "某次执行前各计数均为 0。两条 ID 为 SB 的错误都已进入默认报告服务器的执行函数，动作均为 UVM_DISPLAY | UVM_COUNT，最大退出计数为 0。依次读 UVM_ERROR、SB 和 quit_count，得到什么？",
+      "options": [
+        "2、2、0",
+        "2、2、2",
+        "0、2、0"
+      ],
+      "answer": 0,
+      "why": "执行函数先分别累计严重级别和 ID。最大退出计数为 0 时，第 771 行的条件不成立。即使设置了 UVM_COUNT，这两条消息也不会增加 quit_count。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_report_server.svh#L689-L787"
+  },
+  {
+    "id": "uvm-report-catcher",
+    "title": "预期错误被拦截后，怎样证明它发生过",
+    "subtitle": "跟踪报告回调的 THROW、CAUGHT 和严重级别降级",
+    "minutes": 22,
+    "file": "core/src/base/uvm_report_catcher.svh",
+    "line": 588,
+    "end": 666,
+    "body": [
+      {
+        "title": "从一次真实的读回失配开始",
+        "text": "SPI 项目的 gpio_out_RAL_test.sv 第 41、47、53 行都用 mirror(status, UVM_CHECK) 检查寄存器。再看独立课堂实验 labs/ralreset/logs/reset-check-fault.log，实际读回 3D，读取前镜像为 3C。访问状态是 UVM_IS_OK，模型却正确报告了一条 RegModel 错误。下面只在纸上推演安装报告回调的影响，实测日志保留了原始错误。"
+      },
+      {
+        "title": "第 588–598 行把消息交给回调",
+        "text": "报告捕获器是插在报告处理路径上的回调，能查看消息、修改级别或决定是否继续。循环跳过未启用的回调，记住当前严重级别，再调用 process_report_catcher。往下看第 678、691–695 行，在普通调试设置下，catch() 返回 CAUGHT 会使这一步返回 0，返回 THROW 则继续传递。"
+      },
+      {
+        "title": "被截住和被降级的后果不同",
+        "text": "若直接返回 CAUGHT 且没有主动调用 issue()，第 612–627 行按进入捕获器时的级别累计捕获次数，随后停止遍历。uvm_report_server.svh 第 649–672 行会跳过正常执行路径。若改成 UVM_WARNING 后返回 THROW，后面没有其他拦截且动作允许执行，服务器将按 WARNING 统计。第 603–609 行还会在满足条件时替换旧级别的默认动作。"
+      },
+      {
+        "title": "第 632–658 行保留的是另一组统计",
+        "text": "捕获器比较进入时与最终的严重级别，记录降级次数。翻到第 706–721 行，可以看到被捕获、被降级分别汇总。一条消息若先降级又被截住，可能同时贡献两项统计。汇总本身也受输出设置影响，缺少这一段不能证明没有捕获器。"
+      },
+      {
+        "title": "为负例写出可复核的通过条件",
+        "text": "本地实验的负例实际要求一次后门读取、实测 3D、原镜像 3C，以及恰好一条符合预期的 RegModel 错误。若用回调处理预期错误，应限定到指定测试、报告来源、ID、寄存器和具体差值，另存命中次数与证据。未命中、多次命中或出现其他错误都应单独追查。"
+      }
+    ],
+    "pitfall": "不要按 RegModel 这个 ID 整批吞掉报告。在本例里，寄存器失配错误和字段明细信息都使用这个 ID。还要注意第 532–545 行的 issue() 可以直接执行报告，之后再返回 THROW 可能导致同一条消息被重复统计。",
+    "exercise": "在 reset-check-fault.log 里找两条 RegModel 明细，标出各自的严重级别、实测值和期望值。假设只拦截那一条 UVM_ERROR 且不调用 issue()，分别推算剩余的 RegModel 消息数和错误数。对照 labs/ralreset/audit.py 中的负例条件，说明为什么会拒绝这份修改后的日志。",
+    "quiz": {
+      "q": "一条必须出现一次的预期错误被回调直接 CAUGHT，未调用 issue()，也没单独记录命中。最后 UVM_ERROR 为 0。此时能对故障检出作什么结论？",
+      "options": [
+        "错误数为 0，说明故障已经被正确检出",
+        "对照读后的镜像即可证明回调恰好命中一次",
+        "缺少命中证据，无法区分成功拦截和根本没有触发"
+      ],
+      "answer": 2,
+      "why": "两种情况都可能只留下零错误汇总。要把故障检出作为通过条件，必须能核对故障刺激、实际观测值和预期报告是否按要求出现。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_report_catcher.svh#L588-L666"
+  }
+]

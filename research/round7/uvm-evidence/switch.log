@@ -1,0 +1,81 @@
+### sw-plain
+phase 1: 240 packets in 713 cycles, output busy 499/582/411/510 cycles
+phase 2: 160 packets in 1785 cycles, output busy 1612/0/0/0 cycles
+phase 3: 200 packets in 537 cycles, output busy 422/405/380/470 cycles
+phase 4: 120 packets in 2691 cycles, output busy 286/320/300/190 cycles
+ARB_PIPE = 0, worst wait = 3 grants (limit 3)
+RESULT: PASS (720 packets checked)
+
+### sw-plain_pipe
+phase 1: 240 packets in 836 cycles, output busy 569/559/556/438 cycles
+phase 2: 160 packets in 1711 cycles, output busy 1380/0/0/0 cycles
+phase 3: 200 packets in 580 cycles, output busy 455/428/415/463 cycles
+phase 4: 120 packets in 2394 cycles, output busy 287/246/298/207 cycles
+ARB_PIPE = 1, worst wait = 3 grants (limit 3)
+RESULT: PASS (720 packets checked)
+
+### sw-sw_smoke_test
+UVM_INFO @ 0: reporter [RNTST] Running test sw_smoke_test...
+UVM_INFO tb/uvm/sw_env.svh(70) @ 2145000: uvm_test_top.env.sb [SB] packets in=40 out=40 mismatched=0  latency mean 203 ns, max 630 ns, min 60 ns
+  sw_smoke_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### sw-sw_random_test
+UVM_INFO @ 0: reporter [RNTST] Running test sw_random_test...
+UVM_INFO tb/uvm/sw_env.svh(70) @ 42895000: uvm_test_top.env.sb [SB] packets in=1200 out=1200 mismatched=0  latency mean 202 ns, max 870 ns, min 40 ns
+  sw_random_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### sw-sw_hotspot_test
+UVM_INFO @ 0: reporter [RNTST] Running test sw_hotspot_test...
+UVM_INFO tb/uvm/sw_env.svh(70) @ 38855000: uvm_test_top.env.sb [SB] packets in=400 out=400 mismatched=0  latency mean 917 ns, max 1730 ns, min 50 ns
+  sw_hotspot_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### sw-sw_backpressure_test
+UVM_INFO @ 0: reporter [RNTST] Running test sw_backpressure_test...
+UVM_INFO tb/uvm/sw_env.svh(70) @ 169785000: uvm_test_top.env.sb [SB] packets in=600 out=600 mismatched=0  latency mean 3575 ns, max 21810 ns, min 40 ns
+  sw_backpressure_test : PASSED
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+EXIT 0
+
+### sw-sw_permute_test
+UVM_INFO @ 0: reporter [RNTST] Running test sw_permute_test...
+WARNING: File: tb/uvm/sw_tests.svh Line: 21 : randomize failed to meet constraint.
+UVM_FATAL tb/uvm/sw_tests.svh(26) @ 45000: uvm_test_top.env.in_agt3.sqr@@seq3 [RAND] sw_pkt randomization failed
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    1
+EXIT 0
+
+### sw-summary
+| Test | Result | UVM errors | Packets | Latency mean / max (ns) | Worst RR wait | Output busy % | Sim time |
+|---|---|---|---|---|---|---|---|
+| sw_smoke_test | PASS | 0 | 40 | 203 / 630 | 2 | 60/88/45/64 | 2145 ns |
+| sw_random_test | PASS | 0 | 1200 | 202 / 870 | 3 | 67/63/60/63 | 42895 ns |
+| sw_hotspot_test | PASS | 0 | 400 | 917 / 1730 | 3 | 90/0/0/0 | 38855 ns |
+| sw_backpressure_test | PASS | 0 | 600 | 3575 / 21810 | 3 | 8/8/8/8 | 169785 ns |
+| sw_permute_test | FAIL | 0 | 0 | 0 / 0 | -1 | - | 45 ns |
+
+Merged functional coverage (bin hit by at least one test):
+
+- src x dst: 16/16
+- length: 4/4
+- grant contention: 16/16
+- back-pressure: 8/8
+- **total: 44/44 bins = 100.0%**
+
+FAILED: sw_permute_test
+
+EXIT 1

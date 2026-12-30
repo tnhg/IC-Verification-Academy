@@ -1,0 +1,146 @@
+[
+  {
+    "id": "apbsram",
+    "title": "APB3 与 SRAM · 第一次读对了，第二次呢",
+    "subtitle": "跟着 21 次总线访问定位一次意外的写入，再用 200 个种子核对复位中断的操作。",
+    "level": "进阶",
+    "tags": [
+      "APB3",
+      "SRAM",
+      "参考模型",
+      "变异测试"
+    ],
+    "minutes": 52,
+    "repo": "https://github.com/avanikumar/apb-uvm-verification",
+    "commit": "912776f10e228f856ac2572d1f51f7df73307798",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0",
+    "command": "python labs/apbsram/run.py apbsram",
+    "log": "logs/apbsram.log",
+    "passed": 2,
+    "summary": "默认运行上游定向自检和随机种子 1，分别通过 1,163 与 17,109 次检查。平台探针另查 48 拍。完整回归 200 个种子共 3,430,103 次随机检查，22 个变体均得到定向和随机错值证据。此提交使用 SystemVerilog 自检，仓库名中的 UVM 属后续计划。",
+    "files": [
+      {
+        "path": "logs/apbsram.log",
+        "note": "正常版两项自检与课堂探针。单看 SRAM 开头的行，跟踪第 9 个地址的内容。"
+      },
+      {
+        "path": "logs/apbsram.fault.log",
+        "note": "上游 X 变体。两项自检都报错，却以 0 退出。课堂探针在第 47 拍的 APB 完成沿检出错值。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "从第 20 行跟踪上升沿采样和延后 1 ns 的内部状态，从第 49 行复原写、复位与两次读。"
+      },
+      {
+        "path": "vendor/apbsram/rtl/sram_ctrl.sv",
+        "note": "第 23 行控制何时能写内存，第 40 行在读完成时取出内容。"
+      },
+      {
+        "path": "vendor/apbsram/rtl/apb_regs.sv",
+        "note": "第 49 行用原 EN 位判断 START，第 73 行处理完成与写 1 清除的优先级。"
+      },
+      {
+        "path": "vendor/apbsram/rtl/apb_top.sv",
+        "note": "连接寄存器与 SRAM。区分内部 done 和 STATUS 的 DONE。"
+      },
+      {
+        "path": "vendor/apbsram/docs/spec.md",
+        "note": "六个寄存器与操作规则。总线零等待，SRAM 操作固定三个时钟周期。"
+      },
+      {
+        "path": "vendor/apbsram/tb/apb_tb.sv",
+        "note": "第 269 行对同一批地址复读两轮，观察读操作是否破坏存储。"
+      },
+      {
+        "path": "vendor/apbsram/tb/apb_rand_tb.sv",
+        "note": "第 105 行统计忙时复位，第 223 行开始生成激励，第 310 行等待收尾。"
+      },
+      {
+        "path": "vendor/apbsram/scripts/run_random.py",
+        "note": "查看种子循环如何将逐次结果汇总到 events。"
+      },
+      {
+        "path": "vendor/apbsram/scripts/break_apb.sh",
+        "note": "第 24–34 行判定注错结果，第 65 行移除写使能限制。"
+      },
+      {
+        "path": "logs/trials.json",
+        "note": "逐种子列出检查次数与九种事件计数，可独立核对 200 行。"
+      },
+      {
+        "path": "logs/mutants.json",
+        "note": "22 个变体的文件、修改行和两套测试的首错、结果与编译提示。"
+      },
+      {
+        "path": "logs/random.log",
+        "note": "上游 200 个种子的真实汇总。"
+      },
+      {
+        "path": "logs/directed.log",
+        "note": "原始 CI 的定向编译和测试。"
+      },
+      {
+        "path": "logs/mut-directed.log",
+        "note": "定向检查器原生检出汇总。"
+      },
+      {
+        "path": "logs/mut-random.log",
+        "note": "随机检查器原生检出汇总。"
+      },
+      {
+        "path": "stimulus.py",
+        "note": "独立复算随机激励和事件。对照随机测试台核对 3,000 轮输入。"
+      },
+      {
+        "path": "model.py",
+        "note": "独立预测 48 拍。用完成期限判断 BUSY，用未更新的存储值预测读出。"
+      },
+      {
+        "path": "extended.py",
+        "note": "重跑完整 CI，并独立核对注错与 200 个种子。"
+      },
+      {
+        "path": "vendor/apbsram/LICENSE",
+        "note": "MIT 许可和版权信息。"
+      },
+      {
+        "path": "README.md",
+        "note": "命令、版本锁定、阶段边界及上游说明中的已知偏差。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先找被拒绝的开始请求",
+        "text": "第 2 拍写 CTRL=3，寄存器更新后 en 是 1，开始请求仍然被拒绝。对照第 4 拍 STATUS 的 ERR 和 APB 的 err。"
+      },
+      {
+        "title": "数清中断的操作",
+        "text": "第 12、21、33、42 拍各有 start。按三个周期的延迟推算完成时刻，再找第 23 拍的复位。"
+      },
+      {
+        "title": "找第一处副作用",
+        "text": "从第 36 拍开始核对 cell 和 rdata。回到第 31 拍，找出意外写入的数据来自哪里。"
+      },
+      {
+        "title": "沿总线确认",
+        "text": "第一次读 RDATA 在第 38 拍完成。第二次看第 47 拍，区分内部值改变、SETUP 可见和 ACCESS 正式取数。"
+      },
+      {
+        "title": "检查验收证据",
+        "text": "在 trials.json 取种子 1，核对开始、完成和取消。在 mutants.json 找 X，逐条核对两种检测方法的首错。"
+      }
+    ],
+    "challenge": "如果只读一次，能不能发现读操作偷偷改写了内存？请各列出一个内部证据和一个外部可观测的反例。",
+    "quiz": {
+      "q": "一段测试有 424 次成功启动，4 次忙时复位，尾部已等待排空，期间没有其他中断原因。应观察到多少次正常完成？",
+      "options": [
+        "424 次",
+        "420 次",
+        "428 次"
+      ],
+      "answer": 1,
+      "why": "复位清掉正在处理的操作。最终无未完成项，所以 424 次成功启动中有 420 次正常完成，4 次中断。"
+    }
+  }
+]

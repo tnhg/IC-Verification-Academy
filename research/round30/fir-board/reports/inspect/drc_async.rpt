@@ -1,0 +1,297 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Wed Dec 30 10:19:38 2026
+| Host         : <HOST> running 64-bit major release  (build 9200)
+| Command      : report_drc -checks REQP-1839 -file build/basys3/drc_async.rpt
+| Design       : basys3_top
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : ignored
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: basys3_top
+          Floorplan: design_1
+      Design limits: <entire design considered>
+
+            Checks: REQP-1839
+             Max violations: <unlimited>
+             Violations found: 52
++-----------+----------+----------------------------+------------+
+| Rule      | Severity | Description                | Violations |
++-----------+----------+----------------------------+------------+
+| REQP-1839 | Warning  | RAMB36 async control check | 52         |
++-----------+----------+----------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+REQP-1839#1 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[10] (net: test/retired_reg_rep_rep_0_i_7_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#2 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[11] (net: test/retired_reg_rep_rep_0_i_6_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#3 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[12] (net: test/retired_reg_rep_rep_0_i_5_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#4 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[13] (net: test/retired_reg_rep_rep_0_i_4_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#5 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[14] (net: test/retired_reg_rep_rep_0_i_3_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#6 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[3] (net: test/retired_reg_rep_rep_0_i_14_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#7 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[4] (net: test/retired_reg_rep_rep_0_i_13_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#8 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[5] (net: test/retired_reg_rep_rep_0_i_12_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#9 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[6] (net: test/retired_reg_rep_rep_0_i_11_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#10 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[7] (net: test/retired_reg_rep_rep_0_i_10_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#11 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[8] (net: test/retired_reg_rep_rep_0_i_9_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#12 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ADDRARDADDR[9] (net: test/retired_reg_rep_rep_0_i_8_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#13 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_0 has an input control pin test/retired_reg_rep_rep_0/ENARDEN (net: test/dut_n_15) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#14 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[10] (net: test/retired_reg_rep_rep_0_i_7_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#15 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[11] (net: test/retired_reg_rep_rep_0_i_6_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#16 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[12] (net: test/retired_reg_rep_rep_0_i_5_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#17 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[13] (net: test/retired_reg_rep_rep_0_i_4_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#18 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[14] (net: test/retired_reg_rep_rep_0_i_3_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#19 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[3] (net: test/retired_reg_rep_rep_0_i_14_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#20 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[4] (net: test/retired_reg_rep_rep_0_i_13_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#21 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[5] (net: test/retired_reg_rep_rep_0_i_12_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#22 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[6] (net: test/retired_reg_rep_rep_0_i_11_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#23 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[7] (net: test/retired_reg_rep_rep_0_i_10_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#24 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[8] (net: test/retired_reg_rep_rep_0_i_9_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#25 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ADDRARDADDR[9] (net: test/retired_reg_rep_rep_0_i_8_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#26 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_1 has an input control pin test/retired_reg_rep_rep_1/ENARDEN (net: test/dut_n_15) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#27 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[10] (net: test/retired_reg_rep_rep_0_i_7_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#28 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[11] (net: test/retired_reg_rep_rep_0_i_6_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#29 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[12] (net: test/retired_reg_rep_rep_0_i_5_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#30 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[13] (net: test/retired_reg_rep_rep_0_i_4_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#31 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[14] (net: test/retired_reg_rep_rep_0_i_3_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#32 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[3] (net: test/retired_reg_rep_rep_0_i_14_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#33 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[4] (net: test/retired_reg_rep_rep_0_i_13_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#34 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[5] (net: test/retired_reg_rep_rep_0_i_12_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#35 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[6] (net: test/retired_reg_rep_rep_0_i_11_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#36 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[7] (net: test/retired_reg_rep_rep_0_i_10_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#37 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[8] (net: test/retired_reg_rep_rep_0_i_9_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#38 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ADDRARDADDR[9] (net: test/retired_reg_rep_rep_0_i_8_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#39 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_2 has an input control pin test/retired_reg_rep_rep_2/ENARDEN (net: test/dut_n_15) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#40 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[10] (net: test/retired_reg_rep_rep_0_i_7_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#41 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[11] (net: test/retired_reg_rep_rep_0_i_6_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#42 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[12] (net: test/retired_reg_rep_rep_0_i_5_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#43 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[13] (net: test/retired_reg_rep_rep_0_i_4_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#44 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[14] (net: test/retired_reg_rep_rep_0_i_3_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#45 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[3] (net: test/retired_reg_rep_rep_0_i_14_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#46 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[4] (net: test/retired_reg_rep_rep_0_i_13_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#47 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[5] (net: test/retired_reg_rep_rep_0_i_12_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#48 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[6] (net: test/retired_reg_rep_rep_0_i_11_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#49 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[7] (net: test/retired_reg_rep_rep_0_i_10_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#50 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[8] (net: test/retired_reg_rep_rep_0_i_9_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#51 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ADDRARDADDR[9] (net: test/retired_reg_rep_rep_0_i_8_n_0) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#52 Warning
+RAMB36 async control check  
+The RAMB36E1 test/retired_reg_rep_rep_3 has an input control pin test/retired_reg_rep_rep_3/ENARDEN (net: test/dut_n_15) which is driven by a register (reset_sync_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+

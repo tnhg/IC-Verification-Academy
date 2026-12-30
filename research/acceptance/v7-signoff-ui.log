@@ -1,0 +1,3 @@
+PASS signoff at 320/360/390/1366, rejected incorrect acceptance
+PASS six verdicts, 6 rejected wrong IDs, log, code, report, week notes, reload
+PASS busy server retains archive

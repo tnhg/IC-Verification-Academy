@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-30",
+  "scope": "GH HEAD ZIP hashes and top-level license indicators, no blanket approval. GitLab public names and four project/tree samples. Selected archive refetched by SHA and compared with HEAD byte for byte per file.",
+  "github": [
+    {
+      "repo": "https://github.com/avkcode/verilator-k8s",
+      "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+      "archive_sha256": "484e29e228b4d41a1bf7683bd447122084f17ead8646b8ad6ea6846384978bd9",
+      "files": 12,
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/MaduDayal/4x4-Packet-Router-Verification",
+      "commit": "d314b7e6900724344e899d019f30d81baafab3a9",
+      "archive_sha256": "eb23721872783084685290068eb1da61efe5aaad8c52527efb2f3ad4c6a96e8f",
+      "files": 22,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MasterPlayer/axi_memory_writer_pkt_intr",
+      "commit": "dcf77f7ba56b9659fb43108d98d3953d1fdcb482",
+      "archive_sha256": "7c69d7591f67530dcb7d0c5388efe0205033d734e81aa886a38b1eef5ad66fc8",
+      "files": 9,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/rayyanrashid02/axi-packet-mover",
+      "commit": "193c4d363e8a3a959147e5a97c622d1f31f2bc02",
+      "archive_sha256": "e9f5fd6e1d429afd0750dc13222005005e4df8e069ed6d1753e9dd43ddd10b9c",
+      "files": 9,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Roiasr/SmartNIC_Packet_Filter",
+      "commit": "6852e0e12f70cae3c92585352ed1fed59b43216f",
+      "archive_sha256": "30f9e01d4df9d3af34774a38db220260d9251d4b86db11a05ce52edbfbb19671",
+      "files": 7,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/axis-qos-router",
+      "commit": "d161d93c976a7d897598f5e42b7d952d8a3e9a83",
+      "archive_sha256": "eec98ad6a76473fbd138bc787d83794a0d0558240abf15c4f706428dbc568a18",
+      "files": 54,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sinjinigupta01/dv-regression-framework",
+      "commit": "41a696a3beeb853850d736493bb1e63cc2480681",
+      "archive_sha256": "b91a5848c0a9f3217d870183c3cd82f498e8ea61e7734103cda600555572473e",
+      "files": 84,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/sthornington/gemmm2s",
+      "commit": "a0eae192fe9982976024a69d1aca7afe072b9183",
+      "archive_sha256": "28964b65a50f5857b8a1dec60c9c94f3b5838bfe531948796342870cf435e599",
+      "files": 23,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Therockstar2001/Packet-Router-Qos-Scheduler",
+      "commit": "1721355297a6d42f426d5f59af59e4979a7e4e86",
+      "archive_sha256": "f1279816a77631904ad1e6fe8586d45656ee81136fcf614133f6d233ce89c20a",
+      "files": 6,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Tomer-Harari/lora-telemetry-link",
+      "commit": "111db03e14c34a6b3be659e615874c61ca49d61c",
+      "archive_sha256": "ef8795f2399ca185feacd6677ea0de1217cedd51a181bdbba86398eb3e45c202",
+      "files": 25,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Tomer-Harari/vita49.2-core",
+      "commit": "bdb8381ac057366fae29930ca2b0e44573d21cb9",
+      "archive_sha256": "5d697d992a2a770c27be76d743e3f8974b6cbafa0351077698a7cfd796c79e89",
+      "files": 43,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vrctsssundaram/run-length-trace-compressor",
+      "commit": "e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+      "archive_sha256": "da3b9a2be092fb503adfe0a9718b4da1d61238559bab68e8469b7299e6fd3201",
+      "files": 11,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/yasnakateb/NoCRouter",
+      "commit": "60de4786ba760118a906a4ab87b9742f6706b281",
+      "archive_sha256": "1ef61f3ec629d5df8dfced35daa5074dfb8e2e1d6f8ad698a7339e694833823e",
+      "files": 11,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/YoussefElzainy/Multi-Port-Packet-Router",
+      "commit": "5b0521494a4ac5b8d7a1393e16318ced2e916789",
+      "archive_sha256": "86143a3b0ba206f7500af4eb1cd514d03afa8ebbca5e4dabf040e4f76e983f8b",
+      "files": 11,
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "AXIS switch",
+      "names": [
+        "FaintShadow/flarecharts",
+        "vibeaxis/vibeaxis-switchcraft",
+        "p3m2k/MPSM-X-axis-limit-switch-mount",
+        "francescoracciatti/z-emergency-switch",
+        "zacnoo/open-composite-filter-testing"
+      ]
+    },
+    {
+      "query": "DMA verilog",
+      "names": []
+    },
+    {
+      "query": "NoC Verilog",
+      "names": []
+    },
+    {
+      "query": "packet cocotb",
+      "names": []
+    },
+    {
+      "query": "packet router",
+      "names": [
+        "cfgm-smx1/2n-smx/mp0227-serveis-de-xarxa/packet-tracer-ra7-pt3-router-wifi",
+        "ai-village-agents/open-chat/packets-network-workbench",
+        "halfhiddencode/wisp-bridge",
+        "wlm328cs/packet-journey",
+        "wlm328cs/click",
+        "snowru2021/implementacion-de-vlan-y-vtp",
+        "mariobeltran99/implementacion-de-access-list",
+        "mariobeltran99/implementacion-de-vlan-y-vtp",
+        "JackBauer007/packet-router",
+        "rmj.3197/Cisco-Packet-Tracer-Project",
+        "Concordia/concordia-comp445-2",
+        "amiroooo/AutoControlWithGPS"
+      ]
+    },
+    {
+      "query": "packet switch",
+      "names": [
+        "Some0ne11/intro_to_networks",
+        "jaque_alves/rede-de-computadores",
+        "omidavz/Scenario1",
+        "wlm328cs/packet-journey",
+        "QNZ/packet-drop-prediction",
+        "rmj.3197/Cisco-Packet-Tracer-Project",
+        "Pratikjp90/multi-location-network-in-cpt",
+        "kingsddh/happy-packet-switching",
+        "korczis/snabbswitch",
+        "3aibd/Projet-Reseau-3IBD",
+        "carlos3119/ez430-rf2500-transmission-chain"
+      ]
+    },
+    {
+      "query": "packet SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "packetizer",
+      "names": [
+        "Amonite11/gnome-cmake-packetizer",
+        "Amonite11/gnome-swift-ds-packetizer",
+        "ska-telescope/ska-mid-talondx/firmware/spfrx/ska-mid-spfrx-packetizer",
+        "ska-telescope/ska-mid-talondx/software/cbf/ska-mid-cbf-pst-packetizer-ds",
+        "ska-telescope/ska-mid-talondx/software/spfrx/ska-mid-spfrx-packetizer-ds",
+        "Tianxinxue/rtp_packetizer",
+        "advian-oss/python-serialmsgpacketizer",
+        "advian-oss/python-msgpacketizer",
+        "beings-rcjb/elinux/pyserial-timeoutpacketizer"
+      ]
+    },
+    {
+      "query": "router cocotb",
+      "names": []
+    },
+    {
+      "query": "router Icarus",
+      "names": []
+    },
+    {
+      "query": "router rtl",
+      "names": []
+    },
+    {
+      "query": "router verilog",
+      "names": []
+    },
+    {
+      "query": "stream DMA",
+      "names": [
+        "linkbuildingbyameer/the-ultimate-guide-to-vidmate-no-ads-a-seamless-way-to-download-and-stream-content",
+        "abologna/centos-stream-rdma-core",
+        "feddischson/meta-msgdma-streamer",
+        "feddischson/msgdma-streamer",
+        "detly/i2s_test"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/detly/i2s_test",
+      "commit": "0e94a6746a66db3deb9e9685bac0390bf5140a11",
+      "license": null,
+      "files": 5
+    },
+    {
+      "repo": "https://gitlab.com/feddischson/msgdma-streamer",
+      "commit": "85e27c12629954f1adfd94b0c837da79cbc93cea",
+      "license": null,
+      "files": 31
+    },
+    {
+      "repo": "https://gitlab.com/JackBauer007/packet-router",
+      "commit": "2268d87c46a3a509e5192f21d96a9db837d33496",
+      "license": null,
+      "files": 16
+    },
+    {
+      "repo": "https://gitlab.com/ska-telescope/ska-mid-talondx/firmware/spfrx/ska-mid-spfrx-packetizer",
+      "commit": "3937bdaa427055af05044eb5e92042801f31e887",
+      "license": "bsd-3-clause",
+      "files": 39
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/avkcode/verilator-k8s",
+    "commit": "cd387daa832be20d74dd8b98b861c3ede8ebf7e9",
+    "license": "Apache-2.0",
+    "archive_sha256": "406dfeb9e0b01453fcb5a30df1f2861267856cf776d3eaf471c62514dd6d6d4a"
+  }
+}

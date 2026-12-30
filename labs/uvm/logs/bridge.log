@@ -1,0 +1,240 @@
+project=bridge commit=7ce5eb190bba83329d91e0daaacbb96f9e9a0db6
+e91c084ddede5ddada4093545937a33289e0a692235b0018440248a4b611708b lab_probe.sv
+3b1b29eb3172eeb984543b1082de18b7e0a68e0a855aade7a0000414d3b12542 rtl/axi_to_apb_bridge.v
+80758e5efe11f33766032581881f1711f9d4b966687d5d1dbec4173f8b281af3 tb/agents/apb_agent.sv
+e7b88f2c17a2ebe594b517a707ff9a318b0407a1e4ffccb8c2a8fef1b3164127 tb/agents/apb_monitor.sv
+641f2ad3a9a5d0afeae2af7164c4363d4fa9bb2c21e419892db0cfd3220a8c76 tb/agents/apb_slave_driver.sv
+394c014675076df3b1432ff1e7a3f04d71a3eeb36bd3d9e6034f4d5c28ae0a38 tb/agents/axi_lite_agent.sv
+776603ea60d7f57a97ee7fdfd115fdccf92e1bbacc216aaa4a47f086acb3935c tb/agents/axi_lite_driver.sv
+f2d4639f424d6fe5abe54ff4d4691520321cb19c5150f2bbb8ee76342fafc2e2 tb/agents/axi_lite_monitor.sv
+1c73743966ef2d858518d2dd73c80bf55f046fda772926e23bd736be97e955ce tb/env/axi_to_apb_coverage.sv
+0e1678063a13263631618b135ecbcc755f6fca8d48c9384643ffe46cc77b0981 tb/env/axi_to_apb_env.sv
+5611abdd4dc6430901522d785e492b709efe89db62f583d6467e4d81aa0e667a tb/env/axi_to_apb_scoreboard.sv
+9c198cf531e701619e4ec7c4efbf43bf9c3402df249377bb4ae407e1b62eed08 tb/if/apb_if.sv
+dea3ad4566616e7fab08cde365c954a5461e2d004396fe1a109e41d1748b86bd tb/if/axi_lite_if.sv
+0d489fa15ad78380abb438892102aacde16262b24f20792dc8c8c0dd827663de tb/seq_items/apb_seq_item.sv
+087f583c5c5c9826f9ebb24eb543544acc91a81deec33d4ace81b54730fc724b tb/seq_items/axi_lite_seq_item.sv
+1edbc78129d961de4797adf1a2a4f62a308b0ee121e66e4f93aee41a34634722 tb/tests/axi_lite_seq_lib.sv
+ff26bf82c4a146754996e3b4ce57fcbd225485fb1a0df5894fa5924a823fe3c2 tb/tests/axi_to_apb_base_test.sv
+9f64c8f3715c430edb0f8c6dbb002c4eb4ece0fd632721bdb479f69b28cfc216 tb/top/tb_top.sv
+
+$ xvlog -sv -L uvm -i tb/if -i tb/tests -i tb/env -i tb/agents -i tb/seq_items rtl/axi_to_apb_bridge.v tb/top/tb_top.sv lab_probe.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/bridge-l_y2qqu_/rtl/axi_to_apb_bridge.v" into library work
+INFO: [VRFC 10-311] analyzing module axi_to_apb_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/bridge-l_y2qqu_/tb/top/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/uvm/.build/bridge-l_y2qqu_/lab_probe.sv" into library work
+INFO: [VRFC 10-311] analyzing module lab_probe
+
+
+$ xelab -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -L uvm tb_top lab_probe -s uvm_lab --debug off -mt 4 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : /proj/xbuilds/SWIP/9999.0_0820_0302/installs/lin64/Vivado/2024.1/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.$unit_axi_to_apb_bridge_v_287596...
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.drv_cb
+Compiling module work.mon_cb
+Compiling module work.axi_lite_if
+Compiling module work.slv_cb
+Compiling module work.mon_cb
+Compiling module work.apb_if
+Compiling module work.axi_to_apb_bridge
+Compiling module work.tb_top
+Compiling module work.lab_probe
+Built simulation snapshot uvm_lab
+
+
+plus.args
+-testplusarg UVM_TESTNAME=axi_to_apb_base_test
+-testplusarg UVM_VERBOSITY=UVM_HIGH
+
+
+$ xsim uvm_lab -sv_seed 1 -runall -f plus.args
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/uvm_lab/xsim_script.tcl
+# xsim {uvm_lab} -testplusarg UVM_TESTNAME=axi_to_apb_base_test -testplusarg UVM_VERBOSITY=UVM_HIGH -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test axi_to_apb_base_test...
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               axi_to_apb_base_test    -     @345 
+  env                      axi_to_apb_env          -     @358 
+    apb_agt                apb_agent               -     @381 
+      ap                   uvm_analysis_port       -     @420 
+      drv                  apb_slave_driver        -     @439 
+        rsp_port           uvm_analysis_port       -     @458 
+        seq_item_port      uvm_seq_item_pull_port  -     @448 
+      mon                  apb_monitor             -     @430 
+        mon_ap             uvm_analysis_port       -     @469 
+    axi_agt                axi_lite_agent          -     @371 
+      ap                   uvm_analysis_port       -     @482 
+      drv                  axi_lite_driver         -     @638 
+        rsp_port           uvm_analysis_port       -     @657 
+        seq_item_port      uvm_seq_item_pull_port  -     @647 
+      mon                  axi_lite_monitor        -     @492 
+        mon_ap             uvm_analysis_port       -     @668 
+      sqr                  uvm_sequencer           -     @501 
+        rsp_export         uvm_analysis_export     -     @510 
+        seq_item_export    uvm_seq_item_pull_imp   -     @628 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    cov                    axi_to_apb_coverage     -     @399 
+      analysis_imp         uvm_analysis_imp        -     @408 
+    scb                    axi_to_apb_scoreboard   -     @390 
+      apb_export           uvm_analysis_imp_apb    -     @694 
+      axi_export           uvm_analysis_imp_axi    -     @684 
+--------------------------------------------------------------
+
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO tb/tests/axi_to_apb_base_test.sv(37) @ 0: uvm_test_top [TEST] Executing Directed Write-Readback Sequence...
+BRIDGE_TRACE n=1 write=1 addr=00001000 wait=7 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 215000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x00001000 Data=0xa5a51234
+BRIDGE_TRACE n=2 write=0 addr=00001000 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 265000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x00001000 RData=0xa5a51234
+BRIDGE_TRACE n=3 write=1 addr=00002004 wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 345000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x00002004 Data=0x5a5a9876
+BRIDGE_TRACE n=4 write=0 addr=00002004 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 395000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x00002004 RData=0x5a5a9876
+UVM_INFO tb/tests/axi_to_apb_base_test.sv(46) @ 395000: uvm_test_top [TEST] Executing Constrained Random Burst Sequence...
+UVM_INFO tb/tests/axi_lite_seq_lib.sv(25) @ 395000: uvm_test_top.env.axi_agt.sqr@@rand_seq [axi_lite_random_seq] Starting sequence with 30 transactions
+BRIDGE_TRACE n=5 write=1 addr=d0b842d4 wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 505000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xd0b842d4 Data=0xcc3b89ca
+BRIDGE_TRACE n=6 write=0 addr=f013e76c wait=6 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 665000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xf013e76c RData=0xdeadbeef
+BRIDGE_TRACE n=7 write=0 addr=eecb3054 wait=6 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 825000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xeecb3054 RData=0xdeadbeef
+BRIDGE_TRACE n=8 write=1 addr=0cde1d8c wait=7 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 975000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x0cde1d8c Data=0x3d0d7de2
+BRIDGE_TRACE n=9 write=1 addr=ca4caf38 wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 1095000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xca4caf38 Data=0x32eecb20
+BRIDGE_TRACE n=10 write=0 addr=2716e56c wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1185000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x2716e56c RData=0xdeadbeef
+BRIDGE_TRACE n=11 write=0 addr=a33cc008 wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1265000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xa33cc008 RData=0xdeadbeef
+BRIDGE_TRACE n=12 write=0 addr=3ebe3f28 wait=1 err=1
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1365000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x3ebe3f28 RData=0xdeadbeef
+BRIDGE_TRACE n=13 write=0 addr=f99b62a0 wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1465000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xf99b62a0 RData=0xdeadbeef
+BRIDGE_TRACE n=14 write=0 addr=93d42a80 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1515000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x93d42a80 RData=0xdeadbeef
+BRIDGE_TRACE n=15 write=0 addr=0d6896d4 wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1625000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x0d6896d4 RData=0xdeadbeef
+BRIDGE_TRACE n=16 write=0 addr=a658a7a8 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 1715000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xa658a7a8 RData=0xdeadbeef
+BRIDGE_TRACE n=17 write=1 addr=9ea45cc4 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 1765000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x9ea45cc4 Data=0xc6e4edcd
+BRIDGE_TRACE n=18 write=1 addr=b64bb684 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 1865000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xb64bb684 Data=0x0601293d
+BRIDGE_TRACE n=19 write=1 addr=2d4eb4a0 wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 1965000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x2d4eb4a0 Data=0xe295b7ee
+BRIDGE_TRACE n=20 write=0 addr=c3ad5708 wait=6 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 2105000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xc3ad5708 RData=0xdeadbeef
+BRIDGE_TRACE n=21 write=0 addr=f9679e1c wait=7 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 2225000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xf9679e1c RData=0xdeadbeef
+BRIDGE_TRACE n=22 write=1 addr=ce7d8988 wait=6 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 2335000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xce7d8988 Data=0xe92557f3
+BRIDGE_TRACE n=23 write=1 addr=82ef1940 wait=6 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 2455000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x82ef1940 Data=0x3b9b33c6
+BRIDGE_TRACE n=24 write=0 addr=16bc4d88 wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 2555000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x16bc4d88 RData=0xdeadbeef
+BRIDGE_TRACE n=25 write=1 addr=c9e5263c wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 2655000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xc9e5263c Data=0x38efe5e2
+BRIDGE_TRACE n=26 write=1 addr=1c69a33c wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 2705000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x1c69a33c Data=0xe3cebbb6
+BRIDGE_TRACE n=27 write=1 addr=8e49c4d0 wait=0 err=1
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 2765000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0x8e49c4d0 Data=0x2c25e50e
+BRIDGE_TRACE n=28 write=0 addr=1f858acc wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 2885000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x1f858acc RData=0xdeadbeef
+BRIDGE_TRACE n=29 write=0 addr=d01cf54c wait=1 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 2975000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xd01cf54c RData=0xdeadbeef
+BRIDGE_TRACE n=30 write=0 addr=e0100440 wait=3 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 3105000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xe0100440 RData=0xdeadbeef
+BRIDGE_TRACE n=31 write=0 addr=8f5eb770 wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 3175000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x8f5eb770 RData=0xdeadbeef
+BRIDGE_TRACE n=32 write=0 addr=de090f48 wait=7 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 3345000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0xde090f48 RData=0xdeadbeef
+BRIDGE_TRACE n=33 write=1 addr=cc0f0b5c wait=0 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(73) @ 3425000: uvm_test_top.env.scb [SCB_MATCH] WRITE PASS: Addr=0xcc0f0b5c Data=0xc90fb301
+BRIDGE_TRACE n=34 write=0 addr=1970abf4 wait=2 err=0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(84) @ 3495000: uvm_test_top.env.scb [SCB_MATCH] READ PASS: Addr=0x1970abf4 RData=0xdeadbeef
+UVM_INFO tb/tests/axi_lite_seq_lib.sv(36) @ 3495000: uvm_test_top.env.axi_agt.sqr@@rand_seq [axi_lite_random_seq] Sequence finished successfully
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(19968) @ 3595000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(98) @ 3595000: uvm_test_top.env.scb [SCB_REPORT] ==================================================
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(99) @ 3595000: uvm_test_top.env.scb [SCB_REPORT]  TOTAL TRANSACTIONS VERIFIED : 34
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(100) @ 3595000: uvm_test_top.env.scb [SCB_REPORT]  TOTAL VERIFICATION FAILURES : 0
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(101) @ 3595000: uvm_test_top.env.scb [SCB_REPORT] ==================================================
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(104) @ 3595000: uvm_test_top.env.scb [FINAL_STATUS] ***********************************
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(105) @ 3595000: uvm_test_top.env.scb [FINAL_STATUS] *** UVM TESTBENCH PASSED CLEANLY ***
+UVM_INFO tb/env/axi_to_apb_scoreboard.sv(106) @ 3595000: uvm_test_top.env.scb [FINAL_STATUS] ***********************************
+UVM_INFO E:XilinxVivad\xff\x823.2data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(13673) @ 3595000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   51
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[FINAL_STATUS]     3
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[SCB_MATCH]    34
+[SCB_REPORT]     4
+[TEST]     2
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[axi_lite_random_seq]     2
+
+BRIDGE_CHECK n=34 writes=14 err=2 waits=90 pending=0
+$finish called at time : 3595 ns : File "E:\Xilinx\Vivado\2023.2\data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 22:56:44 2026...
+
+PASS axi_to_apb_base_test | 34 verified, 2 injected errors mapped, 90 wait cycles
+PASS ALL

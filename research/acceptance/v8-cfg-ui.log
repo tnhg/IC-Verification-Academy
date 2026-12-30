@@ -1,0 +1,9 @@
+PASS 320 cfg-route all events, pin history, both results and fixture
+PASS 320 cfg-type all events, pin history, both results and fixture
+PASS 320 cfg-handle all events, pin history, both results and fixture
+PASS 320 cfg-refresh all events, pin history, both results and fixture
+PASS 1360 cfg-route all events, pin history, both results and fixture
+PASS 1360 cfg-type all events, pin history, both results and fixture
+PASS 1360 cfg-handle all events, pin history, both results and fixture
+PASS 1360 cfg-refresh all events, pin history, both results and fixture
+PASS altered normal, fault and fixture rejected

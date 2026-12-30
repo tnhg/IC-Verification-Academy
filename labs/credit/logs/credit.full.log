@@ -1,0 +1,96 @@
+https://github.com/meetbhadra701-cloud/creditbridge-dv @ c619dc283a9b6e49dae6d36e19552d06afe3a28b
+2026-12-29T21:42:39.739799+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+verilator Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+verilator_coverage Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+z3 Z3 version 4.13.3 - 64 bit
+g++ x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+$ make lint
+EXIT 0
+$ make test
+EXIT 0
+$ make regression
+EXIT 0
+$ make uvm-smoke UVM_SEED=101
+EXIT 0
+$ make uvm-test UVM_SEED=202
+EXIT 0
+$ make uvm-regression UVM_SEEDS=202 1 2 3 4 5 6 7 8 9 10
+EXIT 0
+$ make coverage UVM_SEED=1
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_stress_test +ntb_random_seed=404 +verilator+seed+404 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_reset_test +ntb_random_seed=710 +verilator+seed+710 +CB_COV_DEBUG +CB_DEBUG +CB_RESET_AFTER=5 +CB_RESET_CYCLES=3
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_credit_return_test +ntb_random_seed=711 +verilator+seed+711 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_target_test +ntb_random_seed=712 +verilator+seed+712 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_coverage_cross_test +ntb_random_seed=713 +verilator+seed+713 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_backpressure_one_test +ntb_random_seed=714 +verilator+seed+714 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_backpressure_one_test +ntb_random_seed=715 +verilator+seed+715 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_random_test +ntb_random_seed=1 +verilator+seed+1 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ Vcreditbridge_uvm_top +UVM_TESTNAME=cb_uvm_random_test +ntb_random_seed=2 +verilator+seed+2 +CB_COV_DEBUG +CB_DEBUG
+EXIT 0
+$ verilator_coverage --write merged.dat uvm/uvm_smoke/coverage.dat uvm/uvm_regression_seed202/coverage.dat uvm/uvm_regression_seed1/coverage.dat uvm/uvm_regression_seed2/coverage.dat uvm/uvm_regression_seed3/coverage.dat uvm/uvm_regression_seed4/coverage.dat uvm/uvm_regression_seed5/coverage.dat uvm/uvm_regression_seed6/coverage.dat uvm/uvm_regression_seed7/coverage.dat uvm/uvm_regression_seed8/coverage.dat uvm/uvm_regression_seed9/coverage.dat uvm/uvm_regression_seed10/coverage.dat extra/404/coverage.dat extra/710/coverage.dat extra/711/coverage.dat extra/712/coverage.dat extra/713/coverage.dat extra/714/coverage.dat extra/715/coverage.dat
+EXIT 0
+$ verilator_coverage --report summary,hier merged.dat
+EXIT 0
+$ make mutation-test
+EXIT 0
+$ make uvm-mutation-test
+EXIT 0
+
+COMPILE 10 UVM builds, 306 reviewed width messages in each
+UVM PASS smoke seed=101 accepted=8 outputs=8 flushed=0 pending=0 merged=18/52
+UVM PASS random seed=202 accepted=70 outputs=70 flushed=0 pending=0 merged=32/52
+UVM PASS random seed=1 accepted=75 outputs=75 flushed=0 pending=0 merged=32/52
+UVM PASS random seed=2 accepted=71 outputs=71 flushed=0 pending=0 merged=32/52
+UVM PASS random seed=3 accepted=76 outputs=76 flushed=0 pending=0 merged=32/52
+UVM PASS random seed=4 accepted=69 outputs=69 flushed=0 pending=0 merged=33/52
+UVM PASS random seed=5 accepted=70 outputs=70 flushed=0 pending=0 merged=33/52
+UVM PASS random seed=6 accepted=69 outputs=69 flushed=0 pending=0 merged=34/52
+UVM PASS random seed=7 accepted=78 outputs=78 flushed=0 pending=0 merged=34/52
+UVM PASS random seed=8 accepted=66 outputs=66 flushed=0 pending=0 merged=34/52
+UVM PASS random seed=9 accepted=70 outputs=70 flushed=0 pending=0 merged=34/52
+UVM PASS random seed=10 accepted=74 outputs=74 flushed=0 pending=0 merged=34/52
+UVM PASS coverage_stress seed=404 accepted=37 outputs=37 flushed=0 pending=0 merged=44/52
+UVM PASS reset seed=710 accepted=11 outputs=10 flushed=1 pending=0 merged=44/52
+UVM PASS credit_return seed=711 accepted=11 outputs=11 flushed=0 pending=0 merged=44/52
+UVM PASS coverage_target seed=712 accepted=19 outputs=19 flushed=0 pending=0 merged=47/52
+UVM PASS coverage_cross seed=713 accepted=54 outputs=54 flushed=0 pending=0 merged=51/52
+UVM PASS backpressure_one seed=714 accepted=24 outputs=24 flushed=0 pending=0 merged=52/52
+UVM PASS backpressure_one seed=715 accepted=24 outputs=24 flushed=0 pending=0 merged=52/52
+ACCEPTED STREAM 1 9ed97b24c94596e7fdfcb172457b0e853eb13d240dde12573fca1d49afbe9496
+ACCEPTED STREAM 2 bccab7747cdf411d7ecfb400949ae63a80e84a15d5173df6865b3200fb7ded46
+Coverage Summary:
+  line       : 28.7% ( 3739/13034)
+  toggle     : 100.0% ( 1062/ 1062)
+  branch     : 13.4% ( 2315/17228)
+  expr       : 19.3% (  410/ 2127)
+  fsm_state  : 0.0% (    0/    0)
+  fsm_arc    : 0.0% (    0/    0)
+  covergroup : 100.0% (   52/   52)
+ACTIVATED_UNDETECTED negative_control_original directed_rc=0 uvm_compile=0 uvm_rc=0 signature=clean
+DETECTED_FUNCTIONAL credit_decrement directed_rc=1 uvm_compile=0 uvm_rc=1 signature=creditbridge_sva.sv:32: Assertion failed
+DETECTED_FUNCTIONAL fifo_order directed_rc=1 uvm_compile=0 uvm_rc=0 signature=SB_MISMATCH x75
+DETECTED_FUNCTIONAL tlast directed_rc=1 uvm_compile=0 uvm_rc=0 signature=SB_MISMATCH x16
+DETECTED_FUNCTIONAL reset_pointer_retention directed_rc=1 uvm_compile=0 uvm_rc=0 signature=SB_MISMATCH x8
+DETECTED_FUNCTIONAL return_increment directed_rc=1 uvm_compile=0 uvm_rc=1 signature=creditbridge_sva.sv:43: Assertion failed
+INFRASTRUCTURE_FAILURE unknown_test compile=0 uvm_rc=0 signature=INVTST
+PASS credit full | 14 directed | UVM smoke 1 + random 11 + 6 targeted tests | covergroup 52/52 | mutations 5/5 + 5/5

@@ -1,0 +1,15 @@
+{
+  "fault.log": "c3d2bfc6e130899075ffc633e0950bbc95abcd747963c9975a999b7e8f09a97c",
+  "LICENSE": "48bb6b06b9973cb687ebee134c2490fed477305aa656e73ed53a7f1bab8212d1",
+  "mode_sweep.sv": "83160b53a4ece14050d7b3638681c0482d6f7d76e8b541f59b7f1db6b0c78bc0",
+  "README.md": "0739e4038b97a6fb5c7165f1feddbd8508c1c2dc9ec06ffea7c4400ab57b0fdf",
+  "run.log": "1d1c382d9140b88cd7f67d91490b5753fdbafa2c5e13e0cf03a36dc8c2aecb66",
+  "Verilog/sim/SPI_Master_TB.sv": "91b380a0681502ef0d79a56c3237c6bed6782a4b97ffad6e8dd0dc31b200e55d",
+  "Verilog/sim/SPI_Master_With_Single_CS_TB.sv": "79f8174d569db6625c67f85770c49d7475c2365ee35cde47fe669c5550e5f881",
+  "Verilog/source/SPI_Master.v": "61bcaf5c4f81ef1f6bb247114ac51155e32ed714eca371f207a0793928771842",
+  "Verilog/source/SPI_Master_With_Single_CS.v": "2cdd665959f683806da46daa273688e1a3b2aad53900b068ff4340d697af4f2c",
+  "VHDL/sim/SPI_Master_TB.vhd": "572b831fcf1ee4c4f6d25c82d01da31643253ddd3cebf21ddfdb0b5f45b93e35",
+  "VHDL/sim/SPI_Master_With_Single_CS_TB.vhd": "540e32a498a618f0162f4a94d2f41520a09889c98b0bf1aa6ef75ac4d3e3d673",
+  "VHDL/source/SPI_Master.vhd": "3373c8074640d06836c1ccff8f030b9097ace7d6a1272fcc5cab1c321a483ff2",
+  "VHDL/source/SPI_Master_With_Single_CS.vhd": "13cc580046dd81851db901f87597e76cf30c0fbab3f551f6816c91df7b8a5f20"
+}

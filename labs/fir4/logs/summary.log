@@ -1,0 +1,146 @@
+00001  https://github.com/Albin-cleatus/fixed-point-fir-rtl @ fd5a9d164efe89226ded684aa08eb67d785291bf
+00002  Icarus Verilog version 12.0 (stable) ()
+00003  Icarus Verilog runtime version 12.0 (stable) ()
+00004  Python 3.11.13
+00005  UTC 2026-12-30T02:04:37.352998+00:00
+00014  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+00015  $ make clean
+00017  EXIT 0
+00018  $ make all
+00026  PASS arithmetic: 102401 edge/random cases (Python only)
+00027  seed=42 cycles=200076 accepted=115484 retired=111890 reset_flushed=3594 stalled=60047
+00028  PASS: both RTL implementations match oracle for 200076 cycles
+00030  PASS arithmetic: 102401 edge/random cases (Python only)
+00031  seed=9001 cycles=200076 accepted=115507 retired=111947 reset_flushed=3560 stalled=60030
+00032  PASS: both RTL implementations match oracle for 200076 cycles
+00034  PASS arithmetic: 102401 edge/random cases (Python only)
+00035  seed=20261214 cycles=200077 accepted=115050 retired=111586 reset_flushed=3464 stalled=60400
+00036  PASS: both RTL implementations match oracle for 200077 cycles
+00038  PASS arithmetic: 102401 edge/random cases (Python only)
+00039  seed=314159 cycles=200076 accepted=115362 retired=111885 reset_flushed=3477 stalled=59953
+00040  PASS: both RTL implementations match oracle for 200076 cycles
+00042  PASS arithmetic: 102401 edge/random cases (Python only)
+00043  seed=271828 cycles=200076 accepted=115487 retired=112079 reset_flushed=3408 stalled=60444
+00044  PASS: both RTL implementations match oracle for 200076 cycles
+00751  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+01448  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+01454    "direct": 781,
+01455    "shiftadd": 477,
+01714  SAT proof finished - no model found: SUCCESS!
+01727  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+01729  EXIT 0
+01730  $ make test
+01732  PASS arithmetic: 102401 edge/random cases (Python only)
+01733  seed=42 cycles=200076 accepted=115484 retired=111890 reset_flushed=3594 stalled=60047
+01735  PASS: both RTL implementations match oracle for 200076 cycles
+01737  EXIT 0
+01738  $ make wave COUNT=300
+01740  PASS arithmetic: 102401 edge/random cases (Python only)
+01741  seed=42 cycles=376 accepted=212 retired=208 reset_flushed=4 stalled=126
+01743  VCD info: dumpfile build/fir4.vcd opened for output.
+01744  PASS: both RTL implementations match oracle for 376 cycles
+01746  EXIT 0
+01747  VCD 330904 d45d37a53ea0610f63169f10d55f0effeda91d3cec2017b969a6767b613251da
+01748  $ make wave
+01750  PASS arithmetic: 102401 edge/random cases (Python only)
+01751  seed=42 cycles=200076 accepted=115484 retired=111890 reset_flushed=3594 stalled=60047
+01753  VCD info: dumpfile build/fir4.vcd opened for output.
+01754  PASS: both RTL implementations match oracle for 200076 cycles
+01756  EXIT 0
+01757  VCD 195430531 7c64cf9a9077f54463579f028db39856a56b44832aee52c8c432a623d3ea81f1
+01758  $ gtkwave build/fir4.vcd
+01760  GTKWave Analyzer v3.3.103 (w)1999-2019 BSI
+01763  [2000765000] end time.
+01764  WINDOW GTKWave - build/fir4.vcd
+01766  EXIT 0
+01767  $ make -f Makefile.de2 check
+01769  Golden ROM 256 vectors SHA256 e8f64036931b63e5d713ca2f9b78f726a403a85ebd7b89d4f6eb693a32822b1a
+01777  PASS pipeline round=0 samples=256 cycles=258
+01778  PASS pipeline round=1 samples=256 cycles=475
+01779  PASS pipeline round=2 samples=256 cycles=405
+01780  PASS pipeline round=3 samples=256 cycles=374
+01781  PASS pipeline round=4 samples=256 cycles=351
+01782  PASS pipeline round=5 samples=256 cycles=382
+01792  PASS BIST trial=0 normal_count=256 injected_fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 cycles=4096
+01793  PASS BIST trial=1 normal_count=256 injected_fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 cycles=4096
+01796  4096-word 35-bit board ROM SHA256 19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc
+01804  PASS stress epoch=0 outputs=4096 cycles=4098
+01805  PASS stress epoch=1 outputs=4096 cycles=6609
+01806  PASS stress epoch=2 outputs=4096 cycles=6661
+01807  PASS stress epoch=3 outputs=4096 cycles=6737
+01808  PASS stress epoch=4 outputs=4096 cycles=6644
+01809  PASS stress epoch=5 outputs=4096 cycles=6674
+01810  PASS stress epoch=6 outputs=4096 cycles=6827
+01811  PASS stress epoch=7 outputs=4096 cycles=6771
+01812  PASS stress epoch=8 outputs=4096 cycles=6600
+01813  PASS stress epoch=9 outputs=4096 cycles=6687
+01814  PASS stress epoch=10 outputs=4096 cycles=6717
+01815  PASS stress epoch=11 outputs=4096 cycles=6790
+01816  PASS stress epoch=12 outputs=4096 cycles=6694
+01817  PASS stress epoch=13 outputs=4096 cycles=6722
+01818  PASS stress epoch=14 outputs=4096 cycles=6646
+01819  PASS stress epoch=15 outputs=4096 cycles=6753
+01820  PASS stress epoch=16 outputs=4096 cycles=6632
+01821  PASS stress epoch=17 outputs=4096 cycles=6692
+01822  PASS stress epoch=18 outputs=4096 cycles=6742
+01823  PASS stress epoch=19 outputs=4096 cycles=6743
+01824  PASS stress epoch=20 outputs=4096 cycles=6680
+01825  PASS stress epoch=21 outputs=4096 cycles=6685
+01826  PASS stress epoch=22 outputs=4096 cycles=6828
+01827  PASS stress epoch=23 outputs=4096 cycles=6639
+01828  PASS stress epoch=24 outputs=4096 cycles=6701
+01829  PASS stress total=102400 functional_bins=6/6 gaps=34196 stalls=36349 full=31025 simultaneous=84550 rails=804 long_stall_episodes=168
+01833  4096-word 35-bit board ROM SHA256 19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc
+01841  PASS extended BIST trial=0 outputs=4096 good_cycles=16388 fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 timeout_cycles=131072
+01842  PASS extended BIST trial=1 outputs=4096 good_cycles=16388 fault_detected=1 watchdog_detected=1 unknown_word_detected=1 unknown_drain_detected=1 timeout_cycles=131072
+01850  seed=42 cycles=10009 accepted=5641 retired=5182 flushed=459 stalled=3421 full_resets=208
+01851  PASS V3 independent oracle: 10009 cycles
+01853  seed=9001 cycles=10008 accepted=5640 retired=5215 flushed=425 stalled=3452 full_resets=187
+01854  PASS V3 independent oracle: 10008 cycles
+01856  seed=20261214 cycles=10008 accepted=5686 retired=5237 flushed=449 stalled=3385 full_resets=202
+01857  PASS V3 independent oracle: 10008 cycles
+01859  seed=314159 cycles=10008 accepted=5648 retired=5238 flushed=410 stalled=3395 full_resets=186
+01860  PASS V3 independent oracle: 10008 cycles
+01862  seed=271828 cycles=10009 accepted=5614 retired=5157 flushed=457 stalled=3465 full_resets=208
+01863  PASS V3 independent oracle: 10009 cycles
+02541  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+05949  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+06430  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+06728  SAT proof finished - no model found: SUCCESS!
+06741  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+06744  Half-power cutoff: 0.15007557 * fs
+06745  f/fs=0.00 |H|=1.00000000 dB=0.000
+06746  f/fs=0.10 |H|=0.86023870 dB=-1.308
+06747  f/fs=0.20 |H|=0.52950850 dB=-5.523
+06748  f/fs=0.25 |H|=0.35355339 dB=-9.031
+06749  f/fs=0.30 |H|=0.20307481 dB=-13.847
+06750  f/fs=0.40 |H|=0.02950850 dB=-30.601
+06751  f/fs=0.50 |H|=0.00000000 dB=-inf
+06759  PASS streaming impulse example: five bit-exact outputs
+07041  Induction step proven: SUCCESS!
+07054  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+07061  PASS: file stream accepted=4133 retired=4133 cycles=6201
+07067  PASS: file stream accepted=1 retired=1 cycles=3
+07071  Ran 8 tests in 8.617s
+07073  OK
+07083  PASS board wrapper: 4096 retirements, PASS LED, no FAIL/timeout, cycles=16388
+07084  PASS board wrapper: 4096 retirements, PASS LED, no FAIL/timeout, cycles=16388
+07085  PASS board negative control: LEDR=01000000000 LEDG=00 cycles=5
+07086  PASS board negative control: LEDR=11000000000 LEDG=00 cycles=131072
+07087  PASS board wrapper: 4096 retirements, PASS LED, no FAIL/timeout, cycles=16388
+07088  PASS board reset synchronizer, mid-test abort, repeated LED status and negative controls
+07099  PASS basys3 wrapper: power-on, re-run, bad vector, watchdog, recovery, empty ROM
+09478  Warnings: 16 unique messages, 16 total
+09480  Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+09482  EXIT 0
+09483  MAP PASS RAMB36E1=4 addr_bits=12 data_bits=35 rows=4096 used_bits=143360 sha256=19bcb1dd9485a14a1f2ac163cef1a6aa7e0c9a57efd1fc99352311314c1e43bc
+09484  SNAPSHOT 98b8cf289f79e64e58a10e73edffbb12b823dab21797c4f10c9cdf265e4071b6
+09485  $ python3 examples/run_stream.py examples/samples.txt --out build/file-stream.csv
+09490  PASS: file stream accepted=13 retired=13 cycles=21
+09492  PASS: 13 RTL outputs match independent convolution; build/file-stream.csv
+09493  EXIT 0
+09509  $ python3 examples/run_stream.py examples/samples.txt --out build/tail.csv --flush-tail
+09514  PASS: file stream accepted=16 retired=16 cycles=25
+09516  PASS: 16 RTL outputs match independent convolution; build/tail.csv
+09517  EXIT 0
+09536  PASS fir4 full | V1/V2=1000381 cycles V3=50042 cycle-stress,102400 stress outputs | 6/6 events | math SAT + protocol BMC/induction | 8 file tests | ROM=4096x35 verified

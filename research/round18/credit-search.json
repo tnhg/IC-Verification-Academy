@@ -1,0 +1,454 @@
+{
+  "round": "round18",
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per query. Discovery only.",
+  "results": [
+    {
+      "query": "\"out-of-order\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "ananthbhat94/DDR4MemoryController",
+        "sashwath281/arm-ooo-cpu",
+        "kagandikmen/Qu",
+        "shrutsiv/out-of-order",
+        "faidfaisal/Out-of-Order-RISC-Processor",
+        "Vish7373/RISC-V-Out-of-Order-CPU",
+        "andersontruong/riscv-verilog",
+        "OR5-LABS/ROBX",
+        "gaerisen/riscv",
+        "ambarnoatay/RISCV_RTL",
+        "wts0nh/toy-ssooo-sparcv8",
+        "nithishkanna637/axi3_uvm_vip",
+        "nithishkanna843/axi-protocol-uvm-tb",
+        "benschreiber/topaz",
+        "acmpesuecc/diablo",
+        "felixonmars/SoomRV",
+        "akarxxx1030/diablo",
+        "stavya3/diablo",
+        "Priyanshumishra77/diablo",
+        "aaumsq/topaz",
+        "mukullokhande99/Qu",
+        "robbiewei0618/axi4-uvm-vip",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "qshan/DDR4MemoryController",
+        "mzpmazeping/DDR4MemoryController",
+        "owenustc/DDR4MemoryController",
+        "shh8228/DDR4MemoryController",
+        "Yuxin-Yu/DDR4MemoryController",
+        "shiyi1234/DDR4MemoryController",
+        "lanxinzhang1994/DDR4MemoryController"
+      ]
+    },
+    {
+      "query": "\"reorder buffer\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "faidfaisal/Out-of-Order-RISC-Processor"
+      ]
+    },
+    {
+      "query": "\"outstanding\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "sarthak-varshney-dv/axi4-pipelined-uvm-vip",
+        "Raveem13/axi4-mem-vip",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "KartikVerma07/Verification-of-AXI4-Slave-using-UVM"
+      ]
+    },
+    {
+      "query": "\"tagged\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "Manoj-kumar-45/cache-memory-design-and-verification",
+        "Ashish-Memane/AXI5_Verification_IP",
+        "hongzhengTian/Associative-Processor-on-FPGA"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"pipeline\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "Tanishh34/Pipelined_RISC-V_with_Systolic_Array_and_Hazard_Unit",
+        "RivoryxaTechnologies/uvm-alu-testbench"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"stream\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor",
+        "ethanacharyaa/asynchronous-fifo",
+        "mani-deep-reddy/AXIVer",
+        "JaiminKadiwal/verified-rtl-blocks",
+        "jtrejoss/axis-fcs-uvm"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"packet\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "MaduDayal/4x4-Packet-Router-Verification"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"router\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock"
+      ]
+    },
+    {
+      "query": "\"pipelined\" \"verification\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "tb-rohan/pipelined-riscv-processor",
+        "botirkhan/riscv-pipelined-cpu",
+        "manojit1205/rv32i-5stage-pipelined-processor",
+        "ivanchen401-alt/rv32i-pipelined-core",
+        "Charan2435/riscv-uvm-verification",
+        "ashishkommineni/ahb-lite-uvm-verification",
+        "niumuzhi2004/risc-v-uvc",
+        "saibhanutejaswini/pipelined-riscv-rv32i-processor",
+        "Heliemdiety/HeliemCore-2.0",
+        "alexk109/rv32i-proj",
+        "AlanGabriel-CS/RISC-V-PIPELINE-SIM",
+        "tirthp14/rv32i-pipeline",
+        "Moksh636/tinynpu-rtl-to-gds",
+        "SUMANTH-SOMA/riscv-rv32i-processor",
+        "Nitishkumar-eng/AES-128-Hardware-Accelerator",
+        "VishalAyyappan/riscv32i-5stage-uvm",
+        "Giovanni-Del-Bianco/ML-KEM-NTT-Butterfly-Accelerator",
+        "SaiRishithaDharoor/RISC-V_ALU_Formal_Verification_PicoRV32",
+        "RivoryxaTechnologies/uvm-alu-testbench",
+        "wongzinc/riscv-cpu",
+        "siddhaantxsingh/RISCV-CPU",
+        "gitfahadahmad/RISC-V-SoC-with-Systolic-Convolution-Accelerator",
+        "HalfW-dev/riscv-osu",
+        "Tarun-Kandare/Data-Flow-Hazard-Detection-RAW-Hazards-for-RISC-V-Processor",
+        "Lowki00/fpga-low-latency-market-pipeline",
+        "efedemi/cordic-sincos",
+        "useless-husband/rv32-pipeline",
+        "hjsanjana/riscv-uvm-pipeline",
+        "devanshjoshi08/RISCV-RV32IM-Processor",
+        "faidfaisal/Out-of-Order-RISC-Processor"
+      ]
+    },
+    {
+      "query": "\"credit\" \"verification\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "Ken-LuWeiRu-AI/pcie6-flit-uvm"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "manasa-ashwathappa/apb4-regbank-verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "iamavolk/UVM_3.1_Testbench",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "Sathwick-kesagani/uart-rtl-verification",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"constrained random\" \"pipeline\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "OnMason/RV32I-Pipelined-Processor",
+        "rubayatfareen/rtl-based-risc16-architecture"
+      ]
+    },
+    {
+      "query": "\"stream\" \"backpressure\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "Jobanpreet-Brar/LZ77_AXI-Stream_Decompressor",
+        "vrctsssundaram/axi4-stream-protocol-monitor",
+        "chipc2svlsilab/LZ77_AXI-Stream_Decompressor"
+      ]
+    },
+    {
+      "query": "\"transaction\" \"out-of-order\" language:SystemVerilog license:mit size:<800",
+      "names": []
+    },
+    {
+      "query": "\"scoreboard\" \"ready\" language:SystemVerilog license:mit size:<800",
+      "names": [
+        "kaushikvelapareddy-vlsi/axi2apb_vip",
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"outstanding\" language:SystemVerilog license:apache-2.0 size:<1000",
+      "names": []
+    },
+    {
+      "query": "\"out-of-order\" language:SystemVerilog license:apache-2.0 size:<950",
+      "names": [
+        "verification-explorer/out_of_order_comparator",
+        "cwu766485-ctrl/PrismRV32",
+        "UILPX/rv32im-ooo-cpu",
+        "markshinyounglee/ECE189ProcessorProject",
+        "ATMEGA328P-RV32I/Superscalar-OoO-RV32I-Processor"
+      ]
+    },
+    {
+      "query": "\"out-of-order\" \"verification\" language:SystemVerilog size:<500",
+      "names": [
+        "vinayakvision/Out-of-Order-Execution-Engine-Verification-",
+        "blackskyi/ooo-cpu-verification",
+        "faidfaisal/Out-of-Order-RISC-Processor",
+        "nithishkanna843/axi-protocol-uvm-tb",
+        "humin111/armv8-soc-uvm",
+        "karolamgadsedrak-arch/group-3-backend",
+        "deep16-02/tomasulo-rv32i-OoO",
+        "shivam10700/axi4-uvm-verification",
+        "divya0303v/APB-Slave-MemoryModel",
+        "badrinadh3855/AXI3-VIP-Verification-Intellectual-Property-",
+        "xiaoweish/armv8-soc-uvm",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "KartikVerma07/Verification-of-AXI4-Slave-using-UVM",
+        "Joshisubhash/AXI4_PROTOCOL",
+        "jimjiang2/spec_to_rtl_agent_benchmark"
+      ]
+    },
+    {
+      "query": "\"tagged\" \"verification\" language:SystemVerilog size:<800",
+      "names": [
+        "pasinponsww/FPGA-RFID",
+        "voR789/uvm-tcs-verification",
+        "Annapurna-2005/alu-systemverilog-verification",
+        "Ajayyyyyyyyyyy/axi-stream-bridge-uvm-verification",
+        "Manoj-kumar-45/cache-memory-design-and-verification",
+        "Ashish-Memane/AXI5_Verification_IP",
+        "pav-kum-07/Dual-Core-MESI-L1-Cache-Controller",
+        "jrobin217/L1Cache-Design-in-AMD-VIvado"
+      ]
+    },
+    {
+      "query": "\"reorder\" \"scoreboard\" language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "\"tagged\" language:Verilog license:mit size:<500",
+      "names": [
+        "ianhchuang/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "lyalfred/Freeze-Tag-in-Verilog",
+        "AkashKumar4243/Design-of-a-Level-1-Cache-Module",
+        "moushmi08/l1-cache-verilog",
+        "llb126yx/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "EPCglobal/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "OverLoadJarvis/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "RenjieZhao/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "Peter-beeler/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "wangyaobsz/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "duguwuji/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "gsch/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "Dyl777/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "goiw111/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "Rohau/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "hitctrl2013/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "K486D2/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "2php/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "tanbour/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "cc2462169018-tech/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "lankuaker/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "XuTangle/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "wlduan/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "sysumixd/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "mfkiwl/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "yinziyu/EPC-Gen2-RFID-Tag-Baseband-Processor",
+        "tanmay7goyal/Design-of-a-Level-1-Cache-Module",
+        "Mangalje/Design-of-a-Level-1-Cache-Module-",
+        "saptarshi2017biswas-cyber/Design-of-a-Level-1-Cache-Module-"
+      ]
+    },
+    {
+      "query": "\"out-of-order\" language:Verilog license:mit size:<600",
+      "names": [
+        "gitmehrdad/Superscalar-MIPS",
+        "priverse001/32-Bit-risc_v_out_of_order_processor",
+        "doug65536/toycore",
+        "Korlos79/Out-of-Order-RISC-V-Processor-Design-RV32IMF-ISA-with-AXI4.0-Interface",
+        "mnnuahg/OOOCPU",
+        "r03312317-cloud/riscv-fpga-soc",
+        "mfkiwl/OOOCPU",
+        "random-unknown-username/NullCoreLinux"
+      ]
+    },
+    {
+      "query": "\"credit-based\" language:SystemVerilog license:mit size:<600",
+      "names": [
+        "reyan1144/credit-mesh-noc",
+        "Ken-LuWeiRu-AI/pcie6-flit-uvm"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" in:readme \"tagged\" language:SystemVerilog license:mit size:<650",
+      "names": [
+        "Love-Tolstoy/verilator_test",
+        "tarang727/uvm-async-fifo",
+        "Ofrank-design/network_switch_uvm",
+        "CircuitSage25/SystemVerilog-OOP-Lab",
+        "ahmed-inam/AXI4",
+        "chinmayee1a/SECURE-UART-WITH-AES-128-GCM-AND-CRC-16",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "NGrayCE/RTL-Verification-Skill",
+        "OnMason/Systolic-MAC-Accelerator",
+        "hjsanjana/riscv-uvm-pipeline",
+        "hjsanjana/mesi-coherency-uvm",
+        "Nitishkumar-eng/SRAM-BIST-BISR-Controller",
+        "Yibo2810/Arctyma",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+        "tcheol/cache-controller"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" \"outstanding\" in:readme language:SystemVerilog license:mit size:<400",
+      "names": [
+        "SandeepGorrepati/axi4lite-uvm-verification",
+        "ahmed-inam/AXI4",
+        "rahul-6266/axi4-verification-platform",
+        "kwe777/axi-matrix-uvm-windows",
+        "ed766/AXI4-QoS-Fabric-DV",
+        "sinjinigupta01/AXI4-Lite-UVM-Verification",
+        "Sanchronyx/digital-design",
+        "mfatgg/same-firmware-renode-systemc-verilator",
+        "CircuitSage25/AXI4-Lite-Protocol-Verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "nilaymastaadmi/axi-cdc-uvm",
+        "SarangKudtarkar/axi4lite-uvm-verification",
+        "gowthamaruthi/axi-stream-cdc-subsystem",
+        "yash-agrawal20/axi4lite-apb3-bridge-dv",
+        "Nitishkumar-eng/AXI4-UVM-Verification-IP",
+        "Wafer0/axi4-interconnect-verification",
+        "mani-deep-reddy/AXIVer",
+        "hjsanjana/pcie-tlp-uvm-verif",
+        "3more102/UCIe4-Ready-ChipletLink-Reliable-Die-to-Die-Adapter-Design-and-UVM-Verification",
+        "irsyadinexus/test-async-fifo",
+        "Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC",
+        "tcheol/cache-controller"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" \"pipeline\" in:readme language:SystemVerilog license:mit size:<350",
+      "names": [
+        "sskonda/Transformer-Oriented-GPU-Streaming-Multiprocessor",
+        "RivoryxaTechnologies/uvm-alu-testbench",
+        "Aneesh495/quasar",
+        "robbiewei0618/fp32-axi4lite-uvm",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "CircuitSage25/UVM-Verification-Lab",
+        "hjsanjana/gpu-warp-scheduler-sva",
+        "Divyansh12-86/display-sink-rtl",
+        "RivoryxaTechnologies/fifo-assertion-verification",
+        "Ankur-ver/ARME",
+        "avinashkollu-git/rv32-emu-verif",
+        "mani-deep-reddy/AXIVer",
+        "s1nn01/apexGPU",
+        "samlin-2025/rv32i-pipeline",
+        "Jimmy-Xi/forgedsp",
+        "HIMANSHUMOURYADTU/verisoc",
+        "Karim-khodr/riscv-sv-verification",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "Mahendr99ar/pkt-switch-uvm",
+        "ashishkommineni/14-days-of-rtl",
+        "hjsanjana/riscv-uvm-pipeline",
+        "irsyadinexus/test-async-fifo",
+        "sujeeth2003/rtl-digital-design",
+        "AyaTarekS/Systolic-Array",
+        "tejas-gkt/sdram-reorder-controller",
+        "Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC",
+        "GravityID21/order-book-engine",
+        "tcheol/cache-controller"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" \"packet\" in:readme language:SystemVerilog license:mit size:<400",
+      "names": [
+        "billdmar/fifo-verification-suite",
+        "Ofrank-design/network_switch_uvm",
+        "AlanGabriel-CS/Network-on-Chip",
+        "Sanchronyx/digital-design",
+        "through-iris/through-iris-labs",
+        "Ankur-ver/ARME",
+        "chinmayee1a/SECURE-UART-WITH-AES-128-GCM-AND-CRC-16",
+        "irsyadinexus/i2c-smbus-3.0-controller",
+        "geniusdw/BLE-Link-Layer-Processor-Framework",
+        "Mahendr99ar/pkt-switch-uvm",
+        "sinjinigupta01/dv-regression-framework",
+        "sinjinigupta01/axis-qos-router",
+        "gowthamaruthi/axi-stream-cdc-subsystem",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "ashishkommineni/14-days-of-rtl",
+        "TigaLogic/async_FIFO",
+        "Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC",
+        "irsyadinexus/test-async-fifo",
+        "GravityID21/order-book-engine"
+      ]
+    },
+    {
+      "query": "\"scoreboard\" \"verilator\" \"credit\" in:readme language:SystemVerilog license:mit size:<400",
+      "names": [
+        "SandeepGorrepati/axi4lite-uvm-verification",
+        "through-iris/through-iris-labs",
+        "Ofrank-design/network_switch_uvm",
+        "hjsanjana/pcie-tlp-uvm-verif",
+        "SarangKudtarkar/axi4lite-uvm-verification",
+        "Mahendr99ar/pkt-switch-uvm",
+        "Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router",
+        "Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC"
+      ]
+    },
+    {
+      "query": "\"credit-based\" in:readme \"scoreboard\" language:SystemVerilog license:apache-2.0 size:<1000",
+      "names": [
+        "SoCScholar/ChipletMesh"
+      ]
+    },
+    {
+      "query": "\"uvm\" \"credit\" in:readme language:SystemVerilog license:apache-2.0 size:<650",
+      "names": [
+        "katepallewarprathmesh-sketch/SpikeRoute"
+      ]
+    },
+    {
+      "query": "\"credit bridge\" \"uvm\" in:readme language:SystemVerilog",
+      "names": [
+        "meetbhadra701-cloud/creditbridge-dv"
+      ]
+    },
+    {
+      "query": "\"APB\" \"credit\" \"outstanding\" in:readme language:SystemVerilog license:mit size:<350",
+      "names": [
+        "irsyadinexus/dma_cl"
+      ]
+    },
+    {
+      "query": "\"tagged responses\" in:readme language:SystemVerilog \"uvm\"",
+      "names": [
+        "we-z/non-uvm-axi-lite-verification-ip",
+        "Ajayyyyyyyyyyy/meshlink-axi4-bridge-uvm-verification",
+        "cosmosmining/nb_dcache"
+      ]
+    },
+    {
+      "query": "\"out-of-order\" \"reordered\" \"scoreboard\" in:readme language:SystemVerilog size:<400",
+      "names": [
+        "forrest3444/AXI2AHB-Lite-Bridge-UVM-Verification",
+        "aritramanna/Basic_Out_Of_Order_Protocol_UVM_TB_Implementation",
+        "sanskar-ucal/DDR-Memory-Controller-Verification-Framework",
+        "Rithwik374/verification_axi_slave",
+        "yogeshcdac242/ddr4_controller_uvm",
+        "hjsanjana/axi4-xbar-uvm-deadlock",
+        "cosmosmining/nb_dcache",
+        "tejas-gkt/sdram-reorder-controller",
+        "12yuuuu/axi-cdc-uvm",
+        "duytq8894-rgb/tracelogvector",
+        "duytq8894-rgb/newest_vector_cva6",
+        "zql-oss/AXI2AHB-Lite-Bridge-UVM-Verification",
+        "cydonia0717-crypto/l2-cache-uvm-verification",
+        "DennisHao1211/UVM-Router-Testbench",
+        "nilaymastaadmi/axi-cdc-uvm",
+        "acceleratorgungire-oss/AXI2AHB-Lite-Bridge-UVM-Verification",
+        "memory-paper/-AXI2AHB-Lite-Bridge-UVM-Verification",
+        "shenqcdf-blip/SV-"
+      ]
+    }
+  ]
+}

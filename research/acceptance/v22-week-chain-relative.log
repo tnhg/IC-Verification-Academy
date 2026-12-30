@@ -1,0 +1,6 @@
+python -B -u -X utf8 .work\v22-learner\week_chain_ui.py --shots .work\v22-learner\shots
+PASS 320px weeks 5→6→7, RAM, memuvm, ALU, debug origins, report default, duplicate and reload
+PASS 390px weeks 5→6→7, RAM, memuvm, ALU, debug origins, report cleared, duplicate and reload
+PASS 1440px weeks 5→6→7, RAM, memuvm, ALU, debug origins, report custom, duplicate and reload
+PASS isolated 3-week path without simulations
+EXIT 0

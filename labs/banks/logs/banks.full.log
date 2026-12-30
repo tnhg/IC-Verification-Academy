@@ -1,0 +1,1715 @@
+https://github.com/OmPrajapati2110/sram-arbiter-uvm @ e5c56d438ece163236cf3108da25618bf9890b82
+2026-12-29T23:31:49.345925+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+DEB liblz4-dev 55ad08848277e795ed25cdc50ec9a543492ac9b39375b37be57af1aec5b6843a
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/cocotb-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pyuvm-5.0.0-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pytest-8.4.2-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pluggy-1.6.0-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/iniconfig-2.3.0-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/packaging-25.0-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pygments-2.19.2-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/matplotlib-3.10.7-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/cycler-0.12.1-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/fonttools-4.60.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/kiwisolver-1.4.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/pyparsing-3.2.5-py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/.work/v22-project/banks/.runs/wheels/six-1.17.0-py2.py3-none-any.whl
+Processing /mnt/d/codex_project/20261229-IC/labs/newrtl/.cache/find_libpython-0.5.0-py3-none-any.whl
+Installing collected packages: six, pyuvm, python-dateutil, pytest, pyparsing, pygments, pluggy, pillow, packaging, numpy, matplotlib, kiwisolver, iniconfig, fonttools, find-libpython, cycler, contourpy, cocotb
+Successfully installed cocotb-2.1.0 contourpy-1.3.3 cycler-0.12.1 find-libpython-0.5.0 fonttools-4.60.1 iniconfig-2.3.0 kiwisolver-1.4.9 matplotlib-3.10.7 numpy-2.2.6 packaging-25.0 pillow-11.3.0 pluggy-1.6.0 pygments-2.19.2 pyparsing-3.2.5 pytest-8.4.2 python-dateutil-2.9.0.post0 pyuvm-5.0.0 six-1.17.0
+VERIFIED sby.zip 69f1f76173316ac9637b5c5e7c08e07381464310a7ad00223c0462afbe0953fb
+VERIFIED click.whl 63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2
+VERIFIED yices.tar.gz 10bf60dd8f96ac357aa168049697bed526a9bf5904906a8d79087ae150a4b2ef
+DEB yosys c950e58a1f554546a91602e5124eb05019a92040e57b0aaa43cf33b032ee9c40
+DEB yosys-abc f54c92c5ce88959f6aedc71c7b01eaf2b39d6c8c3e5f02784b6ce24736dc50e4
+DEB libtcl8.6 7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB libffi8 0ebdc340de33333639c3c63874cd4b15ac2e83dfa1ef3053b7eefaf4919f4f68
+DEB libreadline8t64 eeadf2b5e755c9f183883feea2d9b5b28560284275d5f54d3e55d0923b1d0967
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+SBY v0.52
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Yices 2.8.0
+Python 3.11.13
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+DEB yosys23 00cb3419d9c2e8964e588cbfa8a46b8d0ff4b391083a53a82d49ec1c2766330b
+BEGIN CHECKS
+$ make lint
+verilator --lint-only -Wall --assert -Wno-DECLFILENAME rtl/*.sv sva/scratchpad_sva.sv --top-module scratchpad_top
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 0.138 MB sources in 8 modules, into 0.176 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.112 s (elab=0.011, cvt=0.085, bld=0.000); cpu 0.112 s on 1 threads; allocated 23.625 MB
+EXIT 0
+$ make sim CFG=4x4 TEST=T10_RandomTest SEED=7
+python3 scripts/sim.py --cfg 4x4 --test T10_RandomTest --seed 7
+PASS  4x4 T10_RandomTest seed=7  log: /tmp/banks-4osy8gy8/banks/results/runs/4x4_T10_RandomTest_7/sim.log
+EXIT 0
+$ make regress SEEDS=100 J=5
+python3 scripts/regress.py --tier full --seeds 100 -j 5
+[regress] building 9 configs ...
+[regress] running 1520 simulations with 5 workers
+  [   1/1520] PASS 2x2        T5_FairnessTest              seed=1    0.9s
+  [   2/1520] PASS 2x2        T3_SameBankConflictTest      seed=1    0.9s
+  [   3/1520] PASS 2x2        T8_AddrCornersTest           seed=1    0.9s
+  [   4/1520] PASS 2x2        T2_ParallelBanksTest         seed=1    1.0s
+  [   5/1520] PASS 2x2        T1_SmokeTest                 seed=1    1.0s
+  [   6/1520] PASS 2x2        T13_CoverageClosureTest      seed=1    1.0s
+  [   7/1520] PASS 2x2        T12_WarpConflictStudyTest    seed=1    1.0s
+  [   8/1520] PASS 2x2        T9_MappingAliasTest          seed=1    1.0s
+  [   9/1520] PASS 2x2        T4_RespStallTest             seed=2    0.9s
+  [  10/1520] PASS 2x2        T4_RespStallTest             seed=1    1.0s
+  [  11/1520] PASS 2x2        T4_RespStallTest             seed=3    1.0s
+  [  12/1520] PASS 2x2        T4_RespStallTest             seed=6    1.0s
+  [  13/1520] PASS 2x2        T4_RespStallTest             seed=4    1.0s
+  [  14/1520] PASS 2x2        T4_RespStallTest             seed=5    1.0s
+  [  15/1520] PASS 2x2        T4_RespStallTest             seed=7    1.1s
+  [  16/1520] PASS 2x2        T4_RespStallTest             seed=8    2.9s
+  [  17/1520] PASS 2x2        T4_RespStallTest             seed=9    2.9s
+  [  18/1520] PASS 2x2        T4_RespStallTest             seed=11   2.9s
+  [  19/1520] PASS 2x2        T4_RespStallTest             seed=10   2.9s
+  [  20/1520] PASS 2x2        T4_RespStallTest             seed=12   2.8s
+  [  21/1520] PASS 2x2        T4_RespStallTest             seed=16   1.0s
+  [  22/1520] PASS 2x2        T4_RespStallTest             seed=13   1.1s
+  [  23/1520] PASS 2x2        T4_RespStallTest             seed=14   1.1s
+  [  24/1520] PASS 2x2        T4_RespStallTest             seed=17   1.0s
+  [  25/1520] PASS 2x2        T4_RespStallTest             seed=15   1.1s
+  [  26/1520] PASS 2x2        T4_RespStallTest             seed=18   0.9s
+  [  27/1520] PASS 2x2        T4_RespStallTest             seed=20   0.9s
+  [  28/1520] PASS 2x2        T4_RespStallTest             seed=19   1.0s
+  [  29/1520] PASS 2x2        T4_RespStallTest             seed=22   1.0s
+  [  30/1520] PASS 2x2        T4_RespStallTest             seed=21   1.0s
+  [  31/1520] PASS 2x2        T4_RespStallTest             seed=23   1.0s
+  [  32/1520] PASS 2x2        T4_RespStallTest             seed=24   1.0s
+  [  33/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=1    1.0s
+  [  34/1520] PASS 2x2        T4_RespStallTest             seed=25   1.1s
+  [  35/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=2    1.0s
+  [  36/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=3    0.9s
+  [  37/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=4    1.1s
+  [  38/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=5    1.0s
+  [  39/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=6    1.0s
+  [  40/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=7    1.0s
+  [  41/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=8    1.0s
+  [  42/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=9    1.0s
+  [  43/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=11   0.9s
+  [  44/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=10   1.0s
+  [  45/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=12   1.0s
+  [  46/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=13   1.0s
+  [  47/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=14   1.0s
+  [  48/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=16   0.9s
+  [  49/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=15   1.0s
+  [  50/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=17   1.0s
+  [  51/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=18   0.9s
+  [  52/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=19   1.0s
+  [  53/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=21   0.9s
+  [  54/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=20   1.0s
+  [  55/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=22   1.0s
+  [  56/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=23   0.9s
+  [  57/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=25   0.9s
+  [  58/1520] PASS 2x2        T6_ResetMidTrafficTest       seed=24   0.9s
+  [  59/1520] PASS 2x2        T7_HazardTest                seed=1    1.0s
+  [  60/1520] PASS 2x2        T7_HazardTest                seed=2    1.0s
+  [  61/1520] PASS 2x2        T7_HazardTest                seed=3    0.9s
+  [  62/1520] PASS 2x2        T7_HazardTest                seed=5    0.9s
+  [  63/1520] PASS 2x2        T7_HazardTest                seed=4    0.9s
+  [  64/1520] PASS 2x2        T7_HazardTest                seed=6    0.9s
+  [  65/1520] PASS 2x2        T7_HazardTest                seed=7    0.9s
+  [  66/1520] PASS 2x2        T7_HazardTest                seed=8    0.9s
+  [  67/1520] PASS 2x2        T7_HazardTest                seed=9    0.9s
+  [  68/1520] PASS 2x2        T7_HazardTest                seed=10   1.0s
+  [  69/1520] PASS 2x2        T7_HazardTest                seed=11   1.0s
+  [  70/1520] PASS 2x2        T7_HazardTest                seed=12   0.9s
+  [  71/1520] PASS 2x2        T7_HazardTest                seed=13   0.9s
+  [  72/1520] PASS 2x2        T7_HazardTest                seed=15   0.9s
+  [  73/1520] PASS 2x2        T7_HazardTest                seed=14   1.0s
+  [  74/1520] PASS 2x2        T7_HazardTest                seed=17   0.9s
+  [  75/1520] PASS 2x2        T7_HazardTest                seed=16   1.0s
+  [  76/1520] PASS 2x2        T7_HazardTest                seed=18   0.9s
+  [  77/1520] PASS 2x2        T7_HazardTest                seed=19   0.9s
+  [  78/1520] PASS 2x2        T7_HazardTest                seed=20   0.9s
+  [  79/1520] PASS 2x2        T7_HazardTest                seed=21   0.9s
+  [  80/1520] PASS 2x2        T7_HazardTest                seed=22   0.9s
+  [  81/1520] PASS 2x2        T7_HazardTest                seed=24   1.0s
+  [  82/1520] PASS 2x2        T7_HazardTest                seed=23   1.0s
+  [  83/1520] PASS 2x2        T7_HazardTest                seed=25   1.0s
+  [  84/1520] PASS 2x2        T10_RandomTest               seed=1    1.1s
+  [  85/1520] PASS 2x2        T10_RandomTest               seed=2    1.1s
+  [  86/1520] PASS 2x2        T10_RandomTest               seed=3    1.0s
+  [  87/1520] PASS 2x2        T10_RandomTest               seed=5    1.1s
+  [  88/1520] PASS 2x2        T10_RandomTest               seed=4    1.1s
+  [  89/1520] PASS 2x2        T10_RandomTest               seed=6    1.0s
+  [  90/1520] PASS 2x2        T10_RandomTest               seed=7    1.0s
+  [  91/1520] PASS 2x2        T10_RandomTest               seed=8    0.9s
+  [  92/1520] PASS 2x2        T10_RandomTest               seed=9    0.9s
+  [  93/1520] PASS 2x2        T10_RandomTest               seed=10   0.9s
+  [  94/1520] PASS 2x2        T10_RandomTest               seed=11   0.9s
+  [  95/1520] PASS 2x2        T10_RandomTest               seed=12   0.9s
+  [  96/1520] PASS 2x2        T10_RandomTest               seed=13   1.0s
+  [  97/1520] PASS 2x2        T10_RandomTest               seed=14   0.9s
+  [  98/1520] PASS 2x2        T10_RandomTest               seed=15   0.9s
+  [  99/1520] PASS 2x2        T10_RandomTest               seed=16   1.0s
+  [ 100/1520] PASS 2x2        T10_RandomTest               seed=17   0.9s
+  [ 101/1520] PASS 2x2        T10_RandomTest               seed=18   1.0s
+  [ 102/1520] PASS 2x2        T10_RandomTest               seed=19   1.0s
+  [ 103/1520] PASS 2x2        T10_RandomTest               seed=20   1.0s
+  [ 104/1520] PASS 2x2        T10_RandomTest               seed=21   0.9s
+  [ 105/1520] PASS 2x2        T10_RandomTest               seed=22   0.9s
+  [ 106/1520] PASS 2x2        T10_RandomTest               seed=23   0.9s
+  [ 107/1520] PASS 2x2        T10_RandomTest               seed=25   1.0s
+  [ 108/1520] PASS 2x2        T10_RandomTest               seed=24   1.0s
+  [ 109/1520] PASS 2x2        T10_RandomTest               seed=26   1.0s
+  [ 110/1520] PASS 2x2        T10_RandomTest               seed=27   0.9s
+  [ 111/1520] PASS 2x2        T10_RandomTest               seed=29   0.9s
+  [ 112/1520] PASS 2x2        T10_RandomTest               seed=28   1.0s
+  [ 113/1520] PASS 2x2        T10_RandomTest               seed=30   1.0s
+  [ 114/1520] PASS 2x2        T10_RandomTest               seed=32   0.9s
+  [ 115/1520] PASS 2x2        T10_RandomTest               seed=31   0.9s
+  [ 116/1520] PASS 2x2        T10_RandomTest               seed=33   0.9s
+  [ 117/1520] PASS 2x2        T10_RandomTest               seed=35   0.9s
+  [ 118/1520] PASS 2x2        T10_RandomTest               seed=34   1.0s
+  [ 119/1520] PASS 2x2        T10_RandomTest               seed=37   0.9s
+  [ 120/1520] PASS 2x2        T10_RandomTest               seed=36   1.0s
+  [ 121/1520] PASS 2x2        T10_RandomTest               seed=38   1.0s
+  [ 122/1520] PASS 2x2        T10_RandomTest               seed=40   1.0s
+  [ 123/1520] PASS 2x2        T10_RandomTest               seed=39   1.1s
+  [ 124/1520] PASS 2x2        T10_RandomTest               seed=41   1.0s
+  [ 125/1520] PASS 2x2        T10_RandomTest               seed=42   1.0s
+  [ 126/1520] PASS 2x2        T10_RandomTest               seed=43   0.9s
+  [ 127/1520] PASS 2x2        T10_RandomTest               seed=44   1.0s
+  [ 128/1520] PASS 2x2        T10_RandomTest               seed=46   1.0s
+  [ 129/1520] PASS 2x2        T10_RandomTest               seed=45   1.0s
+  [ 130/1520] PASS 2x2        T10_RandomTest               seed=47   1.0s
+  [ 131/1520] PASS 2x2        T10_RandomTest               seed=48   1.0s
+  [ 132/1520] PASS 2x2        T10_RandomTest               seed=49   1.0s
+  [ 133/1520] PASS 2x2        T10_RandomTest               seed=51   1.0s
+  [ 134/1520] PASS 2x2        T10_RandomTest               seed=50   1.1s
+  [ 135/1520] PASS 2x2        T10_RandomTest               seed=52   1.0s
+  [ 136/1520] PASS 2x2        T10_RandomTest               seed=53   1.1s
+  [ 137/1520] PASS 2x2        T10_RandomTest               seed=55   0.9s
+  [ 138/1520] PASS 2x2        T10_RandomTest               seed=54   1.0s
+  [ 139/1520] PASS 2x2        T10_RandomTest               seed=57   0.9s
+  [ 140/1520] PASS 2x2        T10_RandomTest               seed=56   1.1s
+  [ 141/1520] PASS 2x2        T10_RandomTest               seed=60   1.0s
+  [ 142/1520] PASS 2x2        T10_RandomTest               seed=58   1.1s
+  [ 143/1520] PASS 2x2        T10_RandomTest               seed=59   1.0s
+  [ 144/1520] PASS 2x2        T10_RandomTest               seed=62   0.9s
+  [ 145/1520] PASS 2x2        T10_RandomTest               seed=61   1.1s
+  [ 146/1520] PASS 2x2        T10_RandomTest               seed=63   0.9s
+  [ 147/1520] PASS 2x2        T10_RandomTest               seed=65   1.0s
+  [ 148/1520] PASS 2x2        T10_RandomTest               seed=66   1.0s
+  [ 149/1520] PASS 2x2        T10_RandomTest               seed=64   1.1s
+  [ 150/1520] PASS 2x2        T10_RandomTest               seed=67   1.0s
+  [ 151/1520] PASS 2x2        T10_RandomTest               seed=68   1.1s
+  [ 152/1520] PASS 2x2        T10_RandomTest               seed=70   1.0s
+  [ 153/1520] PASS 2x2        T10_RandomTest               seed=71   1.0s
+  [ 154/1520] PASS 2x2        T10_RandomTest               seed=69   1.2s
+  [ 155/1520] PASS 2x2        T10_RandomTest               seed=72   1.0s
+  [ 156/1520] PASS 2x2        T10_RandomTest               seed=73   1.0s
+  [ 157/1520] PASS 2x2        T10_RandomTest               seed=75   1.0s
+  [ 158/1520] PASS 2x2        T10_RandomTest               seed=76   1.0s
+  [ 159/1520] PASS 2x2        T10_RandomTest               seed=74   1.1s
+  [ 160/1520] PASS 2x2        T10_RandomTest               seed=77   1.1s
+  [ 161/1520] PASS 2x2        T10_RandomTest               seed=78   1.0s
+  [ 162/1520] PASS 2x2        T10_RandomTest               seed=79   1.0s
+  [ 163/1520] PASS 2x2        T10_RandomTest               seed=80   1.0s
+  [ 164/1520] PASS 2x2        T10_RandomTest               seed=81   1.0s
+  [ 165/1520] PASS 2x2        T10_RandomTest               seed=82   1.0s
+  [ 166/1520] PASS 2x2        T10_RandomTest               seed=83   0.9s
+  [ 167/1520] PASS 2x2        T10_RandomTest               seed=86   0.9s
+  [ 168/1520] PASS 2x2        T10_RandomTest               seed=84   1.0s
+  [ 169/1520] PASS 2x2        T10_RandomTest               seed=85   1.0s
+  [ 170/1520] PASS 2x2        T10_RandomTest               seed=87   0.9s
+  [ 171/1520] PASS 2x2        T10_RandomTest               seed=88   0.9s
+  [ 172/1520] PASS 2x2        T10_RandomTest               seed=89   0.9s
+  [ 173/1520] PASS 2x2        T10_RandomTest               seed=91   0.9s
+  [ 174/1520] PASS 2x2        T10_RandomTest               seed=90   1.0s
+  [ 175/1520] PASS 2x2        T10_RandomTest               seed=92   1.0s
+  [ 176/1520] PASS 2x2        T10_RandomTest               seed=93   1.0s
+  [ 177/1520] PASS 2x2        T10_RandomTest               seed=94   1.0s
+  [ 178/1520] PASS 2x2        T10_RandomTest               seed=96   0.9s
+  [ 179/1520] PASS 2x2        T10_RandomTest               seed=97   0.9s
+  [ 180/1520] PASS 2x2        T10_RandomTest               seed=95   1.0s
+  [ 181/1520] PASS 2x2        T10_RandomTest               seed=98   1.8s
+  [ 182/1520] PASS 2x2        T11_StressTest               seed=2    1.8s
+  [ 183/1520] PASS 2x2        T11_StressTest               seed=1    1.9s
+  [ 184/1520] PASS 2x2        T10_RandomTest               seed=99   1.9s
+  [ 185/1520] PASS 2x2        T10_RandomTest               seed=100  1.9s
+  [ 186/1520] PASS 2x2        T11_StressTest               seed=3    0.9s
+  [ 187/1520] PASS 2x2        T11_StressTest               seed=4    0.9s
+  [ 188/1520] PASS 2x2        T11_StressTest               seed=5    0.9s
+  [ 189/1520] PASS 2x2        T11_StressTest               seed=6    0.9s
+  [ 190/1520] PASS 2x2        T11_StressTest               seed=7    0.9s
+  [ 191/1520] PASS 2x2        T11_StressTest               seed=8    0.9s
+  [ 192/1520] PASS 2x2        T11_StressTest               seed=9    0.9s
+  [ 193/1520] PASS 2x2        T11_StressTest               seed=10   0.9s
+  [ 194/1520] PASS 2x2        T11_StressTest               seed=12   0.9s
+  [ 195/1520] PASS 2x2        T11_StressTest               seed=11   0.9s
+  [ 196/1520] PASS 2x2        T11_StressTest               seed=13   0.9s
+  [ 197/1520] PASS 2x2        T11_StressTest               seed=14   0.9s
+  [ 198/1520] PASS 2x2        T11_StressTest               seed=15   0.9s
+  [ 199/1520] PASS 2x2        T11_StressTest               seed=17   0.9s
+  [ 200/1520] PASS 2x2        T11_StressTest               seed=16   1.0s
+  [ 201/1520] PASS 2x2        T11_StressTest               seed=18   0.9s
+  [ 202/1520] PASS 2x2        T11_StressTest               seed=19   0.9s
+  [ 203/1520] PASS 2x2        T11_StressTest               seed=20   0.9s
+  [ 204/1520] PASS 2x2        T11_StressTest               seed=21   0.9s
+  [ 205/1520] PASS 2x2        T11_StressTest               seed=22   0.9s
+  [ 206/1520] PASS 2x2        T11_StressTest               seed=23   0.9s
+  [ 207/1520] PASS 2x2        T11_StressTest               seed=24   0.9s
+  [ 208/1520] PASS 2x2_xor    T1_SmokeTest                 seed=1    0.9s
+  [ 209/1520] PASS 2x2        T11_StressTest               seed=25   0.9s
+  [ 210/1520] PASS 2x2_xor    T2_ParallelBanksTest         seed=1    0.9s
+  [ 211/1520] PASS 2x2_xor    T3_SameBankConflictTest      seed=1    0.8s
+  [ 212/1520] PASS 2x2_xor    T8_AddrCornersTest           seed=1    0.9s
+  [ 213/1520] PASS 2x2_xor    T5_FairnessTest              seed=1    0.9s
+  [ 214/1520] PASS 2x2_xor    T12_WarpConflictStudyTest    seed=1    1.0s
+  [ 215/1520] PASS 2x2_xor    T9_MappingAliasTest          seed=1    1.0s
+  [ 216/1520] PASS 2x2_xor    T13_CoverageClosureTest      seed=1    0.9s
+  [ 217/1520] PASS 2x2_xor    T4_RespStallTest             seed=1    0.9s
+  [ 218/1520] PASS 2x2_xor    T4_RespStallTest             seed=2    0.9s
+  [ 219/1520] PASS 2x2_xor    T4_RespStallTest             seed=4    0.9s
+  [ 220/1520] PASS 2x2_xor    T4_RespStallTest             seed=3    0.9s
+  [ 221/1520] PASS 2x2_xor    T4_RespStallTest             seed=5    0.9s
+  [ 222/1520] PASS 2x2_xor    T4_RespStallTest             seed=6    1.0s
+  [ 223/1520] PASS 2x2_xor    T4_RespStallTest             seed=7    1.0s
+  [ 224/1520] PASS 2x2_xor    T4_RespStallTest             seed=9    0.9s
+  [ 225/1520] PASS 2x2_xor    T4_RespStallTest             seed=8    0.9s
+  [ 226/1520] PASS 2x2_xor    T4_RespStallTest             seed=10   0.9s
+  [ 227/1520] PASS 2x2_xor    T4_RespStallTest             seed=11   0.9s
+  [ 228/1520] PASS 2x2_xor    T4_RespStallTest             seed=12   0.9s
+  [ 229/1520] PASS 2x2_xor    T4_RespStallTest             seed=14   0.9s
+  [ 230/1520] PASS 2x2_xor    T4_RespStallTest             seed=13   1.0s
+  [ 231/1520] PASS 2x2_xor    T4_RespStallTest             seed=15   0.9s
+  [ 232/1520] PASS 2x2_xor    T4_RespStallTest             seed=16   0.9s
+  [ 233/1520] PASS 2x2_xor    T4_RespStallTest             seed=17   0.9s
+  [ 234/1520] PASS 2x2_xor    T4_RespStallTest             seed=18   0.9s
+  [ 235/1520] PASS 2x2_xor    T4_RespStallTest             seed=19   0.9s
+  [ 236/1520] PASS 2x2_xor    T4_RespStallTest             seed=20   0.9s
+  [ 237/1520] PASS 2x2_xor    T4_RespStallTest             seed=21   0.9s
+  [ 238/1520] PASS 2x2_xor    T4_RespStallTest             seed=22   0.9s
+  [ 239/1520] PASS 2x2_xor    T4_RespStallTest             seed=23   0.9s
+  [ 240/1520] PASS 2x2_xor    T4_RespStallTest             seed=24   0.9s
+  [ 241/1520] PASS 2x2_xor    T4_RespStallTest             seed=25   0.9s
+  [ 242/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=1    0.9s
+  [ 243/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=2    0.9s
+  [ 244/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=3    0.9s
+  [ 245/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=4    0.9s
+  [ 246/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=5    0.9s
+  [ 247/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=6    0.9s
+  [ 248/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=7    0.9s
+  [ 249/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=8    0.9s
+  [ 250/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=9    0.9s
+  [ 251/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=10   0.9s
+  [ 252/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=11   0.9s
+  [ 253/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=12   0.9s
+  [ 254/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=13   0.9s
+  [ 255/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=14   0.9s
+  [ 256/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=15   0.9s
+  [ 257/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=16   0.9s
+  [ 258/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=17   0.9s
+  [ 259/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=18   0.9s
+  [ 260/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=19   0.9s
+  [ 261/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=20   0.9s
+  [ 262/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=21   0.9s
+  [ 263/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=22   0.9s
+  [ 264/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=23   0.9s
+  [ 265/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=24   0.9s
+  [ 266/1520] PASS 2x2_xor    T6_ResetMidTrafficTest       seed=25   0.9s
+  [ 267/1520] PASS 2x2_xor    T7_HazardTest                seed=1    0.9s
+  [ 268/1520] PASS 2x2_xor    T7_HazardTest                seed=2    0.8s
+  [ 269/1520] PASS 2x2_xor    T7_HazardTest                seed=3    0.9s
+  [ 270/1520] PASS 2x2_xor    T7_HazardTest                seed=4    0.9s
+  [ 271/1520] PASS 2x2_xor    T7_HazardTest                seed=5    0.9s
+  [ 272/1520] PASS 2x2_xor    T7_HazardTest                seed=6    0.9s
+  [ 273/1520] PASS 2x2_xor    T7_HazardTest                seed=7    0.9s
+  [ 274/1520] PASS 2x2_xor    T7_HazardTest                seed=8    0.9s
+  [ 275/1520] PASS 2x2_xor    T7_HazardTest                seed=9    0.9s
+  [ 276/1520] PASS 2x2_xor    T7_HazardTest                seed=10   0.9s
+  [ 277/1520] PASS 2x2_xor    T7_HazardTest                seed=11   0.9s
+  [ 278/1520] PASS 2x2_xor    T7_HazardTest                seed=12   0.9s
+  [ 279/1520] PASS 2x2_xor    T7_HazardTest                seed=13   0.9s
+  [ 280/1520] PASS 2x2_xor    T7_HazardTest                seed=14   0.9s
+  [ 281/1520] PASS 2x2_xor    T7_HazardTest                seed=15   0.9s
+  [ 282/1520] PASS 2x2_xor    T7_HazardTest                seed=16   0.9s
+  [ 283/1520] PASS 2x2_xor    T7_HazardTest                seed=17   0.9s
+  [ 284/1520] PASS 2x2_xor    T7_HazardTest                seed=18   0.9s
+  [ 285/1520] PASS 2x2_xor    T7_HazardTest                seed=19   1.0s
+  [ 286/1520] PASS 2x2_xor    T7_HazardTest                seed=20   1.0s
+  [ 287/1520] PASS 2x2_xor    T7_HazardTest                seed=21   0.9s
+  [ 288/1520] PASS 2x2_xor    T7_HazardTest                seed=22   0.9s
+  [ 289/1520] PASS 2x2_xor    T7_HazardTest                seed=23   0.9s
+  [ 290/1520] PASS 2x2_xor    T7_HazardTest                seed=24   0.9s
+  [ 291/1520] PASS 2x2_xor    T7_HazardTest                seed=25   0.9s
+  [ 292/1520] PASS 2x2_xor    T10_RandomTest               seed=1    1.0s
+  [ 293/1520] PASS 2x2_xor    T10_RandomTest               seed=2    1.0s
+  [ 294/1520] PASS 2x2_xor    T10_RandomTest               seed=3    1.0s
+  [ 295/1520] PASS 2x2_xor    T10_RandomTest               seed=4    1.1s
+  [ 296/1520] PASS 2x2_xor    T10_RandomTest               seed=5    1.0s
+  [ 297/1520] PASS 2x2_xor    T10_RandomTest               seed=7    0.9s
+  [ 298/1520] PASS 2x2_xor    T10_RandomTest               seed=6    1.0s
+  [ 299/1520] PASS 2x2_xor    T10_RandomTest               seed=8    1.0s
+  [ 300/1520] PASS 2x2_xor    T10_RandomTest               seed=9    1.0s
+  [ 301/1520] PASS 2x2_xor    T10_RandomTest               seed=10   1.0s
+  [ 302/1520] PASS 2x2_xor    T10_RandomTest               seed=11   1.1s
+  [ 303/1520] PASS 2x2_xor    T10_RandomTest               seed=12   1.0s
+  [ 304/1520] PASS 2x2_xor    T10_RandomTest               seed=13   1.0s
+  [ 305/1520] PASS 2x2_xor    T10_RandomTest               seed=14   1.2s
+  [ 306/1520] PASS 2x2_xor    T10_RandomTest               seed=15   1.1s
+  [ 307/1520] PASS 2x2_xor    T10_RandomTest               seed=17   1.1s
+  [ 308/1520] PASS 2x2_xor    T10_RandomTest               seed=18   1.1s
+  [ 309/1520] PASS 2x2_xor    T10_RandomTest               seed=16   1.2s
+  [ 310/1520] PASS 2x2_xor    T10_RandomTest               seed=19   1.0s
+  [ 311/1520] PASS 2x2_xor    T10_RandomTest               seed=20   1.0s
+  [ 312/1520] PASS 2x2_xor    T10_RandomTest               seed=21   1.0s
+  [ 313/1520] PASS 2x2_xor    T10_RandomTest               seed=22   1.0s
+  [ 314/1520] PASS 2x2_xor    T10_RandomTest               seed=23   1.1s
+  [ 315/1520] PASS 2x2_xor    T10_RandomTest               seed=24   1.1s
+  [ 316/1520] PASS 2x2_xor    T10_RandomTest               seed=25   1.1s
+  [ 317/1520] PASS 2x2_xor    T10_RandomTest               seed=27   1.0s
+  [ 318/1520] PASS 2x2_xor    T10_RandomTest               seed=26   1.2s
+  [ 319/1520] PASS 2x2_xor    T10_RandomTest               seed=28   1.1s
+  [ 320/1520] PASS 2x2_xor    T10_RandomTest               seed=29   1.1s
+  [ 321/1520] PASS 2x2_xor    T10_RandomTest               seed=30   1.0s
+  [ 322/1520] PASS 2x2_xor    T10_RandomTest               seed=32   1.0s
+  [ 323/1520] PASS 2x2_xor    T10_RandomTest               seed=33   1.1s
+  [ 324/1520] PASS 2x2_xor    T10_RandomTest               seed=31   1.2s
+  [ 325/1520] PASS 2x2_xor    T10_RandomTest               seed=34   1.0s
+  [ 326/1520] PASS 2x2_xor    T10_RandomTest               seed=35   1.0s
+  [ 327/1520] PASS 2x2_xor    T10_RandomTest               seed=36   1.1s
+  [ 328/1520] PASS 2x2_xor    T10_RandomTest               seed=38   1.0s
+  [ 329/1520] PASS 2x2_xor    T10_RandomTest               seed=37   1.0s
+  [ 330/1520] PASS 2x2_xor    T10_RandomTest               seed=39   1.1s
+  [ 331/1520] PASS 2x2_xor    T10_RandomTest               seed=40   1.0s
+  [ 332/1520] PASS 2x2_xor    T10_RandomTest               seed=41   1.1s
+  [ 333/1520] PASS 2x2_xor    T10_RandomTest               seed=43   1.1s
+  [ 334/1520] PASS 2x2_xor    T10_RandomTest               seed=42   1.1s
+  [ 335/1520] PASS 2x2_xor    T10_RandomTest               seed=44   1.1s
+  [ 336/1520] PASS 2x2_xor    T10_RandomTest               seed=45   1.1s
+  [ 337/1520] PASS 2x2_xor    T10_RandomTest               seed=46   1.2s
+  [ 338/1520] PASS 2x2_xor    T10_RandomTest               seed=47   1.0s
+  [ 339/1520] PASS 2x2_xor    T10_RandomTest               seed=48   1.1s
+  [ 340/1520] PASS 2x2_xor    T10_RandomTest               seed=49   1.2s
+  [ 341/1520] PASS 2x2_xor    T10_RandomTest               seed=50   1.1s
+  [ 342/1520] PASS 2x2_xor    T10_RandomTest               seed=51   1.1s
+  [ 343/1520] PASS 2x2_xor    T10_RandomTest               seed=52   1.1s
+  [ 344/1520] PASS 2x2_xor    T10_RandomTest               seed=53   1.1s
+  [ 345/1520] PASS 2x2_xor    T10_RandomTest               seed=54   1.0s
+  [ 346/1520] PASS 2x2_xor    T10_RandomTest               seed=55   1.2s
+  [ 347/1520] PASS 2x2_xor    T10_RandomTest               seed=57   1.0s
+  [ 348/1520] PASS 2x2_xor    T10_RandomTest               seed=56   1.1s
+  [ 349/1520] PASS 2x2_xor    T10_RandomTest               seed=58   1.0s
+  [ 350/1520] PASS 2x2_xor    T10_RandomTest               seed=59   1.0s
+  [ 351/1520] PASS 2x2_xor    T10_RandomTest               seed=60   1.0s
+  [ 352/1520] PASS 2x2_xor    T10_RandomTest               seed=62   1.0s
+  [ 353/1520] PASS 2x2_xor    T10_RandomTest               seed=61   1.1s
+  [ 354/1520] PASS 2x2_xor    T10_RandomTest               seed=63   1.1s
+  [ 355/1520] PASS 2x2_xor    T10_RandomTest               seed=64   1.1s
+  [ 356/1520] PASS 2x2_xor    T10_RandomTest               seed=65   1.0s
+  [ 357/1520] PASS 2x2_xor    T10_RandomTest               seed=67   1.0s
+  [ 358/1520] PASS 2x2_xor    T10_RandomTest               seed=66   1.1s
+  [ 359/1520] PASS 2x2_xor    T10_RandomTest               seed=68   1.1s
+  [ 360/1520] PASS 2x2_xor    T10_RandomTest               seed=69   1.1s
+  [ 361/1520] PASS 2x2_xor    T10_RandomTest               seed=70   1.1s
+  [ 362/1520] PASS 2x2_xor    T10_RandomTest               seed=72   1.0s
+  [ 363/1520] PASS 2x2_xor    T10_RandomTest               seed=71   1.1s
+  [ 364/1520] PASS 2x2_xor    T10_RandomTest               seed=73   1.1s
+  [ 365/1520] PASS 2x2_xor    T10_RandomTest               seed=74   1.0s
+  [ 366/1520] PASS 2x2_xor    T10_RandomTest               seed=75   1.1s
+  [ 367/1520] PASS 2x2_xor    T10_RandomTest               seed=76   1.1s
+  [ 368/1520] PASS 2x2_xor    T10_RandomTest               seed=77   1.1s
+  [ 369/1520] PASS 2x2_xor    T10_RandomTest               seed=78   1.1s
+  [ 370/1520] PASS 2x2_xor    T10_RandomTest               seed=79   1.2s
+  [ 371/1520] PASS 2x2_xor    T10_RandomTest               seed=81   1.1s
+  [ 372/1520] PASS 2x2_xor    T10_RandomTest               seed=80   1.3s
+  [ 373/1520] PASS 2x2_xor    T10_RandomTest               seed=83   1.1s
+  [ 374/1520] PASS 2x2_xor    T10_RandomTest               seed=82   1.3s
+  [ 375/1520] PASS 2x2_xor    T10_RandomTest               seed=84   1.1s
+  [ 376/1520] PASS 2x2_xor    T10_RandomTest               seed=86   1.1s
+  [ 377/1520] PASS 2x2_xor    T10_RandomTest               seed=85   1.2s
+  [ 378/1520] PASS 2x2_xor    T10_RandomTest               seed=87   1.1s
+  [ 379/1520] PASS 2x2_xor    T10_RandomTest               seed=88   1.2s
+  [ 380/1520] PASS 2x2_xor    T10_RandomTest               seed=89   1.2s
+  [ 381/1520] PASS 2x2_xor    T10_RandomTest               seed=90   1.2s
+  [ 382/1520] PASS 2x2_xor    T10_RandomTest               seed=92   1.1s
+  [ 383/1520] PASS 2x2_xor    T10_RandomTest               seed=91   1.2s
+  [ 384/1520] PASS 2x2_xor    T10_RandomTest               seed=93   1.1s
+  [ 385/1520] PASS 2x2_xor    T10_RandomTest               seed=94   1.1s
+  [ 386/1520] PASS 2x2_xor    T10_RandomTest               seed=95   1.0s
+  [ 387/1520] PASS 2x2_xor    T10_RandomTest               seed=97   1.0s
+  [ 388/1520] PASS 2x2_xor    T10_RandomTest               seed=96   1.0s
+  [ 389/1520] PASS 2x2_xor    T10_RandomTest               seed=98   1.1s
+  [ 390/1520] PASS 2x2_xor    T10_RandomTest               seed=99   1.1s
+  [ 391/1520] PASS 2x2_xor    T11_StressTest               seed=1    1.0s
+  [ 392/1520] PASS 2x2_xor    T11_StressTest               seed=2    1.0s
+  [ 393/1520] PASS 2x2_xor    T10_RandomTest               seed=100  1.1s
+  [ 394/1520] PASS 2x2_xor    T11_StressTest               seed=3    1.1s
+  [ 395/1520] PASS 2x2_xor    T11_StressTest               seed=4    1.1s
+  [ 396/1520] PASS 2x2_xor    T11_StressTest               seed=6    1.0s
+  [ 397/1520] PASS 2x2_xor    T11_StressTest               seed=5    1.1s
+  [ 398/1520] PASS 2x2_xor    T11_StressTest               seed=7    1.1s
+  [ 399/1520] PASS 2x2_xor    T11_StressTest               seed=8    1.0s
+  [ 400/1520] PASS 2x2_xor    T11_StressTest               seed=9    1.1s
+  [ 401/1520] PASS 2x2_xor    T11_StressTest               seed=11   1.1s
+  [ 402/1520] PASS 2x2_xor    T11_StressTest               seed=10   1.1s
+  [ 403/1520] PASS 2x2_xor    T11_StressTest               seed=12   1.1s
+  [ 404/1520] PASS 2x2_xor    T11_StressTest               seed=13   1.1s
+  [ 405/1520] PASS 2x2_xor    T11_StressTest               seed=14   1.0s
+  [ 406/1520] PASS 2x2_xor    T11_StressTest               seed=15   1.0s
+  [ 407/1520] PASS 2x2_xor    T11_StressTest               seed=16   1.0s
+  [ 408/1520] PASS 2x2_xor    T11_StressTest               seed=17   1.0s
+  [ 409/1520] PASS 2x2_xor    T11_StressTest               seed=18   1.0s
+  [ 410/1520] PASS 2x2_xor    T11_StressTest               seed=19   1.1s
+  [ 411/1520] PASS 2x2_xor    T11_StressTest               seed=20   1.0s
+  [ 412/1520] PASS 2x2_xor    T11_StressTest               seed=21   1.2s
+  [ 413/1520] PASS 2x2_xor    T11_StressTest               seed=22   1.1s
+  [ 414/1520] PASS 2x2_xor    T11_StressTest               seed=23   1.1s
+  [ 415/1520] PASS 2x2_xor    T11_StressTest               seed=24   1.1s
+  [ 416/1520] PASS 2x2_xor    T11_StressTest               seed=25   1.1s
+  [ 417/1520] PASS 4x4        T1_SmokeTest                 seed=1    1.0s
+  [ 418/1520] PASS 4x4        T3_SameBankConflictTest      seed=1    1.0s
+  [ 419/1520] PASS 4x4        T2_ParallelBanksTest         seed=1    1.1s
+  [ 420/1520] PASS 4x4        T5_FairnessTest              seed=1    1.1s
+  [ 421/1520] PASS 4x4        T8_AddrCornersTest           seed=1    1.1s
+  [ 422/1520] PASS 4x4        T9_MappingAliasTest          seed=1    1.1s
+  [ 423/1520] PASS 4x4        T12_WarpConflictStudyTest    seed=1    1.1s
+  [ 424/1520] PASS 4x4        T13_CoverageClosureTest      seed=1    1.0s
+  [ 425/1520] PASS 4x4        T4_RespStallTest             seed=1    1.1s
+  [ 426/1520] PASS 4x4        T4_RespStallTest             seed=2    1.0s
+  [ 427/1520] PASS 4x4        T4_RespStallTest             seed=3    1.0s
+  [ 428/1520] PASS 4x4        T4_RespStallTest             seed=5    1.0s
+  [ 429/1520] PASS 4x4        T4_RespStallTest             seed=4    1.0s
+  [ 430/1520] PASS 4x4        T4_RespStallTest             seed=6    1.0s
+  [ 431/1520] PASS 4x4        T4_RespStallTest             seed=7    1.0s
+  [ 432/1520] PASS 4x4        T4_RespStallTest             seed=8    1.0s
+  [ 433/1520] PASS 4x4        T4_RespStallTest             seed=9    1.0s
+  [ 434/1520] PASS 4x4        T4_RespStallTest             seed=10   1.0s
+  [ 435/1520] PASS 4x4        T4_RespStallTest             seed=11   1.0s
+  [ 436/1520] PASS 4x4        T4_RespStallTest             seed=12   1.1s
+  [ 437/1520] PASS 4x4        T4_RespStallTest             seed=13   1.1s
+  [ 438/1520] PASS 4x4        T4_RespStallTest             seed=15   1.1s
+  [ 439/1520] PASS 4x4        T4_RespStallTest             seed=14   1.1s
+  [ 440/1520] PASS 4x4        T4_RespStallTest             seed=16   1.1s
+  [ 441/1520] PASS 4x4        T4_RespStallTest             seed=17   1.1s
+  [ 442/1520] PASS 4x4        T4_RespStallTest             seed=18   1.1s
+  [ 443/1520] PASS 4x4        T4_RespStallTest             seed=20   1.1s
+  [ 444/1520] PASS 4x4        T4_RespStallTest             seed=19   1.1s
+  [ 445/1520] PASS 4x4        T4_RespStallTest             seed=21   1.1s
+  [ 446/1520] PASS 4x4        T4_RespStallTest             seed=22   1.2s
+  [ 447/1520] PASS 4x4        T4_RespStallTest             seed=23   1.2s
+  [ 448/1520] PASS 4x4        T4_RespStallTest             seed=24   1.1s
+  [ 449/1520] PASS 4x4        T4_RespStallTest             seed=25   1.2s
+  [ 450/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=1    1.2s
+  [ 451/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=2    1.1s
+  [ 452/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=3    1.2s
+  [ 453/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=5    1.0s
+  [ 454/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=4    1.1s
+  [ 455/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=6    1.1s
+  [ 456/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=7    1.1s
+  [ 457/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=8    1.1s
+  [ 458/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=9    1.1s
+  [ 459/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=10   1.1s
+  [ 460/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=11   1.0s
+  [ 461/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=12   1.0s
+  [ 462/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=14   1.1s
+  [ 463/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=15   1.1s
+  [ 464/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=13   1.3s
+  [ 465/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=16   1.0s
+  [ 466/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=17   1.0s
+  [ 467/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=20   1.1s
+  [ 468/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=18   1.2s
+  [ 469/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=19   1.2s
+  [ 470/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=21   1.1s
+  [ 471/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=22   1.2s
+  [ 472/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=24   1.0s
+  [ 473/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=23   1.1s
+  [ 474/1520] PASS 4x4        T6_ResetMidTrafficTest       seed=25   1.1s
+  [ 475/1520] PASS 4x4        T7_HazardTest                seed=1    1.1s
+  [ 476/1520] PASS 4x4        T7_HazardTest                seed=2    1.0s
+  [ 477/1520] PASS 4x4        T7_HazardTest                seed=3    1.1s
+  [ 478/1520] PASS 4x4        T7_HazardTest                seed=4    1.1s
+  [ 479/1520] PASS 4x4        T7_HazardTest                seed=5    1.1s
+  [ 480/1520] PASS 4x4        T7_HazardTest                seed=6    1.1s
+  [ 481/1520] PASS 4x4        T7_HazardTest                seed=7    1.0s
+  [ 482/1520] PASS 4x4        T7_HazardTest                seed=9    1.0s
+  [ 483/1520] PASS 4x4        T7_HazardTest                seed=8    1.1s
+  [ 484/1520] PASS 4x4        T7_HazardTest                seed=10   1.0s
+  [ 485/1520] PASS 4x4        T7_HazardTest                seed=11   1.0s
+  [ 486/1520] PASS 4x4        T7_HazardTest                seed=12   1.1s
+  [ 487/1520] PASS 4x4        T7_HazardTest                seed=13   1.0s
+  [ 488/1520] PASS 4x4        T7_HazardTest                seed=14   1.0s
+  [ 489/1520] PASS 4x4        T7_HazardTest                seed=15   1.1s
+  [ 490/1520] PASS 4x4        T7_HazardTest                seed=16   1.1s
+  [ 491/1520] PASS 4x4        T7_HazardTest                seed=17   1.1s
+  [ 492/1520] PASS 4x4        T7_HazardTest                seed=19   1.1s
+  [ 493/1520] PASS 4x4        T7_HazardTest                seed=18   1.2s
+  [ 494/1520] PASS 4x4        T7_HazardTest                seed=20   1.1s
+  [ 495/1520] PASS 4x4        T7_HazardTest                seed=21   1.1s
+  [ 496/1520] PASS 4x4        T7_HazardTest                seed=22   1.1s
+  [ 497/1520] PASS 4x4        T7_HazardTest                seed=24   1.0s
+  [ 498/1520] PASS 4x4        T7_HazardTest                seed=23   1.0s
+  [ 499/1520] PASS 4x4        T7_HazardTest                seed=25   1.1s
+  [ 500/1520] PASS 4x4        T10_RandomTest               seed=1    1.1s
+  [ 501/1520] PASS 4x4        T10_RandomTest               seed=2    1.2s
+  [ 502/1520] PASS 4x4        T10_RandomTest               seed=3    1.2s
+  [ 503/1520] PASS 4x4        T10_RandomTest               seed=4    1.2s
+  [ 504/1520] PASS 4x4        T10_RandomTest               seed=5    1.2s
+  [ 505/1520] PASS 4x4        T10_RandomTest               seed=6    1.1s
+  [ 506/1520] PASS 4x4        T10_RandomTest               seed=7    1.2s
+  [ 507/1520] PASS 4x4        T10_RandomTest               seed=8    1.2s
+  [ 508/1520] PASS 4x4        T10_RandomTest               seed=10   1.1s
+  [ 509/1520] PASS 4x4        T10_RandomTest               seed=9    1.2s
+  [ 510/1520] PASS 4x4        T10_RandomTest               seed=11   1.2s
+  [ 511/1520] PASS 4x4        T10_RandomTest               seed=12   1.1s
+  [ 512/1520] PASS 4x4        T10_RandomTest               seed=13   1.2s
+  [ 513/1520] PASS 4x4        T10_RandomTest               seed=14   1.2s
+  [ 514/1520] PASS 4x4        T10_RandomTest               seed=15   1.3s
+  [ 515/1520] PASS 4x4        T10_RandomTest               seed=16   1.3s
+  [ 516/1520] PASS 4x4        T10_RandomTest               seed=17   1.2s
+  [ 517/1520] PASS 4x4        T10_RandomTest               seed=19   1.1s
+  [ 518/1520] PASS 4x4        T10_RandomTest               seed=18   1.2s
+  [ 519/1520] PASS 4x4        T10_RandomTest               seed=20   1.1s
+  [ 520/1520] PASS 4x4        T10_RandomTest               seed=21   1.2s
+  [ 521/1520] PASS 4x4        T10_RandomTest               seed=22   1.2s
+  [ 522/1520] PASS 4x4        T10_RandomTest               seed=24   1.2s
+  [ 523/1520] PASS 4x4        T10_RandomTest               seed=23   1.2s
+  [ 524/1520] PASS 4x4        T10_RandomTest               seed=25   1.2s
+  [ 525/1520] PASS 4x4        T10_RandomTest               seed=26   1.1s
+  [ 526/1520] PASS 4x4        T10_RandomTest               seed=27   1.1s
+  [ 527/1520] PASS 4x4        T10_RandomTest               seed=28   1.1s
+  [ 528/1520] PASS 4x4        T10_RandomTest               seed=29   1.1s
+  [ 529/1520] PASS 4x4        T10_RandomTest               seed=30   1.1s
+  [ 530/1520] PASS 4x4        T10_RandomTest               seed=31   1.1s
+  [ 531/1520] PASS 4x4        T10_RandomTest               seed=32   1.1s
+  [ 532/1520] PASS 4x4        T10_RandomTest               seed=33   1.1s
+  [ 533/1520] PASS 4x4        T10_RandomTest               seed=34   1.2s
+  [ 534/1520] PASS 4x4        T10_RandomTest               seed=35   1.2s
+  [ 535/1520] PASS 4x4        T10_RandomTest               seed=36   1.2s
+  [ 536/1520] PASS 4x4        T10_RandomTest               seed=37   1.2s
+  [ 537/1520] PASS 4x4        T10_RandomTest               seed=38   1.1s
+  [ 538/1520] PASS 4x4        T10_RandomTest               seed=39   1.2s
+  [ 539/1520] PASS 4x4        T10_RandomTest               seed=40   1.1s
+  [ 540/1520] PASS 4x4        T10_RandomTest               seed=41   1.1s
+  [ 541/1520] PASS 4x4        T10_RandomTest               seed=42   1.2s
+  [ 542/1520] PASS 4x4        T10_RandomTest               seed=43   1.1s
+  [ 543/1520] PASS 4x4        T10_RandomTest               seed=44   1.1s
+  [ 544/1520] PASS 4x4        T10_RandomTest               seed=45   1.2s
+  [ 545/1520] PASS 4x4        T10_RandomTest               seed=46   1.2s
+  [ 546/1520] PASS 4x4        T10_RandomTest               seed=47   1.2s
+  [ 547/1520] PASS 4x4        T10_RandomTest               seed=48   1.2s
+  [ 548/1520] PASS 4x4        T10_RandomTest               seed=49   1.1s
+  [ 549/1520] PASS 4x4        T10_RandomTest               seed=50   1.2s
+  [ 550/1520] PASS 4x4        T10_RandomTest               seed=51   1.2s
+  [ 551/1520] PASS 4x4        T10_RandomTest               seed=52   1.2s
+  [ 552/1520] PASS 4x4        T10_RandomTest               seed=53   1.2s
+  [ 553/1520] PASS 4x4        T10_RandomTest               seed=54   1.1s
+  [ 554/1520] PASS 4x4        T10_RandomTest               seed=55   1.2s
+  [ 555/1520] PASS 4x4        T10_RandomTest               seed=56   1.1s
+  [ 556/1520] PASS 4x4        T10_RandomTest               seed=57   1.1s
+  [ 557/1520] PASS 4x4        T10_RandomTest               seed=58   1.1s
+  [ 558/1520] PASS 4x4        T10_RandomTest               seed=59   1.2s
+  [ 559/1520] PASS 4x4        T10_RandomTest               seed=60   1.1s
+  [ 560/1520] PASS 4x4        T10_RandomTest               seed=61   1.2s
+  [ 561/1520] PASS 4x4        T10_RandomTest               seed=62   1.2s
+  [ 562/1520] PASS 4x4        T10_RandomTest               seed=63   1.2s
+  [ 563/1520] PASS 4x4        T10_RandomTest               seed=64   1.1s
+  [ 564/1520] PASS 4x4        T10_RandomTest               seed=65   1.2s
+  [ 565/1520] PASS 4x4        T10_RandomTest               seed=66   1.1s
+  [ 566/1520] PASS 4x4        T10_RandomTest               seed=67   1.1s
+  [ 567/1520] PASS 4x4        T10_RandomTest               seed=68   1.1s
+  [ 568/1520] PASS 4x4        T10_RandomTest               seed=70   1.1s
+  [ 569/1520] PASS 4x4        T10_RandomTest               seed=69   1.3s
+  [ 570/1520] PASS 4x4        T10_RandomTest               seed=71   1.2s
+  [ 571/1520] PASS 4x4        T10_RandomTest               seed=72   1.2s
+  [ 572/1520] PASS 4x4        T10_RandomTest               seed=73   1.2s
+  [ 573/1520] PASS 4x4        T10_RandomTest               seed=74   1.1s
+  [ 574/1520] PASS 4x4        T10_RandomTest               seed=75   1.1s
+  [ 575/1520] PASS 4x4        T10_RandomTest               seed=76   1.1s
+  [ 576/1520] PASS 4x4        T10_RandomTest               seed=77   1.1s
+  [ 577/1520] PASS 4x4        T10_RandomTest               seed=78   1.2s
+  [ 578/1520] PASS 4x4        T10_RandomTest               seed=79   1.1s
+  [ 579/1520] PASS 4x4        T10_RandomTest               seed=80   1.1s
+  [ 580/1520] PASS 4x4        T10_RandomTest               seed=81   1.2s
+  [ 581/1520] PASS 4x4        T10_RandomTest               seed=82   1.1s
+  [ 582/1520] PASS 4x4        T10_RandomTest               seed=83   1.1s
+  [ 583/1520] PASS 4x4        T10_RandomTest               seed=84   1.1s
+  [ 584/1520] PASS 4x4        T10_RandomTest               seed=85   1.2s
+  [ 585/1520] PASS 4x4        T10_RandomTest               seed=86   1.1s
+  [ 586/1520] PASS 4x4        T10_RandomTest               seed=88   1.2s
+  [ 587/1520] PASS 4x4        T10_RandomTest               seed=87   1.2s
+  [ 588/1520] PASS 4x4        T10_RandomTest               seed=89   1.1s
+  [ 589/1520] PASS 4x4        T10_RandomTest               seed=90   1.1s
+  [ 590/1520] PASS 4x4        T10_RandomTest               seed=91   1.1s
+  [ 591/1520] PASS 4x4        T10_RandomTest               seed=92   1.1s
+  [ 592/1520] PASS 4x4        T10_RandomTest               seed=93   1.1s
+  [ 593/1520] PASS 4x4        T10_RandomTest               seed=95   1.1s
+  [ 594/1520] PASS 4x4        T10_RandomTest               seed=94   1.2s
+  [ 595/1520] PASS 4x4        T10_RandomTest               seed=96   1.2s
+  [ 596/1520] PASS 4x4        T10_RandomTest               seed=97   1.1s
+  [ 597/1520] PASS 4x4        T10_RandomTest               seed=98   1.1s
+  [ 598/1520] PASS 4x4        T10_RandomTest               seed=99   1.1s
+  [ 599/1520] PASS 4x4        T10_RandomTest               seed=100  1.2s
+  [ 600/1520] PASS 4x4        T11_StressTest               seed=1    1.1s
+  [ 601/1520] PASS 4x4        T11_StressTest               seed=3    1.1s
+  [ 602/1520] PASS 4x4        T11_StressTest               seed=2    1.2s
+  [ 603/1520] PASS 4x4        T11_StressTest               seed=4    1.1s
+  [ 604/1520] PASS 4x4        T11_StressTest               seed=5    1.1s
+  [ 605/1520] PASS 4x4        T11_StressTest               seed=6    1.0s
+  [ 606/1520] PASS 4x4        T11_StressTest               seed=7    1.1s
+  [ 607/1520] PASS 4x4        T11_StressTest               seed=8    1.1s
+  [ 608/1520] PASS 4x4        T11_StressTest               seed=9    1.0s
+  [ 609/1520] PASS 4x4        T11_StressTest               seed=10   1.1s
+  [ 610/1520] PASS 4x4        T11_StressTest               seed=11   1.1s
+  [ 611/1520] PASS 4x4        T11_StressTest               seed=12   1.1s
+  [ 612/1520] PASS 4x4        T11_StressTest               seed=13   1.1s
+  [ 613/1520] PASS 4x4        T11_StressTest               seed=14   1.1s
+  [ 614/1520] PASS 4x4        T11_StressTest               seed=15   1.0s
+  [ 615/1520] PASS 4x4        T11_StressTest               seed=16   1.1s
+  [ 616/1520] PASS 4x4        T11_StressTest               seed=17   1.1s
+  [ 617/1520] PASS 4x4        T11_StressTest               seed=18   1.1s
+  [ 618/1520] PASS 4x4        T11_StressTest               seed=19   1.1s
+  [ 619/1520] PASS 4x4        T11_StressTest               seed=20   1.1s
+  [ 620/1520] PASS 4x4        T11_StressTest               seed=21   1.1s
+  [ 621/1520] PASS 4x4        T11_StressTest               seed=22   1.0s
+  [ 622/1520] PASS 4x4        T11_StressTest               seed=24   1.0s
+  [ 623/1520] PASS 4x4        T11_StressTest               seed=23   1.1s
+  [ 624/1520] PASS 4x4        T11_StressTest               seed=25   1.1s
+  [ 625/1520] PASS 4x4_xor    T1_SmokeTest                 seed=1    0.9s
+  [ 626/1520] PASS 4x4_xor    T2_ParallelBanksTest         seed=1    0.9s
+  [ 627/1520] PASS 4x4_xor    T3_SameBankConflictTest      seed=1    0.9s
+  [ 628/1520] PASS 4x4_xor    T5_FairnessTest              seed=1    1.0s
+  [ 629/1520] PASS 4x4_xor    T8_AddrCornersTest           seed=1    1.0s
+  [ 630/1520] PASS 4x4_xor    T9_MappingAliasTest          seed=1    1.0s
+  [ 631/1520] PASS 4x4_xor    T12_WarpConflictStudyTest    seed=1    1.1s
+  [ 632/1520] PASS 4x4_xor    T13_CoverageClosureTest      seed=1    1.0s
+  [ 633/1520] PASS 4x4_xor    T4_RespStallTest             seed=1    1.0s
+  [ 634/1520] PASS 4x4_xor    T4_RespStallTest             seed=2    1.0s
+  [ 635/1520] PASS 4x4_xor    T4_RespStallTest             seed=3    1.1s
+  [ 636/1520] PASS 4x4_xor    T4_RespStallTest             seed=4    1.1s
+  [ 637/1520] PASS 4x4_xor    T4_RespStallTest             seed=5    1.0s
+  [ 638/1520] PASS 4x4_xor    T4_RespStallTest             seed=6    1.0s
+  [ 639/1520] PASS 4x4_xor    T4_RespStallTest             seed=7    1.0s
+  [ 640/1520] PASS 4x4_xor    T4_RespStallTest             seed=8    1.0s
+  [ 641/1520] PASS 4x4_xor    T4_RespStallTest             seed=9    1.0s
+  [ 642/1520] PASS 4x4_xor    T4_RespStallTest             seed=10   1.0s
+  [ 643/1520] PASS 4x4_xor    T4_RespStallTest             seed=11   1.1s
+  [ 644/1520] PASS 4x4_xor    T4_RespStallTest             seed=12   1.1s
+  [ 645/1520] PASS 4x4_xor    T4_RespStallTest             seed=13   1.1s
+  [ 646/1520] PASS 4x4_xor    T4_RespStallTest             seed=15   1.0s
+  [ 647/1520] PASS 4x4_xor    T4_RespStallTest             seed=14   1.1s
+  [ 648/1520] PASS 4x4_xor    T4_RespStallTest             seed=16   1.0s
+  [ 649/1520] PASS 4x4_xor    T4_RespStallTest             seed=17   1.1s
+  [ 650/1520] PASS 4x4_xor    T4_RespStallTest             seed=18   1.1s
+  [ 651/1520] PASS 4x4_xor    T4_RespStallTest             seed=19   1.0s
+  [ 652/1520] PASS 4x4_xor    T4_RespStallTest             seed=20   1.1s
+  [ 653/1520] PASS 4x4_xor    T4_RespStallTest             seed=21   1.1s
+  [ 654/1520] PASS 4x4_xor    T4_RespStallTest             seed=22   1.1s
+  [ 655/1520] PASS 4x4_xor    T4_RespStallTest             seed=23   1.1s
+  [ 656/1520] PASS 4x4_xor    T4_RespStallTest             seed=24   1.2s
+  [ 657/1520] PASS 4x4_xor    T4_RespStallTest             seed=25   1.1s
+  [ 658/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=1    1.1s
+  [ 659/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=2    1.1s
+  [ 660/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=3    1.0s
+  [ 661/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=4    1.0s
+  [ 662/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=5    1.0s
+  [ 663/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=6    1.0s
+  [ 664/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=7    1.0s
+  [ 665/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=8    1.1s
+  [ 666/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=9    1.0s
+  [ 667/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=11   1.1s
+  [ 668/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=10   1.2s
+  [ 669/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=12   1.1s
+  [ 670/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=13   1.1s
+  [ 671/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=14   1.1s
+  [ 672/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=16   1.0s
+  [ 673/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=15   1.0s
+  [ 674/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=17   1.0s
+  [ 675/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=18   1.0s
+  [ 676/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=19   1.0s
+  [ 677/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=20   1.0s
+  [ 678/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=21   1.0s
+  [ 679/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=22   1.0s
+  [ 680/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=23   1.1s
+  [ 681/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=24   1.1s
+  [ 682/1520] PASS 4x4_xor    T7_HazardTest                seed=1    1.0s
+  [ 683/1520] PASS 4x4_xor    T6_ResetMidTrafficTest       seed=25   1.1s
+  [ 684/1520] PASS 4x4_xor    T7_HazardTest                seed=2    1.0s
+  [ 685/1520] PASS 4x4_xor    T7_HazardTest                seed=3    1.0s
+  [ 686/1520] PASS 4x4_xor    T7_HazardTest                seed=4    1.0s
+  [ 687/1520] PASS 4x4_xor    T7_HazardTest                seed=5    1.0s
+  [ 688/1520] PASS 4x4_xor    T7_HazardTest                seed=6    1.0s
+  [ 689/1520] PASS 4x4_xor    T7_HazardTest                seed=7    1.0s
+  [ 690/1520] PASS 4x4_xor    T7_HazardTest                seed=8    1.0s
+  [ 691/1520] PASS 4x4_xor    T7_HazardTest                seed=9    1.0s
+  [ 692/1520] PASS 4x4_xor    T7_HazardTest                seed=10   1.1s
+  [ 693/1520] PASS 4x4_xor    T7_HazardTest                seed=11   1.1s
+  [ 694/1520] PASS 4x4_xor    T7_HazardTest                seed=12   1.1s
+  [ 695/1520] PASS 4x4_xor    T7_HazardTest                seed=13   1.0s
+  [ 696/1520] PASS 4x4_xor    T7_HazardTest                seed=14   1.0s
+  [ 697/1520] PASS 4x4_xor    T7_HazardTest                seed=15   1.0s
+  [ 698/1520] PASS 4x4_xor    T7_HazardTest                seed=16   1.1s
+  [ 699/1520] PASS 4x4_xor    T7_HazardTest                seed=17   1.0s
+  [ 700/1520] PASS 4x4_xor    T7_HazardTest                seed=18   1.0s
+  [ 701/1520] PASS 4x4_xor    T7_HazardTest                seed=19   1.0s
+  [ 702/1520] PASS 4x4_xor    T7_HazardTest                seed=20   0.9s
+  [ 703/1520] PASS 4x4_xor    T7_HazardTest                seed=21   1.0s
+  [ 704/1520] PASS 4x4_xor    T7_HazardTest                seed=22   1.0s
+  [ 705/1520] PASS 4x4_xor    T7_HazardTest                seed=23   1.0s
+  [ 706/1520] PASS 4x4_xor    T7_HazardTest                seed=24   1.0s
+  [ 707/1520] PASS 4x4_xor    T7_HazardTest                seed=25   1.0s
+  [ 708/1520] PASS 4x4_xor    T10_RandomTest               seed=1    1.2s
+  [ 709/1520] PASS 4x4_xor    T10_RandomTest               seed=2    1.2s
+  [ 710/1520] PASS 4x4_xor    T10_RandomTest               seed=3    1.2s
+  [ 711/1520] PASS 4x4_xor    T10_RandomTest               seed=4    1.1s
+  [ 712/1520] PASS 4x4_xor    T10_RandomTest               seed=5    1.1s
+  [ 713/1520] PASS 4x4_xor    T10_RandomTest               seed=6    1.1s
+  [ 714/1520] PASS 4x4_xor    T10_RandomTest               seed=7    1.1s
+  [ 715/1520] PASS 4x4_xor    T10_RandomTest               seed=8    1.2s
+  [ 716/1520] PASS 4x4_xor    T10_RandomTest               seed=9    1.1s
+  [ 717/1520] PASS 4x4_xor    T10_RandomTest               seed=10   1.1s
+  [ 718/1520] PASS 4x4_xor    T10_RandomTest               seed=11   1.1s
+  [ 719/1520] PASS 4x4_xor    T10_RandomTest               seed=12   1.1s
+  [ 720/1520] PASS 4x4_xor    T10_RandomTest               seed=13   1.1s
+  [ 721/1520] PASS 4x4_xor    T10_RandomTest               seed=14   1.1s
+  [ 722/1520] PASS 4x4_xor    T10_RandomTest               seed=15   1.1s
+  [ 723/1520] PASS 4x4_xor    T10_RandomTest               seed=17   1.1s
+  [ 724/1520] PASS 4x4_xor    T10_RandomTest               seed=16   1.1s
+  [ 725/1520] PASS 4x4_xor    T10_RandomTest               seed=18   1.2s
+  [ 726/1520] PASS 4x4_xor    T10_RandomTest               seed=19   1.2s
+  [ 727/1520] PASS 4x4_xor    T10_RandomTest               seed=20   1.1s
+  [ 728/1520] PASS 4x4_xor    T10_RandomTest               seed=22   1.1s
+  [ 729/1520] PASS 4x4_xor    T10_RandomTest               seed=21   1.2s
+  [ 730/1520] PASS 4x4_xor    T10_RandomTest               seed=23   1.2s
+  [ 731/1520] PASS 4x4_xor    T10_RandomTest               seed=24   1.2s
+  [ 732/1520] PASS 4x4_xor    T10_RandomTest               seed=25   1.2s
+  [ 733/1520] PASS 4x4_xor    T10_RandomTest               seed=26   1.2s
+  [ 734/1520] PASS 4x4_xor    T10_RandomTest               seed=27   1.2s
+  [ 735/1520] PASS 4x4_xor    T10_RandomTest               seed=28   1.1s
+  [ 736/1520] PASS 4x4_xor    T10_RandomTest               seed=29   1.1s
+  [ 737/1520] PASS 4x4_xor    T10_RandomTest               seed=30   1.0s
+  [ 738/1520] PASS 4x4_xor    T10_RandomTest               seed=31   1.1s
+  [ 739/1520] PASS 4x4_xor    T10_RandomTest               seed=32   1.1s
+  [ 740/1520] PASS 4x4_xor    T10_RandomTest               seed=33   1.2s
+  [ 741/1520] PASS 4x4_xor    T10_RandomTest               seed=34   1.1s
+  [ 742/1520] PASS 4x4_xor    T10_RandomTest               seed=35   1.1s
+  [ 743/1520] PASS 4x4_xor    T10_RandomTest               seed=36   1.2s
+  [ 744/1520] PASS 4x4_xor    T10_RandomTest               seed=37   1.2s
+  [ 745/1520] PASS 4x4_xor    T10_RandomTest               seed=38   1.1s
+  [ 746/1520] PASS 4x4_xor    T10_RandomTest               seed=39   1.2s
+  [ 747/1520] PASS 4x4_xor    T10_RandomTest               seed=40   1.2s
+  [ 748/1520] PASS 4x4_xor    T10_RandomTest               seed=41   1.0s
+  [ 749/1520] PASS 4x4_xor    T10_RandomTest               seed=42   1.2s
+  [ 750/1520] PASS 4x4_xor    T10_RandomTest               seed=43   1.1s
+  [ 751/1520] PASS 4x4_xor    T10_RandomTest               seed=44   1.2s
+  [ 752/1520] PASS 4x4_xor    T10_RandomTest               seed=45   1.1s
+  [ 753/1520] PASS 4x4_xor    T10_RandomTest               seed=46   1.2s
+  [ 754/1520] PASS 4x4_xor    T10_RandomTest               seed=47   1.1s
+  [ 755/1520] PASS 4x4_xor    T10_RandomTest               seed=48   1.1s
+  [ 756/1520] PASS 4x4_xor    T10_RandomTest               seed=49   1.1s
+  [ 757/1520] PASS 4x4_xor    T10_RandomTest               seed=50   1.1s
+  [ 758/1520] PASS 4x4_xor    T10_RandomTest               seed=51   1.1s
+  [ 759/1520] PASS 4x4_xor    T10_RandomTest               seed=52   1.1s
+  [ 760/1520] PASS 4x4_xor    T10_RandomTest               seed=53   1.2s
+  [ 761/1520] PASS 4x4_xor    T10_RandomTest               seed=55   1.1s
+  [ 762/1520] PASS 4x4_xor    T10_RandomTest               seed=54   1.2s
+  [ 763/1520] PASS 4x4_xor    T10_RandomTest               seed=56   1.2s
+  [ 764/1520] PASS 4x4_xor    T10_RandomTest               seed=57   1.2s
+  [ 765/1520] PASS 4x4_xor    T10_RandomTest               seed=58   1.2s
+  [ 766/1520] PASS 4x4_xor    T10_RandomTest               seed=59   1.1s
+  [ 767/1520] PASS 4x4_xor    T10_RandomTest               seed=60   1.1s
+  [ 768/1520] PASS 4x4_xor    T10_RandomTest               seed=61   1.2s
+  [ 769/1520] PASS 4x4_xor    T10_RandomTest               seed=62   1.3s
+  [ 770/1520] PASS 4x4_xor    T10_RandomTest               seed=63   1.1s
+  [ 771/1520] PASS 4x4_xor    T10_RandomTest               seed=64   1.2s
+  [ 772/1520] PASS 4x4_xor    T10_RandomTest               seed=65   1.2s
+  [ 773/1520] PASS 4x4_xor    T10_RandomTest               seed=66   1.2s
+  [ 774/1520] PASS 4x4_xor    T10_RandomTest               seed=67   1.2s
+  [ 775/1520] PASS 4x4_xor    T10_RandomTest               seed=68   1.2s
+  [ 776/1520] PASS 4x4_xor    T10_RandomTest               seed=69   1.1s
+  [ 777/1520] PASS 4x4_xor    T10_RandomTest               seed=70   1.1s
+  [ 778/1520] PASS 4x4_xor    T10_RandomTest               seed=71   1.1s
+  [ 779/1520] PASS 4x4_xor    T10_RandomTest               seed=72   1.1s
+  [ 780/1520] PASS 4x4_xor    T10_RandomTest               seed=74   1.1s
+  [ 781/1520] PASS 4x4_xor    T10_RandomTest               seed=73   1.2s
+  [ 782/1520] PASS 4x4_xor    T10_RandomTest               seed=75   1.2s
+  [ 783/1520] PASS 4x4_xor    T10_RandomTest               seed=76   1.2s
+  [ 784/1520] PASS 4x4_xor    T10_RandomTest               seed=77   1.1s
+  [ 785/1520] PASS 4x4_xor    T10_RandomTest               seed=78   1.1s
+  [ 786/1520] PASS 4x4_xor    T10_RandomTest               seed=79   1.1s
+  [ 787/1520] PASS 4x4_xor    T10_RandomTest               seed=80   1.1s
+  [ 788/1520] PASS 4x4_xor    T10_RandomTest               seed=81   2.6s
+  [ 789/1520] PASS 4x4_xor    T10_RandomTest               seed=82   2.5s
+  [ 790/1520] PASS 4x4_xor    T10_RandomTest               seed=83   2.6s
+  [ 791/1520] PASS 4x4_xor    T10_RandomTest               seed=84   2.7s
+  [ 792/1520] PASS 4x4_xor    T10_RandomTest               seed=85   2.5s
+  [ 793/1520] PASS 4x4_xor    T10_RandomTest               seed=86   1.2s
+  [ 794/1520] PASS 4x4_xor    T10_RandomTest               seed=87   1.2s
+  [ 795/1520] PASS 4x4_xor    T10_RandomTest               seed=88   1.2s
+  [ 796/1520] PASS 4x4_xor    T10_RandomTest               seed=90   1.1s
+  [ 797/1520] PASS 4x4_xor    T10_RandomTest               seed=89   1.2s
+  [ 798/1520] PASS 4x4_xor    T10_RandomTest               seed=91   1.1s
+  [ 799/1520] PASS 4x4_xor    T10_RandomTest               seed=92   1.2s
+  [ 800/1520] PASS 4x4_xor    T10_RandomTest               seed=94   1.1s
+  [ 801/1520] PASS 4x4_xor    T10_RandomTest               seed=95   1.2s
+  [ 802/1520] PASS 4x4_xor    T10_RandomTest               seed=93   1.3s
+  [ 803/1520] PASS 4x4_xor    T10_RandomTest               seed=96   1.1s
+  [ 804/1520] PASS 4x4_xor    T10_RandomTest               seed=97   1.2s
+  [ 805/1520] PASS 4x4_xor    T10_RandomTest               seed=98   1.1s
+  [ 806/1520] PASS 4x4_xor    T10_RandomTest               seed=99   1.1s
+  [ 807/1520] PASS 4x4_xor    T10_RandomTest               seed=100  1.2s
+  [ 808/1520] PASS 4x4_xor    T11_StressTest               seed=1    1.1s
+  [ 809/1520] PASS 4x4_xor    T11_StressTest               seed=2    1.2s
+  [ 810/1520] PASS 4x4_xor    T11_StressTest               seed=3    1.1s
+  [ 811/1520] PASS 4x4_xor    T11_StressTest               seed=4    1.0s
+  [ 812/1520] PASS 4x4_xor    T11_StressTest               seed=5    1.1s
+  [ 813/1520] PASS 4x4_xor    T11_StressTest               seed=6    1.1s
+  [ 814/1520] PASS 4x4_xor    T11_StressTest               seed=7    1.1s
+  [ 815/1520] PASS 4x4_xor    T11_StressTest               seed=8    1.0s
+  [ 816/1520] PASS 4x4_xor    T11_StressTest               seed=9    1.1s
+  [ 817/1520] PASS 4x4_xor    T11_StressTest               seed=10   1.1s
+  [ 818/1520] PASS 4x4_xor    T11_StressTest               seed=11   1.1s
+  [ 819/1520] PASS 4x4_xor    T11_StressTest               seed=12   1.0s
+  [ 820/1520] PASS 4x4_xor    T11_StressTest               seed=14   1.0s
+  [ 821/1520] PASS 4x4_xor    T11_StressTest               seed=13   1.2s
+  [ 822/1520] PASS 4x4_xor    T11_StressTest               seed=15   1.0s
+  [ 823/1520] PASS 4x4_xor    T11_StressTest               seed=16   1.1s
+  [ 824/1520] PASS 4x4_xor    T11_StressTest               seed=17   1.0s
+  [ 825/1520] PASS 4x4_xor    T11_StressTest               seed=18   1.0s
+  [ 826/1520] PASS 4x4_xor    T11_StressTest               seed=19   1.0s
+  [ 827/1520] PASS 4x4_xor    T11_StressTest               seed=20   1.1s
+  [ 828/1520] PASS 4x4_xor    T11_StressTest               seed=22   1.0s
+  [ 829/1520] PASS 4x4_xor    T11_StressTest               seed=21   1.1s
+  [ 830/1520] PASS 4x4_xor    T11_StressTest               seed=23   1.1s
+  [ 831/1520] PASS 4x4_xor    T11_StressTest               seed=24   1.1s
+  [ 832/1520] PASS 4x4_xor    T11_StressTest               seed=25   1.1s
+  [ 833/1520] PASS 8x4        T1_SmokeTest                 seed=1    0.9s
+  [ 834/1520] PASS 8x4        T2_ParallelBanksTest         seed=1    1.0s
+  [ 835/1520] PASS 8x4        T3_SameBankConflictTest      seed=1    0.9s
+  [ 836/1520] PASS 8x4        T5_FairnessTest              seed=1    1.2s
+  [ 837/1520] PASS 8x4        T8_AddrCornersTest           seed=1    1.0s
+  [ 838/1520] PASS 8x4        T9_MappingAliasTest          seed=1    1.1s
+  [ 839/1520] PASS 8x4        T12_WarpConflictStudyTest    seed=1    1.1s
+  [ 840/1520] PASS 8x4        T13_CoverageClosureTest      seed=1    1.0s
+  [ 841/1520] PASS 8x4        T4_RespStallTest             seed=1    1.1s
+  [ 842/1520] PASS 8x4        T4_RespStallTest             seed=2    1.2s
+  [ 843/1520] PASS 8x4        T4_RespStallTest             seed=3    1.1s
+  [ 844/1520] PASS 8x4        T4_RespStallTest             seed=4    1.2s
+  [ 845/1520] PASS 8x4        T4_RespStallTest             seed=5    1.2s
+  [ 846/1520] PASS 8x4        T4_RespStallTest             seed=7    1.2s
+  [ 847/1520] PASS 8x4        T4_RespStallTest             seed=6    1.3s
+  [ 848/1520] PASS 8x4        T4_RespStallTest             seed=8    1.2s
+  [ 849/1520] PASS 8x4        T4_RespStallTest             seed=9    1.1s
+  [ 850/1520] PASS 8x4        T4_RespStallTest             seed=10   1.2s
+  [ 851/1520] PASS 8x4        T4_RespStallTest             seed=12   1.1s
+  [ 852/1520] PASS 8x4        T4_RespStallTest             seed=11   1.2s
+  [ 853/1520] PASS 8x4        T4_RespStallTest             seed=13   1.1s
+  [ 854/1520] PASS 8x4        T4_RespStallTest             seed=14   1.2s
+  [ 855/1520] PASS 8x4        T4_RespStallTest             seed=15   1.1s
+  [ 856/1520] PASS 8x4        T4_RespStallTest             seed=16   1.2s
+  [ 857/1520] PASS 8x4        T4_RespStallTest             seed=17   1.2s
+  [ 858/1520] PASS 8x4        T4_RespStallTest             seed=18   1.1s
+  [ 859/1520] PASS 8x4        T4_RespStallTest             seed=19   1.2s
+  [ 860/1520] PASS 8x4        T4_RespStallTest             seed=20   1.2s
+  [ 861/1520] PASS 8x4        T4_RespStallTest             seed=22   1.2s
+  [ 862/1520] PASS 8x4        T4_RespStallTest             seed=21   1.3s
+  [ 863/1520] PASS 8x4        T4_RespStallTest             seed=23   1.2s
+  [ 864/1520] PASS 8x4        T4_RespStallTest             seed=24   1.2s
+  [ 865/1520] PASS 8x4        T4_RespStallTest             seed=25   1.1s
+  [ 866/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=1    1.1s
+  [ 867/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=2    1.1s
+  [ 868/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=3    1.1s
+  [ 869/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=4    1.1s
+  [ 870/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=5    1.1s
+  [ 871/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=6    1.2s
+  [ 872/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=7    1.1s
+  [ 873/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=8    1.1s
+  [ 874/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=10   1.0s
+  [ 875/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=9    1.1s
+  [ 876/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=11   1.1s
+  [ 877/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=12   1.1s
+  [ 878/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=13   1.1s
+  [ 879/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=14   1.1s
+  [ 880/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=15   1.1s
+  [ 881/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=16   1.0s
+  [ 882/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=17   1.1s
+  [ 883/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=18   1.0s
+  [ 884/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=19   1.0s
+  [ 885/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=20   1.0s
+  [ 886/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=21   1.0s
+  [ 887/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=22   0.9s
+  [ 888/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=23   1.0s
+  [ 889/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=24   1.0s
+  [ 890/1520] PASS 8x4        T6_ResetMidTrafficTest       seed=25   1.1s
+  [ 891/1520] PASS 8x4        T7_HazardTest                seed=2    1.0s
+  [ 892/1520] PASS 8x4        T7_HazardTest                seed=1    1.1s
+  [ 893/1520] PASS 8x4        T7_HazardTest                seed=3    1.0s
+  [ 894/1520] PASS 8x4        T7_HazardTest                seed=4    1.0s
+  [ 895/1520] PASS 8x4        T7_HazardTest                seed=5    1.0s
+  [ 896/1520] PASS 8x4        T7_HazardTest                seed=7    1.1s
+  [ 897/1520] PASS 8x4        T7_HazardTest                seed=6    1.1s
+  [ 898/1520] PASS 8x4        T7_HazardTest                seed=8    1.1s
+  [ 899/1520] PASS 8x4        T7_HazardTest                seed=9    1.0s
+  [ 900/1520] PASS 8x4        T7_HazardTest                seed=10   1.1s
+  [ 901/1520] PASS 8x4        T7_HazardTest                seed=11   1.0s
+  [ 902/1520] PASS 8x4        T7_HazardTest                seed=13   1.1s
+  [ 903/1520] PASS 8x4        T7_HazardTest                seed=12   1.1s
+  [ 904/1520] PASS 8x4        T7_HazardTest                seed=14   1.0s
+  [ 905/1520] PASS 8x4        T7_HazardTest                seed=15   1.0s
+  [ 906/1520] PASS 8x4        T7_HazardTest                seed=16   1.0s
+  [ 907/1520] PASS 8x4        T7_HazardTest                seed=18   1.0s
+  [ 908/1520] PASS 8x4        T7_HazardTest                seed=17   1.0s
+  [ 909/1520] PASS 8x4        T7_HazardTest                seed=19   1.1s
+  [ 910/1520] PASS 8x4        T7_HazardTest                seed=20   1.0s
+  [ 911/1520] PASS 8x4        T7_HazardTest                seed=21   1.0s
+  [ 912/1520] PASS 8x4        T7_HazardTest                seed=22   1.0s
+  [ 913/1520] PASS 8x4        T7_HazardTest                seed=23   1.0s
+  [ 914/1520] PASS 8x4        T7_HazardTest                seed=24   1.0s
+  [ 915/1520] PASS 8x4        T7_HazardTest                seed=25   1.1s
+  [ 916/1520] PASS 8x4        T10_RandomTest               seed=1    1.3s
+  [ 917/1520] PASS 8x4        T10_RandomTest               seed=3    1.2s
+  [ 918/1520] PASS 8x4        T10_RandomTest               seed=2    1.2s
+  [ 919/1520] PASS 8x4        T10_RandomTest               seed=4    1.2s
+  [ 920/1520] PASS 8x4        T10_RandomTest               seed=5    1.2s
+  [ 921/1520] PASS 8x4        T10_RandomTest               seed=7    1.1s
+  [ 922/1520] PASS 8x4        T10_RandomTest               seed=8    1.1s
+  [ 923/1520] PASS 8x4        T10_RandomTest               seed=6    1.3s
+  [ 924/1520] PASS 8x4        T10_RandomTest               seed=9    1.1s
+  [ 925/1520] PASS 8x4        T10_RandomTest               seed=10   1.2s
+  [ 926/1520] PASS 8x4        T10_RandomTest               seed=11   1.2s
+  [ 927/1520] PASS 8x4        T10_RandomTest               seed=12   1.3s
+  [ 928/1520] PASS 8x4        T10_RandomTest               seed=13   1.2s
+  [ 929/1520] PASS 8x4        T10_RandomTest               seed=14   1.2s
+  [ 930/1520] PASS 8x4        T10_RandomTest               seed=15   1.2s
+  [ 931/1520] PASS 8x4        T10_RandomTest               seed=16   1.2s
+  [ 932/1520] PASS 8x4        T10_RandomTest               seed=18   2.0s
+  [ 933/1520] PASS 8x4        T10_RandomTest               seed=17   2.1s
+  [ 934/1520] PASS 8x4        T10_RandomTest               seed=19   2.0s
+  [ 935/1520] PASS 8x4        T10_RandomTest               seed=20   2.0s
+  [ 936/1520] PASS 8x4        T10_RandomTest               seed=21   2.0s
+  [ 937/1520] PASS 8x4        T10_RandomTest               seed=22   1.1s
+  [ 938/1520] PASS 8x4        T10_RandomTest               seed=23   1.1s
+  [ 939/1520] PASS 8x4        T10_RandomTest               seed=24   1.2s
+  [ 940/1520] PASS 8x4        T10_RandomTest               seed=25   1.1s
+  [ 941/1520] PASS 8x4        T10_RandomTest               seed=26   1.2s
+  [ 942/1520] PASS 8x4        T10_RandomTest               seed=27   1.2s
+  [ 943/1520] PASS 8x4        T10_RandomTest               seed=28   1.3s
+  [ 944/1520] PASS 8x4        T10_RandomTest               seed=29   1.2s
+  [ 945/1520] PASS 8x4        T10_RandomTest               seed=30   1.2s
+  [ 946/1520] PASS 8x4        T10_RandomTest               seed=31   1.3s
+  [ 947/1520] PASS 8x4        T10_RandomTest               seed=32   1.2s
+  [ 948/1520] PASS 8x4        T10_RandomTest               seed=33   1.1s
+  [ 949/1520] PASS 8x4        T10_RandomTest               seed=34   1.1s
+  [ 950/1520] PASS 8x4        T10_RandomTest               seed=35   1.1s
+  [ 951/1520] PASS 8x4        T10_RandomTest               seed=36   1.3s
+  [ 952/1520] PASS 8x4        T10_RandomTest               seed=37   1.2s
+  [ 953/1520] PASS 8x4        T10_RandomTest               seed=39   1.2s
+  [ 954/1520] PASS 8x4        T10_RandomTest               seed=38   1.3s
+  [ 955/1520] PASS 8x4        T10_RandomTest               seed=40   1.2s
+  [ 956/1520] PASS 8x4        T10_RandomTest               seed=42   1.2s
+  [ 957/1520] PASS 8x4        T10_RandomTest               seed=41   1.3s
+  [ 958/1520] PASS 8x4        T10_RandomTest               seed=43   1.2s
+  [ 959/1520] PASS 8x4        T10_RandomTest               seed=44   1.2s
+  [ 960/1520] PASS 8x4        T10_RandomTest               seed=45   1.2s
+  [ 961/1520] PASS 8x4        T10_RandomTest               seed=46   1.3s
+  [ 962/1520] PASS 8x4        T10_RandomTest               seed=48   1.2s
+  [ 963/1520] PASS 8x4        T10_RandomTest               seed=47   1.3s
+  [ 964/1520] PASS 8x4        T10_RandomTest               seed=49   1.2s
+  [ 965/1520] PASS 8x4        T10_RandomTest               seed=50   1.3s
+  [ 966/1520] PASS 8x4        T10_RandomTest               seed=52   1.1s
+  [ 967/1520] PASS 8x4        T10_RandomTest               seed=51   1.2s
+  [ 968/1520] PASS 8x4        T10_RandomTest               seed=53   1.2s
+  [ 969/1520] PASS 8x4        T10_RandomTest               seed=54   1.2s
+  [ 970/1520] PASS 8x4        T10_RandomTest               seed=55   1.1s
+  [ 971/1520] PASS 8x4        T10_RandomTest               seed=57   1.1s
+  [ 972/1520] PASS 8x4        T10_RandomTest               seed=56   1.1s
+  [ 973/1520] PASS 8x4        T10_RandomTest               seed=58   1.1s
+  [ 974/1520] PASS 8x4        T10_RandomTest               seed=59   1.1s
+  [ 975/1520] PASS 8x4        T10_RandomTest               seed=60   1.2s
+  [ 976/1520] PASS 8x4        T10_RandomTest               seed=63   1.2s
+  [ 977/1520] PASS 8x4        T10_RandomTest               seed=61   1.3s
+  [ 978/1520] PASS 8x4        T10_RandomTest               seed=62   1.3s
+  [ 979/1520] PASS 8x4        T10_RandomTest               seed=64   1.4s
+  [ 980/1520] PASS 8x4        T10_RandomTest               seed=65   1.3s
+  [ 981/1520] PASS 8x4        T10_RandomTest               seed=67   1.2s
+  [ 982/1520] PASS 8x4        T10_RandomTest               seed=68   1.2s
+  [ 983/1520] PASS 8x4        T10_RandomTest               seed=66   1.3s
+  [ 984/1520] PASS 8x4        T10_RandomTest               seed=69   1.2s
+  [ 985/1520] PASS 8x4        T10_RandomTest               seed=70   1.3s
+  [ 986/1520] PASS 8x4        T10_RandomTest               seed=71   1.2s
+  [ 987/1520] PASS 8x4        T10_RandomTest               seed=72   1.2s
+  [ 988/1520] PASS 8x4        T10_RandomTest               seed=73   1.3s
+  [ 989/1520] PASS 8x4        T10_RandomTest               seed=74   1.3s
+  [ 990/1520] PASS 8x4        T10_RandomTest               seed=75   1.3s
+  [ 991/1520] PASS 8x4        T10_RandomTest               seed=76   1.3s
+  [ 992/1520] PASS 8x4        T10_RandomTest               seed=77   1.4s
+  [ 993/1520] PASS 8x4        T10_RandomTest               seed=78   1.3s
+  [ 994/1520] PASS 8x4        T10_RandomTest               seed=79   1.2s
+  [ 995/1520] PASS 8x4        T10_RandomTest               seed=80   1.3s
+  [ 996/1520] PASS 8x4        T10_RandomTest               seed=81   1.3s
+  [ 997/1520] PASS 8x4        T10_RandomTest               seed=82   1.3s
+  [ 998/1520] PASS 8x4        T10_RandomTest               seed=83   1.3s
+  [ 999/1520] PASS 8x4        T10_RandomTest               seed=84   1.4s
+  [1000/1520] PASS 8x4        T10_RandomTest               seed=85   1.2s
+  [1001/1520] PASS 8x4        T10_RandomTest               seed=86   1.2s
+  [1002/1520] PASS 8x4        T10_RandomTest               seed=87   1.3s
+  [1003/1520] PASS 8x4        T10_RandomTest               seed=88   1.2s
+  [1004/1520] PASS 8x4        T10_RandomTest               seed=89   1.1s
+  [1005/1520] PASS 8x4        T10_RandomTest               seed=90   1.2s
+  [1006/1520] PASS 8x4        T10_RandomTest               seed=91   1.3s
+  [1007/1520] PASS 8x4        T10_RandomTest               seed=92   1.3s
+  [1008/1520] PASS 8x4        T10_RandomTest               seed=93   1.4s
+  [1009/1520] PASS 8x4        T10_RandomTest               seed=94   1.3s
+  [1010/1520] PASS 8x4        T10_RandomTest               seed=95   1.3s
+  [1011/1520] PASS 8x4        T10_RandomTest               seed=97   1.3s
+  [1012/1520] PASS 8x4        T10_RandomTest               seed=96   1.4s
+  [1013/1520] PASS 8x4        T10_RandomTest               seed=98   1.2s
+  [1014/1520] PASS 8x4        T10_RandomTest               seed=99   1.3s
+  [1015/1520] PASS 8x4        T10_RandomTest               seed=100  1.4s
+  [1016/1520] PASS 8x4        T11_StressTest               seed=1    1.2s
+  [1017/1520] PASS 8x4        T11_StressTest               seed=2    1.2s
+  [1018/1520] PASS 8x4        T11_StressTest               seed=3    1.2s
+  [1019/1520] PASS 8x4        T11_StressTest               seed=4    1.2s
+  [1020/1520] PASS 8x4        T11_StressTest               seed=5    1.1s
+  [1021/1520] PASS 8x4        T11_StressTest               seed=6    1.2s
+  [1022/1520] PASS 8x4        T11_StressTest               seed=7    1.3s
+  [1023/1520] PASS 8x4        T11_StressTest               seed=8    1.2s
+  [1024/1520] PASS 8x4        T11_StressTest               seed=9    1.3s
+  [1025/1520] PASS 8x4        T11_StressTest               seed=10   1.2s
+  [1026/1520] PASS 8x4        T11_StressTest               seed=11   1.1s
+  [1027/1520] PASS 8x4        T11_StressTest               seed=12   1.2s
+  [1028/1520] PASS 8x4        T11_StressTest               seed=13   1.2s
+  [1029/1520] PASS 8x4        T11_StressTest               seed=15   1.1s
+  [1030/1520] PASS 8x4        T11_StressTest               seed=14   1.3s
+  [1031/1520] PASS 8x4        T11_StressTest               seed=16   1.3s
+  [1032/1520] PASS 8x4        T11_StressTest               seed=18   1.2s
+  [1033/1520] PASS 8x4        T11_StressTest               seed=17   1.2s
+  [1034/1520] PASS 8x4        T11_StressTest               seed=20   1.3s
+  [1035/1520] PASS 8x4        T11_StressTest               seed=19   1.3s
+  [1036/1520] PASS 8x4        T11_StressTest               seed=21   1.2s
+  [1037/1520] PASS 8x4        T11_StressTest               seed=22   1.1s
+  [1038/1520] PASS 8x4        T11_StressTest               seed=23   1.1s
+  [1039/1520] PASS 8x4        T11_StressTest               seed=25   1.1s
+  [1040/1520] PASS 8x4        T11_StressTest               seed=24   1.2s
+  [1041/1520] PASS 8x8_xor    T2_ParallelBanksTest         seed=1    0.9s
+  [1042/1520] PASS 8x8_xor    T1_SmokeTest                 seed=1    1.0s
+  [1043/1520] PASS 8x8_xor    T3_SameBankConflictTest      seed=1    0.9s
+  [1044/1520] PASS 8x8_xor    T8_AddrCornersTest           seed=1    1.0s
+  [1045/1520] PASS 8x8_xor    T5_FairnessTest              seed=1    1.2s
+  [1046/1520] PASS 8x8_xor    T13_CoverageClosureTest      seed=1    1.0s
+  [1047/1520] PASS 8x8_xor    T9_MappingAliasTest          seed=1    1.1s
+  [1048/1520] PASS 8x8_xor    T12_WarpConflictStudyTest    seed=1    1.1s
+  [1049/1520] PASS 8x8_xor    T4_RespStallTest             seed=1    1.2s
+  [1050/1520] PASS 8x8_xor    T4_RespStallTest             seed=2    1.2s
+  [1051/1520] PASS 8x8_xor    T4_RespStallTest             seed=3    1.2s
+  [1052/1520] PASS 8x8_xor    T4_RespStallTest             seed=4    1.2s
+  [1053/1520] PASS 8x8_xor    T4_RespStallTest             seed=5    1.3s
+  [1054/1520] PASS 8x8_xor    T4_RespStallTest             seed=6    1.2s
+  [1055/1520] PASS 8x8_xor    T4_RespStallTest             seed=7    1.2s
+  [1056/1520] PASS 8x8_xor    T4_RespStallTest             seed=8    1.2s
+  [1057/1520] PASS 8x8_xor    T4_RespStallTest             seed=9    1.2s
+  [1058/1520] PASS 8x8_xor    T4_RespStallTest             seed=10   1.2s
+  [1059/1520] PASS 8x8_xor    T4_RespStallTest             seed=11   1.2s
+  [1060/1520] PASS 8x8_xor    T4_RespStallTest             seed=12   1.2s
+  [1061/1520] PASS 8x8_xor    T4_RespStallTest             seed=13   1.1s
+  [1062/1520] PASS 8x8_xor    T4_RespStallTest             seed=15   1.1s
+  [1063/1520] PASS 8x8_xor    T4_RespStallTest             seed=14   1.2s
+  [1064/1520] PASS 8x8_xor    T4_RespStallTest             seed=16   1.1s
+  [1065/1520] PASS 8x8_xor    T4_RespStallTest             seed=17   1.2s
+  [1066/1520] PASS 8x8_xor    T4_RespStallTest             seed=18   2.8s
+  [1067/1520] PASS 8x8_xor    T4_RespStallTest             seed=20   2.7s
+  [1068/1520] PASS 8x8_xor    T4_RespStallTest             seed=19   2.8s
+  [1069/1520] PASS 8x8_xor    T4_RespStallTest             seed=21   2.7s
+  [1070/1520] PASS 8x8_xor    T4_RespStallTest             seed=22   2.8s
+  [1071/1520] PASS 8x8_xor    T4_RespStallTest             seed=23   1.2s
+  [1072/1520] PASS 8x8_xor    T4_RespStallTest             seed=24   1.2s
+  [1073/1520] PASS 8x8_xor    T4_RespStallTest             seed=25   1.3s
+  [1074/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=1    1.1s
+  [1075/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=2    1.0s
+  [1076/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=4    1.0s
+  [1077/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=3    1.2s
+  [1078/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=5    1.0s
+  [1079/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=6    1.2s
+  [1080/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=7    1.1s
+  [1081/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=8    1.1s
+  [1082/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=9    1.2s
+  [1083/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=10   1.2s
+  [1084/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=11   1.2s
+  [1085/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=12   1.1s
+  [1086/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=13   1.2s
+  [1087/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=14   1.1s
+  [1088/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=15   1.1s
+  [1089/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=16   1.1s
+  [1090/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=17   1.1s
+  [1091/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=18   1.1s
+  [1092/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=19   1.0s
+  [1093/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=20   1.2s
+  [1094/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=21   1.1s
+  [1095/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=22   1.1s
+  [1096/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=23   1.2s
+  [1097/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=24   1.2s
+  [1098/1520] PASS 8x8_xor    T6_ResetMidTrafficTest       seed=25   1.1s
+  [1099/1520] PASS 8x8_xor    T7_HazardTest                seed=1    1.1s
+  [1100/1520] PASS 8x8_xor    T7_HazardTest                seed=2    1.1s
+  [1101/1520] PASS 8x8_xor    T7_HazardTest                seed=3    1.1s
+  [1102/1520] PASS 8x8_xor    T7_HazardTest                seed=4    1.2s
+  [1103/1520] PASS 8x8_xor    T7_HazardTest                seed=5    1.2s
+  [1104/1520] PASS 8x8_xor    T7_HazardTest                seed=6    1.1s
+  [1105/1520] PASS 8x8_xor    T7_HazardTest                seed=7    1.1s
+  [1106/1520] PASS 8x8_xor    T7_HazardTest                seed=8    1.0s
+  [1107/1520] PASS 8x8_xor    T7_HazardTest                seed=9    1.1s
+  [1108/1520] PASS 8x8_xor    T7_HazardTest                seed=10   1.0s
+  [1109/1520] PASS 8x8_xor    T7_HazardTest                seed=11   1.1s
+  [1110/1520] PASS 8x8_xor    T7_HazardTest                seed=12   1.1s
+  [1111/1520] PASS 8x8_xor    T7_HazardTest                seed=14   1.0s
+  [1112/1520] PASS 8x8_xor    T7_HazardTest                seed=13   1.1s
+  [1113/1520] PASS 8x8_xor    T7_HazardTest                seed=15   1.1s
+  [1114/1520] PASS 8x8_xor    T7_HazardTest                seed=16   1.0s
+  [1115/1520] PASS 8x8_xor    T7_HazardTest                seed=17   1.1s
+  [1116/1520] PASS 8x8_xor    T7_HazardTest                seed=18   1.1s
+  [1117/1520] PASS 8x8_xor    T7_HazardTest                seed=19   1.1s
+  [1118/1520] PASS 8x8_xor    T7_HazardTest                seed=20   1.0s
+  [1119/1520] PASS 8x8_xor    T7_HazardTest                seed=21   1.0s
+  [1120/1520] PASS 8x8_xor    T7_HazardTest                seed=22   1.1s
+  [1121/1520] PASS 8x8_xor    T7_HazardTest                seed=24   1.0s
+  [1122/1520] PASS 8x8_xor    T7_HazardTest                seed=23   1.1s
+  [1123/1520] PASS 8x8_xor    T7_HazardTest                seed=25   1.1s
+  [1124/1520] PASS 8x8_xor    T10_RandomTest               seed=1    1.1s
+  [1125/1520] PASS 8x8_xor    T10_RandomTest               seed=2    1.3s
+  [1126/1520] PASS 8x8_xor    T10_RandomTest               seed=3    1.2s
+  [1127/1520] PASS 8x8_xor    T10_RandomTest               seed=4    1.3s
+  [1128/1520] PASS 8x8_xor    T10_RandomTest               seed=5    1.3s
+  [1129/1520] PASS 8x8_xor    T10_RandomTest               seed=6    1.2s
+  [1130/1520] PASS 8x8_xor    T10_RandomTest               seed=7    1.3s
+  [1131/1520] PASS 8x8_xor    T10_RandomTest               seed=8    1.2s
+  [1132/1520] PASS 8x8_xor    T10_RandomTest               seed=9    1.1s
+  [1133/1520] PASS 8x8_xor    T10_RandomTest               seed=10   1.2s
+  [1134/1520] PASS 8x8_xor    T10_RandomTest               seed=11   1.2s
+  [1135/1520] PASS 8x8_xor    T10_RandomTest               seed=12   1.2s
+  [1136/1520] PASS 8x8_xor    T10_RandomTest               seed=14   1.2s
+  [1137/1520] PASS 8x8_xor    T10_RandomTest               seed=13   1.2s
+  [1138/1520] PASS 8x8_xor    T10_RandomTest               seed=15   1.2s
+  [1139/1520] PASS 8x8_xor    T10_RandomTest               seed=16   1.2s
+  [1140/1520] PASS 8x8_xor    T10_RandomTest               seed=17   1.2s
+  [1141/1520] PASS 8x8_xor    T10_RandomTest               seed=19   1.1s
+  [1142/1520] PASS 8x8_xor    T10_RandomTest               seed=18   1.2s
+  [1143/1520] PASS 8x8_xor    T10_RandomTest               seed=20   1.2s
+  [1144/1520] PASS 8x8_xor    T10_RandomTest               seed=21   1.2s
+  [1145/1520] PASS 8x8_xor    T10_RandomTest               seed=22   1.2s
+  [1146/1520] PASS 8x8_xor    T10_RandomTest               seed=23   1.1s
+  [1147/1520] PASS 8x8_xor    T10_RandomTest               seed=24   1.2s
+  [1148/1520] PASS 8x8_xor    T10_RandomTest               seed=25   1.2s
+  [1149/1520] PASS 8x8_xor    T10_RandomTest               seed=26   1.4s
+  [1150/1520] PASS 8x8_xor    T10_RandomTest               seed=27   1.3s
+  [1151/1520] PASS 8x8_xor    T10_RandomTest               seed=28   1.3s
+  [1152/1520] PASS 8x8_xor    T10_RandomTest               seed=29   1.3s
+  [1153/1520] PASS 8x8_xor    T10_RandomTest               seed=30   1.2s
+  [1154/1520] PASS 8x8_xor    T10_RandomTest               seed=31   1.4s
+  [1155/1520] PASS 8x8_xor    T10_RandomTest               seed=32   1.4s
+  [1156/1520] PASS 8x8_xor    T10_RandomTest               seed=33   1.4s
+  [1157/1520] PASS 8x8_xor    T10_RandomTest               seed=35   1.3s
+  [1158/1520] PASS 8x8_xor    T10_RandomTest               seed=34   1.4s
+  [1159/1520] PASS 8x8_xor    T10_RandomTest               seed=36   1.4s
+  [1160/1520] PASS 8x8_xor    T10_RandomTest               seed=37   1.3s
+  [1161/1520] PASS 8x8_xor    T10_RandomTest               seed=38   1.3s
+  [1162/1520] PASS 8x8_xor    T10_RandomTest               seed=39   1.3s
+  [1163/1520] PASS 8x8_xor    T10_RandomTest               seed=40   1.3s
+  [1164/1520] PASS 8x8_xor    T10_RandomTest               seed=41   1.3s
+  [1165/1520] PASS 8x8_xor    T10_RandomTest               seed=42   1.4s
+  [1166/1520] PASS 8x8_xor    T10_RandomTest               seed=43   1.3s
+  [1167/1520] PASS 8x8_xor    T10_RandomTest               seed=44   1.3s
+  [1168/1520] PASS 8x8_xor    T10_RandomTest               seed=45   1.6s
+  [1169/1520] PASS 8x8_xor    T10_RandomTest               seed=46   1.4s
+  [1170/1520] PASS 8x8_xor    T10_RandomTest               seed=48   1.3s
+  [1171/1520] PASS 8x8_xor    T10_RandomTest               seed=47   1.5s
+  [1172/1520] PASS 8x8_xor    T10_RandomTest               seed=49   1.2s
+  [1173/1520] PASS 8x8_xor    T10_RandomTest               seed=50   1.3s
+  [1174/1520] PASS 8x8_xor    T10_RandomTest               seed=51   1.3s
+  [1175/1520] PASS 8x8_xor    T10_RandomTest               seed=54   1.3s
+  [1176/1520] PASS 8x8_xor    T10_RandomTest               seed=53   1.4s
+  [1177/1520] PASS 8x8_xor    T10_RandomTest               seed=52   1.5s
+  [1178/1520] PASS 8x8_xor    T10_RandomTest               seed=55   1.3s
+  [1179/1520] PASS 8x8_xor    T10_RandomTest               seed=56   1.3s
+  [1180/1520] PASS 8x8_xor    T10_RandomTest               seed=57   1.3s
+  [1181/1520] PASS 8x8_xor    T10_RandomTest               seed=59   1.3s
+  [1182/1520] PASS 8x8_xor    T10_RandomTest               seed=58   1.4s
+  [1183/1520] PASS 8x8_xor    T10_RandomTest               seed=60   1.4s
+  [1184/1520] PASS 8x8_xor    T10_RandomTest               seed=61   1.3s
+  [1185/1520] PASS 8x8_xor    T10_RandomTest               seed=64   1.3s
+  [1186/1520] PASS 8x8_xor    T10_RandomTest               seed=62   1.4s
+  [1187/1520] PASS 8x8_xor    T10_RandomTest               seed=63   1.4s
+  [1188/1520] PASS 8x8_xor    T10_RandomTest               seed=65   1.4s
+  [1189/1520] PASS 8x8_xor    T10_RandomTest               seed=66   1.3s
+  [1190/1520] PASS 8x8_xor    T10_RandomTest               seed=67   1.3s
+  [1191/1520] PASS 8x8_xor    T10_RandomTest               seed=68   1.3s
+  [1192/1520] PASS 8x8_xor    T10_RandomTest               seed=69   1.4s
+  [1193/1520] PASS 8x8_xor    T10_RandomTest               seed=70   1.2s
+  [1194/1520] PASS 8x8_xor    T10_RandomTest               seed=71   1.3s
+  [1195/1520] PASS 8x8_xor    T10_RandomTest               seed=72   1.4s
+  [1196/1520] PASS 8x8_xor    T10_RandomTest               seed=73   1.5s
+  [1197/1520] PASS 8x8_xor    T10_RandomTest               seed=74   1.3s
+  [1198/1520] PASS 8x8_xor    T10_RandomTest               seed=75   1.5s
+  [1199/1520] PASS 8x8_xor    T10_RandomTest               seed=76   2.8s
+  [1200/1520] PASS 8x8_xor    T10_RandomTest               seed=77   2.8s
+  [1201/1520] PASS 8x8_xor    T10_RandomTest               seed=78   2.7s
+  [1202/1520] PASS 8x8_xor    T10_RandomTest               seed=79   2.8s
+  [1203/1520] PASS 8x8_xor    T10_RandomTest               seed=80   2.7s
+  [1204/1520] PASS 8x8_xor    T10_RandomTest               seed=81   1.4s
+  [1205/1520] PASS 8x8_xor    T10_RandomTest               seed=82   1.2s
+  [1206/1520] PASS 8x8_xor    T10_RandomTest               seed=83   1.3s
+  [1207/1520] PASS 8x8_xor    T10_RandomTest               seed=84   1.3s
+  [1208/1520] PASS 8x8_xor    T10_RandomTest               seed=85   1.4s
+  [1209/1520] PASS 8x8_xor    T10_RandomTest               seed=86   1.6s
+  [1210/1520] PASS 8x8_xor    T10_RandomTest               seed=88   1.3s
+  [1211/1520] PASS 8x8_xor    T10_RandomTest               seed=87   1.6s
+  [1212/1520] PASS 8x8_xor    T10_RandomTest               seed=89   1.4s
+  [1213/1520] PASS 8x8_xor    T10_RandomTest               seed=90   1.4s
+  [1214/1520] PASS 8x8_xor    T10_RandomTest               seed=91   1.3s
+  [1215/1520] PASS 8x8_xor    T10_RandomTest               seed=93   1.4s
+  [1216/1520] PASS 8x8_xor    T10_RandomTest               seed=92   1.5s
+  [1217/1520] PASS 8x8_xor    T10_RandomTest               seed=94   1.4s
+  [1218/1520] PASS 8x8_xor    T10_RandomTest               seed=95   1.3s
+  [1219/1520] PASS 8x8_xor    T10_RandomTest               seed=96   1.2s
+  [1220/1520] PASS 8x8_xor    T10_RandomTest               seed=97   1.2s
+  [1221/1520] PASS 8x8_xor    T10_RandomTest               seed=98   1.2s
+  [1222/1520] PASS 8x8_xor    T10_RandomTest               seed=99   1.3s
+  [1223/1520] PASS 8x8_xor    T10_RandomTest               seed=100  1.2s
+  [1224/1520] PASS 8x8_xor    T11_StressTest               seed=1    1.3s
+  [1225/1520] PASS 8x8_xor    T11_StressTest               seed=2    1.2s
+  [1226/1520] PASS 8x8_xor    T11_StressTest               seed=4    1.1s
+  [1227/1520] PASS 8x8_xor    T11_StressTest               seed=3    1.3s
+  [1228/1520] PASS 8x8_xor    T11_StressTest               seed=5    1.3s
+  [1229/1520] PASS 8x8_xor    T11_StressTest               seed=6    1.2s
+  [1230/1520] PASS 8x8_xor    T11_StressTest               seed=8    1.2s
+  [1231/1520] PASS 8x8_xor    T11_StressTest               seed=7    1.3s
+  [1232/1520] PASS 8x8_xor    T11_StressTest               seed=9    1.3s
+  [1233/1520] PASS 8x8_xor    T11_StressTest               seed=10   1.2s
+  [1234/1520] PASS 8x8_xor    T11_StressTest               seed=11   1.3s
+  [1235/1520] PASS 8x8_xor    T11_StressTest               seed=13   1.1s
+  [1236/1520] PASS 8x8_xor    T11_StressTest               seed=14   1.1s
+  [1237/1520] PASS 8x8_xor    T11_StressTest               seed=12   1.2s
+  [1238/1520] PASS 8x8_xor    T11_StressTest               seed=15   1.2s
+  [1239/1520] PASS 8x8_xor    T11_StressTest               seed=16   1.2s
+  [1240/1520] PASS 8x8_xor    T11_StressTest               seed=17   1.2s
+  [1241/1520] PASS 8x8_xor    T11_StressTest               seed=19   1.3s
+  [1242/1520] PASS 8x8_xor    T11_StressTest               seed=18   1.3s
+  [1243/1520] PASS 8x8_xor    T11_StressTest               seed=20   1.2s
+  [1244/1520] PASS 8x8_xor    T11_StressTest               seed=21   1.3s
+  [1245/1520] PASS 8x8_xor    T11_StressTest               seed=22   1.3s
+  [1246/1520] PASS 8x8_xor    T11_StressTest               seed=23   1.3s
+  [1247/1520] PASS 8x8_xor    T11_StressTest               seed=24   1.3s
+  [1248/1520] PASS 8x8_xor    T11_StressTest               seed=25   1.3s
+  [1249/1520] PASS 3x2        T1_SmokeTest                 seed=1    1.0s
+  [1250/1520] PASS 3x2        T2_ParallelBanksTest         seed=1    0.9s
+  [1251/1520] PASS 3x2        T3_SameBankConflictTest      seed=1    1.0s
+  [1252/1520] PASS 3x2        T5_FairnessTest              seed=1    1.0s
+  [1253/1520] PASS 3x2        T8_AddrCornersTest           seed=1    0.9s
+  [1254/1520] PASS 3x2        T9_MappingAliasTest          seed=1    0.9s
+  [1255/1520] PASS 3x2        T12_WarpConflictStudyTest    seed=1    0.9s
+  [1256/1520] PASS 3x2        T13_CoverageClosureTest      seed=1    0.9s
+  [1257/1520] PASS 3x2        T4_RespStallTest             seed=1    1.0s
+  [1258/1520] PASS 3x2        T4_RespStallTest             seed=2    1.0s
+  [1259/1520] PASS 3x2        T4_RespStallTest             seed=3    0.9s
+  [1260/1520] PASS 3x2        T4_RespStallTest             seed=4    1.0s
+  [1261/1520] PASS 3x2        T4_RespStallTest             seed=5    0.9s
+  [1262/1520] PASS 3x2        T4_RespStallTest             seed=6    0.9s
+  [1263/1520] PASS 3x2        T4_RespStallTest             seed=7    1.0s
+  [1264/1520] PASS 3x2        T4_RespStallTest             seed=8    1.0s
+  [1265/1520] PASS 3x2        T4_RespStallTest             seed=9    1.0s
+  [1266/1520] PASS 3x2        T4_RespStallTest             seed=10   1.0s
+  [1267/1520] PASS 3x2        T4_RespStallTest             seed=11   1.0s
+  [1268/1520] PASS 3x2        T4_RespStallTest             seed=12   1.1s
+  [1269/1520] PASS 3x2        T4_RespStallTest             seed=13   0.9s
+  [1270/1520] PASS 3x2        T4_RespStallTest             seed=14   1.1s
+  [1271/1520] PASS 3x2        T4_RespStallTest             seed=15   1.1s
+  [1272/1520] PASS 3x2        T4_RespStallTest             seed=16   1.1s
+  [1273/1520] PASS 3x2        T4_RespStallTest             seed=17   1.0s
+  [1274/1520] PASS 3x2        T4_RespStallTest             seed=18   1.0s
+  [1275/1520] PASS 3x2        T4_RespStallTest             seed=19   1.0s
+  [1276/1520] PASS 3x2        T4_RespStallTest             seed=20   1.1s
+  [1277/1520] PASS 3x2        T4_RespStallTest             seed=21   1.1s
+  [1278/1520] PASS 3x2        T4_RespStallTest             seed=22   1.1s
+  [1279/1520] PASS 3x2        T4_RespStallTest             seed=23   1.1s
+  [1280/1520] PASS 3x2        T4_RespStallTest             seed=24   1.1s
+  [1281/1520] PASS 3x2        T4_RespStallTest             seed=25   1.1s
+  [1282/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=1    1.0s
+  [1283/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=2    1.1s
+  [1284/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=3    1.1s
+  [1285/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=4    1.0s
+  [1286/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=6    1.0s
+  [1287/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=5    1.1s
+  [1288/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=7    1.0s
+  [1289/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=8    0.9s
+  [1290/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=9    0.9s
+  [1291/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=10   0.9s
+  [1292/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=11   1.0s
+  [1293/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=12   1.0s
+  [1294/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=13   0.9s
+  [1295/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=14   0.9s
+  [1296/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=16   0.9s
+  [1297/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=15   1.0s
+  [1298/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=17   1.0s
+  [1299/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=18   0.9s
+  [1300/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=19   1.0s
+  [1301/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=21   1.0s
+  [1302/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=20   1.0s
+  [1303/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=22   0.9s
+  [1304/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=23   1.1s
+  [1305/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=24   1.0s
+  [1306/1520] PASS 3x2        T7_HazardTest                seed=1    0.9s
+  [1307/1520] PASS 3x2        T6_ResetMidTrafficTest       seed=25   1.1s
+  [1308/1520] PASS 3x2        T7_HazardTest                seed=2    1.0s
+  [1309/1520] PASS 3x2        T7_HazardTest                seed=3    1.1s
+  [1310/1520] PASS 3x2        T7_HazardTest                seed=4    0.9s
+  [1311/1520] PASS 3x2        T7_HazardTest                seed=5    1.0s
+  [1312/1520] PASS 3x2        T7_HazardTest                seed=6    1.0s
+  [1313/1520] PASS 3x2        T7_HazardTest                seed=7    1.0s
+  [1314/1520] PASS 3x2        T7_HazardTest                seed=8    1.0s
+  [1315/1520] PASS 3x2        T7_HazardTest                seed=9    1.0s
+  [1316/1520] PASS 3x2        T7_HazardTest                seed=10   1.0s
+  [1317/1520] PASS 3x2        T7_HazardTest                seed=11   1.0s
+  [1318/1520] PASS 3x2        T7_HazardTest                seed=12   1.0s
+  [1319/1520] PASS 3x2        T7_HazardTest                seed=14   1.0s
+  [1320/1520] PASS 3x2        T7_HazardTest                seed=13   1.1s
+  [1321/1520] PASS 3x2        T7_HazardTest                seed=15   1.1s
+  [1322/1520] PASS 3x2        T7_HazardTest                seed=16   1.0s
+  [1323/1520] PASS 3x2        T7_HazardTest                seed=17   1.1s
+  [1324/1520] PASS 3x2        T7_HazardTest                seed=18   1.0s
+  [1325/1520] PASS 3x2        T7_HazardTest                seed=19   1.1s
+  [1326/1520] PASS 3x2        T7_HazardTest                seed=20   1.1s
+  [1327/1520] PASS 3x2        T7_HazardTest                seed=21   1.1s
+  [1328/1520] PASS 3x2        T7_HazardTest                seed=22   1.0s
+  [1329/1520] PASS 3x2        T7_HazardTest                seed=23   1.0s
+  [1330/1520] PASS 3x2        T7_HazardTest                seed=24   0.9s
+  [1331/1520] PASS 3x2        T10_RandomTest               seed=1    1.0s
+  [1332/1520] PASS 3x2        T7_HazardTest                seed=25   1.0s
+  [1333/1520] PASS 3x2        T10_RandomTest               seed=2    1.0s
+  [1334/1520] PASS 3x2        T10_RandomTest               seed=3    1.1s
+  [1335/1520] PASS 3x2        T10_RandomTest               seed=4    1.1s
+  [1336/1520] PASS 3x2        T10_RandomTest               seed=5    1.1s
+  [1337/1520] PASS 3x2        T10_RandomTest               seed=6    1.1s
+  [1338/1520] PASS 3x2        T10_RandomTest               seed=7    1.1s
+  [1339/1520] PASS 3x2        T10_RandomTest               seed=8    1.1s
+  [1340/1520] PASS 3x2        T10_RandomTest               seed=9    1.1s
+  [1341/1520] PASS 3x2        T10_RandomTest               seed=10   1.0s
+  [1342/1520] PASS 3x2        T10_RandomTest               seed=11   1.1s
+  [1343/1520] PASS 3x2        T10_RandomTest               seed=12   1.2s
+  [1344/1520] PASS 3x2        T10_RandomTest               seed=13   1.1s
+  [1345/1520] PASS 3x2        T10_RandomTest               seed=14   2.7s
+  [1346/1520] PASS 3x2        T10_RandomTest               seed=15   2.8s
+  [1347/1520] PASS 3x2        T10_RandomTest               seed=16   2.8s
+  [1348/1520] PASS 3x2        T10_RandomTest               seed=17   2.7s
+  [1349/1520] PASS 3x2        T10_RandomTest               seed=18   2.6s
+  [1350/1520] PASS 3x2        T10_RandomTest               seed=19   1.1s
+  [1351/1520] PASS 3x2        T10_RandomTest               seed=20   1.0s
+  [1352/1520] PASS 3x2        T10_RandomTest               seed=21   1.2s
+  [1353/1520] PASS 3x2        T10_RandomTest               seed=22   1.2s
+  [1354/1520] PASS 3x2        T10_RandomTest               seed=23   1.1s
+  [1355/1520] PASS 3x2        T10_RandomTest               seed=24   1.2s
+  [1356/1520] PASS 3x2        T10_RandomTest               seed=25   1.2s
+  [1357/1520] PASS 3x2        T10_RandomTest               seed=26   1.2s
+  [1358/1520] PASS 3x2        T10_RandomTest               seed=27   1.1s
+  [1359/1520] PASS 3x2        T10_RandomTest               seed=28   1.1s
+  [1360/1520] PASS 3x2        T10_RandomTest               seed=29   1.2s
+  [1361/1520] PASS 3x2        T10_RandomTest               seed=30   1.1s
+  [1362/1520] PASS 3x2        T10_RandomTest               seed=31   1.1s
+  [1363/1520] PASS 3x2        T10_RandomTest               seed=33   1.1s
+  [1364/1520] PASS 3x2        T10_RandomTest               seed=32   1.1s
+  [1365/1520] PASS 3x2        T10_RandomTest               seed=34   1.1s
+  [1366/1520] PASS 3x2        T10_RandomTest               seed=35   1.1s
+  [1367/1520] PASS 3x2        T10_RandomTest               seed=36   1.0s
+  [1368/1520] PASS 3x2        T10_RandomTest               seed=38   1.0s
+  [1369/1520] PASS 3x2        T10_RandomTest               seed=37   1.1s
+  [1370/1520] PASS 3x2        T10_RandomTest               seed=39   1.1s
+  [1371/1520] PASS 3x2        T10_RandomTest               seed=40   1.0s
+  [1372/1520] PASS 3x2        T10_RandomTest               seed=41   1.0s
+  [1373/1520] PASS 3x2        T10_RandomTest               seed=42   1.0s
+  [1374/1520] PASS 3x2        T10_RandomTest               seed=43   1.1s
+  [1375/1520] PASS 3x2        T10_RandomTest               seed=44   1.1s
+  [1376/1520] PASS 3x2        T10_RandomTest               seed=45   1.0s
+  [1377/1520] PASS 3x2        T10_RandomTest               seed=46   1.0s
+  [1378/1520] PASS 3x2        T10_RandomTest               seed=47   1.0s
+  [1379/1520] PASS 3x2        T10_RandomTest               seed=48   1.0s
+  [1380/1520] PASS 3x2        T10_RandomTest               seed=49   1.0s
+  [1381/1520] PASS 3x2        T10_RandomTest               seed=50   1.1s
+  [1382/1520] PASS 3x2        T10_RandomTest               seed=51   1.1s
+  [1383/1520] PASS 3x2        T10_RandomTest               seed=52   1.1s
+  [1384/1520] PASS 3x2        T10_RandomTest               seed=53   1.1s
+  [1385/1520] PASS 3x2        T10_RandomTest               seed=55   1.0s
+  [1386/1520] PASS 3x2        T10_RandomTest               seed=54   1.1s
+  [1387/1520] PASS 3x2        T10_RandomTest               seed=56   1.1s
+  [1388/1520] PASS 3x2        T10_RandomTest               seed=57   1.0s
+  [1389/1520] PASS 3x2        T10_RandomTest               seed=58   1.1s
+  [1390/1520] PASS 3x2        T10_RandomTest               seed=60   1.1s
+  [1391/1520] PASS 3x2        T10_RandomTest               seed=59   1.1s
+  [1392/1520] PASS 3x2        T10_RandomTest               seed=61   1.1s
+  [1393/1520] PASS 3x2        T10_RandomTest               seed=62   1.2s
+  [1394/1520] PASS 3x2        T10_RandomTest               seed=63   1.2s
+  [1395/1520] PASS 3x2        T10_RandomTest               seed=64   1.1s
+  [1396/1520] PASS 3x2        T10_RandomTest               seed=65   1.2s
+  [1397/1520] PASS 3x2        T10_RandomTest               seed=66   1.2s
+  [1398/1520] PASS 3x2        T10_RandomTest               seed=67   1.3s
+  [1399/1520] PASS 3x2        T10_RandomTest               seed=68   1.1s
+  [1400/1520] PASS 3x2        T10_RandomTest               seed=69   1.1s
+  [1401/1520] PASS 3x2        T10_RandomTest               seed=70   1.1s
+  [1402/1520] PASS 3x2        T10_RandomTest               seed=71   1.1s
+  [1403/1520] PASS 3x2        T10_RandomTest               seed=72   1.0s
+  [1404/1520] PASS 3x2        T10_RandomTest               seed=73   1.1s
+  [1405/1520] PASS 3x2        T10_RandomTest               seed=74   1.0s
+  [1406/1520] PASS 3x2        T10_RandomTest               seed=75   1.0s
+  [1407/1520] PASS 3x2        T10_RandomTest               seed=76   1.0s
+  [1408/1520] PASS 3x2        T10_RandomTest               seed=77   1.0s
+  [1409/1520] PASS 3x2        T10_RandomTest               seed=78   1.0s
+  [1410/1520] PASS 3x2        T10_RandomTest               seed=79   1.0s
+  [1411/1520] PASS 3x2        T10_RandomTest               seed=80   1.0s
+  [1412/1520] PASS 3x2        T10_RandomTest               seed=81   1.1s
+  [1413/1520] PASS 3x2        T10_RandomTest               seed=82   1.1s
+  [1414/1520] PASS 3x2        T10_RandomTest               seed=83   1.1s
+  [1415/1520] PASS 3x2        T10_RandomTest               seed=84   1.2s
+  [1416/1520] PASS 3x2        T10_RandomTest               seed=85   1.1s
+  [1417/1520] PASS 3x2        T10_RandomTest               seed=86   1.1s
+  [1418/1520] PASS 3x2        T10_RandomTest               seed=87   1.0s
+  [1419/1520] PASS 3x2        T10_RandomTest               seed=88   1.1s
+  [1420/1520] PASS 3x2        T10_RandomTest               seed=89   1.0s
+  [1421/1520] PASS 3x2        T10_RandomTest               seed=90   1.1s
+  [1422/1520] PASS 3x2        T10_RandomTest               seed=91   1.0s
+  [1423/1520] PASS 3x2        T10_RandomTest               seed=92   1.1s
+  [1424/1520] PASS 3x2        T10_RandomTest               seed=93   1.1s
+  [1425/1520] PASS 3x2        T10_RandomTest               seed=94   1.0s
+  [1426/1520] PASS 3x2        T10_RandomTest               seed=95   1.1s
+  [1427/1520] PASS 3x2        T10_RandomTest               seed=96   1.0s
+  [1428/1520] PASS 3x2        T10_RandomTest               seed=97   1.1s
+  [1429/1520] PASS 3x2        T10_RandomTest               seed=98   1.2s
+  [1430/1520] PASS 3x2        T10_RandomTest               seed=99   1.2s
+  [1431/1520] PASS 3x2        T10_RandomTest               seed=100  1.1s
+  [1432/1520] PASS 3x2        T11_StressTest               seed=1    1.1s
+  [1433/1520] PASS 3x2        T11_StressTest               seed=2    1.1s
+  [1434/1520] PASS 3x2        T11_StressTest               seed=3    1.1s
+  [1435/1520] PASS 3x2        T11_StressTest               seed=4    1.1s
+  [1436/1520] PASS 3x2        T11_StressTest               seed=5    1.0s
+  [1437/1520] PASS 3x2        T11_StressTest               seed=6    1.0s
+  [1438/1520] PASS 3x2        T11_StressTest               seed=7    1.0s
+  [1439/1520] PASS 3x2        T11_StressTest               seed=8    1.0s
+  [1440/1520] PASS 3x2        T11_StressTest               seed=9    1.0s
+  [1441/1520] PASS 3x2        T11_StressTest               seed=11   0.9s
+  [1442/1520] PASS 3x2        T11_StressTest               seed=10   1.0s
+  [1443/1520] PASS 3x2        T11_StressTest               seed=12   0.9s
+  [1444/1520] PASS 3x2        T11_StressTest               seed=14   1.0s
+  [1445/1520] PASS 3x2        T11_StressTest               seed=13   1.1s
+  [1446/1520] PASS 3x2        T11_StressTest               seed=16   1.0s
+  [1447/1520] PASS 3x2        T11_StressTest               seed=15   1.0s
+  [1448/1520] PASS 3x2        T11_StressTest               seed=17   1.0s
+  [1449/1520] PASS 3x2        T11_StressTest               seed=19   1.0s
+  [1450/1520] PASS 3x2        T11_StressTest               seed=18   1.1s
+  [1451/1520] PASS 3x2        T11_StressTest               seed=20   1.0s
+  [1452/1520] PASS 3x2        T11_StressTest               seed=21   1.0s
+  [1453/1520] PASS 3x2        T11_StressTest               seed=22   1.0s
+  [1454/1520] PASS 3x2        T11_StressTest               seed=23   1.0s
+  [1455/1520] PASS 3x2        T11_StressTest               seed=24   1.0s
+  [1456/1520] PASS 3x2        T11_StressTest               seed=25   1.0s
+  [1457/1520] PASS 32x32      T1_SmokeTest                 seed=1    1.0s
+  [1458/1520] PASS 32x32      T2_ParallelBanksTest         seed=1    0.9s
+  [1459/1520] PASS 32x32      T3_SameBankConflictTest      seed=1    1.1s
+  [1460/1520] PASS 32x32      T12_WarpConflictStudyTest    seed=1    1.8s
+  [1461/1520] PASS 32x32      T8_AddrCornersTest           seed=1    2.1s
+  [1462/1520] PASS 32x32      T9_MappingAliasTest          seed=1    2.2s
+  [1463/1520] PASS 32x32      T13_CoverageClosureTest      seed=1    1.9s
+  [1464/1520] PASS 32x32      T5_FairnessTest              seed=1    4.5s
+  [1465/1520] PASS 32x32      T4_RespStallTest             seed=1    2.4s
+  [1466/1520] PASS 32x32      T4_RespStallTest             seed=2    2.3s
+  [1467/1520] PASS 32x32      T4_RespStallTest             seed=3    2.4s
+  [1468/1520] PASS 32x32      T6_ResetMidTrafficTest       seed=1    2.4s
+  [1469/1520] PASS 32x32      T6_ResetMidTrafficTest       seed=2    1.9s
+  [1470/1520] PASS 32x32      T7_HazardTest                seed=1    1.9s
+  [1471/1520] PASS 32x32      T6_ResetMidTrafficTest       seed=3    2.2s
+  [1472/1520] PASS 32x32      T7_HazardTest                seed=2    2.1s
+  [1473/1520] PASS 32x32      T7_HazardTest                seed=3    2.0s
+  [1474/1520] PASS 32x32      T10_RandomTest               seed=1    4.8s
+  [1475/1520] PASS 32x32      T10_RandomTest               seed=2    4.7s
+  [1476/1520] PASS 32x32      T10_RandomTest               seed=3    4.7s
+  [1477/1520] PASS 32x32      T10_RandomTest               seed=4    4.5s
+  [1478/1520] PASS 32x32      T10_RandomTest               seed=5    4.6s
+  [1479/1520] PASS 32x32      T10_RandomTest               seed=6    2.9s
+  [1480/1520] PASS 32x32      T10_RandomTest               seed=8    3.0s
+  [1481/1520] PASS 32x32      T10_RandomTest               seed=7    3.2s
+  [1482/1520] PASS 32x32      T10_RandomTest               seed=9    3.1s
+  [1483/1520] PASS 32x32      T10_RandomTest               seed=10   2.9s
+  [1484/1520] PASS 32x32      T10_RandomTest               seed=11   2.7s
+  [1485/1520] PASS 32x32      T10_RandomTest               seed=12   2.9s
+  [1486/1520] PASS 32x32_xor  T1_SmokeTest                 seed=1    0.9s
+  [1487/1520] PASS 32x32_xor  T2_ParallelBanksTest         seed=1    1.0s
+  [1488/1520] PASS 32x32      T11_StressTest               seed=2    4.2s
+  [1489/1520] PASS 32x32      T11_StressTest               seed=1    4.4s
+  [1490/1520] PASS 32x32_xor  T3_SameBankConflictTest      seed=1    1.1s
+  [1491/1520] PASS 32x32      T11_StressTest               seed=3    4.5s
+  [1492/1520] PASS 32x32_xor  T12_WarpConflictStudyTest    seed=1    1.5s
+  [1493/1520] PASS 32x32_xor  T8_AddrCornersTest           seed=1    2.1s
+  [1494/1520] PASS 32x32_xor  T9_MappingAliasTest          seed=1    2.1s
+  [1495/1520] PASS 32x32_xor  T13_CoverageClosureTest      seed=1    1.9s
+  [1496/1520] PASS 32x32_xor  T4_RespStallTest             seed=1    2.4s
+  [1497/1520] PASS 32x32_xor  T5_FairnessTest              seed=1    4.5s
+  [1498/1520] PASS 32x32_xor  T4_RespStallTest             seed=3    2.3s
+  [1499/1520] PASS 32x32_xor  T4_RespStallTest             seed=2    2.4s
+  [1500/1520] PASS 32x32_xor  T6_ResetMidTrafficTest       seed=1    2.2s
+  [1501/1520] PASS 32x32_xor  T6_ResetMidTrafficTest       seed=3    1.9s
+  [1502/1520] PASS 32x32_xor  T6_ResetMidTrafficTest       seed=2    2.0s
+  [1503/1520] PASS 32x32_xor  T7_HazardTest                seed=1    1.9s
+  [1504/1520] PASS 32x32_xor  T7_HazardTest                seed=2    1.8s
+  [1505/1520] PASS 32x32_xor  T7_HazardTest                seed=3    2.0s
+  [1506/1520] PASS 32x32_xor  T10_RandomTest               seed=1    2.9s
+  [1507/1520] PASS 32x32_xor  T10_RandomTest               seed=2    3.1s
+  [1508/1520] PASS 32x32_xor  T10_RandomTest               seed=3    3.1s
+  [1509/1520] PASS 32x32_xor  T10_RandomTest               seed=4    3.3s
+  [1510/1520] PASS 32x32_xor  T10_RandomTest               seed=5    3.2s
+  [1511/1520] PASS 32x32_xor  T10_RandomTest               seed=6    3.3s
+  [1512/1520] PASS 32x32_xor  T10_RandomTest               seed=7    3.3s
+  [1513/1520] PASS 32x32_xor  T10_RandomTest               seed=8    3.3s
+  [1514/1520] PASS 32x32_xor  T10_RandomTest               seed=9    3.1s
+  [1515/1520] PASS 32x32_xor  T10_RandomTest               seed=10   2.9s
+  [1516/1520] PASS 32x32_xor  T10_RandomTest               seed=11   2.9s
+  [1517/1520] PASS 32x32_xor  T10_RandomTest               seed=12   2.9s
+  [1518/1520] PASS 32x32_xor  T11_StressTest               seed=1    4.2s
+  [1519/1520] PASS 32x32_xor  T11_StressTest               seed=3    4.2s
+  [1520/1520] PASS 32x32_xor  T11_StressTest               seed=2    4.4s
+# Regression summary (full)
+
+* Simulations: **1520**, passed **1520**, failed **0**
+* Wall time: 6.1 min with 5 workers
+* Simulator: Verilator 5.052 + cocotb + pyuvm, SVA enabled (`--assert`)
+
+| Config | Runs | Pass | Fail | Functional coverage |
+|---|---|---|---|---|
+| 2x2 | 208 | 208 | 0 | 100.0% |
+| 2x2_xor | 208 | 208 | 0 | 100.0% |
+| 32x32 | 32 | 32 | 0 | 100.0% |
+| 32x32_xor | 32 | 32 | 0 | 100.0% |
+| 3x2 | 208 | 208 | 0 | 100.0% |
+| 4x4 | 208 | 208 | 0 | 100.0% |
+| 4x4_xor | 208 | 208 | 0 | 100.0% |
+| 8x4 | 208 | 208 | 0 | 100.0% |
+| 8x8_xor | 208 | 208 | 0 | 100.0% |
+
+## Failures
+
+None.
+[regress] report: /tmp/banks-4osy8gy8/banks/results/regression/full/summary.md
+EXIT 0
+$ make mutate
+python3 scripts/mutate.py
+# Mutation testing summary
+
+**9/9 mutants killed** (tests per mutant: T3_SameBankConflictTest, T4_RespStallTest, T5_FairnessTest, T6_ResetMidTrafficTest, T9_MappingAliasTest, T10_RandomTest; seed 1)
+
+| Mutant | Injected bug | Killed | Failing tests | Checkers that fired |
+|---|---|---|---|---|
+| `BUG_ARB_NO_ROTATE` (4x4) | Arbiter pointer never moves (fixed priority, starvation) | YES | 5/6 | AST_NO_STARVATION, CHK_ARB |
+| `BUG_ARB_SKIP` (4x4) | Arbiter pointer skips the winner's neighbour (subtle unfairness) | YES | 5/6 | AST_NO_STARVATION, CHK_ARB |
+| `BUG_ARB_DOUBLE` (4x4) | Arbiter can grant two clients in one cycle | YES | 5/6 | AST_GNT_ONEHOT, AST_NO_STARVATION, CHK_DATA, CHK_ARB |
+| `BUG_RESP_NOHOLD` (4x4) | Response data not held while the client stalls | YES | 4/6 | AST_RESP_STABLE, CHK_STABLE, CHK_DATA |
+| `BUG_READY_NO_STALL` (4x4) | Request accepted while previous response is stalled | YES | 6/6 | AST_ONE_OUTSTANDING, AST_RESP_STABLE, CHK_SPUR, CHK_ARB, CHK_PERF, CHK_DRAIN |
+| `BUG_MAP_ALIAS` (4x4_xor) | XOR mapping drops a row bit, two addresses alias | YES | 6/6 | CHK_DATA |
+| `BUG_PERF_CONFLICT` (4x4) | Conflict counter only watches bank 0 | YES | 3/6 | CHK_PERF |
+| `BUG_PERF_STALL` (4x4) | Stall counter also counts responses taken in the same cycle | YES | 6/6 | CHK_PERF |
+| `BUG_ACCEPT_IN_RESET` (4x4) | Requests can be accepted while reset is asserted | YES | 1/6 | AST_NO_ACCEPT_IN_RESET, CHK_ARB, CHK_DATA |
+EXIT 0
+$ make cov CFG=4x4
+python3 scripts/code_cov.py --cfg 4x4
+# Code coverage (4x4, 23 runs)
+
+| Type | Covered | Total | % |
+|---|---|---|---|
+| branch | 29 | 30 | 96.7% |
+| line | 30 | 30 | 100.0% |
+| toggle | 2874 | 3132 | 91.8% |
+| user | 6 | 6 | 100.0% |
+
+verilator_coverage summary:
+
+```
+Coverage Summary:
+  line      : 100.0% (  30/  30)
+  toggle    : 91.8% (2874/3132)
+  branch    : 96.7% (  29/  30)
+  expr      : 0.0% (   0/   0)
+  fsm_state : 0.0% (   0/   0)
+  fsm_arc   : 0.0% (   0/   0)
+  user      : 100.0% (   6/   6)
+Annotation Summary:
+  lines with all attached points covered : 94.00%  (142/151)
+See lines with '%00' in results/code_coverage/4x4/annotated
+```
+
+Annotated sources: `results/code_coverage/4x4/annotated` (lines marked `%` were never hit).
+EXIT 0
+$ make waves CFG=4x4 TEST=T3_SameBankConflictTest SEED=1
+python3 scripts/sim.py --cfg 4x4 --test T3_SameBankConflictTest --seed 1 --waves
+PASS  4x4 T3_SameBankConflictTest seed=1  log: /tmp/banks-4osy8gy8/banks/results/runs/4x4_T3_SameBankConflictTest_1/sim.log
+EXIT 0
+$ make plot
+python3 scripts/plot_study.py
+| Workload | Linear (cycles) | XOR swizzle (cycles) |
+|---|---|---|
+| contiguous | 1 | 1 |
+| stride_2 | 2 | 1 |
+| stride_4 | 4 | 1 |
+| stride_8 | 8 | 1 |
+| stride_16 | 16 | 1 |
+| stride_32 | 32 | 1 |
+| stride_64 | 32 | 2 |
+| stride_128 | 32 | 4 |
+| stride_3 | 1 | 3 |
+| stride_17 | 1 | 2 |
+| stride_31 | 1 | 31 |
+| stride_33 | 1 | 32 |
+| column_read | 32 | 1 |
+| padded_column | 1 | 8 |
+| random | 4 | 4 |
+| hot_bank | 32 | 32 |
+EXIT 0
+$ z3 --version
+Z3 version 4.13.3 - 64 bit
+EXIT 0
+$ yosys-abc -c version
+ABC command line: "version".
+
+UC Berkeley, ABC 1.01 (compiled May  4 2025 16:37:33)
+EXIT 0
+$ make formal-full
+FULL=1 ./formal/run_formal.sh
+ok    rr_arbiter_n4.sby -> PASS
+ok    rr_arbiter_n8.sby -> PASS
+ok    rr_arbiter_cover.sby -> PASS
+ok    rr_arbiter_n16.sby -> PASS
+ok    mutant_no_rotate.sby -> FAIL
+ok    mutant_skip.sby -> FAIL
+ok    mutant_double.sby -> FAIL
+EXIT 0
+$ yosys -V
+Yosys 0.23 (git sha1 7ce5011c24b)
+EXIT 0
+$ make synth
+./synth/synth_arbiter.sh
+| N | Cells | Flip-flops | Longest path (gates) |
+|---|---|---|---|
+| 2 | 10 | 2 | 3 |
+| 4 | 37 | 4 | 10 |
+| 8 | 88 | 8 | 18 |
+| 16 | 191 | 16 | 31 |
+| 32 | 400 | 32 | 50 |
+EXIT 0
+EVIDENCE banks.full.tar.xz files=4901 sha256=7496b7c10e371472a6fac567529c2b4a099fcda7254c742e29bfd99e464b2996
+PASS banks.full | matrix=1520/1520 | mutation=9/9 (41 of 54 runs trapped) | code coverage=23/23 | formal=3 proofs + 1 cover + 3 counterexamples | waves=1 | plot=16 rows | synth=5

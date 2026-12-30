@@ -1,0 +1,8 @@
+PASS x12        rows=274 sha256=9e8c3951edfa9fd3a5001ef0d90a4eca8bd4b3c4b0db5644e471b6ddc1149505
+PASS a31        rows=307 sha256=e1aee612962d769e3e8c78d2a523fb9e1ed497f5b02c35f0d7c4c824d5fa99e3
+PASS a31-legacy rows=307 sha256=8ab673725ec70232a625e725171345e357af333d9ad3f144b701471f0fe02486
+PASS v32        rows=295 sha256=2eb3893e35b5650e4f1ace4041ff9626731729836af85183627485e9e563e552
+PASS a31-readme rows=307 sha256=144c69cd6f0e92e2e17b5da21461de276fa3c8c2e459dc9779eb8a3a45e38e25
+PASS a31-lint   rows= 16 sha256=ed0b3e66be0dd81c177d5f1a61344ef4257731d1774c8a59ac705e544e0c5b88
+PASS v32-lint   rows= 16 sha256=18989e592cd4bb1325b9bf462b8026fd4f3a6cc4cffe493848ca801d7725d0ae
+PASS all paired rows, including compile identity, commands, data observations, warnings and errors

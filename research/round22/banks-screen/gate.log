@@ -1,0 +1,43 @@
+REJECT EXIT 0 Commands or exit codes
+REJECT T1_SmokeTest Unexpected regression row
+REJECT TRACE tick=8 Probe transcript
+REJECT grant=0010 Probe transcript
+REJECT accepts=14 Probe transcript
+REJECT drains=8120 Probe transcript
+REJECT EVIDENCE Evidence binding
+REJECT b'ERRORS=0' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 scoreboard
+REJECT b'unknown_reads=0' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 scoreboard
+REJECT b'responses=8' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 scoreboard
+REJECT b'random_seed" value="1' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 seed/time
+REJECT b'skipped="0"' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 XML
+REJECT b'4x4_w256_lin' results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1 functional coverage identity
+REJECT missing log 'results/regression/smoke/runs/4x4__T3_SameBankConflictTest__1/sim.log'
+REJECT PASS 8x4 Unexpected simulation error
+REJECT 1520] PASS Regression progress lines
+REJECT rr_arbiter_n8.sby -> PASS Unexpected formal verdicts
+REJECT mutant_skip.sby -> FAIL Unexpected formal verdicts
+REJECT **9/9 mutants killed** Incomplete full transcript **9/9 mutants killed**
+REJECT results/regression/full/summary.json results/regression/full/runs/2x2__T10_RandomTest__1 identity
+REJECT results/regression/full/runs/2x2__T1_SmokeTest__1/results.xml results/regression/full/runs/2x2__T1_SmokeTest__1 XML
+REJECT results/mutation/runs/BUG_ARB_DOUBLE__T3_SameBankConflictTest/sim.log results/mutation/runs/BUG_ARB_DOUBLE__T3_SameBankConflictTest missing detector
+REJECT results/mutation/runs/BUG_READY_NO_STALL__T6_ResetMidTrafficTest/results.xml results/mutation/runs/BUG_READY_NO_STALL__T6_ResetMidTrafficTest XML
+REJECT results/code_coverage/4x4/runs/T10_RandomTest_2/results.xml results/code_coverage/4x4/runs/T10_RandomTest_2 XML
+REJECT results/code_coverage/4x4/merged.dat Unexpected merged coverage
+REJECT formal/rr_arbiter_n16/logfile.txt formal/rr_arbiter_n16/ PDR
+REJECT formal/rr_arbiter_n4/logfile.txt formal/rr_arbiter_n4/ induction
+REJECT formal/rr_arbiter_cover/engine_0/trace1.vcd formal/rr_arbiter_cover/ non-vacuity
+REJECT formal/mutant_double/status formal/mutant_double/ verdict
+REJECT synth/results.md Synthesis table
+REJECT EXIT 1 Commands or exit codes
+REJECT BANKS_SLOT Fault command outcome
+REJECT tick=5 First bad handshake
+REJECT grant=0011 First bad handshake
+REJECT [55000] Fault command outcome
+REJECT BUG_READY_NO_STALL Commands or exit codes
+REJECT b'CHK_ARB' substring not found
+REJECT b'CHK_SPUR' substring not found
+REJECT b'[70000]' substring not found
+REJECT b'AST_ONE_OUTSTANDING client 2' results/runs/4x4_T4_RespStallTest_1 missing detector
+REJECT b'failures="1"' results/runs/4x4_T4_RespStallTest_1 XML
+REJECT missing log 'results/runs/4x4_T4_RespStallTest_1/sim.log'
+PASS invalid evidence rejected 42

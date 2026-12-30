@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository search, up to 30 hits per query. Candidate names only. Verify licensing, source quality, simulator compatibility and tests before admission.",
+  "results": [
+    {
+      "query": "\"mutation testing\" verilog verification",
+      "names": [
+        "CoffeeBeforeArch7/tb-mutation-kit",
+        "JuanCantu1/Mesh-NoC-Router",
+        "JacksonBopp/i2c-target-controller-verification",
+        "3more102/cascade-rv32i",
+        "hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+        "rahul-6266/axi4-verification-platform",
+        "Sachiinss04/rv32i-core",
+        "sindhelohitaksh/alu32-sv",
+        "Gaurav101111/dual-clock-asynchronous-fifo",
+        "sindhelohitaksh/uart-tx-sv",
+        "GP-creator/fpga-8bit-cpu",
+        "Megaboy773/async-fifo-cdc",
+        "Dowhatyou-cant/Neural-calculator-chip",
+        "v3ij/ouch-soupbintcp-rx",
+        "anubhav666/UART-UVM-Verification",
+        "i-am-somasai/AMBA-AXI4-Lite-APB4-Fabric-Subsystem-pyuvm-Verification-Environment",
+        "Coder2904/SPI_MASTER_SLAVE",
+        "Coder2904/AXI4_lite-SLave",
+        "trandangduy777-cloud/rv32i-single-cycle"
+      ]
+    },
+    {
+      "query": "RTL verification \"fault injection\" language:SystemVerilog",
+      "names": [
+        "Varsha-art126/sram-mbist-ecc-verification",
+        "syakir-s/spi-master-rtl",
+        "Shubhamch703/AXI4-Lite-Verification",
+        "quantic4397/async-fifo",
+        "murugan-15/UART_TX",
+        "SarahLakzit/uvm-verification-lab",
+        "Thiru2006/sram-mbist-controller",
+        "shiventaparia/MemShield",
+        "e-laniakea/UART_SPI_I2C_IP"
+      ]
+    },
+    {
+      "query": "FSM cocotb license:mit",
+      "names": [
+        "NDeekshitha25/Sequence-Detector-FSM",
+        "ben-biju/SiliconForge",
+        "ratshgupta-guptar76/int8-systolic-mac-array"
+      ]
+    },
+    {
+      "query": "FPGA verification \"self-checking\" license:apache-2.0 language:SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "UVM scoreboard FIFO verification license:mit language:SystemVerilog",
+      "names": [
+        "7antal/Asynchronous-FIFO-uvm-tb",
+        "aditya-arunmenon/uvm-fifo-verification",
+        "Nikhilpjinan/fifo_uvm_verification",
+        "Eng-AbdallahSabah/FIFO_UVM_Verification",
+        "ArwaKantoush/UVM_FIFO_Verification",
+        "Bhavin-umatiya/async-fifo-uvm-verification",
+        "HatemEssam2000/UVM-Verification-Environment-for-Synchronous-FIFO",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM",
+        "Kiran1249/sv-verification-fifo",
+        "ayushc2506/UVM-Asynchronous-FIFO-project",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "Harshads-ingh/async-fifo",
+        "ethanacharyaa/asynchronous-fifo",
+        "Rithikrkm/UVM-1.2-Verification-Environment-for-a-Parameterized-Synchronous-FIFO",
+        "Kiran-Gorajanal07/UART_UVM_Based_verifiction",
+        "Hrithik-cmd/Synchronous_FIFO_Verification_SystemVerilog",
+        "Kotesh000/Sync_FIFO",
+        "vaishali15s/Configurable-Peripheral-Subsystem-for-an-SoC"
+      ]
+    },
+    {
+      "query": "\"UVM\" \"XSim\" license:mit",
+      "names": [
+        "VladimirB5/uvm_vivado_test",
+        "Raveem13/VivadoXSIM-UVM_verification",
+        "jsphtkn/uvm-amba-axi4-vip",
+        "Mahendr99ar/async-fifo-uvm",
+        "yzecharia/alu-uvm-testbench",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "VENOMNBB/Vivado-VSCode-Flow"
+      ]
+    },
+    {
+      "query": "\"UVM\" \"sequences\" \"coverage\" license:apache-2.0",
+      "names": [
+        "thinhngo11/UVM-Sequence-Coverage",
+        "OpenArch-VLSI/sram-ddr-uvm-verification"
+      ]
+    },
+    {
+      "query": "\"SystemVerilog\" \"functional coverage\" license:mit language:SystemVerilog",
+      "names": [
+        "Hamza-kabo/SystemVerilog-Verification",
+        "Chill-Mayank/axi4-memory-uvm-verification",
+        "mohan-vlsi/async-fifo-systemverilog",
+        "Santhoshks096/systemverilog_memory_project",
+        "7antal/Asynchronous-FIFO-uvm-tb",
+        "mjindal2005/Fifo_block_verification",
+        "NarasimhamurthyB/32bit_alu_verification",
+        "CurcanRazvan/synchronous-fifo-verification",
+        "VishalAyyappan/riscv32i-5stage-uvm",
+        "Hrithik-cmd/Synchronous_FIFO_Verification_SystemVerilog",
+        "manasa-ashwathappa/apb4-regbank-verification",
+        "krisha1805/APB-UVM-Verification",
+        "Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+        "MaduDayal/4x4-Packet-Router-Verification",
+        "AlanGabriel-CS/Network-on-Chip",
+        "Kiran1249/sv-verification-fifo",
+        "Mahendr99ar/async-fifo-uvm",
+        "hulamanisrinish-cpu/SoC-Verification-Lab-SystemVerilog-UVM-Peripheral-Verification-Regression-Framework",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "Haneen-Shahin/Sync-FIFO-Verification-using-UVM",
+        "bhzadjnty7/SDRAM-Functional-Verification",
+        "surakshaks/AXI4Lite-to-APB3-Bridge",
+        "msanthoshkumar28/axi4-uvm-verification-env",
+        "mbkhh/Multi-Cycle-ALU-Verification",
+        "tarang727/uvm-async-fifo",
+        "NitinRajvanshi/Parameterized_sync_fifo_verification_Electronics",
+        "Bhavin-umatiya/async-fifo-uvm-verification",
+        "michaelraj356/vlsi-design-verification-journey",
+        "frhnbadar/cla_adder",
+        "Shubhamch703/AXI4-Lite-Verification"
+      ]
+    },
+    {
+      "query": "verification environment \"UART\" \"UVM\" license:mit",
+      "names": [
+        "jsphtkn/uvm-uart-verification",
+        "pavansaichimma/UART-UVM-Verification",
+        "anubhav666/UART-UVM-Verification",
+        "Reyad07/you_art-uart",
+        "anisettisathvik/rtl-fifo-uart",
+        "iancho-eng/UART-Verification-Suite",
+        "anssikan/uart-rtl-uvm",
+        "smitarekar/apb-uart-verification",
+        "anlit75/c4o-pyuvm"
+      ]
+    },
+    {
+      "query": "RISC-V \"UVM\" license:apache-2.0 language:SystemVerilog",
+      "names": [
+        "ssayin/riscv32-cosim-model",
+        "taichi-ishitani/rice",
+        "mo1234-bit/RISC-V",
+        "gvillanovanm/uvm-vscale",
+        "amamory-verification/riscv-dv",
+        "mfarhanofficial697-dot/UVM_BASE_VERIFICATION_OF_RV32I_5_STAGE_PIPELINE_CORE-",
+        "numascale/riscv-dv",
+        "cuonghle/riscv-dv",
+        "rohan-js/picorv32-rram-soc",
+        "KeerthanaDineshMadathil/sample_uvm_testbench",
+        "Global19-atlassian-net/riscv-dv",
+        "dariuszst/riscv-dv",
+        "Personalhomeman/riscv-dv",
+        "SerinaLiu/riscv-dv",
+        "tonyhsu/riscv-dv",
+        "danielmlynek/riscv-dv",
+        "rbarraud/riscv-dv",
+        "kingcard1131/riscv-dv",
+        "rishabhm19/riscv-dv",
+        "raymondrc/riscv-dv",
+        "gyro-yu/riscv-dv",
+        "hodjat91/riscv-dv",
+        "MelonXiang2050/riscv-dv",
+        "ocakgun/riscv-dv",
+        "laiguangsheng/riscv-dv",
+        "ThalesGroup/riscv-dv",
+        "newpatrio01/riscv-dv",
+        "mohamadahmad/riscv-dv",
+        "tomeroberts/riscv-dv",
+        "Global19/riscv-dv"
+      ]
+    },
+    {
+      "query": "\"cocotb\" \"ready\" \"valid\" license:mit",
+      "names": [
+        "JaiminKadiwal/verified-rtl-blocks"
+      ]
+    },
+    {
+      "query": "\"testbench\" \"scoreboard\" \"APB\" language:SystemVerilog license:mit",
+      "names": [
+        "vineeth-goud/APB-UART-Functional-Verification",
+        "jaya1240/apb-to-axi4-lite-bridge-uvm",
+        "Raushan-kumar0/apb-uvm-verification",
+        "abbannanaveen-ux/APB_SPI_Protocol_Verification_UVM",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "VenkatGowrish/APB-Peripheral-Verification",
+        "CraftedByDavid/uart16550-uvm-verification"
+      ]
+    }
+  ],
+  "unique": 123
+}

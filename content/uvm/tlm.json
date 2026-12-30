@@ -1,0 +1,125 @@
+[
+  {
+    "id": "uvm-tlm-peek",
+    "title": "读了两次，究竟取走了几笔",
+    "subtitle": "从事件的最近一次通知，走到 FIFO 的队首和剩余项",
+    "minutes": 19,
+    "file": "core/src/tlm1/uvm_tlm_fifos.svh",
+    "line": 132,
+    "end": 163,
+    "body": [
+      {
+        "title": "把“保存历史”和“取走历史”分两步看",
+        "text": "上一组 evt-data 把两个不同的对象依次交给同一个事件，迟到的消费者只能读到最近的 3C。这回先把两个字节存进先进先出队列 FIFO。tlm-peek 的队列容量为 2，5 ns 收到 A5，15 ns 收到 3C。到 20 ns，队首才第一次被查看。要让两个结果分别匹配两条命令，每次完成匹配都得移走对应命令。"
+      },
+      {
+        "title": "第 132–147 行，找出改变队首的语句",
+        "text": "第 65 行的 m 是保存条目的 SystemVerilog mailbox。get 在第 140 行调用 m.get(t)，把队首取出来。第 139、141 行在调用前后登记、移除进程记录，第 142 行再向 get_ap 发出通知。peek 只执行第 146 行的 m.peek(t)，拿到了值却保留了队首。空队列上，这两个任务都要等到有条目可读。"
+      },
+      {
+        "title": "第 149–163 行，在函数里怎么读",
+        "text": "try_get 和 try_peek 都立即给出成功或失败。前者成功会移走条目并通知 get_ap，后者成功仍保留队首。看 ALU 项目的 tb/alu_classes/scoreboard.svh 第 18–29 行。结果到达触发 write 函数，里面用 try_get 取最早的命令。失败要报错，不能拿一个无效的输出继续算期望值。"
+      },
+      {
+        "title": "逐拍核对三个数",
+        "text": "看 tlm-peek 故障日志。20 ns 的 peek 返回 A5，used 仍为 2。21 ns 的 get 又返回 A5，used 降为 1。共用测试台把成功读数记作 reads，把实际移走的笔数记作 taken。初始为空，期间没有清空操作，最终剩余 pending 应为 accepted − taken，也就是 2 − 1 = 1。正常组的两次 get 则依次取走 A5 和 3C。"
+      }
+    ],
+    "pitfall": "看到两次成功读取就宣称两笔都检查过了。队首预览可以帮助决定下一步动作，何时真正消耗条目要由协议决定。",
+    "exercise": "把 tlm-peek 正常、故障两份日志抄成三列，写下每次操作前的队首、返回值和操作后的 used。在故障组最后再加一次 try_get，推演返回值、剩余条数，以及之前那次重复比对是否会自动消失。",
+    "quiz": {
+      "q": "队列依次存了 11、22。先成功 try_peek 一次，随后成功 try_get 一次，中间无其他访问。下一次 get 会读到什么？",
+      "options": [
+        "11，前两次都只查看了队首",
+        "22，前两次合计移走一笔",
+        "没有条目，必须继续等"
+      ],
+      "answer": 1,
+      "why": "第一次查看 11，第二次取走 11，留下 22。只看两次读取都成功会高估已处理的命令数。"
+    },
+    "project": "uvm-alu",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_tlm_fifos.svh#L132-L163"
+  },
+  {
+    "id": "uvm-tlm-snapshot",
+    "title": "入队两次，为什么首笔变成了末笔",
+    "subtitle": "顺着 analysis_export 找到被保存的句柄，分清入队成功与快照独立",
+    "minutes": 22,
+    "file": "core/src/tlm1/uvm_tlm_fifos.svh",
+    "line": 255,
+    "end": 287,
+    "body": [
+      {
+        "title": "从一处看似相同的症状入手",
+        "text": "evt-data 和 tlm-snapshot 的故障组都得到 3C、3C。前者只保留最近一次通知。后者的 used 却从 0 升到 2，随后两次 get 又降回 0。队列中确实有两项。此时要追问的是，每一项各自指向什么。"
+      },
+      {
+        "title": "第 255、270、280–287 行，沿着 write 往下读",
+        "text": "uvm_tlm_analysis_fifo 继承普通 FIFO。构造函数向父类传入容量 0，表示不设固定上限。名叫 analysis_export 的成员实际类型是 uvm_analysis_imp，负责把 write 转到这个 FIFO。第 286 行把 t 直接交给 try_put。往上看第 166 行，最终送进 mailbox 的还是 t。沿途没有调用 clone。"
+      },
+      {
+        "title": "把 5 ns 的对象画成一个方框",
+        "text": "tlm-snapshot.sv 第 11–19 行反复填写同一个 live。故障组第一次发布时队列第一项指向 live，内容为 A5。15 ns 对 live.data 写入 3C 时，第一项指向的对象已经改变。第二次发布又保存同一对象的句柄。日志的 shared=1 说明发布项与 live 指向同一对象，21 ns 的 same=1 则来自两次 get 所得句柄的直接比较。"
+      },
+      {
+        "title": "在哪里保存独立副本",
+        "text": "正常组在每次 ap.write 之前调用 live.clone()。本地 uvm_object.svh 第 961–971 行先创建对象再复制，课堂 fixture.sv 第 13–18 行负责复制 data。$cast 只负责检查和转换返回的句柄类型。真实 SPI 教学副本的 TB/spi_gpio_scoreboard.sv 第 64–68 行采用另一种写法，每次 new 一个 snapshot，再 copy 当前状态，最后尝试入队。"
+      }
+    ],
+    "pitfall": "只用两个相等的字节断言句柄一定相同。两笔合法交易可以同值。这里另有句柄比较作证。若对象内还有可变子对象，需继续核对 do_copy 是否隔离了那些字段。",
+    "exercise": "在 tlm-snapshot 的两条写入日志旁标明对象归属，再把读数时间改为 8 ns、21 ns 做纸面推演。假如第一笔在 8 ns 已读出并把字节单独保存，两次取出的对象仍可能相同吗？这次只比对字节能发现复用吗？",
+    "quiz": {
+      "q": "监视器 5 ns 发布对象，15 ns 会修改同一对象。哪种做法可让 20 ns 的迟到消费者读回 5 ns 的原始字节？",
+      "options": [
+        "在第一次 write 前复制完整字段，发布后不再修改该副本",
+        "在 20 ns 从队列取出后才 clone",
+        "给同一个对象换一个名字再发布"
+      ],
+      "answer": 0,
+      "why": "需要在原始字段被改写前固定其值。20 ns 才复制只能复制当时已有的内容，名字也不能隔离对象。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_tlm_fifos.svh#L255-L287"
+  },
+  {
+    "id": "uvm-tlm-full",
+    "title": "队列已经空了，第二笔可能从未进来",
+    "subtitle": "核对 try_put 的返回值，追踪拒收、重试与最终排空",
+    "minutes": 21,
+    "file": "core/src/tlm1/uvm_tlm_fifos.svh",
+    "line": 165,
+    "end": 176,
+    "body": [
+      {
+        "title": "先定清楚一次尝试和一次接收",
+        "text": "tlm-full 要求消费者按序拿到 A5、3C 两个字节。容量为 1 的普通 FIFO 在 5 ns 收下 A5，20 ns 才有人把它取走。15 ns 生产者已经有了 3C。接下来必须知道写入有没有成功，才能决定谁还负责保管 3C。"
+      },
+      {
+        "title": "第 165–175 行，失败从哪里返回",
+        "text": "第 166 行 m.try_put(t) 尝试立即写入。若没有空间，第 167 行直接返回 0，第 170 行的 put_ap.write(t) 不会执行。只有真正写进队列才发出通知并返回 1。can_put 只报告查询当时的容量情况，不保留位置。阻塞式 put 则可能等到有人取走旧条目，不能直接在 write 函数里调用。"
+      },
+      {
+        "title": "15 ns 的失败发生在两组",
+        "text": "两份日志都出现 data=3c ok=0 used=1。20 ns 取走 A5 后，正常组在 21 ns 用保留的 3C 重试，22 ns 再用 try_get 成功读出。故障组跳过重试，22 ns 的 try_get 返回 0。此时输出没有可用数据，日志用 -- 明确表示缺失。两组最终都为空，accepted 却分别是 2 和 1。"
+      },
+      {
+        "title": "把空队列与完整性放在一起检查",
+        "text": "在 SPI 教学副本的 TB/spi_gpio_scoreboard.sv 第 44–45、67–68 行，两处 try_put 都检查了返回值，失败立即报告对应通路。第 123–126 行还核对收尾是否有残留。课堂用重试说明如何保留待发送字节，真实监视器通常不能让引脚倒回去重发。评审时应另查缓冲策略和采样完整性。"
+      }
+    ],
+    "pitfall": "把一次 try_put 返回 0 当成必然丢帧，或者以最终 used=0 推断全部接收。拒收后如果明确保留并成功重试，仍可以交付原来的字节。",
+    "exercise": "沿 tlm-full 日志分别统计计划字节数、写入尝试数、成功接收数和实际取走数。把正常组容量改为 2 做推演。第二次写入已成功，是否还应重试？写出无条件重试会引入的重复项。",
+    "quiz": {
+      "q": "容量 1 的 FIFO 已满，try_put(B) 返回 0，随后另一个线程取走了原队首。B 会怎样？",
+      "options": [
+        "自动排到队首",
+        "已经覆盖旧数据",
+        "需要发送方保留并再次提交，或者明确上报丢失"
+      ],
+      "answer": 2,
+      "why": "失败的非阻塞写入不会挂起等待。之后腾出位置不会替这次尝试完成补写。"
+    },
+    "project": "uvm-spi",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/tlm1/uvm_tlm_fifos.svh#L165-L176"
+  }
+]

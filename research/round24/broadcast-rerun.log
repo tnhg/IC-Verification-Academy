@@ -1,0 +1,11 @@
+RUN normal 0 0
+RUN normal 0 1
+RUN normal 1 0
+RUN normal 1 1
+RUN fault 0 0
+RUN fault 0 1
+RUN fault 1 0
+RUN fault 1 1
+PASS broadcast-alias 4 normal and 4 detected, 16 publications and 32 callbacks; logs in .runs
+PASS broadcast-alias: XSim UVM 1.2, 4 normal + 4 detected, 16 publications, 32 synchronous callbacks, 8 READ_ONLY errors.
+PASS broadcast-alias: XSim UVM 1.2, 4 normal + 4 detected, 16 publications, 32 synchronous callbacks, 8 READ_ONLY errors.

@@ -1,0 +1,41 @@
+#randomLab{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0;padding:clamp(11px,1.5vw,20px);border:1px solid var(--border);border-radius:14px;color:var(--body)}
+#randomLab p{margin:0;font-size:14px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+#randomLab h3,.rndTitle,.rndNav,.rndHead,.rndPins{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#randomLab h3,.rndNav b,.rndHead b{color:var(--text)}
+.rndTitle,.rndHead{justify-content:space-between}
+#randomLab h3 .ic,#rndFixture,#rndRaw summary{color:var(--blue)}
+#randomLab button:disabled{cursor:default}
+.rndSteps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rndSteps button,.rndNav .sub{min-height:38px;font-size:13px;padding:0 4px}
+.rndSteps button{background:var(--soft);border:1px solid transparent;border-radius:8px}
+.rndSteps [aria-pressed=true],.rndSteps button:hover{background:var(--tint);border-color:var(--blue);color:var(--blue);font-weight:600}
+.rndNav .sub{min-width:38px}
+.rndNav b{font-variant-numeric:tabular-nums;text-align:center;min-width:103px}
+#rndSolve,#rndDiff,#rndPin{padding:0 11px;color:var(--blue)}
+#rndSolve{margin-left:auto}
+.rndStreams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rndBox{background:var(--soft);border-radius:12px;display:flex;flex-direction:column;min-width:0;gap:8px;padding:12px}
+.rndBox[data-changed=true]{background:var(--warm)}
+.rndHead small{font-size:11px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rndEvents{flex:1;line-height:1.75;overflow-wrap:anywhere}
+.rndEvents>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px}
+.rndEvents small{line-height:24px;font-variant-numeric:tabular-nums}
+.rndEvents :is([data-tag=CHECK],[data-tag=RNDFLD],[data-tag=SOLVER]) span{color:var(--bad)}
+.rndPins{min-height:38px;padding:6px 9px;color:var(--muted);background:var(--card);border-radius:8px;font-size:13px}
+.rndPins span{padding:3px 7px;border-radius:5px;font:600 13px/1.45 Consolas,monospace;color:var(--body);background:var(--soft)}
+.rndPins i{font-size:12px;font-style:normal;font-weight:400}
+.rndPins .rndNew{background:var(--mint);color:var(--green)}
+#randomLab #rndNote{padding:10px 13px;background:var(--tint);border-radius:9px}
+#rndRaw summary{font-weight:600;cursor:pointer}
+#rndRaw>div>div{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:8px}
+#rndRaw code{display:block;padding:8px 10px;border-radius:8px;background:var(--soft);color:var(--body);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
+@container (max-width:565px){
+ .rndStreams{grid-template-columns:1fr}
+ .rndSteps{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .rndBox{padding:10px;gap:5px}
+ .rndNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .rndNav b{grid-column:span 4;min-width:0}
+ #rndSolve,#rndDiff,#rndPin{grid-column:span 2;margin:0;padding:0;font-size:12px}
+ .rndPins{padding:5px 7px;gap:5px}
+ .rndSteps button{font-size:12px;padding:0}
+}

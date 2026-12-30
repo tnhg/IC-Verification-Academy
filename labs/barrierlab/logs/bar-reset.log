@@ -1,0 +1,99 @@
+SOURCE src/fixture.sv SHA256 3b6643e51001417b8986f7f6c255a4bff4da119a3016b0250571eb5651c3de0d
+SOURCE src/bar-count.sv SHA256 ea507c401152d09b00b44707e4f42f619e9b8aaa69381394cd531f7c3a21fc0e
+SOURCE src/bar-reuse.sv SHA256 4e82e8d2866c02d167863fbd30a1f643379a300ef2d2df9fab055cde6f208519
+SOURCE src/bar-reset.sv SHA256 301bffcd5f33668017b71d9228e044e069c0fcc8ee23293441fc6593f3958433
+SOURCE vendor/twoflop_sync.sv SHA256 abb88c8b8acf771d1073c218a3cf39b959cbb85bc139a1aef6d688ca8b020703
+SOURCE vendor/req_ack_sync.sv SHA256 1b8e34a3e352880f3462e6ff60278d093d5bc0c6e72c922f63cbbb8eacd724fd
+$ xvlog -sv -L uvm fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module twoflop_sync
+INFO: [VRFC 10-311] analyzing module req_ack_sync
+INFO: [VRFC 10-311] analyzing module fixture
+EXIT 0
+$ xelab -L uvm fixture -s bar_lab -mt 4 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm fixture -s bar_lab -mt 4 -timescale 1ns/1ps 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.twoflop_sync
+Compiling module work.req_ack_sync
+Compiling module work.fixture
+Built simulation snapshot bar_lab
+EXIT 0
+test.args
+-testplusarg CASE=bar-reset
+$ xsim bar_lab -R -f test.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/bar_lab/xsim_script.tcl
+# xsim {bar_lab} -testplusarg CASE=bar-reset -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test bar_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+BAR_BEGIN ns=0 case=bar-reset fault=0 threshold=2 auto=1
+BAR_SRC ns=16 round=1 epoch=0 data=a1 busy=1
+BAR_WAIT ns=22 round=1 waiters=1 second_src=0
+BAR_DROP ns=25 round=1 epoch=1 waiters=1
+BAR_RETURN ns=25 round=1 epoch=1 start_epoch=0 seen=0 commit=0
+BAR_SRC ns=40 round=2 epoch=1 data=b2 busy=1
+BAR_WAIT ns=46 round=2 waiters=1 second_src=0
+BAR_DST ns=65 round=2 epoch=1 data=b2 busy=1 join=1 waiters=1
+BAR_RETURN ns=65 round=2 epoch=1 start_epoch=1 seen=1 commit=1
+BAR_IDLE ns=118 round=2 busy=0 received=0 waiters=0
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 118000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+RESULT sent=2 seen=1 cancelled=1 committed=1 early=0 stale=0 end_ns=118
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 118000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 118 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 06:16:37 2026...
+EXIT 0

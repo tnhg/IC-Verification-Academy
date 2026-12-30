@@ -1,0 +1,52 @@
+#identityLab{
+ min-width:0;margin:20px 0;padding:17px;border:1px solid var(--border);border-radius:14px;
+ color:var(--body);overflow-wrap:anywhere;background:var(--card);font-size:14px;line-height:1.7
+}
+#identityLab .idHead{display:flex;align-items:center;gap:8px;color:var(--text);font-size:16px}
+#identityLab .idHead svg{color:var(--blue);flex:none}
+#identityLab p{font-size:14px;line-height:1.8;color:var(--body);margin:9px 0}
+#identityLab label,#identityLab .idCaption,#identityLab small{font-size:13px;color:var(--muted)}
+#identityLab h4{font-size:15px;margin:14px 0 9px;color:var(--text)}
+#idPick{
+ display:block;background:var(--soft);border:1px solid var(--border);border-radius:9px;
+ width:100%;min-width:0;font-size:14px;font-weight:600;margin-top:5px;padding:9px;color:var(--text)
+}
+#identityLab .idFields{border-block:1px solid var(--border);padding:6px 0}
+#identityLab .idFields>div:not(#idPeek){display:grid;grid-template-columns:82px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:38px}
+#identityLab .idFields span{font-size:13px;color:var(--muted)}
+#identityLab code{font:13px/1.6 Consolas,monospace;color:var(--text);overflow-wrap:anywhere;background:none;padding:0}
+#identityLab .idFields code{font-weight:bold}
+#identityLab .idFields>div:first-child code{color:var(--blue)}
+#identityLab .idRef{
+ display:inline-flex;vertical-align:baseline;font:12px/1.3 Consolas,monospace;
+ background:var(--tint);color:var(--blue);border-radius:6px;min-width:38px;min-height:26px;padding:4px 6px
+}
+#identityLab .idRef:is(:hover,[aria-expanded="true"]){outline:1px solid currentColor}
+#identityLab .idCount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#identityLab .idCount div{background:var(--soft);border-radius:9px;text-align:center;padding:9px 1px 6px;font-size:13px}
+#identityLab .idCount b{display:block;font-size:20px;color:var(--blue);font-variant-numeric:tabular-nums}
+#identityLab details{border-top:1px solid var(--border);padding:0;margin:0}
+#identityLab details[open]{padding-bottom:8px}
+#identityLab summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--text);padding:12px 0;line-height:1.6}
+#identityLab summary::marker{color:var(--blue)}
+#identityLab .idBranch{padding:9px 12px;margin:8px 0;background:var(--soft);border-radius:9px}
+#identityLab .idBranch code{display:block;font-weight:bold;margin:3px 0;color:var(--blue)}
+#identityLab .idEvidence{padding:9px 10px;background:var(--soft);border-radius:9px;margin:6px 0;font-size:13px}
+#identityLab .idEvidence>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px;padding:5px 0}
+#identityLab .idEvidence>div+div{border-top:1px dashed var(--border)}
+#identityLab .idEvidence code{display:block;white-space:pre-wrap;word-break:break-word;min-width:0}
+#identityLab .idEvidence b{color:var(--blue);font:12px/1.75 Consolas,monospace}
+#identityLab .idAnswers{display:flex;flex-wrap:wrap;gap:7px}
+#identityLab .idAnswers button{padding:9px;border:1px solid var(--border);border-radius:9px;font:13px/1.6 Consolas,monospace}
+#identityLab .idAnswers button:hover{border-color:var(--blue)}
+#identityLab #idFeedback{color:var(--blue)}
+@media(max-width:520px){
+ #identityLab{padding:12px}
+ #identityLab .idFields>div:not(#idPeek){grid-template-columns:minmax(0,1fr) auto;gap:0 5px;padding:4px 0}
+ #identityLab .idFields .idRef{grid-column:2;grid-row:1/3;min-height:34px}
+ #identityLab .idRef{min-height:30px}
+ #identityLab .idEvidence>div{display:block}
+ #identityLab .idEvidence code{font-size:12px}
+ #identityLab .idAnswers button{width:100%;min-height:42px}
+ #identityLab .idCount div{font-size:12px}
+}

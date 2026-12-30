@@ -1,0 +1,93 @@
+[
+  {
+    "id": "seqdet",
+    "title": "1111 序列检测器 · 教学测试台修订版",
+    "subtitle": "连续五个 1 可以报几次命中？对照四种状态机，分清电路漏报和测试台误报。",
+    "level": "入门",
+    "tags": ["SystemVerilog", "状态机", "Moore", "Mealy", "cocotb"],
+    "minutes": 45,
+    "repo": "https://github.com/NDeekshitha25/Sequence-Detector-FSM",
+    "commit": "4eba87a03fdb2d10d22d42835aab565ced476127",
+    "license": "MIT",
+    "tool": "Icarus Verilog 11.0 · cocotb 1.9.2",
+    "command": "python labs/sequence/run.py seqdet",
+    "log": "logs/seqdet.log",
+    "passed": 8,
+    "summary": "四份电路原样保留。原测试台把答案固定为 Moore 重叠型，3 次误报另列。教学副本按编译目标选定唯一答案，4 组 cocotb 测试及 4 组独立检查通过。每种电路穷举全部 1,024 个十位串。注错让第五个连续的 1 漏报，两套检查都能抓到。",
+    "files": [
+      {
+        "path": "vendor/seqdet/rtl/moore_overlap.sv",
+        "note": "先看第 25–29 行。每收到一个 1 就向前走一步。到 S4 后再收到 1 仍留在 S4。第 34 行只用当前状态决定输出。"
+      },
+      {
+        "path": "vendor/seqdet/rtl/moore_nonoverlap.sv",
+        "note": "对照第 29 行。S4 再收到 1 就去 S1，开始新一组。想想为什么去 S0 会丢掉一位。"
+      },
+      {
+        "path": "vendor/seqdet/rtl/mealy_overlap.sv",
+        "note": "第 32 行同时看 S3 和当前输入。第 27 行让已经积累三个 1 的电路在命中后继续保留这份历史。"
+      },
+      {
+        "path": "vendor/seqdet/rtl/mealy_nonoverlap.sv",
+        "note": "第 27 行在接收第四个 1 后回到 S0。若只在时钟上升沿之后看输出，就可能错过命中。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "第 30–43 行按连续 1 的个数独立预测，并在正确的时刻取样。第 69–77 行遍历十位串，每串单独复位。"
+      },
+      {
+        "path": "vendor/seqdet/tb/test_seq_detector.py",
+        "note": "上游测试原件。第 5–9 行有四个答案，第 40–49 行规定何时输入和读出。对照第 53、56 和 60 行，找出误报原因。"
+      },
+      {
+        "path": "run.py",
+        "note": "TARGETS 指定每种电路的唯一答案。revised 只改临时测试副本。check_cocotb 核对实际输出、测试摘要和 XML。"
+      },
+      {
+        "path": "logs/seqdet.upstream.log",
+        "note": "原版测试台的对照记录，不计分。找 TARGET mealy_overlap，观察 Hint 正确却出现 AssertionError 的现象。"
+      },
+      {
+        "path": "logs/seqdet.fault.log",
+        "note": "真正的电路错误。对照 36 位输入的 sample=32 和短序列的 position=5，两处都漏掉第五个连续的 1。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "在纸上圈出四个连续的 1",
+        "text": "从左往右写 11111，标上位置 1 到 5。先圈第 1 到 4 位。如果刚用过的位还可以再用，第 2 到 5 位也能圈一次，这叫重叠。如果必须从下一位重新积累，第五位只能作为新一组的开头。写下八个连续的 1 在两种规则下各能圈几次。"
+      },
+      {
+        "title": "跟着状态机走四步",
+        "text": "状态机用有限个状态记住历史。时钟 i_clk 从 0 变成 1 就叫上升沿，电路在这时收进 i_data 一位。看 Moore 重叠型。复位信号 i_rstn 拉低，电路立刻回到 S0。释放复位后连收四个 1，依次进入 S1、S2、S3、S4，到 S4 时输出 o_detect 为 1。收到 0 就回 S0。"
+      },
+      {
+        "title": "第四位要在什么时候看",
+        "text": "在正常日志找 TARGET moore_overlap 下的 BIT position=4。探针在上升沿前就把输入放好。Moore 只看状态，所以沿前 before=0，沿后 got=1。再看 TARGET mealy_overlap 的第四位。Mealy 同时看状态和输入，已有三个 1 时，新输入为 1 就能使输出变高。探针取它的沿前值，此处 before 和 got 都是 1。"
+      },
+      {
+        "title": "把第五位和第八位连起来看",
+        "text": "在每段 BIT 记录中，expected 是独立预测，got 是对应输入的实际读数。重叠型从第 4 位到第 8 位都命中，共 5 次。不重叠型只在第 4 和第 8 位命中。继续找 RESET PASS 和 SWEEP PASS。每种电路还要通过异步复位和全部十位输入串的检查。"
+      },
+      {
+        "title": "识别测试台误报",
+        "text": "打开原版对照日志。TARGET mealy_overlap 的 Hint 认出了正确类型，测试却失败。原测试第 56 行只接受 Moore 重叠型的答案。教学副本在运行前按电路文件选定唯一的期望串，保留原有输入和失败断言。找正常日志的 COMPARE 行，看看两串 36 位结果是否一致。"
+      },
+      {
+        "title": "定位一次真实漏报",
+        "text": "注错把 Moore 重叠型第 29 行的 S4 遇 1 留在 S4 改为转去 S1。短序列在第 5 位首次得到 expected=1 got=0。另一套测试的第 27–34 位才是一长串 1，其中第五个在第 31 位。它在上升沿之后才送入新位，随后在下降沿采样，Moore 到下一个上升沿才收进这一位。因此首个差异出现在第 32 次采样。"
+      }
+    ],
+    "challenge": "给两个重叠型分别送入 1111011111。在按输入位对齐的表里标出命中位置，再用原测试台的时序写出十次下降沿采样的结果。最后一次命中若没出现在 Moore 的记录里，该补什么观察？",
+    "quiz": {
+      "q": "复位后连续送入五个 1。按每个输入位对齐结果，重叠型和不重叠型分别在哪些位置命中？",
+      "options": [
+        "两种都只在第 4 位",
+        "重叠型在第 4、5 位，不重叠型只在第 4 位",
+        "重叠型只在第 5 位，不重叠型只在第 4 位"
+      ],
+      "answer": 1,
+      "why": "第 1–4 位和第 2–5 位都是 1111。允许重叠就能利用共同的三个 1。若命中后重新累计，第五个 1 只够开始下一组。"
+    }
+  }
+]

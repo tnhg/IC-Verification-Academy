@@ -1,0 +1,14 @@
+{
+  "repo": "https://github.com/Josedg45/pwm-verilog",
+  "commit": "e10085df7149e3ac4cc342e7f480bc15eadd289c",
+  "archive_sha256": "97c433d57c95b0dbc54c92c46396d36d674ddfef31892294172e04976520e4e9",
+  "files": {
+    ".github/workflows/ci.yml": "390dd464c591df64e338e3d8f25cff55658e6eacc939f600e516a2bfc7b9f387",
+    ".gitignore": "6610656cdc907f2488863283eb0bca79fe4754d76b2a15c8a4082875854dc415",
+    "LICENSE": "7ab0432956f08024dc8088cf68feb5f663de64f8a1b9158b266c009eae6f2953",
+    "Makefile": "59f2ab1158a19aef37d65a715d10a281742cbfb358e180a71e837391b426fde9",
+    "README.md": "0e7ae8a788200d17f0a56cedb7295817d0b8d4973a59379dd2167311b511e46a",
+    "rtl/pwm.sv": "01953d5dd45e79af0302208922017e215ae4c61d57a37c8e309e98f4b0ee2bb1",
+    "tb/tb_pwm.sv": "eca6d8c4998fe46bb0cac8cc5e24ff1332b7a0ba8e3ada99c3cca687f03fdae1"
+  }
+}

@@ -1,0 +1,1 @@
+PASS fir4 full | V1/V2=1000381 cycles V3=50042 cycle-stress,102400 stress outputs | 6/6 events | math SAT + protocol BMC/induction | 8 file tests | ROM=4096x35 verified

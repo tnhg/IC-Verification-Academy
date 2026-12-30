@@ -1,0 +1,49 @@
+https://github.com/meetbhadra701-cloud/creditbridge-dv @ c619dc283a9b6e49dae6d36e19552d06afe3a28b
+2026-12-29T21:47:43.683941+00:00
+DEB g++-10 97107e42e3f0864811c809c8c3b7251af6c971395338f9ea8d58d916f724df95
+DEB gcc-10 cb987362235a84e00f13586f84fee48b1a7bd59c8207d86a238b25e7e0843271
+DEB libstdc++-10-dev 106ae470c9b34785f1b1ff06fa633d0899c8dd415979055aad8899b949ca2491
+DEB libgcc-10-dev ebe5e967fca32ea5811946180f7822ee749857861eadaa29514e65857ce3b897
+DEB libc6 b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf
+DEB libgcc-s1 3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150
+DEB libstdc++6 ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0
+DEB z3 4330fbffdcb23b708fa3008cde5ba00f63fe0a75bd67ac469ce16f2bd4213a1d
+DEB verilator-sid e387099b34343ee76d3322e3cc86b3059d65c716e1d3fb2469fc366d52f9b596
+ZIP verilator ea338be98e1e838d3518809ce8899f85a009963c 388d1183396e311dc161db9c7353ae181f345dcb12c8f81fa1107213b9bdba3e
+ZIP uvm 1eab10a7995c7846dcad7305b995ddb265880433 31ada030b3e28197d18f9d0c764d03e17fc398589167181800beec7f63da27df
+verilator Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+verilator_coverage Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+z3 Z3 version 4.13.3 - 64 bit
+g++ x86_64-linux-gnu-g++-10 (Ubuntu 10.5.0-1ubuntu1~20.04) 10.5.0
+MUTATION hold read pointer on full swap sha256=46669c17ae25b5ed5a917c507658dbeb6ade15651e6626f7933305bb65a54aff
+$ verilator --binary --assert --timing -j 4 --top-module probe -MAKEFLAGS -s rtl/credit_bridge.sv assertions/creditbridge_assertions.sv probe.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.052 2026-09-05 rev ea338be98e1e838d3518809ce8899f85a009963c
+- Verilator: Built from 0.073 MB sources in 5 modules, into 0.176 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 3.196 s (elab=0.013, cvt=0.066, bld=3.101); cpu 0.110 s on 4 threads; allocated 23.500 MB
+EXIT 0
+TIMELINE cycles=20 accepted=8 sent=7 dropped=1 stalls=2 swaps=1 paired=2 2e8bba72f092e55192e70bb255fedad9c7216f2dce13d55b681e04a66cf92e76
+$ ./obj_dir/Vprobe +profile=0 +length=20 +trace
+TRACE tick=0 rst=1 valid=0 ready=1 in=00000000/0/0 ret=0 credits=0 push=0 send=0 out=00000000/0/0 level=0
+AFTER tick=0 credits=2 level=0 link=0 head=00000000/0/0
+TRACE tick=1 rst=0 valid=1 ready=1 in=000000a1/f/0 ret=0 credits=2 push=1 send=0 out=00000000/0/0 level=0
+AFTER tick=1 credits=2 level=1 link=1 head=000000a1/f/0
+TRACE tick=2 rst=0 valid=1 ready=1 in=000000a2/3/1 ret=0 credits=2 push=1 send=1 out=000000a1/f/0 level=1
+AFTER tick=2 credits=1 level=1 link=1 head=000000a2/3/1
+TRACE tick=3 rst=0 valid=1 ready=1 in=000000b1/f/0 ret=0 credits=1 push=1 send=1 out=000000a2/3/1 level=1
+AFTER tick=3 credits=0 level=1 link=0 head=00000000/0/0
+TRACE tick=4 rst=0 valid=1 ready=1 in=000000b2/7/1 ret=0 credits=0 push=1 send=0 out=00000000/0/0 level=1
+AFTER tick=4 credits=0 level=2 link=0 head=00000000/0/0
+TRACE tick=5 rst=0 valid=1 ready=1 in=000000c1/f/0 ret=0 credits=0 push=1 send=0 out=00000000/0/0 level=2
+AFTER tick=5 credits=0 level=3 link=0 head=00000000/0/0
+TRACE tick=6 rst=0 valid=1 ready=0 in=000000c2/1/1 ret=0 credits=0 push=0 send=0 out=00000000/0/0 level=3
+AFTER tick=6 credits=0 level=3 link=0 head=00000000/0/0
+TRACE tick=7 rst=0 valid=1 ready=0 in=000000c2/1/1 ret=1 credits=0 push=0 send=0 out=00000000/0/0 level=3
+AFTER tick=7 credits=1 level=3 link=1 head=000000b1/f/0
+TRACE tick=8 rst=0 valid=1 ready=1 in=000000c2/1/1 ret=1 credits=1 push=1 send=1 out=000000b1/f/0 level=3
+AFTER tick=8 credits=1 level=3 link=1 head=000000c2/1/1
+TRACE tick=9 rst=0 valid=0 ready=1 in=00000000/0/0 ret=0 credits=1 push=0 send=1 out=000000c2/1/1 level=3
+[95] %Fatal: probe.sv:56: Assertion failed in probe.p0: BEAT_MISMATCH tick=9 expected=000000b2/7/1 actual=000000c2/1/1
+%Error: probe.sv:56: Verilog $stop
+Aborting...
+EXIT 1
+DETECTED credit | AFTER tick=8 | BEAT_MISMATCH tick=9 expected=000000b2/7/1 actual=000000c2/1/1

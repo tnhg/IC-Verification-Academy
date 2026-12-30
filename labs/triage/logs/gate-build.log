@@ -1,0 +1,7 @@
+SOURCE src/compile_attempt.sv SHA256 b9baa048a08b2af617c102d03a5b710bfe5349a7cf68ae8c9e484e305a8ed4a7
+$ xvlog -sv src/compile_attempt.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "src/compile_attempt.sv" into library work
+INFO: [VRFC 10-311] analyzing module compile_attempt
+ERROR: [VRFC 10-4982] syntax error near ';' [src/compile_attempt.sv:6]
+ERROR: [VRFC 10-8530] module 'compile_attempt' is ignored due to previous errors [src/compile_attempt.sv:2]
+EXIT 1

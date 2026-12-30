@@ -1,0 +1,15 @@
+{
+  "repo": "https://github.com/Tomer-Harari/cordic-core",
+  "commit": "ec4f2e3bffd3a69d5e84494df92bf07abb839df9",
+  "archive_sha256": "fec063a53274f45c887753ec289f1408d94d7bdff3b4892f225e1ecaca13eac3",
+  "files": {
+    ".github/workflows/ci.yml": "5264133afcd0e92a42ae47b7818eb0034c00a95628d7a9c9bf4059c40ffdd080",
+    "LICENSE": "3d7de9ed5d24c6efd3db05276ab9857e5e3023f1f58245ee02d171cd4b2a2ed8",
+    "README.md": "51ff1251a9d7d45af443e84547e47bc29d5be8b070b9dd5669a925dd8d508b1f",
+    "model/cordic_model.py": "f0e05f07b63e412b5192ed583bbe57d0fd1a895a36ecf92400f18105cf54e279",
+    "rtl/cordic.sv": "6df1332389f13c2dd0c571a104bc108ce12a4f7c88010202c80336324aac5115",
+    "tb/run.py": "47ef3f35077dfb0ae37d79f42231710225d099f661f24989f53924fbc4c6b743",
+    "tb/tblib.py": "54dd1ce3f175156751e016bc1401d4912c2e728264adb4cd3f174ec30eb59fc9",
+    "tb/test_cordic.py": "7e473e10b491e9dd92e8d9381558ef76bd9a6aab95c1a1f467bd9559dfb9dd5f"
+  }
+}

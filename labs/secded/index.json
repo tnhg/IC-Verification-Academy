@@ -1,0 +1,102 @@
+[
+  {
+    "id": "secded",
+    "title": "SECDED 存储器 · 数据读对了，状态也对吗",
+    "subtitle": "点选 39 个存储位中的一位或两位，用原始测量区分纠正、检出和无错。",
+    "level": "进阶",
+    "tags": [
+      "SRAM",
+      "单错纠正",
+      "双错检出",
+      "状态检查"
+    ],
+    "minutes": 65,
+    "repo": "https://github.com/vrctsssundaram/32-bit-secded-memory",
+    "commit": "50b25152d3637c457724ac10c448110c8304478a",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Yosys 0.52",
+    "command": "python labs/secded/run.py secded",
+    "log": "logs/secded.log",
+    "passed": 1,
+    "summary": "原版 1 次自检包含 5 组读回。另测 16 个地址，每个地址固定一个数据字，遍历 781 种零至两位翻转，共 12,496 行。Icarus 提示 RTL 未声明时间单位，模块内无延时。Yosys 将存储展开为寄存器，通用综合共 3,537 个单元。未验证三位及以上翻转、同址读写冲突或上板效果。",
+    "files": [
+      {
+        "path": "vendor/secded/rtl/secded_sram.sv",
+        "note": "上游 SRAM。31–48 行编码，51–81 行解码。第 75 行上报总校验位单错，第 85 行起是读写、注错和复位。"
+      },
+      {
+        "path": "vendor/secded/tb/tb_secded_sram.sv",
+        "note": "原版五组读回。第 37 行同时核查数据与标志，总校验位单错排在最后。"
+      },
+      {
+        "path": "vendor/secded/docs/DESIGN.md",
+        "note": "逻辑位置分配、单错纠正和双错检出。同一地址的读写应串行安排。"
+      },
+      {
+        "path": "vendor/secded/Makefile",
+        "note": "上游的 make test 和 make synth 两个目标均已实跑。"
+      },
+      {
+        "path": "sweep.sv",
+        "note": "两个 SRAM 接同一组输入。一个允许翻转，一个关闭注错，再逐地址、逐掩码比较读回结果。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "独立短测。读两次同一个错误，继续累积第二个错误，最后检查复位后的读口与存储。"
+      },
+      {
+        "path": "model.py",
+        "note": "由逻辑位置表和已知翻转位数独立构造期望，逐个核对全部实测码字。"
+      },
+      {
+        "path": "logs/sweep.log",
+        "note": "12,496 组原始测量，每个地址有 781 行。数据按地址、掩码、内部存储、输出数据、有效位和两个状态位排列。"
+      },
+      {
+        "path": "logs/secded.fault.log",
+        "note": "临时去掉总校验位单错的纠正标志。上游在 276 ns 报错，独立短测在 146 ns 停止。"
+      },
+      {
+        "path": "logs/synthesis.log",
+        "note": "Yosys 完整报告。搜索 Replacing memory 和 Number of cells，分清通用寄存器综合和存储器硬宏。"
+      },
+      {
+        "path": "README.md",
+        "note": "复跑依赖、两条工具诊断、首错定位和覆盖边界。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "认识第 39 位",
+        "text": "选地址 3。清除翻转后，记下数据 A5A51234。位号从 0 开始，第 39 位的物理位号为 38，只负责总校验。"
+      },
+      {
+        "title": "翻一个数据位",
+        "text": "单选位 0，对比内部存储和输出数据。存储最低位已翻转，读口还能恢复原数据并上报 corr=1。"
+      },
+      {
+        "title": "再翻一个数据位",
+        "text": "加选位 1，确认 unc=1。此时读口给出 A5A51237，应由使用方拒收。"
+      },
+      {
+        "title": "看两次连续读取",
+        "text": "切到短测的第 4 和第 5 拍。每次都发生纠正，内部码字没有跟着修复。"
+      },
+      {
+        "title": "单独检查状态",
+        "text": "跳到第 13 拍注错。对照日志中的 data、corr、wc，再看第 75 行的赋值。"
+      }
+    ],
+    "challenge": "同时选第 32 和第 38 位。数据完全不变，为什么仍要拒收这次读回？再分别只选其中一位，比较两个标志。",
+    "quiz": {
+      "q": "单独翻转总校验位后发出读请求。有效读回应该是什么？",
+      "options": [
+        "原数据，corr=0 且 unc=0",
+        "原数据，corr=1 且 unc=0",
+        "数据位 0 反转，unc=1"
+      ],
+      "answer": 1,
+      "why": "总校验位也在保护范围。即使数据没有变化，仍要向使用方上报可纠正的单比特错误。"
+    }
+  }
+]

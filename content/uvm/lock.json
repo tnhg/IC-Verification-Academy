@@ -1,0 +1,137 @@
+[
+  {
+    "id": "uvm-lock-pair",
+    "title": "同一个 body 里的先写后读，为什么还会被插队",
+    "subtitle": "看 FIFO 怎样在未受阻的请求中选择下一笔",
+    "minutes": 22,
+    "file": "core/src/seq/uvm_sequencer_base.svh",
+    "line": 658,
+    "end": 699,
+    "body": [
+      {
+        "title": "原项目怎样启动读写",
+        "text": "在 bridge/tb/tests/axi_lite_seq_lib.sv 第 60–76 行，一条定向序列先写后读同一地址。两次 start_item 各自申请发送机会。axi_to_apb_base_test.sv 第 40、43、49 行依次调用 start，前一条返回后才启动后一条。先确认这一点，才能回答新增并发序列会改变什么。"
+      },
+      {
+        "title": "把写读要求说具体",
+        "text": "课堂实验把目标缩小到一个 8 位寄存器。A 写 A5，再读同一位置。B 也想写，数据是 3C。要求 25 ns 或更早读到 A5，这个时限只属于课堂夹具。两条序列共用一个 sequencer，驱动器每 10 ns 尝试取一笔。获准和硬件接受之间还隔着 5 ns。"
+      },
+      {
+        "title": "第 669、682–688 行，先问谁有资格",
+        "text": "本课使用默认 FIFO 仲裁。先处理锁申请，再扫描普通请求。受其他序列的锁阻挡，或者 is_relevant 返回 0 的请求不能当选。在本题中所有请求都相关，先排队的 B 只有在锁允许时才能胜出。FIFO 选择最早符合条件的一笔。"
+      },
+      {
+        "title": "用 20 ns 推导分歧",
+        "text": "正常组 A 持锁，8 ns 开始等待的 B 被挡住，18 ns 才申请的 A 读在 20 ns 获准。故障组 A 在 17 ns 已解锁，B 在 20 ns 获准，25 ns 先写 3C。A 的读推迟到 35 ns，此时寄存器确实已经是 3C。"
+      },
+      {
+        "title": "同一行记录只代表当时",
+        "text": "fixture.sv 第 45–54 行在调用 start_item 前打印 LCK_REQ，在它返回后打印 LCK_GRANT。blocked 是请求时刻的查询，不能据此断言后来一直被挡住。第 88–107 行在上升沿取值，延后 1 ns 检查。两组最终寄存器都为 3C，读到的历史值却不同。"
+      }
+    ],
+    "pitfall": "锁只约束这一个 sequencer 的仲裁。另一个主机、另一个 sequencer 或硬件自更新逻辑仍可能修改寄存器。还要先确认驱动器的 item_done 对应哪个完成点。",
+    "exercise": "在 lck-pair 的两份日志里找出 B 的请求时刻、A 的释放时刻、20 ns 的获准者和两次实际读回。指出哪一步最先不同，再解释为何比较最终 q 会漏报。",
+    "quiz": {
+      "q": "B 在 8 ns 申请写，A 在 18 ns 申请读。20 ns 仲裁时 A 仍持锁，B 与 A 无亲属关系。两个请求都相关，默认 FIFO 选谁？",
+      "options": [
+        "B，永远按最早请求选",
+        "A，B 当前不具备获准条件",
+        "都不能选，队首没资格就要空等"
+      ],
+      "answer": 1,
+      "why": "第 684 行先查阻塞状态。B 不能参与这次仲裁，扫描继续，A 是最早符合条件的请求。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer_base.svh#L658-L699"
+  },
+  {
+    "id": "uvm-lock-child",
+    "title": "父序列持锁，子序列能否获准读回",
+    "subtitle": "把是否持锁、是否受阻和父子关系拆开检查",
+    "minutes": 23,
+    "file": "core/src/seq/uvm_sequencer_base.svh",
+    "line": 1077,
+    "end": 1116,
+    "body": [
+      {
+        "title": "为什么重构后会等住",
+        "text": "把原来写后读的第二段抽成 reader_seq。父序列 A 拿锁写入 A5，想让新建的 C 接着读。C 在 A 的 body 中构造，名称也叫 child。这些代码位置和变量名都不能建立 UVM 的父序列关系。"
+      },
+      {
+        "title": "start 的第二个参数",
+        "text": "uvm_sequence_base.svh 第 301–307 行给 parent_sequence 默认值 null，并把它传入 set_item_context。本题每次都创建全新的 C。正常组 child.start(m_sequencer, this) 把 A 作为父序列传入，故障组只传 sequencer。两组都在同一个仲裁器上运行。"
+      },
+      {
+        "title": "第 1086–1093 行检查谁挡住了我",
+        "text": "遍历持锁者。遇到既不是自己、又不是自己祖先的持锁者，就返回受阻。同文件第 958–965 行从 get_parent_sequence 出发沿父链逐级比较实例编号。这解释了为何在只有 A 持锁的正常组，C 也能提交读操作。"
+      },
+      {
+        "title": "第 1109–1115 行检查锁属于谁",
+        "text": "has_lock 查持锁表中有没有本实例，子序列不会因此成为锁的主人。lck-child 正常组的 C 在 17 ns 打出 own=0、blocked=0。故障组同一时刻 own 仍为 0，blocked 却为 1。故障组 20 ns 尝试取请求，驱动器得到空值。"
+      },
+      {
+        "title": "用有限等待保留失败现场",
+        "text": "父序列在写完成后另开一个分支，等 11 ns，到 28 ns 记录已完成的读数并解锁。两组的 LCK_LIMIT 分别为 1 和 0。故障组随后在 35 ns 读到 A5，数据正确，违反的只有 25 ns 读期限。若把解锁放到被阻塞的 child.start 返回之后，父子就可能相互等待。"
+      }
+    ],
+    "pitfall": "无条件延时后解锁只用于避免这组反例永久挂起。实际设计要定义超时后的取消、清理与报告策略。不要让子序列尝试释放父序列持有的锁。",
+    "exercise": "在 lck-child 分别标出 C 的 linked、own、blocked。找出哪一个查询能区分两组，再写下 20 ns 取不到请求的另外一种原因，以及排除该原因需要的证据。",
+    "quiz": {
+      "q": "新建的 C 以 A 为父序列启动。当前只有 A 持有该 sequencer 的锁，C 从未请求锁。对 C 而言，has_lock 和 is_blocked 依次是多少？",
+      "options": [
+        "1、0",
+        "0、1",
+        "0、0"
+      ],
+      "answer": 2,
+      "why": "实例 C 不在持锁表里，但唯一持锁者 A 是 C 的祖先。C 可以参与仲裁，仍需等待实际获准。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer_base.svh#L1077-L1116"
+  },
+  {
+    "id": "uvm-lock-grab",
+    "title": "紧急序列拿到 grab，正在驱动的写会消失吗",
+    "subtitle": "把锁获准、序列项获准和引脚采样分成三个时刻",
+    "minutes": 22,
+    "file": "core/src/seq/uvm_sequencer_base.svh",
+    "line": 1124,
+    "end": 1159,
+    "body": [
+      {
+        "title": "在两次取件之间插入紧急读",
+        "text": "lck-grab 中 A 先申请写 A5，10 ns 已获准。B 在 11 ns 申请写 3C。C 在 12 ns 想优先读回 A 的数据。正常组 C 使用 grab 和 ungrab，故障组 C 只按普通方式申请一次读。这次实验没有另一条待授予的锁请求。"
+      },
+      {
+        "title": "第 1139–1158 行排的是锁请求",
+        "text": "lock 与 grab 都创建 SEQ_TYPE_LOCK 请求。前者 push_back，后者 push_front。然后尝试授锁，并等待这次锁请求完成。同文件第 607–613 行查找未受阻的锁请求，将获准者加入 lock_list。队首位置不能让它绕过无关序列已经持有的锁。仅凭入队位置也不能概括所有版本的授锁顺序。"
+      },
+      {
+        "title": "先前的请求现在在哪里",
+        "text": "看 uvm_sequencer.svh 第 255、270–285 行，try_next_item 选择请求后完成仲裁并从候选队列移除该请求，再获取序列项。fixture.sv 第 69–81 行把取到的内容放到引脚，等上升沿过后才 item_done。此时改变下一轮仲裁资格，无法撤回已经在驱动的引脚。"
+      },
+      {
+        "title": "用三行实测证据交叉核对",
+        "text": "正常组 10 ns 的 LCK_GRANT 是 A。12 ns 的 LCK_HAVE 是 C。15 ns 的 LCK_PIN 仍是 A 写 A5。三行分别说明序列项获准、锁归属和真实受理，出现在不同的时刻。20 ns 下一次取件时，普通请求 B 才因 C 的锁受阻。"
+      },
+      {
+        "title": "故障组仍然能跑完",
+        "text": "去掉 C 的 grab 后，B 比 C 更早排队，25 ns 写入 3C，C 到 35 ns 才读到 3C。两组都完成三笔、都只读一次。是否按要求抢在维护写之前，只有把受理顺序、读数据与时限合起来检查才能确认。"
+      }
+    ],
+    "pitfall": "grab 不会让已开始的驱动任务中途退出。若产品要求中断一笔已发出的传输，需要定义可中断点、已有握手的处理方式和清理流程。不要把优先仲裁解释成协议取消。",
+    "exercise": "在 lck-grab 正常组找到锁主人和正在驱动的序列不同的时刻。故障组把 B 与 C 的请求时刻保留不变，标出第一笔真正不同的引脚采样。说明为什么 B 在申请时 blocked=0 仍可能晚于 C 获准。",
+    "quiz": {
+      "q": "A 的序列项已交给驱动器。C 随后拿到 grab，驱动器没有任何取消逻辑。最先能据此推出哪个结论？",
+      "options": [
+        "A 的当前驱动仍可完成，C 的锁会影响下一次选择",
+        "A 的请求会自动退回队首",
+        "A 的写会自动变为读"
+      ],
+      "answer": 0,
+      "why": "锁请求和已经交给驱动器的序列项分属不同步骤。这里没有任何机制会用新的锁请求取消正在执行的驱动。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequencer_base.svh#L1124-L1159"
+  }
+]

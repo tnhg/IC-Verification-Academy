@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP comment + SHA256 at inspection time. License entries describe top-level notices only. GitLab results are discovery only except for the two static snapshots below.",
+  "github": [
+    {
+      "repo": "https://github.com/ali-abdl/uart-verilog-cocotb",
+      "commit": "0e15e695b78ef625b771c05859f969284fb255b3",
+      "archive_sha256": "8ed72dc67a7c4b17209558c0b50c03ae49c982c6d7392f8779d2a016d82a560d",
+      "files": 33,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/amosjebastin-j/systolic-array-dv",
+      "commit": "9abc229ff5bad391c551a68ca8bfe7ed75480d71",
+      "archive_sha256": "4861916fe8ca47d263cbba0a77c3d0b84bc0ccb8692f0061b15d8d1f0f629fbe",
+      "files": 38,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/angelinemalarvizhi/picorv32-rvfi-verification",
+      "commit": "c5fdc208e5a7b5cf67d1ccab466776166768e5a1",
+      "archive_sha256": "1ecb852be9c56dfa2db71536609560eb0a72d12eb2418739e4c6a06569793fc9",
+      "files": 24,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/archana95in/gpu-mem-arbiter-uvm",
+      "commit": "fd84cb2505c6d5cdaa23a86c681bc8d513b151eb",
+      "archive_sha256": "66522f8b80f77b7fd5d102ebd1bdd77673331b10ac8ca191ed987e2e1e0c29f4",
+      "files": 35,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ashishkommineni/axi4-lite-uvm-verification",
+      "commit": "5610933bda3880383b16992668fff0dc13f0ef58",
+      "archive_sha256": "acba69ba9e5b36f6df19e7976aac550ad49270dc145edf067f8a55f8ae8ef6e5",
+      "files": 15,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/G1974/nmea0183-fpga",
+      "commit": "efe5dc0a90f7a573bba1227a7238025228c12f85",
+      "archive_sha256": "c4d3b51b5653de1221b86a4ef5dc02cf06c8565f672471ef21608b3ab80eba2b",
+      "files": 20,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/google/rtl-coverage-closure",
+      "commit": "06ae5d0e2ead065e56e2d81f9b13e99ff1a152c6",
+      "archive_sha256": "1dfd21d14c470739588a074e827d0fb10af79d9dd7d234b8ba4c49b8fcf7322c",
+      "files": 27,
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/HannaBeshoy/tablet-bottling-verification",
+      "commit": "add2b5e11f0f5208031ab1050766efd399e8cf9d",
+      "archive_sha256": "f23ae90ea40362e1e00fd562d4aa5ae02815ed633f54114af261dde85fd89ca9",
+      "files": 21,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/JacksonBopp/i2c-target-controller-verification",
+      "commit": "c06bffc02654d8df8fc49085ddf7ff14d1670387",
+      "archive_sha256": "f84f0c5c6a4cb9eefc1fc798d0f86746a0326480f6423abd6e00c7828ac369ff",
+      "files": 15,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/omni-ar/nikasha",
+      "commit": "8b7e78846a9df750cf02d7e03d2aedb65a755c00",
+      "archive_sha256": "5862162f154112d420bef12496c016c7f7c510d3cdb9a7e4e802c99bce811763",
+      "files": 91,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/prajwal0718/Functional-Coverage",
+      "commit": "58ff579e34e0737c5256c8f47257569495b31f28",
+      "archive_sha256": "f2e0cde260bf1fca58ca54200242867e659ddf03be32ec53f1ce608f617929d4",
+      "files": 4,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Pratham7767/Uart-Core",
+      "commit": "390e0ed1b330d7cf517610ed9708ad62cff0dcf5",
+      "archive_sha256": "91758df41184dce11486864e06abb335f0e4337f7e23895c401eb79a80f9c9ba",
+      "files": 10,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/RivoryxaTechnologies/cocotb-alu-verification",
+      "commit": "f197355b035f60991b5b40a0e1b6504dc4717ae0",
+      "archive_sha256": "1a047a96480f506a9d11ae1704fc32730a71046791650c6110965a4d196f04a8",
+      "files": 5,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Sathwick-kesagani/uart-rtl-verification",
+      "commit": "b2d48aa5066b79b27760500752f413d80faa91b3",
+      "archive_sha256": "128544085e4c65daacba6d44dbf075bee704ad92363a02e8b908e4a817cdc0ee",
+      "files": 14,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Soumya-git17/Sync-FIFO-SVA-Coverage-UVM",
+      "commit": "ed22541d930e458360e0c55c86df7bb06794ec3f",
+      "archive_sha256": "c74eb82ab77c5d75745409131b170c303c011e1b8ad38bd799b068730b14cb7d",
+      "files": 20,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tarang727/uvm-async-fifo",
+      "commit": "c64019fad212183d38c6383cd8fe5a252cb66bc8",
+      "archive_sha256": "f748303d819852848ffd4ea3261bda2b6d6b794fd953eb67ec49f1d2f1646018",
+      "files": 49,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Varsha-art126/rustdv_fifo",
+      "commit": "49d175fbf50bd87ed654c5de193831624ec0ead7",
+      "archive_sha256": "fb4eea1c4e0231868dfd94f2afd3d1fb3ba5d4adec006863f91bf080110c0088",
+      "files": 16,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Varsha-art126/rustdv_tinyalu",
+      "commit": "6e5a4ef9a7442f0157e3570b87ba6d50e6e522ed",
+      "archive_sha256": "4f8364f1ffbca462a391b5a860d655a7e8af20fbc23b399d220eab616ebd0ec3",
+      "files": 21,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vikgithub123/axi4-lite-verification-framework",
+      "commit": "0d859caedca96fbf56fe7644ceb03242614b074a",
+      "archive_sha256": "944a10425d780ec962734d05043d620d42ed6b03213626a183474c1da2f54e90",
+      "files": 182,
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "cocotb-coverage",
+      "names": []
+    },
+    {
+      "query": "cocotb fsm",
+      "names": []
+    },
+    {
+      "query": "functional coverage",
+      "names": [
+        "joao.rafael3/qa-automation-engineer-assessment",
+        "Iryna_Korolova/react-courses-app-hw5",
+        "cover-rest/odftoolkit",
+        "esobrinoz/ng-code-challengue",
+        "mdanhaq/rpg_characters",
+        "nresare/coverage-lab",
+        "Elpra/fpga-verification-days-2020-examples/functional-coverage-example",
+        "N3X15/php-code-coverage"
+      ]
+    },
+    {
+      "query": "verilator coverage",
+      "names": [
+        "khelilsoft/tassili-dv-demo"
+      ]
+    },
+    {
+      "query": "covergroup",
+      "names": []
+    },
+    {
+      "query": "SVA assertions",
+      "names": []
+    },
+    {
+      "query": "verilog testbench",
+      "names": [
+        "socsinmisccode/auto_testbench",
+        "nikhilrenny/synapse-ci",
+        "lgy0404/NowCoder_Verilog",
+        "jayparmar717/UVM_FIFO_TB",
+        "msicili1/testbench-generator"
+      ]
+    },
+    {
+      "query": "cocotb assertions",
+      "names": []
+    },
+    {
+      "query": "cocotb",
+      "names": [
+        "tymonx/pytest-cocotb-fusesoc",
+        "tymonx/cocotb-junit-testing-ci-reports",
+        "tymonx/pytest-cocotb-cov",
+        "tymonx/pytest-cocotb",
+        "ankitshah009/cocotb",
+        "mkfahim/cocotb-journey-started",
+        "khelilsoft/tassili-dv-demo",
+        "rigo93acosta/cocotb-axi-work",
+        "androoka-labs/cocotb",
+        "glab-forks/debian/electronics-team/cocotb",
+        "rigo93acosta/verification_uvm_cocotb",
+        "a-core/cocotbext-decoupled",
+        "tymonx/pytest-cocotb-pyuvm",
+        "mergani/cocotb-demo",
+        "alperyazar/cocotb-demo",
+        "yunusesergun2316/cocotb-demo",
+        "a-core/cocotbext-obi",
+        "anmomu92/manual-cocotb",
+        "dgastler/cocotb_monitor",
+        "fpga_share/tools/cocotb_aux",
+        "BU-EDF/fw-bits/cocotb_monitor",
+        "nfruitwala/cocotb-verilator-dockerfile",
+        "hreysenbach/cocotb_ghdl_container",
+        "Roenski/cocotb_input_test",
+        "vborshch/cocotbext-spi",
+        "StaubSauger/cocotb-example",
+        "Chips4Makers/cocotb"
+      ]
+    },
+    {
+      "query": "systemverilog coverage",
+      "names": [
+        "FPGA_Group/FPGA_Simulation_Environment"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/Elpra/fpga-verification-days-2020-examples/functional-coverage-example",
+      "commit": "bc774317eda8c236e683f7a1509e3417b5a0e79d",
+      "archive_sha256": "e92230498aea5e016a303d89e5ef7abb753be7c6efd75463dc67b1417b920f3d",
+      "files": 5,
+      "license": null
+    },
+    {
+      "repo": "https://gitlab.com/khelilsoft/tassili-dv-demo",
+      "commit": "105cea68520f559419a3b4b8e145484b749d54f0",
+      "archive_sha256": "a5960c1e9245144d5eb5ef9a73679cdd050363f9252b85f315630681ac14dfa6",
+      "files": 15,
+      "license": null
+    }
+  ],
+  "selected": {
+    "repo": "https://github.com/G1974/nmea0183-fpga",
+    "commit": "efe5dc0a90f7a573bba1227a7238025228c12f85",
+    "license": "MIT",
+    "archive_sha256": "685b60e986c485426e8fef54bf425f555c5f2c7d3f0e4b209a1f11ad2b5b604a"
+  },
+  "reserve": {
+    "repo": "https://github.com/RivoryxaTechnologies/cocotb-alu-verification",
+    "commit": "f197355b035f60991b5b40a0e1b6504dc4717ae0",
+    "license": "MIT",
+    "archive_sha256": "005f5fab41588af044835428608a3bae7ff66ce2bc3cba3065873bcaebd8c636"
+  }
+}

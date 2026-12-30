@@ -1,0 +1,21 @@
+python -B -u -X utf8 .work\v29-learner\tests\project_return_ui.py --shots .work\v29-learner\before
+FAIL 320 /project/spi-master expected spi/mode_sweep.sv, displayed spi/Verilog/sim/SPI_Master_TB.sv
+FAIL 320 /project/spi-master missing original task after entering the project again
+FAIL 320 /project/spi-master missing project return link after correction
+FAIL 320 debug_roundtrip
+FAIL 390 /project/spi-master expected spi/mode_sweep.sv, displayed spi/Verilog/sim/SPI_Master_TB.sv
+FAIL 390 /project/spi-master quiz correction lacks the original task as a next step
+FAIL 390 correction
+FAIL 1440 /project/spi-master expected spi/mode_sweep.sv, displayed spi/Verilog/sim/SPI_Master_TB.sv
+FAIL 1440 /project/spi-master missing project return link after correction
+FAIL 1440 filename_search
+FAIL 1440 /project/spi-master expected spi/mode_sweep.sv, displayed spi/Verilog/sim/SPI_Master_TB.sv
+FAIL 1440 plain
+PASS 390 invalid
+Traceback (most recent call last):
+  File "D:\codex_project\20261229-IC\.work\v29-learner\tests\project_return_ui.py", line 210, in <module>
+    main()
+  File "D:\codex_project\20261229-IC\.work\v29-learner\tests\project_return_ui.py", line 206, in main
+    assert not failures,f'{len(failures)} failed checks'
+AssertionError: 8 failed checks
+EXIT 1

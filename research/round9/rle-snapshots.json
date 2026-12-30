@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP metadata, root LICENSE indicators only. GitLab public repository search names. Only the admitted source was pinned, reviewed and executed.",
+  "github": [
+    {
+      "repo": "https://github.com/5ky9uy/verilog-rle",
+      "commit": "7f863c9838b2d4a5b2de7cf4e8cbdf2388986c60",
+      "archive_sha256": "ac1059b62646a440bea1b19eb717184d57f5185352769a9f3d18f3a95d54336b",
+      "files": 79,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Harmony142/RLE-DE1_SoC",
+      "commit": "721f12c5d0df4f68eebf375be8e29fb92f3b80c2",
+      "archive_sha256": "d0a36725aca333427328c624cf64299aa50c06de09a49c001dec3eeda454ef7a",
+      "files": 6,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/IngenicC/verilog-rle",
+      "commit": "89238fcdf0c28a1d1d8b8c32e5b4daafe6baa86a",
+      "archive_sha256": "13d9f48d65e37e368a5eb8c054754a734531c1433d8514c95f9f50aa340279c5",
+      "files": 79,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/TACO-compressionHardware/RLE_decompression",
+      "commit": "fe0c4543d824a2929db7fe93329a7288a154c112",
+      "archive_sha256": "872a5f15ef27665d2ae9ace13deee1e6edfaf27f517f7384db834c2c0ff263bf",
+      "files": 12,
+      "license": null
+    },
+    {
+      "repo": "https://github.com/geraked/verilog-rle",
+      "commit": "7f863c9838b2d4a5b2de7cf4e8cbdf2388986c60",
+      "archive_sha256": "ac1059b62646a440bea1b19eb717184d57f5185352769a9f3d18f3a95d54336b",
+      "files": 79,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/kgr-17/KV-Cache-Optimization-Accelerator",
+      "commit": "b2b7c6b2573d89eac9b847943221deed988ff4cf",
+      "archive_sha256": "90328555b4ec4f5e942ae87ce625d9c37a80906b92aebdcca9904146f862c60c",
+      "files": 113,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/lilili-lilili01/verilog-rle",
+      "commit": "7f863c9838b2d4a5b2de7cf4e8cbdf2388986c60",
+      "archive_sha256": "ac1059b62646a440bea1b19eb717184d57f5185352769a9f3d18f3a95d54336b",
+      "files": 79,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/pavan2415001/FPGA-RLE-Image-Compressor",
+      "commit": "73832776d78b1b512dff625d645eb2a3586a1d87",
+      "archive_sha256": "694afd83b0e7b47a949a7f569e92e90676e704be7153754a3416f1e490e3c9e0",
+      "files": 19,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/riaagarwal21/EFDR",
+      "commit": "2efc3aa3f31f50ebc0a56ba30d5fe7dec7ef6dd5",
+      "archive_sha256": "b5b17f1d17953609be585e2903bb0d04375e73bfeabfe6a3e890a4394b5494ea",
+      "files": 5,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vehar/verilog-rle",
+      "commit": "7f863c9838b2d4a5b2de7cf4e8cbdf2388986c60",
+      "archive_sha256": "ac1059b62646a440bea1b19eb717184d57f5185352769a9f3d18f3a95d54336b",
+      "files": 79,
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/vrctsssundaram/run-length-trace-compressor",
+      "commit": "e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+      "archive_sha256": "da3b9a2be092fb503adfe0a9718b4da1d61238559bab68e8469b7299e6fd3201",
+      "files": 11,
+      "license": "MIT"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "fpga compression",
+      "names": [
+        "seojinygud/cnn-compression-with-cpu-fpga-co-design"
+      ]
+    },
+    {
+      "query": "RLE compressor",
+      "names": [
+        "Downtown-54/rlecompressor",
+        "cam900/RLE",
+        "Rah_837/compressor"
+      ]
+    },
+    {
+      "query": "rle encoder",
+      "names": [
+        "br_support/EncoderlessTorqueControl",
+        "petteripitkanen/png-rle-encoder",
+        "pask7410/urlencoder"
+      ]
+    },
+    {
+      "query": "RLE FPGA",
+      "names": []
+    },
+    {
+      "query": "RLE SystemVerilog",
+      "names": []
+    },
+    {
+      "query": "RLE Verilog",
+      "names": []
+    },
+    {
+      "query": "run length FPGA",
+      "names": []
+    },
+    {
+      "query": "run length Verilog",
+      "names": []
+    },
+    {
+      "query": "run-length",
+      "names": [
+        "erik.osvaldsson/ikea-getkal-rgbleds-reverseengineering",
+        "htbrown-edu/gcse/gcse-run-length-encoding",
+        "semidef/rle-example",
+        "dany-qrs/run-length-encoding",
+        "george_michalakos/run_length_encoder_decoder",
+        "AndreStrange/homework2",
+        "nhulox97/ts-run-length",
+        "mathieures/Posh-RLE",
+        "itha/run-length-code",
+        "tealsnow/zig-run-length-encoding",
+        "old-rain-lang/rle",
+        "riyaz_tw/run-length-encoding",
+        "jesse.jitendra/run-length-encoding",
+        "arrilight/IT_Messenger",
+        "bmshamsnahid/Run-Length-Encoder-Decoder",
+        "stephenBriggs/DataStructureFinalProject"
+      ]
+    },
+    {
+      "query": "run_length_encoder",
+      "names": [
+        "george_michalakos/run_length_encoder_decoder"
+      ]
+    },
+    {
+      "query": "trace compressor",
+      "names": []
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/seojinygud/cnn-compression-with-cpu-fpga-co-design",
+      "commit": "4e65f5df768c9839d31a2535d49ff04bbc5a4826",
+      "license": null,
+      "files": 1
+    },
+    {
+      "repo": "https://gitlab.com/Downtown-54/rlecompressor",
+      "commit": "628eebe2bab91a7620d361cac026737d18c1fbd7",
+      "license": null,
+      "files": 36
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/vrctsssundaram/run-length-trace-compressor",
+    "commit": "e7fedcefc39cfa2f8ed8e143160e30a5e23f5a0b",
+    "license": "MIT",
+    "archive_sha256": "61d2e8e3b56290dd4c915a58fec36cd8adaade2f977f9f29cc03a5afa35e1318"
+  }
+}

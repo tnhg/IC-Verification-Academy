@@ -1,0 +1,81 @@
+PASS 192 snapshot files, 35 source anchors and quizzes.
+OK add_test verified 10000 values and latencies
+OK random_test verified 10000 values and latencies
+OK axi_to_apb_base_test 34 verified, 2 injected errors mapped, 90 wait cycles
+OK fifo_random_test 297 matched, 203 blocked writes, 5 ignored reads
+OK fifo_full_test 87 matched, 413 blocked writes, 3 ignored reads
+OK fifo_empty_test 500 matched, 0 blocked writes, 2914 ignored reads
+OK tb_fifo_directed writes = reads = 905
+OK base_test smoke only, no bus stimulus
+OK basic_test 7 frames, 4 reads, 3 writes, 1 IRQ clears
+OK gpio_in_test 14 frames, 13 reads, 1 writes, 0 IRQ clears
+OK gpio_out_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK gpio_out_RAL_test 200 frames, 100 reads, 100 writes, 0 IRQ clears
+OK uart: 6 tests, 17 upstream files
+OK wishbone: 19 tests, 52 upstream files
+OK i2c: 9 tests, 34 upstream files
+OK lfsr: 63 tests, 52 upstream files
+OK UART bit-flip negative control (excluded from test totals)
+OK MUX repeated 50 times, VVP exit 0 with non-empty traces (excluded from test totals)
+PASS nibble-order  RESULT original=10110110 swapped=01101011
+PASS edge-count  RESULT transfers=2
+PASS four-state  RESULT logical=x case_eq=0 bits=1001
+PASS carry-width  RESULT narrow=6 wide=262 late=6
+PASS clock-step  RESULT a=7 b=2
+PASS queue-order  RESULT first=33 last=22 remaining=11
+PASS task-args  RESULT original=3 total=18
+PASS port-view  RESULT waiting=0 ready=73
+PASS handle-copy  RESULT a=9 alias=9 saved=6
+PASS aligned-addr  RESULT addr=0x14
+PASS score-drain  RESULT accepted=3 matched=2 mismatches=0 pending=1
+PASS cross-bins  RESULT full=100% write=100% cross=75%
+OK RR: 47 pinned files, 15 upstream configurations + 3 checks, starvation and sparse grant detected
+PASS same-cycle ap_same first violation at cycle 4
+PASS next-cycle ap_next first violation at cycle 7
+PASS backpressure ap_hold first violation at cycle 4
+PASS reset-guard ap_reset first violation at cycle 8
+PASS assertions: 8 logs, 22 completed checks, 4 intended violations, 76 invalid transcripts rejected
+OK PWM: 7 pinned source files, 8 upstream + 3 independent checks, delayed pulse detected
+OK CORDIC: 8 pinned source files, 9 upstream + 2 directed tests, one negative control
+PASS close-r0 normal + negative control
+PASS close-w3 normal + negative control
+PASS close-r2 normal + negative control
+PASS close-w4 normal + negative control
+PASS close-r8 normal + negative control
+PASS close-w0 normal + negative control
+PASS close-r4 normal + negative control
+BASELINE 34 samples 8/12 cells | WITH DIRECTED TESTS 12/12 cells
+MINIMUM close-r0 close-w3 close-w4 close-r8
+MINIMUM close-r0 close-w3 close-w4 close-r4
+OK rv32i: 13 pinned files, lint, 12 CI tests (3997 retires), 3 SV checks, baseline and SRAI fault
+OK divider: 4 upstream files, 6 tests, 65532 independent pairs, raw comparison and fault
+OK systolic: 14 source files, 6 upstream + 2 SV tests, model self-check and stall detection
+OK RAM: upstream CI, 640 enable/address combinations, alias 4 -> 0 detected
+PASS reset-kinds RESULT hard=12 before=ab/9a soft=34/34 negative_control=detected
+PASS reset-fields RESULT desired=b3 mirrored=a3 hi_get_reset=b needs_update=1 negative_control=detected
+PASS reset-check RESULT model_only=3c/a5 after_pin=3c status=UVM_IS_OK final_mirror=3c negative_control=detected
+PASS cross-id by_id_first=0 fifo_first=4 events=6
+PASS same-id by_id_first=3 fifo_first=3 events=4
+PASS unexpected by_id_first=2 fifo_first=2 events=3
+PASS duplicate by_id_first=4 fifo_first=4 events=5
+PASS missing by_id_first=6 fifo_first=4 events=5
+PASS bad-data by_id_first=4 fifo_first=3 events=4
+PASS report-filter RESULT checked=3 matched=3 mismatched=0 detail_count=1 negative_control=detected
+PASS report-action RESULT id_count=3 info_delta=3 quit=1 negative_control=detected
+PASS report-catcher RESULT demoted=1 caught=1 id_count=1 errors=0 quit=0 negative_control=detected
+PASS 80 lessons, 16 projects, 185 normal cases, 13 fault cases, 18 exercises, 162 terms, 12 weeks.
+PASS 4 SVA pairs and 6 scoreboard traces
+127.0.0.1 - - [30/Dec/2026 00:33:04] "POST /api/run HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:04] "POST /api/run HTTP/1.1" 403 -
+127.0.0.1 - - [30/Dec/2026 00:33:04] "POST /api/run HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/run HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/run HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/run HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/wave HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/judge HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "POST /api/judge HTTP/1.1" 403 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "GET /api/text/no-such-key HTTP/1.1" 404 -
+127.0.0.1 - - [30/Dec/2026 00:33:05] "GET /server.py HTTP/1.1" 404 -
+PASS 7 directed bridge pairs on a 34 transaction baseline
+PASS 6 checker exercises, templates and lesson links
+PASS local HTTP checks

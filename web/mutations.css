@@ -1,0 +1,15 @@
+#mutationPanel{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:14px;overflow-wrap:anywhere}
+#mutationPanel summary{color:var(--blue);cursor:pointer;font-weight:600}
+#mutationPanel p{line-height:1.8;font-size:14px;margin:12px 0}
+.muChoice{display:flex;gap:8px;flex-wrap:wrap}
+#muFeedback{color:var(--text);margin:10px 0}
+.muHead,#mutationPanel [data-mut]{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 16% 16%;gap:5px;min-height:38px;align-items:center;font-size:14px;text-align:center;border:1px solid transparent;border-top-color:var(--border);padding:6px;color:var(--body)}
+#mutationPanel [aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:var(--blue);border-radius:7px}
+#mutationPanel [data-mut]:hover{background:var(--tint)}
+#mutationPanel .muHead{font-size:13px;color:var(--muted)}
+#mutationPanel span:first-child{text-align:left}
+#mutationPanel .muZero{color:var(--amber);background:var(--warm);border-radius:6px}
+#mutationPanel .muDetail{margin:12px 0;padding:12px;background:var(--soft);border-radius:9px}
+#mutationPanel .muDetail h4{margin:0 0 8px}
+#mutationPanel .muDetail strong{font-size:13px;color:var(--muted)}
+#mutationPanel .muDetail pre{font-size:12px;line-height:1.6;color:var(--body);background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;padding:0;margin:5px 0 12px}

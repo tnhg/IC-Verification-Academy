@@ -1,0 +1,97 @@
+[
+  {
+    "id": "score-fire",
+    "title": "把等待中的请求挡在队列外",
+    "slot": "accept",
+    "week": 6,
+    "lesson": "uvm-analysis",
+    "project": "uvm-alu",
+    "summary": "先认准有效时钟沿，背压期间只保留位于引脚上的请求。",
+    "task": "在监视器里返回这一拍是否有请求成交。rst_n 为 1 表示复位释放。仅在 rst_n、valid 和 ready 同为 1 时返回真。遇到 X 或 Z 不算成交。返回值是两态 bit。",
+    "starter": "return rst_n && valid;",
+    "solution": "return rst_n && valid && ready;",
+    "hint": "第 3 拍请求有效，但接收端尚未就绪。第 4 拍才真正接收同一笔请求。",
+    "explain": "监视器在上升沿判断握手，只把实际成交广播给记分板。将等待中的请求也入队会使后续响应错配。",
+    "rules": "写一条 return 语句，使用 rst_n、valid、ready、&&、||、!(条件) 和括号。可用 ==、===、!=、!== 比较一位常量 1'b0 或 1'b1。",
+    "keys": [
+      "return ",
+      "rst_n",
+      "valid",
+      "ready",
+      " && ",
+      " || ",
+      ";"
+    ]
+  },
+  {
+    "id": "score-predict",
+    "title": "每笔加法都保留一份独立期望",
+    "slot": "write_cmd",
+    "week": 6,
+    "lesson": "uvm-clone",
+    "project": "uvm-alu",
+    "summary": "创建独立的结果对象，计算 9 位无符号和，再放入队尾。",
+    "task": "t 是本拍收到的命令。复制 2 位 tag，把两个 8 位无符号操作数 a、b 相加并保留进位。每次调用都要让 pred 指向独立的 reply，再入队一次。scratch 是所有请求共用的旧对象。",
+    "starter": "pred = scratch;\npred.tag = t.tag;\npred.sum = t.a + t.b;\npending.push_back(pred);",
+    "solution": "pred = new();\npred.tag = t.tag;\npred.sum = t.a + t.b;\npending.push_back(pred);",
+    "hint": "比较连续两次入队后的队首。第二次写入不应把第一笔的 300 变成 13。",
+    "explain": "队列保存对象句柄。new 为本次预测分配新对象。pred.sum 宽 9 位，直接赋值的加法表达式受目标宽度影响，200 + 100 可保留 300。",
+    "rules": "固定四句。先写 pred = new(); 或 pred = scratch;。再分别给 pred.tag 和 pred.sum 赋值，顺序可换。tag 取 t.tag。sum 可用 t.a、t.b 作 +、^ 或 &，允许 {1'b0,t.a} 形式扩展。最后让 pending 调用 push_back 或 push_front，参数为 pred。",
+    "keys": [
+      "pred = new();",
+      "pred.tag = t.tag;",
+      "pred.sum = ",
+      "t.a",
+      " + ",
+      "t.b;",
+      "pending.push_back(pred);"
+    ]
+  },
+  {
+    "id": "score-match",
+    "title": "按先后次序配对，并检查标记和结果",
+    "slot": "same",
+    "week": 6,
+    "lesson": "uvm-fifo",
+    "project": "uvm-alu",
+    "summary": "一个响应只消费一笔期望，哪怕内容不匹配也不能跳过这一笔。",
+    "task": "框架已处理空队列。现在把 pending 最早的一笔取给 want，再比较 want 与 got 的 tag 和 sum。两项都相符才返回真。预测值都已知，响应里的 X、Z 不能当作匹配。",
+    "starter": "want = pending.pop_back();\nreturn want.tag === got.tag && want.sum === got.sum;",
+    "solution": "want = pending.pop_front();\nreturn want.tag === got.tag && want.sum === got.sum;",
+    "hint": "第 6 拍到达的是第一笔的响应。先判断要从队列哪一端取，再看同拍加入的新请求。",
+    "explain": "先入先出的期望队列从队尾加入、从队首取出。先处理旧响应，再记下新请求。比较包括标记与 9 位和，未知响应位与已知期望不相同。",
+    "rules": "写两句。先给 want 赋值，可从 pending 调用 pop_front() 或 pop_back()。然后 return，比较 want 与 got 的同名 tag 或 sum。允许 ==、===、!=、!==、&&、||、!(条件) 和括号。",
+    "keys": [
+      "want = pending.pop_front();",
+      "return ",
+      "want.tag === got.tag",
+      " && ",
+      "want.sum === got.sum",
+      ";"
+    ]
+  },
+  {
+    "id": "score-close",
+    "title": "判定这个窗口能否收尾",
+    "slot": "clean",
+    "week": 7,
+    "lesson": "uvm-report",
+    "project": "uvm-alu",
+    "summary": "即使已经比较的每笔都正确，也要检查遗漏、重复和零比较。",
+    "task": "测试计划在最后一拍后明确不再返回响应。至少比较过一笔，比较错数和多余响应数都为零，期望队列没有遗留时才返回真。每个窗口独立结算。故意注错的窗口应判 FAIL，判断正确照样得分。",
+    "starter": "return mismatches == 0;",
+    "solution": "return compared > 0 && mismatches == 0 && unexpected == 0 && pending.size() == 0;",
+    "hint": "第 18 拍已经比较过一笔且没有比较错，队首却还剩最后一笔。再找重复响应和从未成交的窗口。",
+    "explain": "mismatches 只统计已配对但内容不符的响应。空队列时来的响应记入 unexpected。没有任何有效比较的空运行也不能证明功能正确。",
+    "rules": "一条 return 语句。可用 accepted、compared、mismatches、unexpected、pending.size()，与 0 或另一计数用 ==、===、!=、!==、>、< 比较，允许 &&、||、!(条件) 和括号。",
+    "keys": [
+      "return ",
+      "compared > 0",
+      "mismatches == 0",
+      "unexpected == 0",
+      "pending.size() == 0",
+      " && ",
+      ";"
+    ]
+  }
+]

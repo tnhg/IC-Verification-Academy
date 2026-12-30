@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub repository connector, first 30 results per successful query. Discovery only.",
+  "results": [
+    {
+      "query": "\"cache controller\" language:SystemVerilog license:mit size:<1000",
+      "names": [
+        "harshvsrd/cache_controller_4way",
+        "ShadyCookies/Cache-Controllers",
+        "tcheol/cache-controller",
+        "MuddasirAttar/Multilevel-Cache-Controller",
+        "Printf-PedroCardoso/verilog-cache-controller",
+        "srikanth-mg/l1-cache-controller",
+        "Saniyavafeeka09/Cache-Controller-Verification-SystemVerilog",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+        "DARSHAN8913/l2_cache_RTL_FV_TB_UVM_DFT",
+        "Ranjan810/parameterized-2way-l1-cache",
+        "dsnaveen1/l2_cache_RTL_FV_TB_UVM_DFT",
+        "choudouer/l2_cache_RTL_FV_TB_UVM_DFT",
+        "azovsergej8-sketch/rv32-l1-cache-subsystem"
+      ]
+    },
+    {
+      "query": "\"cache controller\" language:Verilog license:mit size:<1000",
+      "names": [
+        "jancods02/Cache-Controller",
+        "AbhigyanPS/Cache_Controller",
+        "goelavi/Cache-Controller",
+        "hnkhushi/Cache-Controller",
+        "Arish-Faiz/Cache-Controller-",
+        "Vatsal-024/cache-controller-verilog",
+        "farrukhzaf/cache-controller-verilog",
+        "RavitejaGA/Direct-Mapped-Cache-Controller",
+        "Himangi09/Direct-mapped-cache-controller",
+        "Anjaneyajs21/direct_mapped_cache_controller",
+        "TalhaJavedPindiboy/Cache-Controller-Page-Table-Translation",
+        "SakshamMishra2023/MSI_Cache_Coherence_Protocol_Design",
+        "ProLolGod/MSI_Cache_Coherence_Protocol_Design",
+        "TalhaJavedPindiboy/Standalone-Cache-Memory-Controller"
+      ]
+    },
+    {
+      "query": "\"cache\" \"write-back\" license:mit language:SystemVerilog size:<1000",
+      "names": [
+        "Soumya-git17/Direct-Mapped-Write-Back-Cache",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+        "IteratorandIterator/4.-4-way-set-associative-cache-with-tree-based-pseudo-LRU-design",
+        "saxaboomcc/MultiCore_L2_Cache",
+        "Arslan-Ahmed-05/Symmetric-Multiprocessing-using-MESI-Protocol",
+        "StanleyCWestII/riscv-pipelined-core"
+      ]
+    },
+    {
+      "query": "\"cache\" \"write-back\" license:mit language:Verilog size:<1000",
+      "names": [
+        "AbhigyanPS/Cache_Controller",
+        "Arish-Faiz/Cache-Controller-",
+        "AbhigyanPS/System_on_Chip"
+      ]
+    },
+    {
+      "query": "\"cache\" \"iverilog\" language:SystemVerilog size:<1000",
+      "names": [
+        "Stark2028/verified-cache-controller"
+      ]
+    },
+    {
+      "query": "\"cache\" \"iverilog\" language:Verilog size:<1000",
+      "names": [
+        "swastishreya/Building-Cache-From-Scratch",
+        "devadutt-github/L1-L2-Cache-Controller"
+      ]
+    },
+    {
+      "query": "\"cache\" \"self-checking\" license:mit size:<1000",
+      "names": [
+        "AbhinavPabba0502/cache",
+        "srikanth-mg/l1-cache-controller",
+        "Saniyavafeeka09/Cache-Controller-Verification-SystemVerilog",
+        "Kritika-Mantri/mesi-cache-coherence-engine",
+        "adithyanraj03/dsh-blender-preview"
+      ]
+    },
+    {
+      "query": "\"cache controller\" language:SystemVerilog license:apache-2.0 size:<1000",
+      "names": [
+        "pranav404/cache_controller_4way"
+      ]
+    },
+    {
+      "query": "\"cache controller\" language:Verilog license:apache-2.0 size:<1000",
+      "names": [
+        "VinuthaST-vincy/ttsky_cacheController",
+        "RVCE-ECE/Cache-Controller",
+        "stephen3011g/TT12_001"
+      ]
+    },
+    {
+      "query": "\"AXI-Lite\" \"slave\" language:Verilog license:mit size:<500",
+      "names": [
+        "Panav137/axi-lite-slave",
+        "VamshiTeja001/AXI-to-Avalon-MM-Interface",
+        "NMIK69/A4L"
+      ]
+    },
+    {
+      "query": "\"AXI4-Lite\" \"slave\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "SandeepGorrepati/axi4lite-uvm-verification",
+        "shariethernet/custom_zynq_1",
+        "AnishDey27/axi4-lite-slave-verification",
+        "Ofrank-design/axi4l-regmap",
+        "Sindhugd6472/axi4-lite-uvm",
+        "sachin4144/AXI4-Lite-Slave-SystemVerilog-Verification",
+        "ashishkommineni/axi4-lite-uvm-verification",
+        "Soumya-git17/AXI4-Lite-Slave-RTL-and-UVM",
+        "spunkycurative/axi-lite-design-verification",
+        "Soumya-git17/AXI-Lite-Slave-in-SystemVerilog",
+        "shrisha-katti/axi4-lite-layered-verification",
+        "GONTINA789/AXI4-Lite-Design-and-Verification-using-System-Verilog",
+        "atw96/AXI4-Lite-UVM-Verification-Platform",
+        "mzaib1012/axi4-lite-slave-ip-core",
+        "Shubhamch703/AXI4-Lite-Verification",
+        "rahul-6266/axi4-verification-platform",
+        "playersplat/axi4-lite-subordinate-uvm",
+        "saravanan1-s/AXI4-Lite-UVM-Verification",
+        "nilaymastaadmi/axi-cdc-uvm",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "frhnbadar/axi4_lite"
+      ]
+    },
+    {
+      "query": "\"Wishbone\" \"slave\" language:Verilog license:mit size:<500",
+      "names": [
+        "ftkovr9k/AHB-Master-to-Wishbone-Slave-Bridge"
+      ]
+    },
+    {
+      "query": "\"APB\" \"register\" language:Verilog license:mit size:<500",
+      "names": [
+        "Divyajyotipatra10/APB_UART_SLAVE",
+        "ziadbady85-sketch/AMBA-APB3-Slave-Register-Block",
+        "pathrossse/jtag-to-apb",
+        "ishitavaid6/uart-apb",
+        "Kiran1249/uart-apb-peripheral",
+        "Srishanth6/SPI-Master-Slave-IP-Core",
+        "noammalca1/GPIO-Bank-32-bit-with-Debounce-Interrupts",
+        "KaashyaPing/qos-aware-noc-arbiter",
+        "Vishnukumar4/APB_UART_SLAVE"
+      ]
+    },
+    {
+      "query": "\"APB\" \"slave\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "MuddasirAttar/APB-Master-Slave",
+        "ananyav-26/APB-Slave",
+        "archanal156/APB_Slave_Verification_UVM",
+        "ashishkommineni/apb3-uvm-verification",
+        "spunkycurative/APB-Slave-Verification-SystemVerilog",
+        "Soumya-git17/APB-slave-ip-in-SystemVerilog",
+        "krisha1805/APB-Verification-Methodologies",
+        "Revenant01/AMBA-APB",
+        "frhnbadar/apb_protocol",
+        "azovsergej8-sketch/apb-present-crypto-accelerator",
+        "irsyadinexus/spi_cl",
+        "rohitpatil-27-08/apb-uvm-verification",
+        "Sindhugd6472/apb-uvm-ral",
+        "krisha1805/APB-UVM-Verification",
+        "Raushan-kumar0/apb-uvm-verification",
+        "Shreyas-Pattar/axi4-lite-to-apb3-uvm-verification",
+        "MaduDayal/APB-SPI-Verification",
+        "VisheshG1/APB-Protocol-Verification-using-UVM",
+        "VenkatGowrish/APB-Peripheral-Verification",
+        "Joelviju/AMBA_APB_fork",
+        "kaushikvelapareddy-vlsi/axi2apb_vip",
+        "ShreyasRTL2RALx/APB_S_DandV_SV",
+        "EngUmarMunir/AXI_2_APB_bridge_verification",
+        "txytxy5203/AMBA_APB_SRAM",
+        "cyj666888/AMBA_APB_SRAM"
+      ]
+    },
+    {
+      "query": "\"AXI\" \"burst\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "Peymanc1/axi4-burst-master",
+        "Baalekshan/axi-protocol",
+        "Nitishkumar-eng/AXI4-Crossbar-Interconnect",
+        "nithishkanna843/axi-protocol-uvm-tb",
+        "devadutt-github/AXI4_Master-Slave_design",
+        "rahul-6266/axi4-verification-platform",
+        "Akash-Gojuru/AXI4-RTL-UVM-Verification",
+        "Raveem13/axi4-mem-vip",
+        "devtyagi3909/axi4-dma-engine",
+        "Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller",
+        "MasterPlayer/axi_memory_writer_pkt_intr",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+        "RamnarayanBalai/AXI4-Design-Verification",
+        "KartikVerma07/Verification-of-AXI4-Slave-using-UVM"
+      ]
+    },
+    {
+      "query": "\"Wishbone\" \"arbiter\" language:Verilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"AXI\" \"arbiter\" language:SystemVerilog license:mit size:<500",
+      "names": []
+    },
+    {
+      "query": "\"cache\" \"testbench\" language:Verilog license:mit size:<500",
+      "names": [
+        "AbhigyanPS/Cache_Controller",
+        "TalhaJavedPindiboy/Standalone-Cache-Memory-Controller",
+        "tanmay7goyal/Design-of-a-Level-1-Cache-Module",
+        "Mangalje/Design-of-a-Level-1-Cache-Module-",
+        "saptarshi2017biswas-cyber/Design-of-a-Level-1-Cache-Module-"
+      ]
+    },
+    {
+      "query": "\"cache\" \"testbench\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "DARSHAN8913/l2_cache_RTL_FV_TB_UVM_DFT",
+        "AbhinavPabba0502/cache",
+        "asmith-sathya-niranjan/Mesi-Cache-Coherence",
+        "Saniyavafeeka09/Cache-Controller-Verification-SystemVerilog",
+        "choudouer/l2_cache_RTL_FV_TB_UVM_DFT",
+        "dsnaveen1/l2_cache_RTL_FV_TB_UVM_DFT"
+      ]
+    },
+    {
+      "query": "\"AXI\" \"cache\" language:SystemVerilog license:mit size:<500",
+      "names": [
+        "tnnitishkumar/AXI4-Non-Blocking-Cache-Memory-Subsystem",
+        "Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4"
+      ]
+    }
+  ]
+}

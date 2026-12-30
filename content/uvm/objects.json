@@ -1,0 +1,182 @@
+[
+  {
+    "id": "uvm-object-copy",
+    "title": "saved.copy(src) 会执行谁的代码",
+    "subtitle": "从复制策略追到 do_copy，检查父类字段和嵌套对象的去向",
+    "minutes": 22,
+    "file": "core/src/base/uvm_copier.svh",
+    "line": 86,
+    "end": 112,
+    "body": [
+      {
+        "title": "先把源、目标和调用者写在纸上",
+        "text": "在 object-snapshot 实验第 121–124 行，src 是名为 monitor 的源对象，saved 是名为 archive 的目标对象。调用 saved.copy(src) 时，this 指向 saved，rhs 指向 src。目标在调用前已经存在。若误写成 src.copy(saved)，刚从接口采到的值就可能被目标对象的初值覆盖。"
+      },
+      {
+        "title": "为什么要重写 do_copy",
+        "text": "精读版 uvm_object.svh 第 459–464 行定义了非虚的 copy。第 981–1007 行检查源对象是否为空，选择调用者传入或默认的复制策略。最外层复制开始时清理策略状态，然后调用 copy_object(this,rhs)。第 1013–1015 行的基类 do_copy 直接返回，因此新加字段必须有相应的复制逻辑。"
+      },
+      {
+        "title": "在高亮区域跟一次派发",
+        "text": "第 91–99 行拒绝引用策略和空句柄。第 101–105 行把目标压入活动对象栈，登记源与目标的复制状态，先交给目标执行字段操作。第 106–108 行只有在用户钩子启用时才调用 lhs.do_copy(rhs)。这里的 lhs 就是 saved。第 109–111 行回收操作对象、标记完成并退栈。"
+      },
+      {
+        "title": "把三处赋值对应到三个字段",
+        "text": "实验第 50–64 行用 $cast 检查源对象能否作为 frame 访问。super.do_copy(rhs) 进入第 12–17 行，负责父类的 tag。派生类复制 addr。payload 是可变子对象，正常组新建 byte_cell，再由第 33–38 行复制其中的 data。故障组直接把子对象句柄交给目标，两组刚复制完都能通过初次比较。"
+      },
+      {
+        "title": "用后续写入揭开共享关系",
+        "text": "看两份实测日志的 EDIT 行。1 ns 时源数据从十六进制 11 改到 22，正常组 archived=11，故障组 archived=22。若只检查 0 ns 的 COPY 行就会漏掉这个问题。精读版使用独立的 uvm_copier，课堂运行的是 XSim UVM 1.2，实验只依赖 saved.copy(src) 和手写 do_copy 这组接口。"
+      }
+    ],
+    "pitfall": "只有注册宏 uvm_object_utils 并不会逐个复制自定义字段。若同一字段已由字段宏处理，再在 do_copy 内赋值，还要检查后一次操作是否覆盖了前面保存的独立副本。",
+    "exercise": "查看异步 FIFO 的 fifo_items.svh 第 15–18 行，列出 wr_item 已登记的两个字段。再回到实验第 12–17、50–64 行，假设只删掉第 54 行调用父类的语句。已知新建目标的 tag 初值为 0，指出正常组最早会在哪一行检查中暴露错误。",
+    "quiz": {
+      "q": "父类手写 do_copy 只负责 tag，派生类只复制 addr 和 payload，没有字段宏。目标的旧 tag 为 0，源 tag 为 1。派生类漏调 super.do_copy(rhs)，目标 tag 会怎样？",
+      "options": [
+        "保留 0，负责复制 tag 的代码没有执行",
+        "变为 1，子类的 $cast 已经复制了整个对象",
+        "变为 1，注册宏会自动扫描所有变量"
+      ],
+      "answer": 0,
+      "why": "$cast 检查类型并取得可用的句柄。只有显式调用父类复制逻辑或另行登记该字段，目标的 tag 才会因复制而更新。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_copier.svh#L86-L112"
+  },
+  {
+    "id": "uvm-object-compare",
+    "title": "两份记录名字不同，为什么比较通过",
+    "subtitle": "把 compare 的返回值拆成类型检查、字段比较和用户钩子",
+    "minutes": 23,
+    "file": "core/src/base/uvm_comparer.svh",
+    "line": 461,
+    "end": 494,
+    "body": [
+      {
+        "title": "先定义这笔事务怎样才算相同",
+        "text": "实验里一笔 frame 用 tag、addr、payload.data 描述。名字 monitor 和 archive 说明对象在测试台里扮演的角色。若将这两个名字也当作总线数据比较，内容正确的副本反而会被拒绝。第 127–129 行实测 COPY 显示两个名字不同，equal 仍为 1。"
+      },
+      {
+        "title": "先看最容易意外通过的分支",
+        "text": "uvm_object.svh 第 1021–1034 行准备比较策略，把当前名字和两个对象传给 compare_object。回到本文件第 421–425 行，如果 lhs 和 rhs 指向同一个对象，会直接返回真，根本没有访问派生类的字段比较代码。第 428–449 行把名称用于记录上下文，并处理引用策略和空句柄。"
+      },
+      {
+        "title": "高亮的三道检查",
+        "text": "第 463 行记住当前的差异数。第 467–474 行在启用类型检查时比较对象的类型代理，实例名字并非这里的比较条件。第 476–482 行执行字段操作，并在钩子启用时调用 lhs.do_compare(rhs,this)。第 486–489 行即使钩子返回真，只要差异数比进入本层时增加，最终也会改判为假。"
+      },
+      {
+        "title": "让一次改动只能影响一个字段",
+        "text": "实验第 66–75 行的 do_compare 检查类型、子对象有效性，再沿父类比较 tag，分别比较 8 位地址和数据。正常组第 145–149 行只修改源数据。EDIT 记录 equal=0、differences=1。故障组比较却通过，因为归档值和源值一起变成 22。此时检查的是复制时是否共享子对象，先不要改动比较规则。"
+      },
+      {
+        "title": "工程里的两个协议如何比",
+        "text": "桥接器的 axi_to_apb_scoreboard.sv 第 45–68 行从两个队列取出不同类型的对象，显式对应 op 与 pwrite、addr 与 paddr、data 与 pwdata。若直接对不同协议对象调用通用 compare，既没有定义这些字段的映射，还可能先遇到类型差异。"
+      }
+    ],
+    "pitfall": "uvm_object.svh 第 1040–1043 行默认 do_compare 返回真。注册了类型、能打印字段，不能据此断定业务字段已参与比较。给每一个应检查的字段单独制造差异，逐个验证能否报出。",
+    "exercise": "看桥接器 axi_lite_seq_item.sv 第 39–48 行，找出注册宏和字符串格式化函数。再看计分板第 58–68 行，写出一个只改写地址、数据不变的反例，标明实际检查地址的语句。最后解释为什么只看 convert2string 的输出无法判断 compare 的覆盖范围。",
+    "quiz": {
+      "q": "一组对象类型相同，比较前差异数为 0。字段操作已把差异数增加到 1，之后用户 do_compare 返回 1。按高亮代码，本次 compare_object 返回什么？",
+      "options": [
+        "返回 1，用户钩子覆盖字段操作的结果",
+        "返回 0，本层新增差异会使比较失败",
+        "取决于两个对象的实例名是否相同"
+      ],
+      "answer": 1,
+      "why": "第 486–489 行会在钩子返回真时检查差异数是否超过 old_result。这里 1 大于 0，因此最终返回假。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_comparer.svh#L461-L494"
+  },
+  {
+    "id": "uvm-object-create",
+    "title": "工厂替换生效了，克隆出来的对象为何没变",
+    "subtitle": "展开注册宏，区分实例 create、类型代理和 clone 的实际调用路径",
+    "minutes": 21,
+    "file": "core/src/macros/uvm_object_defines.svh",
+    "line": 525,
+    "end": 531,
+    "body": [
+      {
+        "title": "先预测两次创建的类型",
+        "text": "实验第 121 行用 new 创建 frame 对象 src，第 133 行才设置 frame 到 replacement 的工厂替换。第 134 行用 frame::type_id::create 请求新对象。第 135 行再次使用原对象 src，把它交给订阅器去 clone。两个入口都包含创建对象的步骤，但一个从类型代理出发，另一个从某个已经存在的实例出发。"
+      },
+      {
+        "title": "找到宏里真正的构造语句",
+        "text": "先看本文件第 311–314 行。uvm_object_utils(frame) 会展开注册相关代码、实例创建函数和类型名称声明。回到高亮处，第 527 行用宏参数 T 声明临时对象句柄。本例 T 是 frame。第 528–530 行根据名字是否为空调用 new() 或 new(name)，随后返回句柄。这段实例方法里没有请求工厂重新选择类型。"
+      },
+      {
+        "title": "沿着 clone 找到入口",
+        "text": "uvm_object.svh 第 961–974 行在源实例上调用 this.create(get_name())。对实验中已有的 frame 实例，宏生成的函数创建新的 frame，获得名字 monitor，然后才由新对象执行 copy。第 90–96 行的订阅器检查 clone 返回的基类句柄，再用 $cast 取得具体类型。直接转换为 frame 成功仍不足以证明它恰好是 frame，因为 replacement 也是 frame 的子类。"
+      },
+      {
+        "title": "沿着 type_id 找到工厂",
+        "text": "uvm_registry.svh 第 246–249 行把静态 create 请求交给公共实现。第 591–597 行准备上下文，调用创建器并检查返回类型。对象创建器在第 709–712 行向工厂发出 create_object_by_type 请求，工厂在这条路径上能够应用替换。实验的 CREATE 行给出 factory=replacement、clone=frame、name=monitor。故障组也得到这些类型，只是 same_child 从 0 变成了 1。"
+      },
+      {
+        "title": "把判断带回项目",
+        "text": "异步 FIFO 写监视器 fifo_wr_agent.svh 第 97–101 行只在写入被接受时用 wr_item::type_id::create(\"tr\") 创建对象，随后填入数据再发布。阅读监视器时，记录它先请求了什么类型，再看收到的对象实际是什么类型。两个实例都叫 tr 并不能说明它们共享句柄。"
+      }
+    ],
+    "pitfall": "本页结论依赖源对象的动态类型和宏生成的实例 create。若源对象本来就是替换类的实例，或者该类自行实现了 create，必须沿实际实现重走一遍。工厂替换不会改造已经存在的对象。",
+    "exercise": "只在纸上把实验第 121 行移到设置替换之后，并改成 frame::type_id::create(\"monitor\")，保持第 78–83 行的 replacement 注册宏。预测新 src 和它的 clone 的动态类型，再说明为什么测试中的固定预期也要跟着改。",
+    "quiz": {
+      "q": "实验先用 new 创建一个 frame，随后配置工厂替换。该对象采用宏生成的实例 create，订阅器调用它的 clone()。返回对象是什么？",
+      "options": [
+        "返回 replacement，因为工厂设置已经生效",
+        "返回原 frame 的同一个句柄，因为名字相同",
+        "返回另一个 frame，对象名仍是 monitor"
+      ],
+      "answer": 2,
+      "why": "clone 调用已有对象的实例 create。该实现对 frame 直接调用 new(name)，随后再复制字段。静态的 type_id::create 则会把请求发给工厂。"
+    },
+    "project": "uvm-async",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/macros/uvm_object_defines.svh#L525-L531"
+  },
+  {
+    "id": "uvm-object-mismatch",
+    "title": "只看见一条差异，为什么计数是两处",
+    "subtitle": "用比较器区分字段差异数、明细显示上限和 UVM 报告条数",
+    "minutes": 24,
+    "file": "core/src/base/uvm_comparer.svh",
+    "line": 568,
+    "end": 578,
+    "body": [
+      {
+        "title": "手算两处不同",
+        "text": "实验第 159–164 行刻意创建 wrong 对象，tag 与 src 相同。src 地址为 0x20，wrong 地址为 0x10。两份数据分别为 0x22 和 0xA2。按 8 位比较，地址和数据各有一处不同。这里统计的是两次失败的字段比较，和数据中翻转了几个比特没有直接关系。"
+      },
+      {
+        "title": "先确认比较宽度",
+        "text": "精读版第 287–301 行的 compare_field_int 接收位宽 size。第 299–300 行把全 1 的 64 位掩码右移 64−size 位。若把数据的 size 错写为 7，掩码变成 0x7F，0x22 和 0xA2 的低七位同为 0x22，第二处差异就会消失。第 301 行比较掩码作用后的值，发现差异时第 333–334 行才调用 print_msg 并返回假。"
+      },
+      {
+        "title": "让每个检查都执行",
+        "text": "实验第 71–73 行用三条独立语句累积比较结果。即使比较地址时 ok 已经为 0，下一条 ok &= comparer.compare_field_int(...) 仍会执行。如果把调用写在 ok && 下一项检查 的右侧，短路求值可能直接跳过后续检查。最终真假相同，能定位到的错误却可能减少。"
+      },
+      {
+        "title": "按代码顺序数一次",
+        "text": "第 571 行先把 result 加一。第 572–576 行才决定要不要输出这条明细。第 577 行仍会追加差异文本。再看第 500–527 行，最外层失败还会单独生成一条汇总。实验在 2 ns 用 show_max=1，只看到 monitor.addr 的明细和 2 Miscompare(s) (1 shown) 的汇总，POLICY 行仍为 differences=2。"
+      },
+      {
+        "title": "分清三个计数的寿命",
+        "text": "精读版 uvm_object.svh 第 1027–1032 行在最外层比较前调用 flush，本文件第 612–617 行将 result 清零。精读版可用 get_result()，课堂 UVM 1.2 实测读取 cmp.result。正常日志里 EDIT 有 1 个字段不同，POLICY 有 2 个，RECHECK 又回到 0。报告汇总中 [MISCMP] 是 4 条信息，两次失败分别产生一条明细和一条汇总。预期内的差异已由实验单独核对，所以正常日志的 UVM_ERROR 为 0。"
+      }
+    ],
+    "pitfall": "compare 返回假并不会自动替计分板做出失败判定。若差异违反设计预期，调用方应明确计入失败并保留定位信息。此实验用预先安排的错误验证比较器，只有快照被改写才会触发指定的 [SNAPSHOT] 错误。",
+    "exercise": "对照 object-snapshot 的两份日志。分别圈出 1 ns 和 2 ns 的 [MISCMP] 明细与汇总，在另一列填入 EDIT、POLICY、RECHECK 的 differences。解释为何故障组 [MISCMP] 条数更少，却恰好出现一条 UVM_ERROR。",
+    "quiz": {
+      "q": "地址检查和数据检查都执行并且不相等，最外层比较刚开始时 result 为 0。设置 show_max=1 后，按高亮代码比较器记录几处字段差异？",
+      "options": [
+        "2 处，明细展示上限不改变计数",
+        "1 处，第二处不显示就不计数",
+        "3 处，还应加上最后那条汇总"
+      ],
+      "answer": 0,
+      "why": "每次进入 print_msg 都先给 result 加一。显示上限只决定是否发出对应的明细，末尾的对象汇总不会再增加字段差异数。"
+    },
+    "project": "uvm-bridge",
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_comparer.svh#L568-L578"
+  }
+]

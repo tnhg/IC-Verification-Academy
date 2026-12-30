@@ -1,0 +1,1856 @@
+
+-- Running command `read_verilog -sv rtl/secded_sram.sv; hierarchy -check -top secded_sram; synth -top secded_sram; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/secded_sram.sv
+Parsing SystemVerilog input from `rtl/secded_sram.sv' to AST representation.
+Generating RTLIL representation for module `\secded_sram'.
+Warning: Replacing memory \memory with list of registers. See rtl/secded_sram.sv:92
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \secded_sram
+
+2.2. Analyzing design hierarchy..
+Top module:  \secded_sram
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \secded_sram
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \secded_sram
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 237 empty switches in `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+Found and cleaned up 230 empty switches in `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+Cleaned up 467 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/secded_sram.sv:0$1665 in module secded_sram.
+Marked 1 switch rules as full_case in process $proc$rtl/secded_sram.sv:0$1665 in module secded_sram.
+Marked 66 switch rules as full_case in process $proc$rtl/secded_sram.sv:0$626 in module secded_sram.
+Removed 1 dead cases from process $proc$rtl/secded_sram.sv:84$158 in module secded_sram.
+Marked 6 switch rules as full_case in process $proc$rtl/secded_sram.sv:84$158 in module secded_sram.
+Removed a total of 2 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 310 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~73 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_sram.$proc$rtl/secded_sram.sv:0$1665'.
+     1/1: $1$mem2reg_rd$\memory$rtl/secded_sram.sv:21$154_DATA[38:0]$1667
+Creating decoders for process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+     1/200: $3\decode$func$rtl/secded_sram.sv:83$44.fatal_error[0:0]$1664
+     2/200: $2\decode$func$rtl/secded_sram.sv:83$44.fixed[0:0]$1659
+     3/200: $2\decode$func$rtl/secded_sram.sv:83$44.fatal_error[0:0]$1660
+     4/200: $65\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1645
+     5/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$153[31:0]$1646
+     6/200: $33\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1642
+     7/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$153[31:0]$1643
+     8/200: $64\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1641
+     9/200: $63\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1629
+    10/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$151[31:0]$1630
+    11/200: $32\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1626
+    12/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$151[31:0]$1627
+    13/200: $62\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1625
+    14/200: $61\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1613
+    15/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$149[31:0]$1614
+    16/200: $31\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1610
+    17/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$149[31:0]$1611
+    18/200: $60\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1609
+    19/200: $59\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1597
+    20/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$147[31:0]$1598
+    21/200: $30\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1594
+    22/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$147[31:0]$1595
+    23/200: $58\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1593
+    24/200: $57\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1581
+    25/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$145[31:0]$1582
+    26/200: $29\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1578
+    27/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$145[31:0]$1579
+    28/200: $56\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1577
+    29/200: $55\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1565
+    30/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$143[31:0]$1566
+    31/200: $28\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1562
+    32/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$143[31:0]$1563
+    33/200: $54\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1561
+    34/200: $53\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1549
+    35/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$140[31:0]$1550
+    36/200: $27\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1546
+    37/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$140[31:0]$1547
+    38/200: $52\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1545
+    39/200: $51\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1533
+    40/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$138[31:0]$1534
+    41/200: $26\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1530
+    42/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$138[31:0]$1531
+    43/200: $50\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1529
+    44/200: $49\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1517
+    45/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$136[31:0]$1518
+    46/200: $25\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1514
+    47/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$136[31:0]$1515
+    48/200: $48\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1513
+    49/200: $47\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1501
+    50/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$134[31:0]$1502
+    51/200: $24\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1498
+    52/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$134[31:0]$1499
+    53/200: $46\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1497
+    54/200: $45\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1485
+    55/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$132[31:0]$1486
+    56/200: $23\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1482
+    57/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$132[31:0]$1483
+    58/200: $44\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1481
+    59/200: $43\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1469
+    60/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$130[31:0]$1470
+    61/200: $22\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1466
+    62/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$130[31:0]$1467
+    63/200: $42\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1465
+    64/200: $41\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1453
+    65/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$128[31:0]$1454
+    66/200: $21\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1450
+    67/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$128[31:0]$1451
+    68/200: $40\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1449
+    69/200: $39\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1437
+    70/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$126[31:0]$1438
+    71/200: $20\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1434
+    72/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$126[31:0]$1435
+    73/200: $38\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1433
+    74/200: $37\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1421
+    75/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$124[31:0]$1422
+    76/200: $19\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1418
+    77/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$124[31:0]$1419
+    78/200: $36\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1417
+    79/200: $35\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1405
+    80/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$122[31:0]$1406
+    81/200: $18\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1402
+    82/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$122[31:0]$1403
+    83/200: $34\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1401
+    84/200: $33\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1389
+    85/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$120[31:0]$1390
+    86/200: $17\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1386
+    87/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$120[31:0]$1387
+    88/200: $32\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1385
+    89/200: $31\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1373
+    90/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$118[31:0]$1374
+    91/200: $16\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1370
+    92/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$118[31:0]$1371
+    93/200: $30\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1369
+    94/200: $29\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1357
+    95/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$116[31:0]$1358
+    96/200: $15\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1354
+    97/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$116[31:0]$1355
+    98/200: $28\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1353
+    99/200: $27\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1341
+   100/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$114[31:0]$1342
+   101/200: $14\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1338
+   102/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$114[31:0]$1339
+   103/200: $26\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1337
+   104/200: $25\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1325
+   105/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$112[31:0]$1326
+   106/200: $13\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1322
+   107/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$112[31:0]$1323
+   108/200: $24\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1321
+   109/200: $23\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1309
+   110/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$109[31:0]$1310
+   111/200: $12\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1306
+   112/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$109[31:0]$1307
+   113/200: $22\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1305
+   114/200: $21\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1293
+   115/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$107[31:0]$1294
+   116/200: $11\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1290
+   117/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$107[31:0]$1291
+   118/200: $20\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1289
+   119/200: $19\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1277
+   120/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$105[31:0]$1278
+   121/200: $10\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1274
+   122/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$105[31:0]$1275
+   123/200: $18\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1273
+   124/200: $17\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1261
+   125/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$103[31:0]$1262
+   126/200: $9\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1258
+   127/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$103[31:0]$1259
+   128/200: $16\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1257
+   129/200: $15\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1245
+   130/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$101[31:0]$1246
+   131/200: $8\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1242
+   132/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$101[31:0]$1243
+   133/200: $14\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1241
+   134/200: $13\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1229
+   135/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$99[31:0]$1230
+   136/200: $7\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1226
+   137/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$99[31:0]$1227
+   138/200: $12\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1225
+   139/200: $11\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1213
+   140/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$97[31:0]$1214
+   141/200: $6\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1210
+   142/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$97[31:0]$1211
+   143/200: $10\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1209
+   144/200: $9\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1197
+   145/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$94[31:0]$1198
+   146/200: $5\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1194
+   147/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$94[31:0]$1195
+   148/200: $8\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1193
+   149/200: $7\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1181
+   150/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$92[31:0]$1182
+   151/200: $4\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1178
+   152/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$92[31:0]$1179
+   153/200: $6\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1177
+   154/200: $5\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1165
+   155/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$90[31:0]$1166
+   156/200: $3\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1162
+   157/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$90[31:0]$1163
+   158/200: $4\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1161
+   159/200: $3\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1149
+   160/200: $3$bitselwrite$pos$rtl/secded_sram.sv:70$87[31:0]$1150
+   161/200: $2\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1146
+   162/200: $2$bitselwrite$pos$rtl/secded_sram.sv:70$87[31:0]$1147
+   163/200: $2\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1145
+   164/200: $1\decode$func$rtl/secded_sram.sv:83$44.position[31:0]$1111
+   165/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$153[31:0]$1144
+   166/200: $1\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1112
+   167/200: $1\decode$func$rtl/secded_sram.sv:83$44.value[31:0]$1108
+   168/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$151[31:0]$1143
+   169/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$149[31:0]$1142
+   170/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$147[31:0]$1141
+   171/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$145[31:0]$1140
+   172/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$143[31:0]$1139
+   173/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$140[31:0]$1138
+   174/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$138[31:0]$1137
+   175/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$136[31:0]$1136
+   176/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$134[31:0]$1135
+   177/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$132[31:0]$1134
+   178/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$130[31:0]$1133
+   179/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$128[31:0]$1132
+   180/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$126[31:0]$1131
+   181/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$124[31:0]$1130
+   182/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$122[31:0]$1129
+   183/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$120[31:0]$1128
+   184/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$118[31:0]$1127
+   185/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$116[31:0]$1126
+   186/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$114[31:0]$1125
+   187/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$112[31:0]$1124
+   188/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$109[31:0]$1123
+   189/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$107[31:0]$1122
+   190/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$105[31:0]$1121
+   191/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$103[31:0]$1120
+   192/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$101[31:0]$1119
+   193/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$99[31:0]$1118
+   194/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$97[31:0]$1117
+   195/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$94[31:0]$1116
+   196/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$92[31:0]$1115
+   197/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$90[31:0]$1114
+   198/200: $1$bitselwrite$pos$rtl/secded_sram.sv:70$87[31:0]$1113
+   199/200: $1\decode$func$rtl/secded_sram.sv:83$44.fixed[0:0]$1109
+   200/200: $1\decode$func$rtl/secded_sram.sv:83$44.fatal_error[0:0]$1110
+Creating decoders for process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+     1/293: $3$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_DATA[38:0]$624
+     2/293: $2$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_ADDR[3:0]$620
+     3/293: $2$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_DATA[38:0]$621
+     4/293: $2$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_DATA[38:0]$623
+     5/293: $2$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_ADDR[3:0]$622
+     6/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:0]$186 [5]
+     7/293: $147\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$607
+     8/293: $146\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$604
+     9/293: $34\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$602
+    10/293: $34\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$603
+    11/293: $145\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$601
+    12/293: $144\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$600 [1]
+    13/293: $144\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$600 [0]
+    14/293: $143\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$596
+    15/293: $142\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$593
+    16/293: $141\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$590
+    17/293: $33\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$588
+    18/293: $33\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$589
+    19/293: $140\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$587
+    20/293: $139\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$586
+    21/293: $138\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$585
+    22/293: $137\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$581
+    23/293: $136\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$578
+    24/293: $32\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$576
+    25/293: $32\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$577
+    26/293: $135\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$575
+    27/293: $134\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$574
+    28/293: $133\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$570
+    29/293: $132\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$567
+    30/293: $131\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$564
+    31/293: $31\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$562
+    32/293: $31\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$563
+    33/293: $130\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$561
+    34/293: $129\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$560 [1]
+    35/293: $129\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$560 [0]
+    36/293: $128\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$556
+    37/293: $127\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$553
+    38/293: $30\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$551
+    39/293: $30\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$552
+    40/293: $126\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$550
+    41/293: $125\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$549
+    42/293: $124\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$545
+    43/293: $123\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$542
+    44/293: $29\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$540
+    45/293: $29\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$541
+    46/293: $122\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$539
+    47/293: $121\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$538
+    48/293: $120\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$534
+    49/293: $119\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$531
+    50/293: $118\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$528
+    51/293: $117\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$525
+    52/293: $116\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$522
+    53/293: $28\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$520
+    54/293: $28\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$521
+    55/293: $115\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:0]$519 [4]
+    56/293: $115\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:0]$519 [3]
+    57/293: $115\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:0]$519 [2]
+    58/293: $115\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:0]$519 [1]
+    59/293: $115\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:0]$519 [0]
+    60/293: $114\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$515
+    61/293: $113\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$512
+    62/293: $112\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$509
+    63/293: $111\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$506
+    64/293: $27\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$504
+    65/293: $27\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$505
+    66/293: $110\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:1]$503 [3]
+    67/293: $110\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:1]$503 [2]
+    68/293: $110\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:1]$503 [1]
+    69/293: $110\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:1]$503 [0]
+    70/293: $109\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$499
+    71/293: $108\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$496
+    72/293: $107\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$493
+    73/293: $106\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$490
+    74/293: $26\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$488
+    75/293: $26\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$489
+    76/293: $105\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$487 [2]
+    77/293: $105\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$487 [1]
+    78/293: $105\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$487 [0]
+    79/293: $104\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$486
+    80/293: $103\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$482
+    81/293: $102\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$479
+    82/293: $101\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$476
+    83/293: $25\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$474
+    84/293: $25\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$475
+    85/293: $100\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$473 [2]
+    86/293: $100\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$473 [1]
+    87/293: $100\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:2]$473 [0]
+    88/293: $99\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$469
+    89/293: $98\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$466
+    90/293: $97\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$463
+    91/293: $96\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$460
+    92/293: $24\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$458
+    93/293: $24\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$459
+    94/293: $95\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$457 [1]
+    95/293: $95\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$457 [0]
+    96/293: $94\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$456 [1]
+    97/293: $94\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$456 [0]
+    98/293: $93\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$452
+    99/293: $92\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$449
+   100/293: $91\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$446
+   101/293: $23\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$444
+   102/293: $23\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$445
+   103/293: $90\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$443 [1]
+   104/293: $90\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$443 [0]
+   105/293: $89\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$442
+   106/293: $88\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$438
+   107/293: $87\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$435
+   108/293: $86\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$432
+   109/293: $22\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$430
+   110/293: $22\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$431
+   111/293: $85\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$429 [1]
+   112/293: $85\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$429 [0]
+   113/293: $84\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$428
+   114/293: $83\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$424
+   115/293: $82\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$421
+   116/293: $21\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$419
+   117/293: $21\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$420
+   118/293: $81\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$418 [1]
+   119/293: $81\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:3]$418 [0]
+   120/293: $80\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$414
+   121/293: $79\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$411
+   122/293: $78\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$408
+   123/293: $77\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$405
+   124/293: $20\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$403
+   125/293: $20\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$404
+   126/293: $76\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$402
+   127/293: $75\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$401 [2]
+   128/293: $75\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$401 [1]
+   129/293: $75\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$401 [0]
+   130/293: $74\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$397
+   131/293: $73\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$394
+   132/293: $72\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$391
+   133/293: $19\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$389
+   134/293: $19\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$390
+   135/293: $71\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$388
+   136/293: $70\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$387 [1]
+   137/293: $70\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$387 [0]
+   138/293: $69\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$383
+   139/293: $68\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$380
+   140/293: $67\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$377
+   141/293: $18\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$375
+   142/293: $18\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$376
+   143/293: $66\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$374
+   144/293: $65\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$373
+   145/293: $64\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$372
+   146/293: $63\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$368
+   147/293: $62\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$365
+   148/293: $17\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$363
+   149/293: $17\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$364
+   150/293: $61\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$362
+   151/293: $60\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$361
+   152/293: $59\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$357
+   153/293: $58\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$354
+   154/293: $57\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$351
+   155/293: $16\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$349
+   156/293: $16\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$350
+   157/293: $56\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$348
+   158/293: $55\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$347 [1]
+   159/293: $55\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$347 [0]
+   160/293: $54\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$343
+   161/293: $53\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$340
+   162/293: $15\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$338
+   163/293: $15\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$339
+   164/293: $52\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$337
+   165/293: $51\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$336
+   166/293: $50\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$332
+   167/293: $49\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$329
+   168/293: $14\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$327
+   169/293: $14\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$328
+   170/293: $48\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[4:4]$326
+   171/293: $47\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$325
+   172/293: $46\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$321
+   173/293: $45\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$318
+   174/293: $44\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$315
+   175/293: $43\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$312
+   176/293: $13\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$310
+   177/293: $13\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$311
+   178/293: $42\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:0]$309 [3]
+   179/293: $42\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:0]$309 [2]
+   180/293: $42\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:0]$309 [1]
+   181/293: $42\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:0]$309 [0]
+   182/293: $41\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$305
+   183/293: $40\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$302
+   184/293: $39\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$299
+   185/293: $12\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$297
+   186/293: $12\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$298
+   187/293: $38\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:1]$296 [2]
+   188/293: $38\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:1]$296 [1]
+   189/293: $38\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:1]$296 [0]
+   190/293: $37\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$292
+   191/293: $36\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$289
+   192/293: $35\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$286
+   193/293: $11\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$284
+   194/293: $11\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$285
+   195/293: $34\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:2]$283 [1]
+   196/293: $34\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:2]$283 [0]
+   197/293: $33\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$282
+   198/293: $32\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$278
+   199/293: $31\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$275
+   200/293: $10\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$273
+   201/293: $10\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$274
+   202/293: $30\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:2]$272 [1]
+   203/293: $30\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:2]$272 [0]
+   204/293: $29\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$268
+   205/293: $28\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$265
+   206/293: $27\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$262
+   207/293: $9\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$260
+   208/293: $9\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$261
+   209/293: $26\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$259
+   210/293: $25\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$258 [1]
+   211/293: $25\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$258 [0]
+   212/293: $24\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$254
+   213/293: $23\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$251
+   214/293: $8\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$249
+   215/293: $8\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$250
+   216/293: $22\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$248
+   217/293: $21\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$247
+   218/293: $20\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$243
+   219/293: $19\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$240
+   220/293: $7\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$238
+   221/293: $7\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$239
+   222/293: $18\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[3:3]$237
+   223/293: $17\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$236
+   224/293: $16\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$232
+   225/293: $15\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$229
+   226/293: $14\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$226
+   227/293: $6\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$224
+   228/293: $6\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$225
+   229/293: $13\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$223 [2]
+   230/293: $13\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$223 [1]
+   231/293: $13\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:0]$223 [0]
+   232/293: $12\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$219
+   233/293: $11\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$216
+   234/293: $5\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$214
+   235/293: $5\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$215
+   236/293: $10\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$213 [1]
+   237/293: $10\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:1]$213 [0]
+   238/293: $9\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$209
+   239/293: $8\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$206
+   240/293: $4\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$204
+   241/293: $4\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$205
+   242/293: $7\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[2:2]$203
+   243/293: $6\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$202
+   244/293: $5\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:1]$198
+   245/293: $4\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[0:0]$195
+   246/293: $3\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$193
+   247/293: $3\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$194
+   248/293: $3\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$192 [1]
+   249/293: $3\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[1:0]$192 [0]
+   250/293: $2$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_ADDR[3:0]$190
+   251/293: $2$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_DATA[38:0]$191
+   252/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.$result[6:0]$184 [5:0]
+   253/293: $148\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:5]$610
+   254/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.position[31:0]$188
+   255/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$189
+   256/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$187
+   257/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:0]$186 [4:3]
+   258/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:0]$186 [0]
+   259/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.$result[6:0]$184 [6]
+   260/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:0]$186 [2:1]
+   261/293: $2\encode_ecc$func$rtl/secded_sram.sv:92$5.data[31:0]$185
+   262/293: $0\rd_valid[0:0]
+   263/293: $1$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_DATA[38:0]$183
+   264/293: $1$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_ADDR[3:0]$182
+   265/293: $1$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_DATA[38:0]$181
+   266/293: $1$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_ADDR[3:0]$180
+   267/293: $1$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_DATA[38:0]$179
+   268/293: $1$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_ADDR[3:0]$178
+   269/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index[31:0]$177
+   270/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.position[31:0]$176
+   271/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$175
+   272/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.parity[5:0]$174
+   273/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.data[31:0]$173
+   274/293: $1\encode_ecc$func$rtl/secded_sram.sv:92$5.$result[6:0]$172
+   275/293: $0\memory[15][38:0]
+   276/293: $0\memory[14][38:0]
+   277/293: $0\memory[13][38:0]
+   278/293: $0\memory[12][38:0]
+   279/293: $0\memory[11][38:0]
+   280/293: $0\memory[10][38:0]
+   281/293: $0\memory[9][38:0]
+   282/293: $0\memory[8][38:0]
+   283/293: $0\memory[7][38:0]
+   284/293: $0\memory[6][38:0]
+   285/293: $0\memory[5][38:0]
+   286/293: $0\memory[4][38:0]
+   287/293: $0\memory[3][38:0]
+   288/293: $0\memory[2][38:0]
+   289/293: $0\memory[1][38:0]
+   290/293: $0\memory[0][38:0]
+   291/293: $0\rd_uncorrectable[0:0]
+   292/293: $0\rd_corrected[0:0]
+   293/293: $0\rd_data[31:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_sram.$mem2reg_rd$\memory$rtl/secded_sram.sv:21$154_DATA' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$1665'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$4.$result' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.$result' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.encoded' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.value' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.expected_ecc' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.syndrome' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.overall_error' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.fixed' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.fatal_error' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.position' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\decode$func$rtl/secded_sram.sv:83$44.data_index' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.$result' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.data' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.parity' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.bit_index' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.position' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:60$45.parity_index' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$87' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$90' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$92' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$94' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$97' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$99' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$101' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$103' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$105' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$107' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$109' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$112' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$114' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$116' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$118' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$120' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$122' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$124' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$126' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$128' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$130' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$132' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$134' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$136' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$138' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$140' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$143' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$145' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$147' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$149' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$151' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+No latch inferred for signal `\secded_sram.$bitselwrite$pos$rtl/secded_sram.sv:70$153' from process `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\secded_sram.\rd_data' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3854' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\rd_valid' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3859' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\rd_corrected' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3864' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\rd_uncorrectable' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3869' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.$result' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3874' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.data' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3879' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.parity' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3884' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3889' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.position' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3894' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\encode_ecc$func$rtl/secded_sram.sv:92$5.parity_index' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$3899' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.\memory[0]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3906' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[1]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3913' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[2]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3920' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[3]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3927' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[4]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3934' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[5]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3941' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[6]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3948' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[7]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3955' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[8]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3962' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[9]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3969' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[10]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3976' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[11]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3983' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[12]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3990' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[13]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$3997' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[14]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$4004' with positive edge clock.
+Creating register for signal `\secded_sram.\memory[15]' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $dff cell `$procdff$4011' with positive edge clock.
+Creating register for signal `\secded_sram.$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_ADDR' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4016' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.$mem2reg_wr$\memory$rtl/secded_sram.sv:92$155_DATA' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4021' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_ADDR' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4026' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.$mem2reg_wr$\memory$rtl/secded_sram.sv:94$156_DATA' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4031' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_ADDR' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4036' with positive edge clock and positive level reset.
+Creating register for signal `\secded_sram.$mem2reg_rd$\memory$rtl/secded_sram.sv:94$157_DATA' using process `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+  created $adff cell `$procdff$4041' with positive edge clock and positive level reset.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\secded_sram.$proc$rtl/secded_sram.sv:0$1665'.
+Removing empty process `secded_sram.$proc$rtl/secded_sram.sv:0$1665'.
+Found and cleaned up 66 empty switches in `\secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+Removing empty process `secded_sram.$proc$rtl/secded_sram.sv:0$626'.
+Found and cleaned up 6 empty switches in `\secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+Removing empty process `secded_sram.$proc$rtl/secded_sram.sv:84$158'.
+Cleaned up 73 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+<suppressed ~216 debug messages>
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 230 unused cells and 1805 unused wires.
+<suppressed ~236 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module secded_sram...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+<suppressed ~315 debug messages>
+Removed a total of 105 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1689.
+    dead port 1/2 on $mux $procmux$1692.
+    dead port 1/2 on $mux $procmux$1698.
+    dead port 1/2 on $mux $procmux$1704.
+    dead port 2/2 on $mux $procmux$1711.
+    dead port 2/2 on $mux $procmux$1730.
+    dead port 2/2 on $mux $procmux$1737.
+    dead port 2/2 on $mux $procmux$1763.
+    dead port 2/2 on $mux $procmux$1789.
+    dead port 2/2 on $mux $procmux$1815.
+    dead port 2/2 on $mux $procmux$1841.
+    dead port 2/2 on $mux $procmux$1867.
+    dead port 2/2 on $mux $procmux$1893.
+    dead port 2/2 on $mux $procmux$1919.
+    dead port 2/2 on $mux $procmux$1945.
+    dead port 2/2 on $mux $procmux$1971.
+    dead port 2/2 on $mux $procmux$1997.
+    dead port 2/2 on $mux $procmux$2023.
+    dead port 2/2 on $mux $procmux$2049.
+    dead port 2/2 on $mux $procmux$2075.
+    dead port 2/2 on $mux $procmux$2101.
+    dead port 2/2 on $mux $procmux$2127.
+    dead port 2/2 on $mux $procmux$2153.
+    dead port 2/2 on $mux $procmux$2179.
+    dead port 2/2 on $mux $procmux$2205.
+    dead port 2/2 on $mux $procmux$2231.
+    dead port 2/2 on $mux $procmux$2257.
+    dead port 2/2 on $mux $procmux$2283.
+    dead port 2/2 on $mux $procmux$2309.
+    dead port 2/2 on $mux $procmux$2335.
+    dead port 2/2 on $mux $procmux$2361.
+    dead port 2/2 on $mux $procmux$2387.
+    dead port 2/2 on $mux $procmux$2413.
+    dead port 2/2 on $mux $procmux$2439.
+    dead port 2/2 on $mux $procmux$2465.
+    dead port 2/2 on $mux $procmux$2491.
+    dead port 2/2 on $mux $procmux$2516.
+    dead port 2/2 on $mux $procmux$2680.
+    dead port 2/2 on $mux $procmux$2683.
+    dead port 2/2 on $mux $procmux$2701.
+    dead port 2/2 on $mux $procmux$2704.
+    dead port 2/2 on $mux $procmux$2707.
+    dead port 2/2 on $mux $procmux$2725.
+    dead port 2/2 on $mux $procmux$2728.
+    dead port 2/2 on $mux $procmux$2743.
+    dead port 2/2 on $mux $procmux$2746.
+    dead port 2/2 on $mux $procmux$2749.
+    dead port 2/2 on $mux $procmux$2767.
+    dead port 2/2 on $mux $procmux$2770.
+    dead port 2/2 on $mux $procmux$2785.
+    dead port 2/2 on $mux $procmux$2788.
+    dead port 2/2 on $mux $procmux$2803.
+    dead port 2/2 on $mux $procmux$2806.
+    dead port 2/2 on $mux $procmux$2809.
+    dead port 2/2 on $mux $procmux$2812.
+    dead port 2/2 on $mux $procmux$2815.
+    dead port 2/2 on $mux $procmux$2839.
+    dead port 2/2 on $mux $procmux$2842.
+    dead port 2/2 on $mux $procmux$2845.
+    dead port 2/2 on $mux $procmux$2848.
+    dead port 2/2 on $mux $procmux$2869.
+    dead port 2/2 on $mux $procmux$2872.
+    dead port 2/2 on $mux $procmux$2875.
+    dead port 2/2 on $mux $procmux$2878.
+    dead port 2/2 on $mux $procmux$2899.
+    dead port 2/2 on $mux $procmux$2902.
+    dead port 2/2 on $mux $procmux$2905.
+    dead port 2/2 on $mux $procmux$2923.
+    dead port 2/2 on $mux $procmux$2926.
+    dead port 2/2 on $mux $procmux$2929.
+    dead port 2/2 on $mux $procmux$2932.
+    dead port 2/2 on $mux $procmux$2953.
+    dead port 2/2 on $mux $procmux$2956.
+    dead port 2/2 on $mux $procmux$2959.
+    dead port 2/2 on $mux $procmux$2977.
+    dead port 2/2 on $mux $procmux$2980.
+    dead port 2/2 on $mux $procmux$2983.
+    dead port 2/2 on $mux $procmux$3001.
+    dead port 2/2 on $mux $procmux$3004.
+    dead port 2/2 on $mux $procmux$3019.
+    dead port 2/2 on $mux $procmux$3022.
+    dead port 2/2 on $mux $procmux$3025.
+    dead port 2/2 on $mux $procmux$3028.
+    dead port 2/2 on $mux $procmux$3049.
+    dead port 2/2 on $mux $procmux$3052.
+    dead port 2/2 on $mux $procmux$3055.
+    dead port 2/2 on $mux $procmux$3073.
+    dead port 2/2 on $mux $procmux$3076.
+    dead port 2/2 on $mux $procmux$3079.
+    dead port 2/2 on $mux $procmux$3097.
+    dead port 2/2 on $mux $procmux$3100.
+    dead port 2/2 on $mux $procmux$3115.
+    dead port 2/2 on $mux $procmux$3118.
+    dead port 2/2 on $mux $procmux$3121.
+    dead port 2/2 on $mux $procmux$3139.
+    dead port 2/2 on $mux $procmux$3142.
+    dead port 2/2 on $mux $procmux$3157.
+    dead port 2/2 on $mux $procmux$3160.
+    dead port 2/2 on $mux $procmux$3175.
+    dead port 2/2 on $mux $procmux$3178.
+    dead port 2/2 on $mux $procmux$3181.
+    dead port 2/2 on $mux $procmux$3184.
+    dead port 2/2 on $mux $procmux$3205.
+    dead port 2/2 on $mux $procmux$3208.
+    dead port 2/2 on $mux $procmux$3211.
+    dead port 2/2 on $mux $procmux$3229.
+    dead port 2/2 on $mux $procmux$3232.
+    dead port 2/2 on $mux $procmux$3235.
+    dead port 2/2 on $mux $procmux$3253.
+    dead port 2/2 on $mux $procmux$3256.
+    dead port 2/2 on $mux $procmux$3271.
+    dead port 2/2 on $mux $procmux$3274.
+    dead port 2/2 on $mux $procmux$3277.
+    dead port 2/2 on $mux $procmux$3295.
+    dead port 2/2 on $mux $procmux$3298.
+    dead port 2/2 on $mux $procmux$3313.
+    dead port 2/2 on $mux $procmux$3316.
+    dead port 2/2 on $mux $procmux$3331.
+    dead port 2/2 on $mux $procmux$3334.
+    dead port 2/2 on $mux $procmux$3337.
+    dead port 2/2 on $mux $procmux$3355.
+    dead port 2/2 on $mux $procmux$3358.
+    dead port 2/2 on $mux $procmux$3373.
+    dead port 2/2 on $mux $procmux$3376.
+    dead port 2/2 on $mux $procmux$3391.
+    dead port 2/2 on $mux $procmux$3394.
+    dead port 2/2 on $mux $procmux$3418.
+Removed 127 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 0 unused cells and 232 unused wires.
+<suppressed ~1 debug messages>
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~219 debug messages>
+
+3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.6.16. Finished OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~219 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$4011 ($dff) from module secded_sram (D = $0\memory[15][38:0], Q = \memory[15]).
+Adding EN signal on $procdff$4004 ($dff) from module secded_sram (D = $0\memory[14][38:0], Q = \memory[14]).
+Adding EN signal on $procdff$3997 ($dff) from module secded_sram (D = $0\memory[13][38:0], Q = \memory[13]).
+Adding EN signal on $procdff$3990 ($dff) from module secded_sram (D = $0\memory[12][38:0], Q = \memory[12]).
+Adding EN signal on $procdff$3983 ($dff) from module secded_sram (D = $0\memory[11][38:0], Q = \memory[11]).
+Adding EN signal on $procdff$3976 ($dff) from module secded_sram (D = $0\memory[10][38:0], Q = \memory[10]).
+Adding EN signal on $procdff$3969 ($dff) from module secded_sram (D = $0\memory[9][38:0], Q = \memory[9]).
+Adding EN signal on $procdff$3962 ($dff) from module secded_sram (D = $0\memory[8][38:0], Q = \memory[8]).
+Adding EN signal on $procdff$3955 ($dff) from module secded_sram (D = $0\memory[7][38:0], Q = \memory[7]).
+Adding EN signal on $procdff$3948 ($dff) from module secded_sram (D = $0\memory[6][38:0], Q = \memory[6]).
+Adding EN signal on $procdff$3941 ($dff) from module secded_sram (D = $0\memory[5][38:0], Q = \memory[5]).
+Adding EN signal on $procdff$3934 ($dff) from module secded_sram (D = $0\memory[4][38:0], Q = \memory[4]).
+Adding EN signal on $procdff$3927 ($dff) from module secded_sram (D = $0\memory[3][38:0], Q = \memory[3]).
+Adding EN signal on $procdff$3920 ($dff) from module secded_sram (D = $0\memory[2][38:0], Q = \memory[2]).
+Adding EN signal on $procdff$3913 ($dff) from module secded_sram (D = $0\memory[1][38:0], Q = \memory[1]).
+Adding EN signal on $procdff$3906 ($dff) from module secded_sram (D = $0\memory[0][38:0], Q = \memory[0]).
+Adding EN signal on $procdff$3869 ($adff) from module secded_sram (D = \decode$func$rtl/secded_sram.sv:83$4.$result [33], Q = \rd_uncorrectable).
+Adding EN signal on $procdff$3864 ($adff) from module secded_sram (D = \decode$func$rtl/secded_sram.sv:83$4.$result [32], Q = \rd_corrected).
+Adding EN signal on $procdff$3854 ($adff) from module secded_sram (D = \decode$func$rtl/secded_sram.sv:83$4.$result [31:0], Q = \rd_data).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 19 unused cells and 19 unused wires.
+<suppressed ~20 debug messages>
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~219 debug messages>
+
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.8.16. Finished OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$212 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$222 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$235 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$246 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$257 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$271 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$281 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$295 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$308 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$324 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$335 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$346 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$360 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$371 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$386 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$400 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$417 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$427 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$441 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$455 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$472 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$485 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$502 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$518 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$537 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$548 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$559 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$573 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$584 ($add).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:42$599 ($add).
+Removed top 4 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1148 ($eq).
+Removed top 31 bits (of 32) from port B of cell secded_sram.$or$rtl/secded_sram.sv:0$1159 ($or).
+Removed top 3 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1164 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1167 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1176 ($add).
+Removed top 3 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1180 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1183 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1192 ($add).
+Removed top 3 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1196 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1199 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1208 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1212 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1215 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1224 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1228 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1231 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1240 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1244 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1247 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1256 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1260 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1263 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1272 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1276 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1279 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1288 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1292 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1295 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1304 ($add).
+Removed top 2 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1308 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1311 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1320 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1324 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1327 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1336 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1340 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1343 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1352 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1356 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1359 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1368 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1372 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1375 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1384 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1388 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1391 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1400 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1404 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1407 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1416 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1420 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1423 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1432 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1436 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1439 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1448 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1452 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1455 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1464 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1468 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1471 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1480 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1484 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1487 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1496 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1500 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1503 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1512 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1516 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1519 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1528 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1532 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1535 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1544 ($add).
+Removed top 1 bits (of 6) from port A of cell secded_sram.$eq$rtl/secded_sram.sv:70$1548 ($eq).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1551 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1560 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1567 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1576 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1583 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1592 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1599 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1608 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1615 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1624 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1631 ($neg).
+Removed top 30 bits (of 32) from port B of cell secded_sram.$add$rtl/secded_sram.sv:71$1640 ($add).
+Removed top 1 bits (of 33) from port A of cell secded_sram.$neg$rtl/secded_sram.sv:0$1647 ($neg).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$1677_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$1678_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$1679_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$1680_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$1681_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$1682_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell secded_sram.$procmux$1683_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$2654_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$2655_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$2656_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$2657_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$2658_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$2659_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell secded_sram.$procmux$2660_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$3590_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$3617_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$3646_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell secded_sram.$procmux$3677_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$3710_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell secded_sram.$procmux$3745_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell secded_sram.$procmux$3782_CMP0 ($eq).
+Removed top 1 bits (of 7) from wire secded_sram.$0\decode$func$rtl/secded_sram.sv:83$44.expected_ecc[6:0]$631.
+Removed top 2 bits (of 5) from wire secded_sram.$113\encode_ecc$func$rtl/secded_sram.sv:60$45.parity[4:0]$1003.
+Removed top 1 bits (of 39) from wire secded_sram.$xor$rtl/secded_sram.sv:94$625_Y.
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module secded_sram:
+  creating $macc model for $add$rtl/secded_sram.sv:42$212 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$222 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$235 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$246 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$257 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$271 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$281 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$295 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$308 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$324 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$335 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$346 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$360 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$371 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$386 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$400 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$417 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$427 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$441 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$455 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$472 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$485 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$502 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$518 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$537 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$548 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$559 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$573 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$584 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:42$599 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1176 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1192 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1208 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1224 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1240 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1256 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1272 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1288 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1304 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1320 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1336 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1352 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1368 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1384 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1400 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1416 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1432 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1448 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1464 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1480 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1496 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1512 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1528 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1544 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1560 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1576 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1592 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1608 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1624 ($add).
+  creating $macc model for $add$rtl/secded_sram.sv:71$1640 ($add).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1167 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1183 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1199 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1215 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1231 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1247 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1263 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1279 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1295 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1311 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1327 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1343 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1359 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1375 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1391 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1407 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1423 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1439 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1455 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1471 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1487 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1503 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1519 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1535 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1551 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1567 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1583 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1599 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1615 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1631 ($neg).
+  creating $macc model for $neg$rtl/secded_sram.sv:0$1647 ($neg).
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1640.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1624.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1608.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1592.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1576.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1560.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1544.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1528.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1512.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1496.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1480.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1464.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1448.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1432.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1416.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1400.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1384.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1368.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1352.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1336.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1320.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1304.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1288.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1272.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1256.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1240.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1224.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1208.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1192.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:71$1176.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$599.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$584.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$573.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$559.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$548.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$537.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$518.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$502.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$485.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$472.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$455.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$441.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$427.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$417.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$400.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$386.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$371.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$360.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$346.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$335.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$324.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$308.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$295.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$281.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$271.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$257.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$246.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$235.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$222.
+  creating $alu model for $macc $add$rtl/secded_sram.sv:42$212.
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1167: $auto$alumacc.cc:365:replace_macc$4064
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1183: $auto$alumacc.cc:365:replace_macc$4065
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1199: $auto$alumacc.cc:365:replace_macc$4066
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1215: $auto$alumacc.cc:365:replace_macc$4067
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1231: $auto$alumacc.cc:365:replace_macc$4068
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1247: $auto$alumacc.cc:365:replace_macc$4069
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1263: $auto$alumacc.cc:365:replace_macc$4070
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1279: $auto$alumacc.cc:365:replace_macc$4071
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1295: $auto$alumacc.cc:365:replace_macc$4072
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1311: $auto$alumacc.cc:365:replace_macc$4073
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1327: $auto$alumacc.cc:365:replace_macc$4074
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1343: $auto$alumacc.cc:365:replace_macc$4075
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1359: $auto$alumacc.cc:365:replace_macc$4076
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1375: $auto$alumacc.cc:365:replace_macc$4077
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1391: $auto$alumacc.cc:365:replace_macc$4078
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1407: $auto$alumacc.cc:365:replace_macc$4079
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1423: $auto$alumacc.cc:365:replace_macc$4080
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1439: $auto$alumacc.cc:365:replace_macc$4081
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1455: $auto$alumacc.cc:365:replace_macc$4082
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1471: $auto$alumacc.cc:365:replace_macc$4083
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1487: $auto$alumacc.cc:365:replace_macc$4084
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1503: $auto$alumacc.cc:365:replace_macc$4085
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1519: $auto$alumacc.cc:365:replace_macc$4086
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1535: $auto$alumacc.cc:365:replace_macc$4087
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1551: $auto$alumacc.cc:365:replace_macc$4088
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1567: $auto$alumacc.cc:365:replace_macc$4089
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1583: $auto$alumacc.cc:365:replace_macc$4090
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1599: $auto$alumacc.cc:365:replace_macc$4091
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1615: $auto$alumacc.cc:365:replace_macc$4092
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1631: $auto$alumacc.cc:365:replace_macc$4093
+  creating $macc cell for $neg$rtl/secded_sram.sv:0$1647: $auto$alumacc.cc:365:replace_macc$4094
+  creating $alu cell for $add$rtl/secded_sram.sv:42$212: $auto$alumacc.cc:495:replace_alu$4095
+  creating $alu cell for $add$rtl/secded_sram.sv:42$222: $auto$alumacc.cc:495:replace_alu$4098
+  creating $alu cell for $add$rtl/secded_sram.sv:42$235: $auto$alumacc.cc:495:replace_alu$4101
+  creating $alu cell for $add$rtl/secded_sram.sv:42$246: $auto$alumacc.cc:495:replace_alu$4104
+  creating $alu cell for $add$rtl/secded_sram.sv:42$257: $auto$alumacc.cc:495:replace_alu$4107
+  creating $alu cell for $add$rtl/secded_sram.sv:42$271: $auto$alumacc.cc:495:replace_alu$4110
+  creating $alu cell for $add$rtl/secded_sram.sv:42$281: $auto$alumacc.cc:495:replace_alu$4113
+  creating $alu cell for $add$rtl/secded_sram.sv:42$295: $auto$alumacc.cc:495:replace_alu$4116
+  creating $alu cell for $add$rtl/secded_sram.sv:42$308: $auto$alumacc.cc:495:replace_alu$4119
+  creating $alu cell for $add$rtl/secded_sram.sv:42$324: $auto$alumacc.cc:495:replace_alu$4122
+  creating $alu cell for $add$rtl/secded_sram.sv:42$335: $auto$alumacc.cc:495:replace_alu$4125
+  creating $alu cell for $add$rtl/secded_sram.sv:42$346: $auto$alumacc.cc:495:replace_alu$4128
+  creating $alu cell for $add$rtl/secded_sram.sv:42$360: $auto$alumacc.cc:495:replace_alu$4131
+  creating $alu cell for $add$rtl/secded_sram.sv:42$371: $auto$alumacc.cc:495:replace_alu$4134
+  creating $alu cell for $add$rtl/secded_sram.sv:42$386: $auto$alumacc.cc:495:replace_alu$4137
+  creating $alu cell for $add$rtl/secded_sram.sv:42$400: $auto$alumacc.cc:495:replace_alu$4140
+  creating $alu cell for $add$rtl/secded_sram.sv:42$417: $auto$alumacc.cc:495:replace_alu$4143
+  creating $alu cell for $add$rtl/secded_sram.sv:42$427: $auto$alumacc.cc:495:replace_alu$4146
+  creating $alu cell for $add$rtl/secded_sram.sv:42$441: $auto$alumacc.cc:495:replace_alu$4149
+  creating $alu cell for $add$rtl/secded_sram.sv:42$455: $auto$alumacc.cc:495:replace_alu$4152
+  creating $alu cell for $add$rtl/secded_sram.sv:42$472: $auto$alumacc.cc:495:replace_alu$4155
+  creating $alu cell for $add$rtl/secded_sram.sv:42$485: $auto$alumacc.cc:495:replace_alu$4158
+  creating $alu cell for $add$rtl/secded_sram.sv:42$502: $auto$alumacc.cc:495:replace_alu$4161
+  creating $alu cell for $add$rtl/secded_sram.sv:42$518: $auto$alumacc.cc:495:replace_alu$4164
+  creating $alu cell for $add$rtl/secded_sram.sv:42$537: $auto$alumacc.cc:495:replace_alu$4167
+  creating $alu cell for $add$rtl/secded_sram.sv:42$548: $auto$alumacc.cc:495:replace_alu$4170
+  creating $alu cell for $add$rtl/secded_sram.sv:42$559: $auto$alumacc.cc:495:replace_alu$4173
+  creating $alu cell for $add$rtl/secded_sram.sv:42$573: $auto$alumacc.cc:495:replace_alu$4176
+  creating $alu cell for $add$rtl/secded_sram.sv:42$584: $auto$alumacc.cc:495:replace_alu$4179
+  creating $alu cell for $add$rtl/secded_sram.sv:42$599: $auto$alumacc.cc:495:replace_alu$4182
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1176: $auto$alumacc.cc:495:replace_alu$4185
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1192: $auto$alumacc.cc:495:replace_alu$4188
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1208: $auto$alumacc.cc:495:replace_alu$4191
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1224: $auto$alumacc.cc:495:replace_alu$4194
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1240: $auto$alumacc.cc:495:replace_alu$4197
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1256: $auto$alumacc.cc:495:replace_alu$4200
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1272: $auto$alumacc.cc:495:replace_alu$4203
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1288: $auto$alumacc.cc:495:replace_alu$4206
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1304: $auto$alumacc.cc:495:replace_alu$4209
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1320: $auto$alumacc.cc:495:replace_alu$4212
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1336: $auto$alumacc.cc:495:replace_alu$4215
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1352: $auto$alumacc.cc:495:replace_alu$4218
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1368: $auto$alumacc.cc:495:replace_alu$4221
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1384: $auto$alumacc.cc:495:replace_alu$4224
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1400: $auto$alumacc.cc:495:replace_alu$4227
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1416: $auto$alumacc.cc:495:replace_alu$4230
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1432: $auto$alumacc.cc:495:replace_alu$4233
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1448: $auto$alumacc.cc:495:replace_alu$4236
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1464: $auto$alumacc.cc:495:replace_alu$4239
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1480: $auto$alumacc.cc:495:replace_alu$4242
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1496: $auto$alumacc.cc:495:replace_alu$4245
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1512: $auto$alumacc.cc:495:replace_alu$4248
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1528: $auto$alumacc.cc:495:replace_alu$4251
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1544: $auto$alumacc.cc:495:replace_alu$4254
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1560: $auto$alumacc.cc:495:replace_alu$4257
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1576: $auto$alumacc.cc:495:replace_alu$4260
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1592: $auto$alumacc.cc:495:replace_alu$4263
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1608: $auto$alumacc.cc:495:replace_alu$4266
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1624: $auto$alumacc.cc:495:replace_alu$4269
+  creating $alu cell for $add$rtl/secded_sram.sv:71$1640: $auto$alumacc.cc:495:replace_alu$4272
+  created 60 $alu and 31 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~219 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.14.9. Finished OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+<suppressed ~3973 debug messages>
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+<suppressed ~155 debug messages>
+Removed a total of 31 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 1 unused cells and 1240 unused wires.
+<suppressed ~2 debug messages>
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_sram..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~67 debug messages>
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_sram.
+Performed a total of 0 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+
+3.19.10. Finished OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /tmp/v24sec-9gndgbvg/trixie/usr/lib/x86_64-linux-gnu/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/v24sec-9gndgbvg/trixie/usr/lib/x86_64-linux-gnu/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$constmap:469c0725ca5627fa4d2580d1cd6590cf45287768$paramod$5215172772acd4a1caaa9b2766ed4dbaa9379cde\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:f9ca3535791a5397a92fcb52db6a1b1044db2326$paramod$82f0d809d9fbf54d02c99719156a0a897273dd7a\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$constmap:7b2b8be24acbcabf8122570f59f1f31ed68cd3fc$paramod$02b60208ac93d2301d670b5de84ce20d775abc7f\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$constmap:152444ce2f3d4b67a643d755d214f42c466d092a$paramod$ca93286f7961be860b2f584db090ff912fac4775\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:e41a0a19ba71083941432ce75cc863b32a9a7026$paramod$96fc2af1a9729434261be5023659c5da3ec1a9b7\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$constmap:8d717e127832d571295b90ff44e1a1b58c2fe71d$paramod$14292e5d4c076200c5e6392e9a945ba8b75e5dd3\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:c1f66652f7c6a92198a1b6c1ba511d7dd11ded36$paramod$b6bcba69c330fa44ca4ae355b0c0cb84e45157be\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$d2fa05d38998afabc6d4f34471305d0af4b8b2df\_90_alu for cells of type $alu.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:26ca2c41c648541fc98d4b83e08bc5907d0cff21$paramod$80abb430ba67f8070368ceefb4198c5f7a065099\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:548430978ca29fadafd0edef5dfc504344b31c67$paramod$2153c5bde549c929ff7ac4c9486032641375ff65\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:2cde78f13ba0422f4a74ffca316fcf62a8a1b6ee$paramod$6043ff6fa8bde8104ab965c9fdf7fa9a80f9d4f3\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_90_alu for cells of type $alu.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using template $paramod$constmap:63d6145bd67943792e9f778f7b0ccbe3167e9d41$paramod$d0c5211ed13bbb1e310f172f269ad46ca4106c56\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:5c12e845a557d4d2a8a4282634a02a36eae337e9$paramod$856ab583ddf296c943f3423221ddb2af6fc86137\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$091610cd349a68bd5539cffd7126f0d76e9bca00\_90_alu for cells of type $alu.
+Using template $paramod$67e8f4b8dba01cd3d8fc718acd02276257d102de\_90_alu for cells of type $alu.
+Using template $paramod$constmap:d690e476b26a09a44a2dedc3635addfb9cd88632$paramod$b44fd0ad1b6a3de669d3c52e82fe5fadf6eaf14e\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:9565ac8247fb402bf7df8ce3d9988cf1b762d911$paramod$5ce34e9d43ef9d0efb27c49cf3987106d5d8497c\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:5c7dc917794cca26bf66c50e0c6e2aa65332d407$paramod$e00141ec01cf189f3a3eda0baa29077322c425c1\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:39e7598ad31e641f9984f7988b0eccb397166f93$paramod$aee5814f8f6a155c28feb74c7b6a7ecae5fd32d0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod$constmap:1dbb4baf83554359e1ccc3ee62bf4b32cd1fac33$paramod$158652695b1e242f1cddc6ab5137be9e52bbccf1\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
+Using template $paramod$constmap:fce19bcc50f141ad91c947059d3e84dafcbeb05d$paramod$95a46d12350707f4af419daaf316010734df0fd3\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:dd2ba9f5a70bba11917dc9434a7441335b59f1ef$paramod$68967e1ec6ec765ae31c7f17689b135b95f383ce\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$950cc9f9d9b07c09d0ee4a231126f2c8a3c4f78a\_90_alu for cells of type $alu.
+Using template $paramod$e161c1674351796cd6dd381e70ff05458bfe7755\_90_alu for cells of type $alu.
+Using template $paramod$constmap:72bbbd18f0a04fb1077260952399e704987f373e$paramod$c595fd1030e2476dbb75195b007280950a9d58b9\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:55bc2a5521a598d2d6840ea64bd3d9906affe801$paramod$ca9ee532e5b6550c79963ca59c5640c4d50f88b0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:2650c81beb5fbfa0159a21b9801dcdc7d1efc49b$paramod$3dd3132736db089d53c90fdd5989c7220e5682ad\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$4868d58a04723871777326409a611fa912defcd8\_90_alu for cells of type $alu.
+Using template $paramod$constmap:36f4720641ec1ca63bc87a1c4ed4e5f1bc8049f6$paramod$d3e1744272e7419548d0b04a51c23343caf040b9\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$7af98a8d3d01ff58dee4212ab52569c379e064a1\_90_alu for cells of type $alu.
+Using template $paramod$constmap:33c801203179d1a4042a80bb1eab2141949d8070$paramod$679acf05e2f77c7b0b42dc5b805c6e860b82268b\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$f02bbbf710bba6238f4bdfa41b3051acfe2064a8\_90_alu for cells of type $alu.
+Using template $paramod$constmap:82da0ec4ad16427e86bd48c52224ab19dce302ba$paramod$fa749bb0f2df2f5a71c4e76937b373f6c2735ad8\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using template $paramod$constmap:38e63aed5fda1b8d1151eb303943fe84ca3f9d53$paramod$a6b4c331176772cd9ca8cceb7f0c36b937063a99\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:26895025b3e303e0c698df8c69a61447c4627727$paramod$69c2af55ec43428a2732ee1581e0c51d0699c9f1\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$88ebedc0964674c5b2e447c66b33a42fc7e7abe0\_90_alu for cells of type $alu.
+Using template $paramod$constmap:cdd6740f1b21f67848794324024074b534172ee3$paramod$aaa97e58d4965dc9d8c91c27ee1ea9f8dbb24076\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$403d07c18de10cda2ac652a859c56aea81aaf9b5\_90_alu for cells of type $alu.
+Using template $paramod$constmap:bab0cb75fdcce6ab674c69221b591c17e5009190$paramod$51b3e8cdea6d840ffbcb3e3e3d77594d675a7d1a\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using template $paramod$constmap:7668960fd3302f40c53799ad114d0b922feadb3b$paramod$f1cb1d7a8d23d8bee4548efa5b2cacfc5253b2de\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub 1 (32 bits, signed)
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+  sub { 30'000000000000000000000000000000 $3\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1162 [1:0] } (32 bits, signed)
+Using template $paramod$constmap:242b627afe103543f7f0c11316d507e5915e0dfb$paramod$edbf276777548c048bd39d4ba174f1a94fb7b993\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $and.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:a502a6f54a02bd8569b4699f7ca1b383d8214424$paramod$edbf276777548c048bd39d4ba174f1a94fb7b993\_90_shift_shiftx'.
+
+3.20.218. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:a502a6f54a02bd8569b4699f7ca1b383d8214424$paramod$edbf276777548c048bd39d4ba174f1a94fb7b993\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$11365.
+    dead port 2/2 on $mux $procmux$11359.
+    dead port 2/2 on $mux $procmux$11353.
+    dead port 2/2 on $mux $procmux$11347.
+    dead port 2/2 on $mux $procmux$11341.
+    dead port 2/2 on $mux $procmux$11335.
+Removed 6 multiplexer ports.
+<suppressed ~9010 debug messages>
+
+3.20.219. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:a502a6f54a02bd8569b4699f7ca1b383d8214424$paramod$edbf276777548c048bd39d4ba174f1a94fb7b993\_90_shift_shiftx.
+<suppressed ~28 debug messages>
+Removed 0 unused cells and 11 unused wires.
+Using template $paramod$constmap:a502a6f54a02bd8569b4699f7ca1b383d8214424$paramod$edbf276777548c048bd39d4ba174f1a94fb7b993\_90_shift_shiftx for cells of type $shift.
+  sub { 29'00000000000000000000000000000 $4\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1178 [2:0] } (32 bits, signed)
+  sub { 28'0000000000000000000000000000 $5\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1194 [3:0] } (32 bits, signed)
+  sub { 27'000000000000000000000000000 $6\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1210 [4:0] } (32 bits, signed)
+  sub { 26'00000000000000000000000000 $7\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1226 [5:0] } (32 bits, signed)
+  sub { 25'0000000000000000000000000 $8\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1242 [6:0] } (32 bits, signed)
+  sub { 24'000000000000000000000000 $10\encode_ecc$func$rtl/secded_sram.sv:92$5.bit_index[31:0]$273 [7:0] } (32 bits, signed)
+  sub { 23'00000000000000000000000 $10\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1274 [8:0] } (32 bits, signed)
+  sub { 22'0000000000000000000000 $11\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1290 [9:0] } (32 bits, signed)
+  sub { 21'000000000000000000000 $12\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1306 [10:0] } (32 bits, signed)
+  sub { 20'00000000000000000000 $13\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1322 [11:0] } (32 bits, signed)
+  sub { 19'0000000000000000000 $14\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1338 [12:0] } (32 bits, signed)
+  sub { 18'000000000000000000 $15\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1354 [13:0] } (32 bits, signed)
+  sub { 17'00000000000000000 $16\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1370 [14:0] } (32 bits, signed)
+  sub { 16'0000000000000000 $17\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1386 [15:0] } (32 bits, signed)
+  sub { 15'000000000000000 $18\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1402 [16:0] } (32 bits, signed)
+  sub { 14'00000000000000 $19\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1418 [17:0] } (32 bits, signed)
+  sub { 13'0000000000000 $20\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1434 [18:0] } (32 bits, signed)
+  sub { 12'000000000000 $21\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1450 [19:0] } (32 bits, signed)
+  sub { 11'00000000000 $22\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1466 [20:0] } (32 bits, signed)
+  sub { 10'0000000000 $23\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1482 [21:0] } (32 bits, signed)
+  sub { 9'000000000 $24\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1498 [22:0] } (32 bits, signed)
+  sub { 8'00000000 $25\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1514 [23:0] } (32 bits, signed)
+  sub { 7'0000000 $26\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1530 [24:0] } (32 bits, signed)
+  sub { 6'000000 $27\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1546 [25:0] } (32 bits, signed)
+  sub { 5'00000 $28\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1562 [26:0] } (32 bits, signed)
+  sub { 4'0000 $29\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1578 [27:0] } (32 bits, signed)
+  sub { 3'000 $30\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1594 [28:0] } (32 bits, signed)
+  sub { 2'00 $31\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1610 [29:0] } (32 bits, signed)
+  sub { 1'0 $32\decode$func$rtl/secded_sram.sv:83$44.data_index[31:0]$1626 [30:0] } (32 bits, signed)
+Using template $paramod$f775628da23e68c3b720e93c645d32e974a85c93\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod$cc6a978c1b57cdb49efcec348c88d8e28bf1a01f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~15383 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+<suppressed ~115973 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+<suppressed ~1062 debug messages>
+Removed a total of 354 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 1940 unused cells and 16207 unused wires.
+<suppressed ~1941 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing ABC pass (technology mapping using ABC).
+
+3.22.1. Extracting gate netlist of module `\secded_sram' to `<abc-temp-dir>/input.blif'..
+Extracted 2915 gates and 3581 wires to a netlist network with 665 inputs and 658 outputs.
+
+3.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:            ANDNOT cells:      664
+ABC RESULTS:               MUX cells:     1319
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:               NOR cells:       33
+ABC RESULTS:               NOT cells:       43
+ABC RESULTS:                OR cells:      512
+ABC RESULTS:             ORNOT cells:       23
+ABC RESULTS:              XNOR cells:       35
+ABC RESULTS:               XOR cells:      242
+ABC RESULTS:        internal signals:     2258
+ABC RESULTS:           input signals:      665
+ABC RESULTS:          output signals:      658
+Removing temp directory.
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_sram.
+<suppressed ~736 debug messages>
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_sram'.
+Removed a total of 0 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_sram..
+Removed 17 unused cells and 1789 unused wires.
+<suppressed ~19 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `secded_sram'. Setting top module to secded_sram.
+
+3.24.1. Analyzing design hierarchy..
+Top module:  \secded_sram
+
+3.24.2. Analyzing design hierarchy..
+Top module:  \secded_sram
+Removed 0 unused modules.
+
+3.25. Printing statistics.
+
+=== secded_sram ===
+
+   Number of wires:               2282
+   Number of wire bits:           3944
+   Number of public wires:          46
+   Number of public wire bits:    1100
+   Number of ports:                 14
+   Number of port bits:            123
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3537
+     $_ANDNOT_                     664
+     $_AND_                         13
+     $_DFFE_PN0P_                   34
+     $_DFFE_PP_                    624
+     $_DFF_PN0_                      1
+     $_MUX_                       1319
+     $_NAND_                        11
+     $_NOR_                         33
+     $_NOT_                         26
+     $_ORNOT_                       23
+     $_OR_                         512
+     $_XNOR_                        35
+     $_XOR_                        242
+
+3.26. Executing CHECK pass (checking for obvious problems).
+Checking module secded_sram...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== secded_sram ===
+
+   Number of wires:               2282
+   Number of wire bits:           3944
+   Number of public wires:          46
+   Number of public wire bits:    1100
+   Number of ports:                 14
+   Number of port bits:            123
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3537
+     $_ANDNOT_                     664
+     $_AND_                         13
+     $_DFFE_PN0P_                   34
+     $_DFFE_PP_                    624
+     $_DFF_PN0_                      1
+     $_MUX_                       1319
+     $_NAND_                        11
+     $_NOR_                         33
+     $_NOT_                         26
+     $_ORNOT_                       23
+     $_OR_                         512
+     $_XNOR_                        35
+     $_XOR_                        242
+

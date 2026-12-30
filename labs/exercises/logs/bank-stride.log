@@ -1,0 +1,49 @@
+SHA256 51a8c79745496ad0786524fa1ce67525881e702e9a5b2f19486b686d98ac9a84 src/bank-stride.sv
+
+$ xvlog -sv exercise.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/codex_project/20261229-IC/labs/exercises/.build/bank-stride-jhthetml/exercise.sv" into library work
+INFO: [VRFC 10-311] analyzing module experiment
+
+
+$ xelab -timescale 1ns/1ps -mt off experiment -s sim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe -timescale 1ns/1ps -mt off experiment -s sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.experiment
+Built simulation snapshot sim
+
+
+$ xsim sim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim/xsim_script.tcl
+# xsim {sim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BANK step=4 addr=0 lin=0 xor_id=0
+BANK step=4 addr=4 lin=0 xor_id=1
+BANK step=4 addr=8 lin=0 xor_id=2
+BANK step=4 addr=12 lin=0 xor_id=3
+BANK step=5 addr=0 lin=0 xor_id=0
+BANK step=5 addr=5 lin=1 xor_id=0
+BANK step=5 addr=10 lin=2 xor_id=0
+BANK step=5 addr=15 lin=3 xor_id=0
+RESULT linear4=1 xor4=4 linear5=4 xor5=1
+$finish called at time : 0 fs : File "D:/codex_project/20261229-IC/labs/exercises/.build/bank-stride-jhthetml/exercise.sv" Line 24
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:27:18 2026...
+

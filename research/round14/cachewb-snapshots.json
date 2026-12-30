@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-30",
+  "scope": "GitHub HEAD ZIP files and the selected fixed commit. Other license labels are screening hints only. GitLab and Gitee return at most the first 50 matches per query, GitLab trees at most 100 entries per commit.",
+  "github": [
+    {
+      "repo": "https://github.com/AbhigyanPS/Cache_Controller",
+      "commit": "8462f5969426349886f1af810ddfdf7445feed19",
+      "files": 15,
+      "archive_sha256": "c88be85c680b7ecf3124255289bbd847a4d7cbba4c95cd5e8d55e6d0e010b88d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/AbhinavPabba0502/cache",
+      "commit": "80c8144247801e069617f34a951c235426022380",
+      "files": 8,
+      "archive_sha256": "ba9434bb2e9fe9c8c126dc3e82040af80c798ba1986cf1320f4e9ccf890d01bc",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Anjaneyajs21/direct_mapped_cache_controller",
+      "commit": "cd08e9efc3c2a90a547df06273c83fec252ea6af",
+      "files": 20,
+      "archive_sha256": "7f4f3aa77767d32c36dc71748914b8658a916b0c539032e3abdf57ef532458a4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/asmith-sathya-niranjan/Mesi-Cache-Coherence",
+      "commit": "d9c43508c0196869422ca493084b791fbef91115",
+      "files": 9,
+      "archive_sha256": "150f33093d335fde43f85e02b1432d7c8356e36048774c7cdfacd6ce88cdd09f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/azovsergej8-sketch/rv32-l1-cache-subsystem",
+      "commit": "4ef23eb197a09d14d37cb1f78d94a0ef1df4238a",
+      "files": 14,
+      "archive_sha256": "22ed695adb27391aad21a084be6b8eea5ae2281127993a8003c30ca2cd081ff6",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/choudouer/l2_cache_RTL_FV_TB_UVM_DFT",
+      "commit": "7d7db5ead2a33843a0e07490e07254fa4c258fd6",
+      "files": 96,
+      "archive_sha256": "cb94631d6bd457e7b0a4857fb6ac8d7417cb683d4f9dc26d50db037f4e7aba26",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/DARSHAN8913/l2_cache_RTL_FV_TB_UVM_DFT",
+      "commit": "7d7db5ead2a33843a0e07490e07254fa4c258fd6",
+      "files": 96,
+      "archive_sha256": "cb94631d6bd457e7b0a4857fb6ac8d7417cb683d4f9dc26d50db037f4e7aba26",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/devadutt-github/L1-L2-Cache-Controller",
+      "commit": "e53e14b2c0bb51ca2287e07921f7574bb40d5045",
+      "files": 8,
+      "archive_sha256": "1d68fa1233fcc58f5b71a7e5f89e87ec4804190b2647cda3fb1775e39bcfe5a2",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/dsnaveen1/l2_cache_RTL_FV_TB_UVM_DFT",
+      "commit": "7d7db5ead2a33843a0e07490e07254fa4c258fd6",
+      "files": 96,
+      "archive_sha256": "cb94631d6bd457e7b0a4857fb6ac8d7417cb683d4f9dc26d50db037f4e7aba26",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/farrukhzaf/cache-controller-verilog",
+      "commit": "708da0de373e945225215d169fdb775062a7ee27",
+      "files": 7,
+      "archive_sha256": "29e04eec81d212dc10cdcf1dc205bf33d8bcc9bc09e4a08413670e925a25b5ca",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ftkovr9k/AHB-Master-to-Wishbone-Slave-Bridge",
+      "commit": "738b25b5171324a1588c60c7e2b199db5749f5a6",
+      "files": 5,
+      "archive_sha256": "2583c5f5e38ebcbd0e0381d16faa8f96e2c09515d0c2ca36f9740329b7198c39",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/goelavi/Cache-Controller",
+      "commit": "5880d2d35adb177d717cc5deb0aa12b4c8029a9c",
+      "files": 4,
+      "archive_sha256": "d4a236e3187facacfbe41e5d59da131cf4a5821e6641223422d2c2ff7f1b6ec4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/harshvsrd/cache_controller_4way",
+      "commit": "ab58511297700cc28e98c761052ef9c89ef93df1",
+      "files": 7,
+      "archive_sha256": "c188ebab13c262b79592a0b0d320680a8e3f8c8ff3f71dfa948f9930c1f7f036",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Himangi09/Direct-mapped-cache-controller",
+      "commit": "88cd7eb1c0c71c6c71a7e3f7cd201447c900dc5b",
+      "files": 11,
+      "archive_sha256": "d6c009d8a0f5a64bcd98ed096bd25ed62ec343c28df1bdccde26b687d4f1d12e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/hnkhushi/Cache-Controller",
+      "commit": "8c616f7f163d49747872f4ad944ab39c6ab8386b",
+      "files": 15,
+      "archive_sha256": "c46ee2803f951b6d642cc001e9c08f37a6dd3c8f2931a6d6a8fcde8d5bf2465e",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/IteratorandIterator/4.-4-way-set-associative-cache-with-tree-based-pseudo-LRU-design",
+      "commit": "9c43e1e73cfbd451210f2b3f39c09f60b919b58b",
+      "files": 12,
+      "archive_sha256": "55b174f002e2c455a72bbcfe25c2193c43ddac81f40be1b8befa7c38188b4032",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/jancods02/Cache-Controller",
+      "commit": "401bec8b2d8145e326e620366276ef252203ea62",
+      "files": 8,
+      "archive_sha256": "02d2c37ffb7735335da4a9f0756f463ee4e65bb52079ac2cb0eb2a0dece46a8d",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/KaranJawale/direct-mapped-cache-controller",
+      "commit": "5decd3be6126bf497c1611c583ba1385bbd29fcc",
+      "files": 21,
+      "archive_sha256": "c3710983f885eda3a3ac3f1695d9e5ec3eacb681a2d7c7ce1807f017739ca28f",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/Kritika-Mantri/mesi-cache-coherence-engine",
+      "commit": "ac9bbefb74e285b11fa21b106bb341ce98ae4e00",
+      "files": 18,
+      "archive_sha256": "594fbaf30dac6a5786ba3b8b8a550d080ce5e0d68515a8efd0dcb490cae2f7a4",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Mangalje/Design-of-a-Level-1-Cache-Module-",
+      "commit": "9d95f8d1c5b83e00f1e77db01a0f9dc01b2b1b42",
+      "files": 17,
+      "archive_sha256": "787a4a3ffdbfe89985954fd0eafb5b00df1f1d277d86724452b8134dc0948fb0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/MuddasirAttar/Multilevel-Cache-Controller",
+      "commit": "ce3ae95b5084b2cb67a9fd42c88486a29ce1baf1",
+      "files": 25,
+      "archive_sha256": "1033ec736d72da9ce4fa636739a70329eed3dcb799396c69ae2a1c5f5e21e4b5",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4",
+      "commit": "5cba1877db30b62471ee965368bc3669678afe51",
+      "files": 45,
+      "archive_sha256": "3ac6d237707f7ef4e3ba6fba4aefc9e4980d98a0083887be003956ddac5a73e7",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Panav137/axi-lite-slave",
+      "commit": "b4bde29bb5b642ffb1eb43cd3fc9ad11f341caf8",
+      "files": 30,
+      "archive_sha256": "8e6cef7ffe81da91dc7d7f2f576c620a0324828ddb2511d04d7be3ad833ad593",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/pranav404/cache_controller_4way",
+      "commit": "a0d3d8683483a6e14339816743cd0acef7b9989b",
+      "files": 27,
+      "archive_sha256": "9d6f4572ce544ac4f1d436abc96d26f99df3bf428b7f97556a5b68febf677244",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/Printf-PedroCardoso/verilog-cache-controller",
+      "commit": "8b97af5fa6568d4cc76da3c6a9cd725a4ab76002",
+      "files": 3,
+      "archive_sha256": "55396b8b2e8c75870d4a413931e06516d9905e1865743b1c8bb63f50a57798ce",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ProLolGod/MSI_Cache_Coherence_Protocol_Design",
+      "commit": "310802261fa261b765ba6c893cb53bb7c79f7794",
+      "files": 15,
+      "archive_sha256": "b1612f1240ce12b510bc0ca59cd77d63b95ff5336bfc10bdc198e9740e1f7159",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Ranjan810/parameterized-2way-l1-cache",
+      "commit": "1f465f4ed8c0998ae86f7152c54edf42a47af9e4",
+      "files": 26,
+      "archive_sha256": "d2dd2fb7ca5b5f8d0b9b73103e812d9fcd0b8c46eca1ecfbcee0b6a45f512210",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/RVCE-ECE/Cache-Controller",
+      "commit": "2f7664392fecaa0a198574cd8c24ea695034cee4",
+      "files": 22,
+      "archive_sha256": "e12861d5b06bd4930ed63fe5382b7e317d53d49d219c6a09f2b6cac2aba37df1",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "https://github.com/SakshamMishra2023/MSI_Cache_Coherence_Protocol_Design",
+      "commit": "05849173e060e3b34b11fb6351f1cb3775044dfc",
+      "files": 15,
+      "archive_sha256": "8db6d67dffaef70ee85fb63df0baef2e7135e0e07b2dc18ca111b56d4fc479c8",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Saniyavafeeka09/Cache-Controller-Verification-SystemVerilog",
+      "commit": "748e36c7fde2420eb7bffe556a5183c3de220bbf",
+      "files": 22,
+      "archive_sha256": "b4eb8f579bd05d0893825781d6d5a39a76ad429c540078bbe22db7f2aa6bced9",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/saptarshi2017biswas-cyber/Design-of-a-Level-1-Cache-Module-",
+      "commit": "9d95f8d1c5b83e00f1e77db01a0f9dc01b2b1b42",
+      "files": 17,
+      "archive_sha256": "787a4a3ffdbfe89985954fd0eafb5b00df1f1d277d86724452b8134dc0948fb0",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/saxaboomcc/MultiCore_L2_Cache",
+      "commit": "3a71e9b67c7104c57e62364128c58d77e0e781d3",
+      "files": 21,
+      "archive_sha256": "054ee271fc78705be53c0e4df40bcfd51ed7680fe6f9043eb99dd2ca95e20115",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/ShadyCookies/Cache-Controllers",
+      "commit": "092961811d7c25d560b4e809d9f97f5a15b79a1a",
+      "files": 7,
+      "archive_sha256": "78c629a6bc88ef72788aa130b38b35c65002a8814df45b74cddcdfaf5eef7f8f",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Soumya-git17/AXI-Lite-Slave-in-SystemVerilog",
+      "commit": "8d109e10c4c91ea0da5bd6b5495c0c66a6eab123",
+      "files": 11,
+      "archive_sha256": "3293437f219c881b17cde417e099cde82d9527b0c9062792fc63825ffdd195c3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Soumya-git17/Direct-Mapped-Write-Back-Cache",
+      "commit": "a7e05d35bb7d76faa10f23488550c630cb1edf8b",
+      "files": 11,
+      "archive_sha256": "6cb867d897894d89f8ce303fd5ec6eb6a51c7f21001ba5033362d99da5910e65",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/spunkycurative/axi-lite-design-verification",
+      "commit": "4bc6c3a7d0dc57fc7662dc2707f8ac5f6ca01f1f",
+      "files": 12,
+      "archive_sha256": "16e4e229c108727b8f4afc5acbdb64a950f861ac494fcbb4a95412133d697143",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/srikanth-mg/l1-cache-controller",
+      "commit": "2500fd5fe00fdb2079fcc6db80a4182d55c974c7",
+      "files": 15,
+      "archive_sha256": "6c8a6175fb24c724cf26b53496d5f376caa1fdb08aedae2d84a85b8a93426ebb",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/Stark2028/verified-cache-controller",
+      "commit": "edff50fa8712a1c8b01c49de243a2376b4c145af",
+      "files": 27,
+      "archive_sha256": "47418f0b7e71b4ac4fa7d5f0a0c75bd413884c599e228a0478f783f247dd85b6",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/swastishreya/Building-Cache-From-Scratch",
+      "commit": "13b2f666e7c633399297edea839288ae4183a904",
+      "files": 5,
+      "archive_sha256": "e1c8280a0a8e1796f05dd6cbe84213ed1aba9b28d16dd3d607da29bdf8bc3b0b",
+      "license": null
+    },
+    {
+      "repo": "https://github.com/TalhaJavedPindiboy/Standalone-Cache-Memory-Controller",
+      "commit": "5f2b2e39630a1ee2b20151f57e2bda659fdf2ed4",
+      "files": 7,
+      "archive_sha256": "a49516aa93511a2a40ace327ab29c46cc2f26037c491266651ae434805f1c07c",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tanmay7goyal/Design-of-a-Level-1-Cache-Module",
+      "commit": "1a6eae106204fb0f344ee94300392464c1786e09",
+      "files": 17,
+      "archive_sha256": "ba9c9d9f74b8fd96e665b8f6d9ac2e428fa9a3530893ccb9173b008e63fdc0d3",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/tcheol/cache-controller",
+      "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+      "files": 11,
+      "archive_sha256": "a078c5fbdf0ead6d9051b7eef5b74d22884ffced23c643c6c37b353def6267b2",
+      "license": "MIT"
+    },
+    {
+      "repo": "https://github.com/VinuthaST-vincy/ttsky_cacheController",
+      "commit": "dfb7beb31e5a3aac8146ae492ce11f03d6b9a518",
+      "files": 22,
+      "archive_sha256": "8be352b28e933eb95c0d5919856013a99005eadeee54a71ace769437d7057bb9",
+      "license": "Apache-2.0"
+    }
+  ],
+  "gitlab": [
+    {
+      "query": "cache controller",
+      "names": [
+        "thomas.epperson/BrianHG-DDR3-Controller",
+        "aa-chernyh/yii2-actions-cache",
+        "redcoat/cdn-manager",
+        "Flomaster/22120",
+        "dsamsoniuk/fw_cms",
+        "nginx-modules/cachectl"
+      ]
+    },
+    {
+      "query": "cache verilog",
+      "names": [
+        "amr-essam95/setAssociativeProject"
+      ]
+    },
+    {
+      "query": "cache systemverilog",
+      "names": [
+        "aaron.chen/Single-cycle-LC-3b-processor",
+        "aaron.chen/Pipelined-LC-3b-processor"
+      ]
+    },
+    {
+      "query": "wishbone slave",
+      "names": [
+        "pvantrap/vme64x-core",
+        "km3net_bc/vme64x-core",
+        "ohwr/msaccani/vme64x-core-msaccani",
+        "ohwr/project/wishbone-gen",
+        "ohwr/project/vme64x-core",
+        "ohwr/project/ddr3-sp6-core",
+        "ohwr/project/pci-core"
+      ]
+    },
+    {
+      "query": "axi-lite slave",
+      "names": [
+        "suoglu/axi-lite-slave"
+      ]
+    }
+  ],
+  "gitlab_tree_checks": [
+    {
+      "repo": "https://gitlab.com/amr-essam95/setAssociativeProject",
+      "license": null,
+      "commit": "8adc7f9f166dfa12876177e3712df6269b309a52",
+      "entries": 5,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/suoglu/axi-lite-slave",
+      "license": "cern-ohl-w-2.0",
+      "commit": "17a8ab9bebaa98a77734dd077321d3b6463ddc0e",
+      "entries": 100,
+      "limit_reached": true
+    },
+    {
+      "repo": "https://gitlab.com/ohwr/project/wishbone-gen",
+      "license": "gpl-2.0",
+      "commit": "d541e354276dc14a7794b6d558da76cce340ae69",
+      "entries": 65,
+      "limit_reached": false
+    },
+    {
+      "repo": "https://gitlab.com/ohwr/project/vme64x-core",
+      "license": "lgpl-2.1",
+      "commit": "52ba176f7f339e654139b10be9d3189cdeee4c60",
+      "entries": 56,
+      "limit_reached": false
+    }
+  ],
+  "gitee": [
+    {
+      "query": "缓存控制器",
+      "names": []
+    },
+    {
+      "query": "Cache Verilog",
+      "names": []
+    },
+    {
+      "query": "写回缓存",
+      "names": []
+    },
+    {
+      "query": "Wishbone总线",
+      "names": []
+    },
+    {
+      "query": "AXI Lite 从机",
+      "names": []
+    }
+  ],
+  "unavailable": [
+    {
+      "platform": "Codeberg",
+      "query": "cache controller",
+      "status": "HTTP 429"
+    }
+  ],
+  "admitted": {
+    "repo": "https://github.com/tcheol/cache-controller",
+    "commit": "3d34592fa1ee771b68270c36dc8f1c8941d91d8d",
+    "license": "MIT",
+    "archive_sha256": "74e1af6caf88f7b5b237c4fb39e696243eb63ef0e9bf86ba6dcde5a7a9f9dfb4"
+  }
+}

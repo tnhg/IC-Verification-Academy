@@ -1,0 +1,110 @@
+[
+  {
+    "id": "spislave",
+    "title": "SPI 从机 · 少一位也能写进去吗",
+    "subtitle": "跟着串行时钟拼出读回字节。截短一帧，区分设备发出写脉冲、存入数据与主机读到异常的时刻。",
+    "level": "入门",
+    "tags": [
+      "SPI",
+      "寄存器",
+      "过采样",
+      "高阻态"
+    ],
+    "minutes": 55,
+    "repo": "https://github.com/XhovaniM8/spi-register-slave",
+    "commit": "3f3cad908f17d679aca7bd360ec0430fa99fe560",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Verilator 5.052",
+    "command": "python labs/spislave/run.py spislave",
+    "log": "logs/spislave.log",
+    "passed": 1,
+    "summary": "原版 1 个顶层自检通过，含 4 档速率、144 项计数检查。静态检查通过，波形目标重新运行同一组测试并在 GTKWave 打开 VCD。平台另测 7,303 次传输和 845 个逐拍采样点。注错副本在第 270 拍提前发写脉冲，下一拍污染寄存器。范围为原版 Mode 0、7 位地址、8 位数据，系统时钟频率至少为串行时钟的 8 倍。另有原版 Vivado 构建记录，外部引脚设为 false_path，未作板级验证。",
+    "files": [
+      {
+        "path": "vendor/spislave/rtl/spi_slave.v",
+        "note": "从第 46 行附近看同步后如何检出上升沿。第 88 行判断能否产生写脉冲，沿前计数还没加一。"
+      },
+      {
+        "path": "vendor/spislave/rtl/baby_spi_top.v",
+        "note": "搜索 spi_miso，看片选撤销时由哪一级把输出变成 Z。"
+      },
+      {
+        "path": "vendor/spislave/rtl/spi_regs.v",
+        "note": "从 if (we) 到 SCRATCH0。地址 04 保留整个字节，控制寄存器 03 只接收最低两位。"
+      },
+      {
+        "path": "vendor/spislave/tb/tb_baby_spi_top.v",
+        "note": "上游 clock_bit 在串行时钟上升沿读取 MISO。对照 run_tests 的截短写与超长写。"
+      },
+      {
+        "path": "vendor/spislave/README.md",
+        "note": "先读帧格式和时钟速率约束，再查不同地址的访问权限。"
+      },
+      {
+        "path": "sweep.sv",
+        "note": "平台追加的独立主机。扫描地址、全部写数据和截断长度，计数写脉冲并检查读回。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "上升沿后 1 ns 采样，持续检查 845 拍。仅 we=1 时 addr 和 wd 字段有效。"
+      },
+      {
+        "path": "model.py",
+        "note": "按外部窗口计算健康参考值。审计另行核对故障版每一个采样点。"
+      },
+      {
+        "path": "logs/spislave.fault.log",
+        "note": "搜索 tick=270 和 EARLY_WRITE，确定首次违法写入何时在外部读回端可见。"
+      },
+      {
+        "path": "logs/wave.log",
+        "note": "原版 make wave 的真实启动、波形时间范围与退出码，重复测试不另计。"
+      },
+      {
+        "path": "vendor/spislave/Makefile",
+        "note": "完整启动命令。lint 与仿真各有退出状态。"
+      },
+      {
+        "path": "vendor/spislave/LICENSE",
+        "note": "MIT 原文及版权声明。"
+      },
+      {
+        "path": "README.md",
+        "note": "工具准备、运行方式、测量边界、附加的 Vivado 构建说明与证据入口。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "在上升沿拼出 ID",
+        "text": "主机先发送 80，表示读取地址 00。跳到第 76 拍，从这一次 SCLK 上升沿开始，每隔 8 拍读一个 MISO，8 位拼成 B5。"
+      },
+      {
+        "title": "区分 0 和 Z",
+        "text": "报头期间从机输出 0。片选释放后，从机让出总线。第 140 拍的 Z 表示高阻，和主动输出 0 有不同含义。"
+      },
+      {
+        "title": "少发一位",
+        "text": "第 2 帧准备写 A5，却在传完 7 位数据后停下。第 268 拍是该帧最后一次上升沿。核对正常版第 270 拍写使能和第 271 拍存储值。"
+      },
+      {
+        "title": "找到第一处错误",
+        "text": "切到注错版。第 270 拍多出一次写 52，下一拍存储值才变化。继续看第 364 拍，主机第一次在读数据的采样沿看到差异。"
+      },
+      {
+        "title": "再多给八个时钟",
+        "text": "第 4 帧第 556 拍送完最后一位。正常版第 558 拍发出写脉冲，第 559 拍存入 69。继续到片选拉高，确认没有第二次写。"
+      }
+    ],
+    "challenge": "只看主机能接触的引脚，重建第 3 帧返回的字节。再打开内部写信号，解释为什么故障版的值恰好是 52。",
+    "quiz": {
+      "q": "第 15 次 SCLK 上升沿之后撤选。此时完整传了 8 位报头和 7 位数据。原版从机应当怎样处理？",
+      "options": [
+        "把剩余最低位补成 0",
+        "丢弃未完成的写，撤选后释放 MISO",
+        "保存已经收到的 7 位，下一帧补齐"
+      ],
+      "answer": 1,
+      "why": "这一帧还缺数据的最后一位。写脉冲只在完整写帧的第 16 次采样后产生。片选撤销后，顶层立即让 MISO 进入高阻态。"
+    }
+  }
+]

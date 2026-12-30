@@ -1,0 +1,139 @@
+UPSTREAM https://github.com/Arvern-Silicon/arvern-ips 6ec96869c094f97edbe229ecf536540741a1a7c3
+MUTANT IRQ_EN_STUCK0_BIT2 apb_i2s/rtl/verilog/apb_i2s.v:373
+SOURCE apb_i2s.v SHA256 b3655526b7bacce47d5ec8e263d543c8f6648dc7498b387e85b7c8b4272f4c41
+SOURCE apb_i2s_core.v SHA256 e8947ee256bb478b8171f5585ea4334f95194f8e9137fbe99a295122d104c8e0
+SOURCE apb_i2s_fifo.v SHA256 d9af9310eb7df8993431ddf189354b614b19245936ae0de63a24ab7f757bc4d0
+SOURCE arv_and.v SHA256 b44300a56135d51425112b28fe5d24e872b246041f33776e199ea810c9c7f01a
+SOURCE arv_cgate.v SHA256 fd717b1949b3476c7a1a0c09eb79d270da1db74fbd88b8f45a1f685c9a36d9b6
+SOURCE arv_ipdff.v SHA256 243bdf1973d2477d417cc19d1841a8a3fbaf5226944b3bb6eacd774ec58f80d6
+SOURCE arv_ipdff_sinit.v SHA256 3eaa5feedc831fa627659dfea9c09be687c0ab66682dd0cdcbf7633f6e4dbecf
+SOURCE arv_or.v SHA256 ebb610e84d2fddc14211ddab953f7badc07b14be928ef77b24dacddf7c9f4d8f
+SOURCE arv_osc_ctrl.v SHA256 ea678a1a844000337e9ee9012e59b6885af030cc9f54abec404e041dafed6489
+SOURCE arv_reset_gen.v SHA256 e5e94eba22f309209e128fb9f7bbd6498f9ea1005a393a2120b7576f6e57b98f
+SOURCE arv_synchronizer.v SHA256 79fded8ed35853ba08664f71066fcedd24e556430327f80facfba6e98c00a32e
+SOURCE fixture.sv SHA256 e306c6d930622006f65ccdee682b4f21866092aa0a4c0e95da1053fc5a222d66
+$ xvlog -sv -L uvm apb_i2s.v apb_i2s_core.v apb_i2s_fifo.v arv_and.v arv_cgate.v arv_ipdff.v arv_ipdff_sinit.v arv_or.v arv_osc_ctrl.v arv_reset_gen.v arv_synchronizer.v fixture.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "apb_i2s.v" into library work
+INFO: [VRFC 10-311] analyzing module apb_i2s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "apb_i2s_core.v" into library work
+INFO: [VRFC 10-311] analyzing module apb_i2s_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "apb_i2s_fifo.v" into library work
+INFO: [VRFC 10-311] analyzing module apb_i2s_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_and.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_and
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_cgate.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_cgate
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_ipdff.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_ipdff
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_ipdff_sinit.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_ipdff_sinit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_or.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_or
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_osc_ctrl.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_osc_ctrl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_reset_gen.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_reset_gen
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "arv_synchronizer.v" into library work
+INFO: [VRFC 10-311] analyzing module arv_synchronizer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "fixture.sv" into library work
+INFO: [VRFC 10-311] analyzing module bitlab
+EXIT 0
+$ xelab -L uvm bitlab -s irq_bash -mt 2 -timescale 1ns/1ps
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -L uvm bitlab -s irq_bash -mt 2 -timescale 1ns/1ps 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4468] File : <uvm>/xlnx_uvm_package.sv, Line : 25994, RANDC variable size more than 8 bits. This will be treated as a RAND variable instead.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling module work.arv_ipdff(WIDTH=2,RST_VAL=2'b11)
+Compiling module work.arv_ipdff(RST_VAL=1'b1)
+Compiling module work.arv_ipdff(WIDTH=3)
+Compiling module work.arv_ipdff_default
+Compiling module work.arv_ipdff(WIDTH=2)
+Compiling module work.arv_ipdff(WIDTH=8)
+Compiling module work.arv_ipdff(WIDTH=7)
+Compiling module work.arv_ipdff(WIDTH=6,RST_VAL=6'b010...
+Compiling module work.arv_ipdff(WIDTH=9)
+Compiling module work.arv_ipdff(WIDTH=6)
+Compiling module work.arv_ipdff(WIDTH=5)
+Compiling module work.arv_ipdff(WIDTH=32)
+Compiling module work.arv_synchronizer_default
+Compiling module work.arv_ipdff(WIDTH=16)
+Compiling module work.apb_i2s_core(TX_EN=1'b1,RX_EN=1'...
+Compiling module work.arv_ipdff(WIDTH=33)
+Compiling module work.apb_i2s_fifo_default
+Compiling module work.arv_ipdff(WIDTH=17)
+Compiling module work.arv_ipdff(WIDTH=4)
+Compiling module work.apb_i2s_default
+Compiling module work.bitlab
+Built simulation snapshot irq_bash
+EXIT 0
+case.args
+-testplusarg CASE=resource
+$ xsim irq_bash -R -f case.args -sv_seed 1
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/irq_bash/xsim_script.tcl
+# xsim {irq_bash} -testplusarg CASE=resource -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+UVM_INFO <uvm>/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test bash_test...
+UVM_INFO <uvm>/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+BASH_START case=resource mask_bit2=0 resource_zero=1 initial=00000000
+BASH_END writes=0 reads=0 write_or=00000000 desired=00000000 errors=0
+BASH_PIN ns=95 n=1 source=DIRECT wr=1 addr=14 strb=f data=00000004
+BASH_PIN ns=125 n=2 source=DIRECT wr=0 addr=14 strb=0 data=00000000
+BASH_DIRECT expected=00000004 actual=00000000 match=0 total=2
+UVM_INFO <uvm>/xlnx_uvm_package.sv(19968) @ 130000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO <uvm>/xlnx_uvm_package.sv(13673) @ 130000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    4
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+$finish called at time : 130 ns : File "<uvm>/xlnx_uvm_package.sv" Line 18699
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 09:20:27 2026...
+EXIT 0

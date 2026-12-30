@@ -1,0 +1,227 @@
+{
+  "project": "ram",
+  "commit": "d5a1ee7f30d06dfbb910a0aea5444253d8471245",
+  "source": "src/classroom.sv",
+  "rtl": "labs/peripheral/vendor/ram/rtl/simple_dual_port_ram.sv",
+  "components": [
+    {
+      "id": "interface",
+      "name": "ram_if",
+      "line": 4,
+      "end": 9,
+      "role": "集中保存时钟、驱动和观测信号。valid 仅供测试台识别样本。"
+    },
+    {
+      "id": "item",
+      "name": "ram_item",
+      "line": 16,
+      "end": 25,
+      "role": "描述一拍的写控制、两个地址、写数据和观察到的读数据。"
+    },
+    {
+      "id": "sequence",
+      "name": "ram_seq",
+      "line": 27,
+      "end": 45,
+      "role": "按顺序交付四个确定的事务。每笔创建一个新对象。"
+    },
+    {
+      "id": "driver",
+      "name": "ram_driver",
+      "line": 47,
+      "end": 68,
+      "role": "向定序器取事务，在下降沿设置引脚，调用 item_done 确认已驱动。"
+    },
+    {
+      "id": "monitor",
+      "name": "ram_monitor",
+      "line": 70,
+      "end": 97,
+      "role": "上升沿锁存输入，等待读数据稳定，创建独立的观察对象并发布。"
+    },
+    {
+      "id": "scoreboard",
+      "name": "ram_scoreboard",
+      "line": 99,
+      "end": 115,
+      "role": "从观测记录重建内存，检查每次读取，累计数据差异。"
+    },
+    {
+      "id": "env",
+      "name": "ram_env",
+      "line": 117,
+      "end": 146,
+      "role": "创建四个子组件，取回虚接口，连接激励和分析两条路径。"
+    },
+    {
+      "id": "test",
+      "name": "ram_test",
+      "line": 148,
+      "end": 179,
+      "role": "持有运行阶段的 objection，等待最后一次发布，收尾检查有无漏检。"
+    },
+    {
+      "id": "top",
+      "name": "top",
+      "line": 182,
+      "end": 202,
+      "role": "例化原始 RAM 和接口，提供时钟，登记接口句柄，启动 UVM。"
+    }
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "title": "让测试入口找到引脚",
+      "line": 182,
+      "end": 195,
+      "anchor": "LAB_START ns=0",
+      "text": "先在 top 例化 bus 和 DUT。set 与 run_test 在同一个 initial 中依次执行，接口句柄登记在 uvm_test_top.env 的 vif 字段。run_test 根据注册名创建 ram_test。"
+    },
+    {
+      "id": "build",
+      "title": "创建组件树",
+      "line": 126,
+      "end": 137,
+      "anchor": "LAB_BUILD ns=0",
+      "text": "ram_test 的 build_phase 在第 154–157 行创建 env。轮到 env 时，先读取 vif，再通过工厂创建定序器、驱动器、监视器和计分板。children=4 只数 env 的直接子组件。"
+    },
+    {
+      "id": "connect",
+      "title": "连接请求和观测",
+      "line": 138,
+      "end": 145,
+      "anchor": "LAB_LINK ns=0",
+      "text": "驱动器从定序器拉取请求。监视器向计分板推送已观测到的对象。连接关系在 connect_phase 注册，到 start_of_simulation_phase 才读取实际连接数。"
+    },
+    {
+      "id": "raise",
+      "title": "让运行阶段保持活动",
+      "line": 158,
+      "end": 163,
+      "anchor": "LAB_RAISE ns=0",
+      "text": "测试用例先升起 objection，再创建并启动序列。序列通过 env.seqr 把请求交给驱动器。"
+    },
+    {
+      "id": "plan",
+      "title": "列出四笔事务",
+      "line": 32,
+      "end": 44,
+      "anchor": "LAB_DRIVE ns=10",
+      "text": "第一笔写地址 1 并读同址。第二笔写地址 6，同时继续读地址 1。第三笔覆盖地址 1，第四笔只读地址 6。请求以 finish_item 交付，不直接改写引脚。"
+    },
+    {
+      "id": "drive",
+      "title": "把事务变成引脚",
+      "line": 54,
+      "end": 67,
+      "anchor": "LAB_DRIVE ns=30",
+      "text": "第 3 笔在 30 ns 下降沿驱动。item_done 表示当前请求已放到引脚，数据还没在 35 ns 写入 RAM。valid 是本课额外的采样标记。"
+    },
+    {
+      "id": "pin",
+      "title": "核对独立探针",
+      "line": 196,
+      "end": 200,
+      "anchor": "LAB_PIN ns=36",
+      "text": "35 ns 上升沿执行同步写，非阻塞更新后异步读口能看到 C3。探针在 36 ns 直接读取引脚，独立于监视器的分析端口。"
+    },
+    {
+      "id": "monitor",
+      "title": "发布实测对象",
+      "line": 81,
+      "end": 96,
+      "anchor": "LAB_MON ns=37",
+      "text": "正常组在上升沿后 2 ns 读取数据并调用 ap.write。提前采样组在上升沿就取值，延迟到同一时刻发布。日志中的 ns 是发布时刻。"
+    },
+    {
+      "id": "score",
+      "title": "比对读数据",
+      "line": 106,
+      "end": 114,
+      "anchor": "LAB_COMPARE ns=37",
+      "text": "订阅者的 write 在 ap.write 调用期间同步执行。先按实际写使能更新参考数组，再按实际读地址比较。出现未知值时不能当作正确数据。"
+    },
+    {
+      "id": "drain",
+      "title": "等到最后一次发布",
+      "line": 163,
+      "end": 168,
+      "anchor": "LAB_SEQ_END ns=40",
+      "text": "序列在 40 ns 返回时，第 4 个请求只完成了驱动。第 3 次发布已在 37 ns 结束，下一次发布要等到 47 ns。这里的 wait_trigger 依赖这条固定时序。"
+    },
+    {
+      "id": "drop",
+      "title": "释放运行阶段",
+      "line": 165,
+      "end": 168,
+      "anchor": "LAB_DROP ns=47",
+      "text": "监视器调用 ap.write 返回后才触发 published，测试用例随后降低 objection。最后一条记录已经发送，是否有人收到还要查连接和比对数。"
+    },
+    {
+      "id": "check",
+      "title": "查清是否每笔都比过",
+      "line": 169,
+      "end": 178,
+      "anchor": "RESULT case=normal",
+      "text": "核对 4 笔驱动、4 笔观察、4 次比对，再看数据差异数。错误由 check_phase 汇总，errors 只统计计分板的数据差异，不等于 UVM_ERROR 报告条数。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "normal",
+      "title": "四笔都完成",
+      "log": "logs/normal.log",
+      "result": "RESULT case=normal sent=4 samples=4 compared=4 errors=0 end_ns=47",
+      "code": "",
+      "sent": 4,
+      "samples": 4,
+      "compared": 4,
+      "errors": 0,
+      "endNs": 47,
+      "focus": "LAB_COMPARE ns=47",
+      "detail": "地址 1 先写入 3C，随后改成 C3。末笔读地址 6 得到 A5。监视器每次发布都到达计分板。"
+    },
+    {
+      "id": "unwired",
+      "title": "漏接分析端口",
+      "log": "logs/unwired.log",
+      "result": "RESULT case=unwired sent=4 samples=4 compared=0 errors=0 end_ns=47",
+      "code": "MISSING_LINK",
+      "sent": 4,
+      "samples": 4,
+      "compared": 0,
+      "errors": 0,
+      "endNs": 47,
+      "focus": "LAB_LINK ns=0 driver=1 monitor=0",
+      "detail": "激励路径完整，监视器也发布了 4 次。因为漏接分析端口，计分板没有调用过 write。零数据差异不能说明比对通过。"
+    },
+    {
+      "id": "early",
+      "title": "读取早了一步",
+      "log": "logs/early.log",
+      "result": "RESULT case=early sent=4 samples=4 compared=4 errors=2 end_ns=47",
+      "code": "READ_MISMATCH",
+      "sent": 4,
+      "samples": 4,
+      "compared": 4,
+      "errors": 2,
+      "endNs": 47,
+      "focus": "LAB_COMPARE ns=17",
+      "detail": "第 1、3 笔在写入完成前采样，分别看到未初始化的 xx 和旧值 3C。16、36 ns 的独立探针已看到正确值 3C、C3。两处数据差异汇总为一条 UVM_ERROR。"
+    },
+    {
+      "id": "drop",
+      "title": "序列返回就结束",
+      "log": "logs/drop.log",
+      "result": "RESULT case=drop sent=4 samples=3 compared=3 errors=0 end_ns=40",
+      "code": "MISSING_SAMPLE",
+      "sent": 4,
+      "samples": 3,
+      "compared": 3,
+      "errors": 0,
+      "endNs": 40,
+      "focus": "LAB_DROP ns=40",
+      "detail": "第 4 笔在 40 ns 已驱动。若此时立即放下 objection，运行阶段结束，45 ns 的采样沿没有到来。计分板前三笔都对，仍漏检末笔。"
+    }
+  ]
+}

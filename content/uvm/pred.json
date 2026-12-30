@@ -1,0 +1,92 @@
+[
+  {
+    "id": "uvm-pred-hook",
+    "title": "总线写成功，为什么镜像应该保持不变",
+    "subtitle": "让总线监视器和寄存器预测器各保留一份证据，解释忙时写入。",
+    "minutes": 25,
+    "project": "apbsram",
+    "body": [
+      {
+        "title": "先问成功的是哪一步",
+        "text": "APB 的 WDATA 寄存器暂存准备写入 SRAM 的数据。在第 4 笔访问，105 ns 时，CTRL 的 START 发起一次写操作。根据本模块的三拍延迟，内部到 135 ns 才完成。第 5 笔在 125 ns 向 WDATA 写 FEEDFACE。PREADY=1、PSLVERR=0，APB 访问顺利结束。apb_regs.sv 第 70 行还要求 !sram_busy，所以原来的 11223344 必须保留。"
+      },
+      {
+        "title": "从总线记录走到寄存器条目",
+        "text": "监视器在访问完成沿复制方向、原始地址和数据。fixture.sv 第 102 行起，它根据旧 EN、已接受的 START 和时钟周期推算 BUSY，没有读取 DUT 内部忙信号。适配器把总线样本转换成 UVM 寄存器操作。精读文件第 170–172 行查表，只有命中才有后面的寄存器条目。课堂模型只登记 WDATA，第 3、4、8 笔 CTRL 没有寄存器发布，属于预期。"
+      },
+      {
+        "title": "按地址查表也需要理解这个外设",
+        "text": "本模块用 PADDR[7:2] 译码，按模块规格给地址 0F 写入会命中 0C 的 WDATA。本例用这个别名刻意测试适配器，不能由此推广到其他 APB 设备。对比 alias 和 normal 第 76 行起的日志，前者把 0F 原样送去查表，第 1 笔没有 PRED_PUB，直到第 2 笔用规范地址读时才报镜像不符。"
+      },
+      {
+        "title": "pre_predict 能改什么",
+        "text": "在精读文件第 220–230 行，操作已拼好，随后调用可重写的 pre_predict。课堂实现位于 fixture.sv 第 76–91 行。写 WDATA 且处于 BUSY 时，钩子用旧镜像替换待预测的值。它只更改预测器手里的寄存器条目，总线样本与硬件都未改动。第 241 行执行 do_predict，第 253 行才经 reg_ap 通知订阅者。"
+      },
+      {
+        "title": "把两份值都留下",
+        "text": "normal 第 92–96 行，原始 PRED_PIN 和转换后的 PRED_MAP 都是 FEEDFACE。钩子记录 keep=1，调整后的 value 是 11223344。订阅者收到的 PRED_PUB.value 与更新后的 mirror 都是 11223344。切到 busy，第 94 行 keep=0，镜像被错误地改为 FEEDFACE。只拿 reg_ap 的值还原引脚写数据，就会把这两种证据混为一谈。"
+      }
+    ],
+    "pitfall": "依靠当前镜像来保持旧值，前提是之前预测和复位都可靠。一个原本已经错的镜像，经过“保持”仍然会错。此处在单线程、单拍、无重入的 write 调用期间暂存忙状态，不能直接套到多拍交错总线。",
+    "exercise": "把 normal 与 busy 的第 5 笔写成四列，依次填引脚数据、适配后数据、钩子调整值、发布后的镜像。然后只看第 6 笔引脚读回，选出哪个预测与硬件一致。",
+    "quiz": {
+      "q": "此时 SRAM 正忙，旧镜像为 11223344。主机对 WDATA 写 FEEDFACE 且没有总线错误。正常策略下，哪组证据正确？",
+      "options": [
+        "引脚 FEEDFACE，发布值 11223344",
+        "引脚 11223344，发布值 FEEDFACE",
+        "两者都是 FEEDFACE，收到应答就表示写入寄存器"
+      ],
+      "answer": 0,
+      "why": "该模块忙时忽略 WDATA 写入。引脚保留真实请求，预测钩子把待更新的值改回原镜像。"
+    },
+    "file": "core/src/reg/uvm_reg_predictor.svh",
+    "line": 219,
+    "end": 254,
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg_predictor.svh#L219-L254"
+  },
+  {
+    "id": "uvm-pred-check",
+    "title": "最后读回一致，先前的错配去哪了",
+    "subtitle": "核对读前镜像与报告顺序，识别自动检查关闭时的静默漏检。",
+    "minutes": 26,
+    "project": "apbsram",
+    "body": [
+      {
+        "title": "读之前先留一张快照",
+        "text": "切到 busy。第 5 笔的硬件写入被忽略，验证环境却预测成 FEEDFACE。第 6 笔在 145 ns 读到 11223344。监视器在调用分析端口之前保存旧镜像，第 97 行因此同时看得见 data=11223344、before=feedface 和 stale=1。这里的 stale 是课堂监视器额外统计的读前不一致，不是 UVM 库的报错计数。"
+      },
+      {
+        "title": "实际比较了哪些位",
+        "text": "回到 uvm_reg_predictor.svh 第 224–230 行。读操作开启 check_on_read 且状态不为 UVM_NOT_OK 时，预测器用旧镜像和本次读数调用 do_check，之后才进入 pre_predict。下方 uvm_reg.svh 第 2780–2788 行按字段生成需检查的位掩码。本例只有一个 32 位 RW 字段 payload，默认参与比较，所以低 32 位都有效。第 2790 行用掩码筛选后比较，发现不符转到第 2795–2798 行处理。"
+      },
+      {
+        "title": "一处错配，为什么有两行报告",
+        "text": "精读版第 2802–2837 行由错误服务先报寄存器，再查字段。实跑使用 XSim 2023.2 自带的 UVM 1.2，库行号和输出格式有差异。busy 第 99 行是 UVM_ERROR，第 100 行是字段详情 UVM_INFO，两行的 ID 都是 RegModel。汇总里该 ID 计 2 次，严重级别 UVM_ERROR 只计 1 次。第 101 行才进入钩子，第 102 行发布更新后的正确值。"
+      },
+      {
+        "title": "只关掉比较，读仍然会更新镜像",
+        "text": "切到 quiet。第 5 笔同样漏了忙时策略，第 6 笔依然 stale=1。关闭 check_on_read 后没有那两行报告，钩子和发布照常发生，镜像已回到 11223344。只查最终镜像或只数 UVM_ERROR 都无法证明预测没有出错。"
+      },
+      {
+        "title": "复位也能使旧镜像失效",
+        "text": "reset 第 110 行，188 ns 时拉低硬件复位，却未同步调用模型 reset。WDATA 硬件值被清零，模型仍是 55667788。第 9 笔在 225 ns 读出 0，先报错再用 0 更新镜像，第 10 笔不再报错。这里的硬复位不是一笔 APB 写操作，单靠预测器监听总线不会收到复位通知。"
+      }
+    ],
+    "pitfall": "想在同一笔读的 pre_predict 中补救已经发生的 do_check，时机太晚。应在写入预测时处理存储策略，在复位事件发生时同步模型，并保留读前快照。",
+    "exercise": "比较 normal、busy 和 quiet 的第 97 行起记录，分别写出读前镜像、总线读数、RegModel 消息条数和读后镜像。再找 reset 的第 9、10 笔，解释两次引脚相同却只报了一次错。",
+    "quiz": {
+      "q": "一笔读的旧镜像 FEEDFACE 与引脚值 11223344 不同。旁路统计 stale=1，UVM_ERROR=0，发布后的镜像为 11223344。哪种配置和记录最吻合？",
+      "options": [
+        "预测器没有收到这笔读，也没有更新镜像",
+        "打开检查后，pre_predict 取消了此前的错误报告",
+        "关闭了读时检查，读预测仍用真实读数更新了镜像"
+      ],
+      "answer": 2,
+      "why": "本实验 quiet 跳过 do_check，读预测和发布仍执行。应把读前状态、引脚原值和报告按顺序放在一起。"
+    },
+    "file": "core/src/reg/uvm_reg.svh",
+    "line": 2776,
+    "end": 2837,
+    "url": "https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/reg/uvm_reg.svh#L2776-L2837"
+  }
+]

@@ -1,0 +1,54 @@
+SHA256 c0f987613da0773d00d7876b086c6bfda9623b238afc618ab3105d62d13cd1cf startup.v
+SHA256 2c6144a9a7dd7ef029ed573afca735fe9f8925a0387463a4f98e566f1c8782a0 vga_timing.v
+SHA256 feddf1584249f0098d5e392af0d30812f27e0b81f0146d3d8c9386d6df26d69d test_pattern.v
+SHA256 944ac2c6cd2913ff1c978d6d2f78af5dbc938b35122d4630958529989d08131e vga_top.v
+$ xvlog startup.v vga_timing.v test_pattern.v vga_top.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "<work>/startup.v" into library work
+INFO: [VRFC 10-311] analyzing module startup
+INFO: [VRFC 10-2263] Analyzing Verilog file "<work>/vga_timing.v" into library work
+INFO: [VRFC 10-311] analyzing module vga_timing
+INFO: [VRFC 10-2263] Analyzing Verilog file "<work>/test_pattern.v" into library work
+INFO: [VRFC 10-311] analyzing module test_pattern
+INFO: [VRFC 10-2263] Analyzing Verilog file "<work>/vga_top.v" into library work
+INFO: [VRFC 10-311] analyzing module vga_top
+EXIT 0
+$ xelab -mt off startup -s startsim
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: xelab -mt off startup -s startsim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.vga_timing_default
+Compiling module work.test_pattern
+Compiling module work.vga_top
+Compiling module work.startup
+Built simulation snapshot startsim
+EXIT 0
+$ xsim startsim -sv_seed 1 -runall
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/startsim/xsim_script.tcl
+# xsim {startsim} -autoloadwcfg -runall -sv_seed 1
+Time resolution is 1 ps
+run -all
+BOOT ns=10 x=0 active=0 col=0 bars=ff colour=ff rgb=00
+BOOT ns=40 x=0 active=1 col=0 bars=ff colour=ff rgb=00
+BOOT ns=80 x=1 active=1 col=0 bars=ff colour=ff rgb=ff
+BOOT ns=120 x=2 active=1 col=0 bars=ff colour=ff rgb=ff
+BOOT PASS
+$finish called at time : 120 ns : File "<work>/startup.v" Line 25
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 07:53:56 2026...
+EXIT 0

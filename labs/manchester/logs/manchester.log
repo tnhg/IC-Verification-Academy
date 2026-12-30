@@ -1,0 +1,227 @@
+https://github.com/vishrutsharma777/manchester-encoding @ 303153ed639a060edf928f36cc238112378adfd7
+2026-12-29T20:32:18.322893+00:00
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+
+$ node --version
+v20.20.2
+EXIT 0
+
+$ python3 scripts/run_all.py
+
+=== 1/3  error-injection sweep ===
+$ iverilog -g2005 -Iinclude -o sim/tb_link.out rtl/prbs_gen.v rtl/prbs_check.v rtl/manchester_enc.v rtl/manchester_dec.v rtl/link_top.v tb/tb_link.v
+$ vvp sim/tb_link.out
+
+Manchester + PRBS9 link, error-injection sweep (200000 payload bits/case)
+
+| 1-in-N  | injected | 1st half | 2nd half | violations | PRBS errs | checked | mult |
+|---------|----------|----------|----------|------------|-----------|---------|------|
+|       0 |        0 |        0 |        0 |          0 |         0 |  199991 | 0.00 |  expected_viol=0
+|  100000 |        2 |        1 |        1 |          2 |         3 |  199991 | 3.00 |  expected_viol=2
+|   10000 |       43 |       15 |       28 |         43 |        45 |  199991 | 3.00 |  expected_viol=43
+|    1000 |      398 |      190 |      208 |        398 |       570 |  199991 | 3.00 |  expected_viol=398
+|     100 |     3985 |     2004 |     1981 |       3943 |      5896 |  199991 | 2.94 |  expected_viol=3943
+
+ALL CHECKS PASSED
+
+tb/tb_link.v:262: $finish called at 20000600000 (1ps)
+
+=== 2/3  dump RTL PRBS stream ===
+$ iverilog -g2005 -o sim/tb_prbs.out rtl/prbs_gen.v tb/tb_prbs_dump.v
+$ vvp sim/tb_prbs.out
+wrote sim/prbs_rtl.txt (4096 bits of PRBS9)
+tb/tb_prbs_dump.v:52: $finish called at 41020000 (1ps)
+
+=== 3/3  Python golden model + cross-check ===
+$ /usr/bin/python3 scripts/golden_model.py
+==================================================================
+1. PRBS cross-check: Python vs RTL
+==================================================================
+  4096 bits identical.  PASS
+  period is 511 (2^9-1), maximal length.  PASS
+
+==================================================================
+2. Independent Python link model (200000 payload bits/case)
+==================================================================
+| 1-in-N  | injected | 1st half | 2nd half | violations | PRBS errs | mult |
+|---------|----------|----------|----------|------------|-----------|------|
+|       0 |        0 |        0 |        0 |          0 |         0 | 0.00 |
+|  100000 |        2 |        0 |        2 |          2 |         0 | 0.00 |
+|   10000 |       39 |       19 |       20 |         39 |        57 | 3.00 |
+|    1000 |      407 |      216 |      191 |        407 |       648 | 3.00 |
+|     100 |     4010 |     2026 |     1984 |       3962 |      5958 | 2.94 |
+
+GOLDEN MODEL: ALL CHECKS PASSED
+
+All stages completed.
+For the C/MATLAB diff as well:
+  matlab -batch "addpath('scripts'); compare_with_c"
+EXIT 0
+VERIFIED prbs_rtl.txt bytes=4096 sha256=b84250c9dcdcffe3c594e2fe5c4ad88017a0d22cf56d96dd9f4fcd278125d0c8
+VERIFIED link_results.csv bytes=216 sha256=526ea66cbc5750fb16fa4afa8f6f3a41a3450e4269beca1da8fefba98e596786
+MATCH docs/link_results.md 36cf766cba41139c3419415685c0cd5ecf26305933ec40bd746da393960f655e
+
+$ node demo/check_model.js
+PASS  cycle model PRBS == reference LFSR (4096 bits)
+PASS  cycle model PRBS == sim/prbs_rtl.txt (4096 bits)
+PASS  1-in-0: model 0/0/0/0/0/199991  vs RTL 0/0/0/0/0/199991  (viol == parity model)
+PASS  1-in-100000: model 2/1/1/2/3/199991  vs RTL 2/1/1/2/3/199991  (viol == parity model)
+PASS  1-in-10000: model 43/15/28/43/45/199991  vs RTL 43/15/28/43/45/199991  (viol == parity model)
+PASS  1-in-1000: model 398/190/208/398/570/199991  vs RTL 398/190/208/398/570/199991  (viol == parity model)
+PASS  1-in-100: model 3985/2004/1981/3943/5896/199991  vs RTL 3985/2004/1981/3943/5896/199991  (viol == parity model)
+PASS  bug mode, clean channel: 10023 violations in 20000 symbols (50.1 %)
+ALL MODEL CHECKS PASSED
+EXIT 0
+
+$ make all
+iverilog -g2005 -Iinclude -o sim/tb_link.out rtl/prbs_gen.v rtl/prbs_check.v rtl/manchester_enc.v rtl/manchester_dec.v rtl/link_top.v tb/tb_link.v
+vvp sim/tb_link.out
+
+Manchester + PRBS9 link, error-injection sweep (200000 payload bits/case)
+
+| 1-in-N  | injected | 1st half | 2nd half | violations | PRBS errs | checked | mult |
+|---------|----------|----------|----------|------------|-----------|---------|------|
+|       0 |        0 |        0 |        0 |          0 |         0 |  199991 | 0.00 |  expected_viol=0
+|  100000 |        2 |        1 |        1 |          2 |         3 |  199991 | 3.00 |  expected_viol=2
+|   10000 |       43 |       15 |       28 |         43 |        45 |  199991 | 3.00 |  expected_viol=43
+|    1000 |      398 |      190 |      208 |        398 |       570 |  199991 | 3.00 |  expected_viol=398
+|     100 |     3985 |     2004 |     1981 |       3943 |      5896 |  199991 | 2.94 |  expected_viol=3943
+
+ALL CHECKS PASSED
+
+tb/tb_link.v:262: $finish called at 20000600000 (1ps)
+iverilog -g2005 -Iinclude -o sim/tb_prbs.out rtl/prbs_gen.v tb/tb_prbs_dump.v
+vvp sim/tb_prbs.out
+wrote sim/prbs_rtl.txt (4096 bits of PRBS9)
+tb/tb_prbs_dump.v:52: $finish called at 41020000 (1ps)
+python scripts/golden_model.py
+==================================================================
+1. PRBS cross-check: Python vs RTL
+==================================================================
+  4096 bits identical.  PASS
+  period is 511 (2^9-1), maximal length.  PASS
+
+==================================================================
+2. Independent Python link model (200000 payload bits/case)
+==================================================================
+| 1-in-N  | injected | 1st half | 2nd half | violations | PRBS errs | mult |
+|---------|----------|----------|----------|------------|-----------|------|
+|       0 |        0 |        0 |        0 |          0 |         0 | 0.00 |
+|  100000 |        2 |        0 |        2 |          2 |         0 | 0.00 |
+|   10000 |       39 |       19 |       20 |         39 |        57 | 3.00 |
+|    1000 |      407 |      216 |      191 |        407 |       648 | 3.00 |
+|     100 |     4010 |     2026 |     1984 |       3962 |      5958 | 2.94 |
+
+GOLDEN MODEL: ALL CHECKS PASSED
+EXIT 0
+VERIFIED prbs_rtl.txt bytes=4096 sha256=b84250c9dcdcffe3c594e2fe5c4ad88017a0d22cf56d96dd9f4fcd278125d0c8
+VERIFIED link_results.csv bytes=216 sha256=526ea66cbc5750fb16fa4afa8f6f3a41a3450e4269beca1da8fefba98e596786
+MATCH docs/link_results.md 36cf766cba41139c3419415685c0cd5ecf26305933ec40bd746da393960f655e
+
+$ node demo/check_model.js
+PASS  cycle model PRBS == reference LFSR (4096 bits)
+PASS  cycle model PRBS == sim/prbs_rtl.txt (4096 bits)
+PASS  1-in-0: model 0/0/0/0/0/199991  vs RTL 0/0/0/0/0/199991  (viol == parity model)
+PASS  1-in-100000: model 2/1/1/2/3/199991  vs RTL 2/1/1/2/3/199991  (viol == parity model)
+PASS  1-in-10000: model 43/15/28/43/45/199991  vs RTL 43/15/28/43/45/199991  (viol == parity model)
+PASS  1-in-1000: model 398/190/208/398/570/199991  vs RTL 398/190/208/398/570/199991  (viol == parity model)
+PASS  1-in-100: model 3985/2004/1981/3943/5896/199991  vs RTL 3985/2004/1981/3943/5896/199991  (viol == parity model)
+PASS  bug mode, clean channel: 10023 violations in 20000 symbols (50.1 %)
+ALL MODEL CHECKS PASSED
+EXIT 0
+
+$ iverilog -g2012 -Wall -s pairs -o pairs.vvp rtl/manchester_enc.v rtl/manchester_dec.v rtl/prbs_gen.v rtl/prbs_check.v rtl/link_top.v pairs.sv
+EXIT 0
+
+$ vvp -N pairs.vvp
+PAIRS PASS rows=32 changed=16 illegal=16
+pairs.sv:55: $finish called at 2086000 (1ps)
+EXIT 0
+VERIFIED pairs.txt bytes=608 sha256=866dd51079ed96fa94f57a5208df0e7ccdcb46e6049c1da3d7fd0d8223dff3b8
+
+$ iverilog -g2012 -Wall -s stalls -o stalls.vvp rtl/manchester_enc.v rtl/manchester_dec.v rtl/prbs_gen.v rtl/prbs_check.v rtl/link_top.v stalls.sv
+EXIT 0
+
+$ vvp -N stalls.vvp
+STALLS PASS masks=4096 clocks=61440 halves=26624 delivered=13312
+stalls.sv:43: $finish called at 655366000 (1ps)
+EXIT 0
+
+$ iverilog -g2012 -Wall -s sweep -o sweep.vvp rtl/manchester_enc.v rtl/manchester_dec.v rtl/prbs_gen.v rtl/prbs_check.v rtl/link_top.v sweep.sv
+EXIT 0
+
+$ vvp -N sweep.vvp
+SWEEP PASS rows=3241 words=129640 changed=3200 illegal=6320
+sweep.sv:62: $finish called at 2690036000 (1ps)
+EXIT 0
+VERIFIED sweep.txt bytes=47815 sha256=b6ab44d85f23b6ab55960957775a581e60021cf51274ac48523ee4d352f96c02
+
+$ iverilog -g2012 -Wall -s timeline -o timeline.vvp rtl/manchester_enc.v rtl/manchester_dec.v rtl/prbs_gen.v rtl/prbs_check.v rtl/link_top.v timeline.sv
+EXIT 0
+
+$ vvp -N timeline.vvp
+TRACE tick=0 rst_n=0 en=0 delayed=0 dec=0 wire=0 slot=0
+AFTER tick=0 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=0 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=1 rst_n=1 en=0 delayed=0 dec=0 wire=0 slot=0
+AFTER tick=1 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=0 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=2 rst_n=1 en=1 delayed=0 dec=0 wire=0 slot=0
+AFTER tick=2 tx=0 next_slot=0 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=3 rst_n=1 en=0 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=3 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=4 rst_n=1 en=0 delayed=0 dec=0 wire=0 slot=1
+AFTER tick=4 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=5 rst_n=1 en=1 delayed=0 dec=0 wire=0 slot=1
+AFTER tick=5 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=1 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=6 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=6 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=2 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=7 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=7 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=2 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=8 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=8 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=3 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=9 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=9 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=3 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=10 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=10 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=4 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=11 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=11 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=4 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=12 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=12 tx=1 next_slot=0 valid=1 bit=0 viol=0 sent=5 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=13 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=0
+AFTER tick=13 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=5 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=14 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=1
+AFTER tick=14 tx=0 next_slot=0 valid=1 bit=1 viol=0 sent=6 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=15 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=15 tx=1 next_slot=1 valid=0 bit=1 viol=0 sent=6 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=16 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=16 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=7 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=17 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=17 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=7 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=18 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=18 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=8 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=19 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=19 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=8 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=20 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=20 tx=1 next_slot=0 valid=1 bit=0 viol=0 sent=9 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=21 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=0
+AFTER tick=21 tx=0 next_slot=1 valid=0 bit=0 viol=0 sent=9 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=22 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=1
+AFTER tick=22 tx=1 next_slot=0 valid=1 bit=1 viol=0 sent=10 locked=0 checked=0 errors=0 illegal=0
+TRACE tick=23 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=0
+AFTER tick=23 tx=0 next_slot=1 valid=0 bit=1 viol=0 sent=10 locked=1 checked=0 errors=0 illegal=0
+TRACE tick=24 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=1
+AFTER tick=24 tx=0 next_slot=0 valid=1 bit=1 viol=0 sent=11 locked=1 checked=0 errors=0 illegal=0
+TRACE tick=25 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=25 tx=1 next_slot=1 valid=0 bit=1 viol=0 sent=11 locked=1 checked=1 errors=0 illegal=0
+TRACE tick=26 rst_n=1 en=1 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=26 tx=0 next_slot=0 valid=1 bit=0 viol=0 sent=12 locked=1 checked=1 errors=0 illegal=0
+TRACE tick=27 rst_n=1 en=1 delayed=1 dec=1 wire=0 slot=0
+AFTER tick=27 tx=1 next_slot=1 valid=0 bit=0 viol=0 sent=12 locked=1 checked=2 errors=0 illegal=0
+TRACE tick=28 rst_n=1 en=0 delayed=1 dec=1 wire=1 slot=1
+AFTER tick=28 tx=1 next_slot=0 valid=1 bit=0 viol=0 sent=12 locked=1 checked=2 errors=0 illegal=0
+TRACE tick=29 rst_n=1 en=0 delayed=0 dec=0 wire=1 slot=0
+AFTER tick=29 tx=1 next_slot=0 valid=0 bit=0 viol=0 sent=12 locked=1 checked=3 errors=0 illegal=0
+TIMELINE PASS ticks=30 sent=12 received=12 checked=3
+timeline.sv:36: $finish called at 306000 (1ps)
+EXIT 0
+PASS manchester | 5 upstream rates | 4096-bit check | 4 independent probes

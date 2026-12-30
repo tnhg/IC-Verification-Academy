@@ -1,0 +1,98 @@
+[
+  {
+    "id": "syncfifo",
+    "title": "同步 FIFO 的同拍读写",
+    "subtitle": "观察四个物理槽，追踪空、满和中间状态下真正生效的读写。",
+    "level": "入门",
+    "tags": [
+      "FIFO",
+      "并发读写",
+      "记分板",
+      "故障注入"
+    ],
+    "minutes": 65,
+    "repo": "https://github.com/sindhelohitaksh/sync-fifo-verilog",
+    "commit": "910320179f77c9fd10a5a360f47b815938b0eb7d",
+    "license": "MIT",
+    "tool": "Icarus Verilog 12.0 · Verilator 5.020 · Python 3",
+    "command": "python labs/syncfifo/run.py syncfifo",
+    "passed": 14,
+    "log": "logs/syncfifo.log",
+    "summary": "原版 10 组自检和 4 组独立检查通过。独立测试枚举深度 2 的 16,807 条五拍操作序列，核对深度 4 的 320 组位置和控制组合，另做深度 16 压力测试和 19 拍定向回放。原仓库 4 个故障均被检出，lint 无诊断。故障和 lint 单独统计。范围限同步、二次幂深度。",
+    "files": [
+      {
+        "path": "vendor/syncfifo/rtl/sync_fifo.v",
+        "note": "第 19–44 行看指针、空满与读写许可，第 52–74 行对照 BUG_4 和原版。"
+      },
+      {
+        "path": "vendor/syncfifo/tb/tb_sync_fifo.v",
+        "note": "第 159、217 行附近查看两种深度的参考模型，第 350 行附近查看并发测试。"
+      },
+      {
+        "path": "timeline.sv",
+        "note": "查看四槽实测的驱动与沿后采样，第 51 行是独立自检的失败出口。"
+      },
+      {
+        "path": "logs/syncfifo.fault.log",
+        "note": "第 29 行记录 BUG_4 首个错误的沿后状态，下一行报告 QUEUE_MISMATCH。"
+      },
+      {
+        "path": "vectors.py",
+        "note": "用 deque 建模，生成五拍历史、位置矩阵和压力序列。"
+      },
+      {
+        "path": "replay.sv",
+        "note": "用 SV 逐拍核对数据、数量、空满标志与收尾。"
+      },
+      {
+        "path": "logs/positions.txt",
+        "note": "实测 320 组组合。依次读沿前 rp、wp、占用量、三位控制、输入、沿后占用量、读输出。"
+      },
+      {
+        "path": "vendor/syncfifo/Makefile",
+        "note": "原版的 test、mutate 和 lint 目标。"
+      },
+      {
+        "path": "run.py",
+        "note": "复跑并检查原版和独立探针，异常退出与预期故障有不同判据。"
+      },
+      {
+        "path": "README.md",
+        "note": "固定来源、工具准备、计数口径和验证边界。"
+      },
+      {
+        "path": "witness.sv",
+        "note": "深度 2，只写不读。每串请求前复位，采样沿前、沿后各读一次。"
+      },
+      {
+        "path": "logs/witness.log",
+        "note": "正常与 BUG_1 各 124 条输入。pre 与 full 是本拍采样值，after 是沿后 1 ns 的观察。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先判断同拍请求",
+        "text": "分别停在第 1、6、9 拍，只看沿前的 full 和 empty，预测写入和读取是否会生效。对照沿后数据，解释为什么 E5 要到第 7 拍才被写入。"
+      },
+      {
+        "title": "把槽位还原成队列",
+        "text": "第 11 拍沿后 wp=0、rp=5。从 rp 的低两位开始数三个槽。先写下三个字节，再核实接下来三次读输出。"
+      },
+      {
+        "title": "独立检查后再注错",
+        "text": "按 README 准备工具，复跑完整回归。随后执行 python labs/syncfifo/run.py syncfifo --fault，比较两个日志第 9 拍的读指针和读输出。对照 RTL 里 BUG_4 分支，解释同样的物理内容为什么对应不同有效队列。"
+      }
+    ],
+    "challenge": "在深度 4 的位置矩阵中找出沿前 count=4 且控制为 111 的所有行。预测它们的沿后数量，并说明是否能在该拍写入 EE。用第 6、7 拍追踪一次被拒绝后的重试。",
+    "quiz": {
+      "q": "沿前有效队列是 C3、D4、E5，深度为 4，复位释放，同时请求写 F6 和读取。正确的沿后结果是哪一个？",
+      "options": [
+        "读输出保持 B2，队列有 4 项",
+        "读输出更新为 C3，队列为 D4、E5、F6",
+        "读输出更新为 F6，队列有 3 项"
+      ],
+      "answer": 1,
+      "why": "沿前既非空也非满，两个请求都合法。读走队首 C3，同时把 F6 加到队尾。占用量保持 3。"
+    }
+  }
+]

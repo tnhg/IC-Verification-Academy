@@ -1,0 +1,12 @@
+python -B -u -X utf8 .work\v22-learner\bridge_ui.py --shots .work\v22-learner\shots
+PASS 320px: 3 stations, corrections, exact evidence, week return and work isolation
+PASS 390px: 3 stations, corrections, exact evidence, week return and work isolation
+PASS 1440px: 3 stations, corrections, exact evidence, week return and work isolation
+PASS rejected early-drop
+PASS rejected read-sampling
+PASS rejected wrong-count
+PASS rejected different-case
+PASS rejected different-source
+PASS rejected truncated
+PASS three-environment bridge without simulations
+EXIT 0

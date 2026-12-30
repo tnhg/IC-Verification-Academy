@@ -1,0 +1,74 @@
+https://github.com/Josedg45/pwm-verilog @ e10085df7149e3ac4cc342e7f480bc15eadd289c
+2026-12-29T15:45:56.443761+00:00
+Icarus Verilog version 11.0 (stable) ()
+LIBRARY labs/bonus/.runtime (-B and -M)
+RTL pwm_out <= (counter < duty_reg);
+SHA256 01953d5dd45e79af0302208922017e215ae4c61d57a37c8e309e98f4b0ee2bb1 rtl/pwm.sv
+SHA256 4e5e885ba3dc3e1b6392f597e90b1a71d9c30ee5c9ce43e0e1d8c6e9f29a43a1 pulse_check.sv
+$ iverilog -g2012 -Wall -o sim rtl/pwm.sv tb/tb_pwm.sv
+EXIT 0
+$ vvp sim
+VCD info: dumpfile dump.vcd opened for output.
+PASS: duty=0  high=0/256
+PASS: duty=1  high=1/256
+PASS: duty=64  high=64/256
+PASS: duty=128  high=128/256
+PASS: duty=192  high=192/256
+PASS: duty=255  high=255/256
+PASS: duty 64->192 at 128  current=64 next=192
+PASS: duty 192->64 at 128  current=192 next=64
+--------------------------------
+ALL 8 TESTS PASSED
+--------------------------------
+EXIT 0
+$ iverilog -g2012 -Wall -s pulse_check -Ppulse_check.WIDTH=8 -o pulse rtl/pwm.sv pulse_check.sv
+EXIT 0
+$ vvp pulse
+FRAME width=8 duty=64 next=192 high=64 first=0 last=63
+FRAME width=8 duty=192 next=0 high=192 first=0 last=191
+CHECK shape PASS slots=512
+EXIT 0
+$ iverilog -g2012 -Wall -s pulse_check -Ppulse_check.WIDTH=4 -o pulse rtl/pwm.sv pulse_check.sv
+EXIT 0
+$ vvp pulse
+FRAME width=4 duty=0 next=1 high=0 first=-1 last=-1
+SLOTS 0000000000000000
+FRAME width=4 duty=1 next=2 high=1 first=0 last=0
+SLOTS 1000000000000000
+FRAME width=4 duty=2 next=3 high=2 first=0 last=1
+SLOTS 1100000000000000
+FRAME width=4 duty=3 next=4 high=3 first=0 last=2
+SLOTS 1110000000000000
+FRAME width=4 duty=4 next=5 high=4 first=0 last=3
+SLOTS 1111000000000000
+FRAME width=4 duty=5 next=6 high=5 first=0 last=4
+SLOTS 1111100000000000
+FRAME width=4 duty=6 next=7 high=6 first=0 last=5
+SLOTS 1111110000000000
+FRAME width=4 duty=7 next=8 high=7 first=0 last=6
+SLOTS 1111111000000000
+FRAME width=4 duty=8 next=9 high=8 first=0 last=7
+SLOTS 1111111100000000
+FRAME width=4 duty=9 next=10 high=9 first=0 last=8
+SLOTS 1111111110000000
+FRAME width=4 duty=10 next=11 high=10 first=0 last=9
+SLOTS 1111111111000000
+FRAME width=4 duty=11 next=12 high=11 first=0 last=10
+SLOTS 1111111111100000
+FRAME width=4 duty=12 next=13 high=12 first=0 last=11
+SLOTS 1111111111110000
+FRAME width=4 duty=13 next=14 high=13 first=0 last=12
+SLOTS 1111111111111000
+FRAME width=4 duty=14 next=15 high=14 first=0 last=13
+SLOTS 1111111111111100
+FRAME width=4 duty=15 next=0 high=15 first=0 last=14
+SLOTS 1111111111111110
+FRAME width=4 duty=0 next=8 high=0 first=-1 last=-1
+SLOTS 0000000000000000
+CHECK boundary PASS slots=272
+RESET before_edge=1 after_edge=0 reload=3
+FRAME width=4 duty=3 next=0 high=3 first=0 last=2
+SLOTS 1110000000000000
+CHECK sync_reset PASS
+EXIT 0
+PASS pwm | 8 upstream + 3 independent = 11 tests | 0 failed | 0 skipped

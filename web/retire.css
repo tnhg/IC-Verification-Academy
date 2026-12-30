@@ -1,0 +1,115 @@
+#retireLab {
+  --rtMono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  container-type:inline-size;
+  margin:20px 0;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:clamp(14px,2vw,24px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  background:var(--card);
+  color:var(--text);
+}
+#retireLab [hidden]{display:none}
+#retireLab p{margin:0;font-size:14px;line-height:1.8;white-space:normal}
+#retireLab .rtTitle,#retireLab .rtNav,#retireLab .rtInstruction{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+#retireLab .rtTitle h3,#retireLab .rtNote strong,#retireLab .rtReset summary{
+  display:flex;align-items:center;gap:8px
+}
+#retireLab .rtTitle h3 .ic,#retireLab .rtReset summary .ic:first-child{color:var(--blue)}
+#retireLab .rtTitle small{color:var(--green)}
+#retireLab .rtModes{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--soft)}
+#retireLab .rtModes button{
+  flex:1;min-height:38px;border-radius:7px;font-size:14px;color:var(--body)
+}
+#retireLab .rtModes [aria-pressed=true]{
+  background:var(--card);color:var(--blue);font-weight:600;box-shadow:0 1px 4px #10224c12
+}
+#retireLab .rtSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#retireLab .rtSteps[data-mode=bytes]{grid-template-columns:repeat(9,minmax(0,1fr))}
+#retireLab .rtSteps button{
+  position:relative;display:grid;gap:3px;min-width:0;min-height:56px;padding:6px 0;
+  color:var(--body);background:var(--card);border:1px solid var(--border);border-radius:9px;
+  font:14px/1.25 var(--rtMono);white-space:nowrap
+}
+#retireLab .rtSteps small{color:var(--muted);font-size:12px}
+#retireLab .rtSteps button:hover,#retireLab .rtSteps button[aria-current=step]{
+  border-color:var(--blue);background:var(--tint);color:var(--blue)
+}
+#retireLab .rtSteps button[aria-current=step]{box-shadow:inset 0 0 0 1px currentColor}
+#retireLab .rtSteps button[aria-current=step] small{color:inherit}
+#retireLab .rtSteps .rtFirst:after{
+  content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--bad)
+}
+#retireLab .rtSteps .rtFirst[aria-current=step]{background:var(--rose);color:var(--bad);border-color:var(--bad)}
+#retireLab .rtNav .sub{padding:0 12px;min-height:38px;font-size:13px;gap:3px}
+#retireLab .rtNav button:disabled{cursor:default;color:var(--muted);opacity:.65}
+#retireLab .rtNav output{font-size:13px;color:var(--body);font-variant-numeric:tabular-nums}
+#retireLab .rtDisplay{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#retireLab .rtInstruction{padding-top:13px;border-top:1px solid var(--border)}
+#retireLab .rtInstruction b{font:600 15px/1.5 var(--rtMono)}
+#retireLab .rtPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#retireLab .rtValue{
+  padding:12px 14px;border-radius:10px;background:var(--soft);min-width:0;
+  display:flex;flex-direction:column;gap:4px;justify-content:flex-start
+}
+#retireLab .rtValue small,#retireLab .rtValue span{color:var(--body);font-size:13px}
+#retireLab .rtValue code{font:600 clamp(15px,3.7cqw,20px)/1.5 var(--rtMono);white-space:nowrap}
+#retireLab .rtValue b{font-weight:600;font-size:16px;line-height:1.5}
+#retireLab .rtValue.rtOk{color:var(--green);background:var(--mint)}
+#retireLab .rtValue.rtBad{color:var(--bad);background:var(--rose)}
+#retireLab .rtValue.rtChosen{color:var(--blue);background:var(--tint)}
+#retireLab .rtNote strong{color:var(--body);margin:0 0 3px;font-weight:600;gap:5px}
+#retireLab .rtNote strong.rtAlert{color:var(--bad)}
+#retireLab .rtBinary{display:grid;gap:6px}
+#retireLab .rtBits{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;font-size:13px;color:var(--body)}
+#retireLab .rtBits code{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font:clamp(12px,3cqw,17px)/1.7 var(--rtMono)}
+#retireLab .rtBits code span{white-space:nowrap;text-align:center;background:var(--soft);border-radius:4px}
+#retireLab .rtBits mark{background:var(--mint);color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#retireLab .rtWrongBits mark{background:var(--rose);color:var(--bad)}
+#retireLab .rtZeroBits mark{background:var(--tint);color:var(--blue)}
+#retireLab .rtLanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#retireLab .rtLanes>div{display:grid;justify-items:center;padding:7px 0;border-radius:7px;background:var(--soft);color:var(--body)}
+#retireLab .rtLanes .rtWrite{background:var(--tint);color:var(--blue)}
+#retireLab details summary{cursor:pointer;font-size:13px;font-weight:550;color:var(--body)}
+#retireLab #retireDiff{justify-self:start;color:var(--blue);font-size:13px;font-weight:600;min-height:32px}
+#retireLab #retireDiff:hover,#retireLab summary:hover{text-decoration:underline;text-underline-offset:4px}
+#retireLab .rtReset{padding-top:12px;border-top:1px solid var(--border)}
+#retireLab .rtReset summary{list-style:none;font-size:14px;min-height:36px}
+#retireLab .rtReset summary::-webkit-details-marker{display:none}
+#retireLab .rtReset summary .ic:last-child{margin-left:auto}
+#retireLab .rtReset[open] summary .ic:last-child{transform:rotate(180deg)}
+#retireLab .rtReset>p{margin:10px 0}
+#retireLab pre{
+  margin:8px 0 0;padding:10px 12px;border:0;border-radius:8px;white-space:pre-wrap;
+  overflow-wrap:anywhere;color:var(--body);background:var(--soft);font:12px/1.7 var(--rtMono)
+}
+@container (max-width:555px){
+  #retireLab .rtSteps[data-mode=bytes]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #retireLab .rtSteps[data-mode=bytes] button{display:flex;gap:6px;min-height:43px}
+  #retireLab .rtValue{padding:10px}
+}
+@container (max-width:405px){
+  #retireLab .rtSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #retireLab .rtSteps button,#retireLab .rtSteps[data-mode=bytes] button{display:flex;gap:4px;min-height:43px;font-size:12px}
+  #retireLab .rtSteps .rtFirst:after{width:5px;height:5px;right:3px;top:3px}
+  #retireLab .rtModes button{font-size:13px}
+  #retireLab .rtNav{gap:4px}
+  #retireLab .rtNav .sub{padding:0 7px;gap:2px;min-height:41px}
+  #retireLab .rtNav output{font-size:12px}
+  #retireLab .rtValue{padding:9px 8px}
+  #retireLab .rtValue code{font-size:clamp(12px,4.35cqw,15px)}
+  #retireLab .rtValue small,#retireLab .rtValue span{font-size:12px}
+  #retireLab .rtBits{grid-template-columns:1fr;gap:2px}
+  #retireLab .rtBits code{font-size:clamp(11px,3.8cqw,14px);gap:2px}
+}
+@container (max-width:270px){
+  #retireLab .rtNav .ic{display:none}
+  #retireLab .rtBits code{grid-template-columns:repeat(4,1fr)}
+  #retireLab .rtSteps button,#retireLab .rtSteps[data-mode=bytes] button{display:grid;gap:2px}
+  #retireLab .rtPair{gap:4px}
+  #retireLab .rtValue{padding:8px 5px}
+}

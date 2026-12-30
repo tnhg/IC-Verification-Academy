@@ -1,0 +1,27 @@
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ../support.tcl
+# set_param general.maxThreads 2
+# puts "TOOL [version -short]"
+TOOL 2023.2
+# puts "THREADS [get_param general.maxThreads]"
+THREADS 2
+# set dev [get_parts -quiet xc7a35tcpg236-1]
+# if {[llength $dev]!=1} {error "Missing Artix-7 device database"}
+# puts "PART $dev"
+PART xc7a35tcpg236-1
+# puts "FAMILY [get_property FAMILY $dev]"
+FAMILY artix7
+# puts "PACKAGE [get_property PACKAGE $dev]"
+PACKAGE cpg236
+# puts "SPEED [get_property SPEED $dev]"
+SPEED -1
+# puts "DATABASE_OK"
+DATABASE_OK
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 30 10:13:08 2026...

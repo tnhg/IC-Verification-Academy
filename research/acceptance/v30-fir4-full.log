@@ -1,0 +1,4 @@
+BOARD original wrapper=1 bist=2 interruptions=4 clear_edge=1 bad_reference=60 recovery=4096 capture_3ns=1
+BOARD revision wrapper=1 bist=2 interruptions=4 clear_edge=3 bad_reference=60 recovery=4096 capture_3ns=0
+PASS fir4-board | original=1 revision=1 controlled_faults=detected hardware=untested
+PASS fir4 full | V1/V2=1000381 cycles V3=50042 cycle-stress,102400 stress outputs | 6/6 events | math SAT + protocol BMC/induction | 8 file tests | ROM=4096x35 verified

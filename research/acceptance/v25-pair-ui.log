@@ -1,0 +1,5 @@
+PASS 320 | transfer miss imported from v1 summary without per-question fields
+PASS 320 touch | original corrected in lesson, transfer still due
+PASS 390 | transfer first | both histories, 3 minutes, next interval
+PASS 1440 | export and restore both pending in a fresh profile
+PASS 1440 | original first | both histories, 3 minutes, next interval

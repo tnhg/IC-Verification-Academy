@@ -1,0 +1,35 @@
+{
+  "impl": {
+    "exit": 0,
+    "length": 1241912,
+    "sha": "8b84b81829d546a11441444a4f2f2e2d17077d6ac8e26e74f1a415bb624f5efc",
+    "offset": 156,
+    "sync_to_end": "9d726d5a6925716f9fb0cf4e9e6a33946e6081b9175d7f74db999946b3323be3",
+    "files": {
+      "1-console.log": "db95fa34ae700f918c7078214c8ad131f49c435b9f8e6a013642282add100131",
+      "1-tool.log": "38e2fec0ab9112d99f899e9ee0da605b4cf155a592e694e099ee69996acde8ef",
+      "1-timing.rpt": "ce873db27be448079c7b4b291729ede018f2073dc8387079491d0979f5217205",
+      "1-utilization.rpt": "813ee88a5440d96abf442ccaad9c4ecc1611d640b1d14c13c94b000733ce32cb"
+    }
+  },
+  "repeat": {
+    "exit": 0,
+    "length": 1241912,
+    "sha": "991f2a6392bf9c2ca76c3fb0975302388243ed5017a1dec16d43e482504fec8d",
+    "offset": 156,
+    "sync_to_end": "9d726d5a6925716f9fb0cf4e9e6a33946e6081b9175d7f74db999946b3323be3",
+    "files": {
+      "2-console.log": "b4611c9463ae4eb4a3d5a5236c5a047e8ff1b488e07417d01b60a849f6b84e88",
+      "2-tool.log": "b07c5a3f3b67ad62e8e584eb4af3ac852aacc6086e654ee7deaed5614e881a81",
+      "2-timing.rpt": "c46ad746a0492c8a5e7e66ab17dcdad2b2c463d6f3587fe4ba21f3b82bf0a552",
+      "2-utilization.rpt": "f3cbc2e1c1f0c69d4d3ca1b6694aae4d07f24c96fbf7a1a82e5c80c7b4517c72"
+    }
+  },
+  "inputs": {
+    "rtl/baby_spi_top.v": "994a18ea4f644d49384a9059da9573b45b67eb169950b31c27af92a52d37ef8f",
+    "rtl/spi_regs.v": "1785001721366f7a983217fd3eb5b68704ea9198d50e9be66336379298a5a21a",
+    "rtl/spi_slave.v": "27d047f512c961504b740c22735c369ed63e6ccf7ab8ff3c464ae5b93a20bc7f",
+    "fpga/arty_s7/arty_s7.xdc": "a5b60ba35bfbc6cac66ac5815a3f3af288ab5bb2044598b83d1439da8bd7c760",
+    "fpga/arty_s7/build.tcl": "3010ef1c93f4e9636539a25cde7f136cb7d196f20491be740310e154f01d7f7c"
+  }
+}

@@ -1,0 +1,103 @@
+#routerLab{
+  --rt-mono:Consolas,"Liberation Mono",monospace;
+  --rt-cols:48px minmax(0,1fr) 14% 14% 19%;
+  container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  color:var(--body);margin:20px 0;padding:clamp(12px,1.5vw,18px)
+}
+#routerLab [hidden]{display:none!important}
+#routerLab p{font-size:14px;line-height:1.7;margin:0;white-space:normal;overflow-wrap:anywhere}
+#routerLab button,#routerLab select{font-size:14px;font-weight:550;min-height:37px;gap:4px;border-radius:8px}
+#routerLab .rtHead,#routerLab .rtHead h3,#routerLab .rtHead>div,#routerLab .rtNav,#routerLab .rtOptions{
+  display:flex;align-items:center;gap:8px
+}
+#routerLab .rtHead{justify-content:space-between;flex-wrap:wrap}
+#routerLab .rtHead h3{color:var(--text)}
+#routerLab .rtHead .ic,#routerLab .rtHead button{color:var(--blue)}
+#routerLab .rtHead>div{gap:14px}
+#routerLab .rtHead button,#routerLab details summary{font-size:13px;color:var(--blue)}
+#routerLab .rtHead button:hover,#routerLab details summary:hover{text-decoration:underline;text-underline-offset:4px}
+#routerLab .rtJump,#routerLab .rtModes,#routerLab .rtPair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px
+}
+#routerLab .rtJump{grid-template-columns:repeat(5,minmax(0,1fr))}
+#routerLab .rtJump button,#routerLab .rtModes button,#routerLab .rtOptions button{
+  border:1px solid var(--border);padding:5px 2px;background:var(--card);color:var(--body)
+}
+#routerLab .rtJump button{font-size:13px;gap:6px;background:var(--soft);border-color:transparent}
+#routerLab .rtJump b{font:700 16px/1.1 var(--rt-mono)}
+#routerLab .rtJump [aria-current=step],#routerLab .rtModes [aria-pressed=true],#routerLab .rtOptions button:hover,
+#routerLab .rtJump button:hover,#routerLab .rtModes button:not(:disabled):hover{
+  background:var(--tint);color:var(--blue);border-color:var(--blue)
+}
+#routerLab #routerFault[aria-pressed=true]{background:var(--rose);color:var(--bad);border-color:var(--bad)}
+#routerLab .rtNav button.sub{width:50px;padding:0}
+#routerLab .rtNav select{
+  flex:1;min-width:0;background:var(--card);color:var(--text);
+  border:1px solid var(--border);padding:0 6px;text-align:center
+}
+#routerLab button:disabled{cursor:default;opacity:.54}
+#routerLab #routerPorts,#routerLab .rtRows{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#routerLab .rtCols,#routerLab .rtLane{display:grid;grid-template-columns:var(--rt-cols);align-items:center;text-align:center}
+#routerLab .rtCols,#routerLab #routerTotals{font-size:13px}
+#routerLab .rtRows{background:var(--soft);padding:4px 0;border-radius:10px;gap:0}
+#routerLab .rtLane{min-height:40px}
+#routerLab .rtLane+.rtLane{border-top:1px solid var(--border)}
+#routerLab .rtLane strong,#routerLab .rtBit,#routerLab .rtData b{font:700 16px/1.3 var(--rt-mono);color:var(--text)}
+#routerLab .rtData{display:flex;align-items:center;justify-content:center;gap:10px}
+#routerLab .rtData small{font-size:13px;color:var(--body);white-space:nowrap}
+#routerLab .rtAction{justify-self:center;font-size:13px;background:var(--card);padding:3px 8px;border-radius:7px}
+#routerLab .rtLane[data-action=flow] .rtAction{background:var(--tint);color:var(--blue)}
+#routerLab .rtLane[data-action=wait] .rtAction{background:var(--warm);color:var(--amber)}
+#routerLab .rtLane[data-action=empty] .rtBit,#routerLab .rtLane[data-action=empty] .rtAction{font-weight:400}
+#routerLab .rtLane[data-action=halt] .rtAction,#routerLab #routerHalt{background:var(--rose);color:var(--bad)}
+#routerLab #routerHalt,#routerLab #routerRead,#routerLab #routerAsk{
+  background:var(--tint);border-radius:10px;padding:9px 12px
+}
+#routerLab #routerHalt{background:var(--rose)}
+#routerLab #routerRead>b,#routerLab #routerAsk>b{font-size:14px;color:var(--text)}
+#routerLab #routerCompare{font-size:13px;line-height:1.65}
+#routerLab .rtPair{margin-bottom:6px}
+#routerLab .rtPair>div{display:grid;gap:3px;justify-items:center;background:var(--mint);padding:8px;border-radius:9px}
+#routerLab .rtPair>div:last-child{background:var(--rose);color:var(--bad)}
+#routerLab .rtPair b{font:700 15px/1.4 var(--rt-mono)}
+#routerLab .rtPair small{color:var(--body)}
+#routerLab #routerAsk{background:var(--warm)}
+#routerLab .rtOptions{margin-top:6px}
+#routerLab .rtOptions button{flex:1;min-height:39px;color:var(--blue)}
+#routerLab .rtOptions button[aria-pressed=true]{border-color:var(--bad);color:var(--bad)}
+#routerLab #routerHint:not(:empty){font-size:13px;margin-top:6px}
+#routerLab details{border-top:1px solid var(--border);padding-top:4px}
+#routerLab details summary{cursor:pointer;line-height:2.5;font-size:14px;font-weight:550}
+#routerLab details p{font-size:13px;margin-top:5px}
+#routerLab .rtRaw>div{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:4px;
+  padding:8px 11px;margin-top:6px;border-radius:9px;background:var(--soft)
+}
+#routerLab .rtRaw b{font-size:12px}
+#routerLab .rtRaw code{font:13px/1.5 var(--rt-mono);white-space:pre-wrap;overflow-wrap:anywhere;background:transparent;padding:0}
+@container (max-width:450px){
+  #routerLab .rtHead{gap:1px}
+  #routerLab .rtJump button{flex-direction:column;gap:2px}
+  #routerLab .rtCols,#routerLab .rtLane{--rt-cols:13% minmax(0,1fr) 14% 14% 20%}
+  #routerLab .rtPair b{font-size:13px}
+  #routerLab .rtAction{font-size:12px;padding:3px}
+  #routerLab .rtData{gap:5px}
+  #routerLab .rtData b,#routerLab .rtLane strong,#routerLab .rtBit{font-size:15px}
+  #routerLab .rtData small{font-size:12px}
+  #routerLab .rtNav button.sub{width:39px}
+  #routerLab .rtNav{gap:5px}
+}
+@container (max-width:330px){
+  #routerLab .rtHead{justify-content:center}
+  #routerLab .rtHead h3{width:100%;justify-content:center}
+  #routerLab .rtJump{gap:4px}
+  #routerLab .rtNav button.sub{width:32px}
+  #routerLab .rtNav select{padding:0 2px;font-size:13px}
+  #routerLab .rtPair{grid-template-columns:minmax(0,1fr);gap:3px}
+  #routerLab .rtPair>div{display:flex;align-items:center;justify-content:space-between;padding:5px 8px}
+  #routerLab .rtCols,#routerLab #routerTotals{font-size:12px}
+  #routerLab .rtData{gap:4px}
+  #routerLab .rtData b{font-size:14px}
+  #routerLab #routerRead,#routerLab #routerAsk,#routerLab #routerHalt{padding:8px}
+}

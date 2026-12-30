@@ -1,0 +1,6 @@
+PASS three XSim exercise archives, 307 damaged lines rejected
+PASS XSim vs Icarus normal: N=2..4, 28 paths, 96 matching edges, wr/pre/full/after
+PASS XSim vs Icarus BUG_1: N=2..4, 28 paths, 96 matching edges, wr/pre/full/after
+PASS original 28 paths, 96 active edges, 192 pin snapshots, witnesses=[('111', 3), ('0111', 4), ('1011', 4), ('1101', 4), ('1110', 3), ('1111', 3)], failures=[]
+PASS BUG_1 28 paths, 96 active edges, 192 pin snapshots, witnesses=[('111', 3), ('0111', 4), ('1011', 4), ('1101', 4), ('1110', 3), ('1111', 3)], failures=[('1110', 4), ('1111', 4)]
+PASS XSim and Icarus evidence, 1541 corruptions or swaps rejected

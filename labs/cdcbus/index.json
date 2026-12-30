@@ -1,0 +1,115 @@
+[
+  {
+    "id": "cdcbus",
+    "title": "跨时钟握手 · 两个上升沿之间漏了什么",
+    "subtitle": "跟随 A1 和 B2 看请求、应答与归零，在 84 ns 的报错前找出过早放行。",
+    "level": "进阶",
+    "minutes": 65,
+    "tags": [
+      "SystemVerilog",
+      "CDC",
+      "双时钟",
+      "四相握手",
+      "记分板"
+    ],
+    "repo": "https://github.com/SarahLakzit/cdc-toolkit",
+    "commit": "76e466de9ced798251e98cc456a55c2b1005b24a",
+    "license": "MIT",
+    "tool": "Icarus 12.0 · Verilator 5.048",
+    "command": "python labs/cdcbus/run.py cdcbus",
+    "passed": 12,
+    "log": "logs/cdcbus.log",
+    "summary": "两种仿真器各跑 6 个上游正例。make test 的 25 项均通过，另含 5 项静态检查、2 项构建、4 项故障对照和 2 项工具间判定对比。平台独立验证 44 组握手与 48 组 Gray FIFO。上游初始化和复位有调度风险，两个工具各捕获 10/12 组坏指针，未检出的种子不同。固定工具同配置重复 5 次结果一致。保留静态检查 9 条和构建 17 条诊断，详见说明。数字仿真不能测量亚稳态概率。",
+    "files": [
+      {
+        "path": "vendor/cdcbus/rtl/req_ack_sync.sv",
+        "note": "四相协议。先读 S_WAIT_HI、S_WAIT_LO，再看接收端如何识别新请求。"
+      },
+      {
+        "path": "vendor/cdcbus/rtl/twoflop_sync.sv",
+        "note": "两级寄存器使用非阻塞赋值，第二级读取前一拍的第一级。"
+      },
+      {
+        "path": "probe.sv",
+        "note": "平台探针。在源下降沿后驱动，独立计算目的第三个上升沿，并记录开关 busy 的最早偏差。"
+      },
+      {
+        "path": "logs/cdcbus.fault.log",
+        "note": "故障原始证据。57 ns 释放过早，84 ns 第二笔缺失时停止。"
+      },
+      {
+        "path": "guard.sv",
+        "note": "独立检查 256 次真实翻转、256 个新旧位掩码和 48 组 Gray FIFO 读写。"
+      },
+      {
+        "path": "vendor/cdcbus/tb/tb_cdc.sv",
+        "note": "上游双时钟台。注意 mode 0 的计数、mode 2 的直接采样和 mode 4 的排空观察窗。"
+      },
+      {
+        "path": "vendor/cdcbus/verification/test_p15.py",
+        "note": "上游 25 项检查的构成和判定条件。"
+      },
+      {
+        "path": "vendor/cdcbus/rtl/gray_async_fifo.sv",
+        "note": "正确对照。存储器两侧各自处理本地指针，跨域传递 Gray 码。"
+      },
+      {
+        "path": "vendor/cdcbus/rtl/broken_binary_fifo.sv",
+        "note": "上游负控，故意把多位二进制指针直接跨域。勿用于真实设计。"
+      },
+      {
+        "path": "vendor/cdcbus/rtl/broken_direct_bus.sv",
+        "note": "上游负控，故意直接采样多位总线。"
+      },
+      {
+        "path": "logs/upstream.log",
+        "note": "两次独立构建、原版命令及 280 次额外运行。mode 2 和 mode 4 的预期失败属于故障对照。"
+      },
+      {
+        "path": "checks.py",
+        "note": "复算每个时钟配置的时间线，按工具和种子分别核对故障与漏检。"
+      },
+      {
+        "path": "run.py",
+        "note": "在临时副本中全量复现，--fault 只运行握手负例。"
+      },
+      {
+        "path": "README.md",
+        "note": "依赖、告警、初始化竞态和统计边界。"
+      },
+      {
+        "path": "vendor/cdcbus/LICENSE",
+        "note": "上游 MIT 许可全文。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先找哪个时钟在工作",
+        "text": "蓝色 S 为源时钟，D 为目的时钟。每次移动只跨过一个上升沿事件。15 ns 接受 A1 后，先找 24 ns 的 q1，再找 34 ns 的 q2。44 ns 沿后 recv 才拉高。"
+      },
+      {
+        "title": "确认忙信号何时可以撤销",
+        "text": "第一笔交付后仍要把请求和应答都放回低电平。正常版 57 ns 撤下请求，84 ns 撤下应答，99 ns 回到空闲。105 ns 才接收下一笔 B2。"
+      },
+      {
+        "title": "从漏收倒查第一处差异",
+        "text": "切到故障版，观察 57 到 63 ns 之间的 req。目的端的两个采样沿恰好在 54 和 64 ns。84 ns 报告少一笔，第一处错误早在 57 ns 已经出现。"
+      },
+      {
+        "title": "把双工具回归拆开看",
+        "text": "在 upstream.log 搜索 mode=4 seed=2。Verilator 在第 401 次读到过期数据，前 400 次没有顺序偏差。再查种子 4，两个工具对故意设计坏的 FIFO 得出不同结果。记录工具版本、激励和观察窗口，保留每条原始证据。"
+      }
+    ],
+    "challenge": "画出目的端在 54、64、74、84 ns 采到的 req。再执行 python labs/cdcbus/run.py cdcbus --fault，说明程序返回 0 时，为什么里面一条 vvp 命令应当返回 1。",
+    "quiz": {
+      "q": "故障版的 req 从 57 ns 到 63 ns 保持低电平。目的域在 54 和 64 ns 各有一个上升沿。两级同步器的第一级这两次分别采到什么？",
+      "options": [
+        "先高后低",
+        "先低后高",
+        "两次都是高"
+      ],
+      "answer": 2,
+      "why": "57 至 63 ns 的低电平完全处于两个采样沿之间。第一级没有看到这个变化，后面的逻辑也无法区分两个请求。"
+    }
+  }
+]

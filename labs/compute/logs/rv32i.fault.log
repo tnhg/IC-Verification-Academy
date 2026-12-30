@@ -1,0 +1,16 @@
+https://github.com/Tomer-Harari/rv32i-core @ bde2b790bb6c4c7e750dbd729a6f4361f9a8a3e1
+2026-12-29T16:02:37.568471+00:00
+Scratch only: rv32i_core.sv: 'dmem_we   = is_store && !halted;' => 'dmem_we   = rst_n && is_store && !halted;'
+Scratch only: rv32i_core.sv: "&& (rd != 5'd0) && !halted;" => "&& (rd != 5'd0) && rst_n && !halted;"
+Scratch only: rv32i_core.sv: 'sra_v = sa >>> shamt;' => 'sra_v = sa >> shamt;'
+ROM original=12 padding=1012 fill=ECALL
+Scratch only: rv32i_core.sv: 'logic [31:0] load_v;\n    always_comb begin' => 'logic [31:0] load_v;\n    always @* begin'
+
+$ iverilog -g2012 -s directed -DPROGRAM_FILE="rtl/program.mem" -o directed.vvp rtl/rv32i_core.sv rtl/rv32i_soc.sv directed.sv
+
+$ vvp directed.vvp
+RETIRE pc=00000000 instr=ff800093 x1=fffffff8
+RETIRE pc=00000004 instr=4020d113 x2=3ffffffe
+FATAL: directed.sv:30: WRITEBACK pc=00000004 x2 expected=fffffffe got=3ffffffe
+       Time: 45000  Scope: directed.step
+DETECTED rv32i | WRITEBACK pc=00000004 x2 expected=fffffffe got=3ffffffe

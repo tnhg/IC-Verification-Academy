@@ -1,0 +1,76 @@
+2026-12-30T00:48:42.012326+00:00 ps2tt a1691c78f5e5c58e79b57d67b1867b62f78c7867
+$ tar --no-same-owner -xzf /mnt/d/codex_project/20261229-IC/labs/newrtl/.cache/py311.tar.gz
+EXIT 0
+$ python -B -m pip install --no-index --require-hashes --no-compile --find-links /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt
+Looking in links: /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/find_libpython-0.5.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 1))
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/iniconfig-2.1.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 2))
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/packaging-25.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 3))
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/pluggy-1.6.0-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 4))
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/cocotb-1.8.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 5))
+Processing /mnt/d/codex_project/20261229-IC/.work/v26-protocol/wheels/pytest-8.1.1-py3-none-any.whl (from -r /mnt/d/codex_project/20261229-IC/.work/v26-protocol/ps2tt.txt (line 6))
+Installing collected packages: pluggy, packaging, iniconfig, find-libpython, pytest, cocotb
+Successfully installed cocotb-1.8.1 find-libpython-0.5.0 iniconfig-2.1.0 packaging-25.0 pluggy-1.6.0 pytest-8.1.1
+EXIT 0
+$ python -B -c import sys,pytest,cocotb;print(sys.version,pytest.__version__,cocotb.__version__)
+3.11.13 (main, Sep 18 2025, 19:46:39) [Clang 20.1.4 ] 8.1.1 1.8.1
+EXIT 0
+$ sh -c iverilog -V | sed -n 1p
+Icarus Verilog version 12.0 (stable) ()
+EXIT 0
+$ make clean
+rm -f -r sim_build/rtl
+EXIT 0
+$ make
+rm -f results.xml
+make -f Makefile results.xml
+make[1]: Entering directory '/tmp/protocol26-mntyrpop/src/test'
+mkdir -p sim_build/rtl
+/tmp/protocol26-mntyrpop/bin/iverilog -o sim_build/rtl/sim.vvp -D COCOTB_SIM=1 -s tb -I/tmp/protocol26-mntyrpop/src/test/../src -f sim_build/rtl/cmds.f -g2012   /tmp/protocol26-mntyrpop/src/test/../src/project.v /tmp/protocol26-mntyrpop/src/test/../src/debounce.v /tmp/protocol26-mntyrpop/src/test/../src/ps2_decoder.v /tmp/protocol26-mntyrpop/src/test/../src/dual_fifo.v /tmp/protocol26-mntyrpop/src/test/tb.v 
+rm -f results.xml
+MODULE=test TESTCASE= TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /tmp/protocol26-mntyrpop/bin/vvp -M /tmp/protocol26-mntyrpop/python/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:76   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.8.1 from /tmp/protocol26-mntyrpop/python/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 26
+     0.00ns INFO     cocotb.regression                  Found test test.ps2_decode_test
+     0.00ns INFO     cocotb.regression                  Found test test.ps2_decode_second_test
+     0.00ns INFO     cocotb.regression                  Found test test.ps2_decode_partial_test
+     0.00ns INFO     cocotb.regression                  Found test test.ps2_decode_two_bytes_test
+     0.00ns INFO     cocotb.regression                  Found test test.ps2_decode_two_bytes_int_clear_test
+     0.00ns INFO     cocotb.regression                  running ps2_decode_test (1/5)
+                                                          Test getting one byte from keyboard.
+1307600.00ns INFO     cocotb.regression                  ps2_decode_test passed
+1307600.00ns INFO     cocotb.regression                  running ps2_decode_second_test (2/5)
+                                                           Test another byte.
+2614200.00ns INFO     cocotb.regression                  ps2_decode_second_test passed
+2614200.00ns INFO     cocotb.regression                  running ps2_decode_partial_test (3/5)
+                                                           Test the a failed transmit.
+res: <Timer of 1500000000.00ps at 0x78b5c489c5a0>
+4115200.00ns INFO     cocotb.regression                  ps2_decode_partial_test passed
+4115200.00ns INFO     cocotb.regression                  running ps2_decode_two_bytes_test (4/5)
+                                                           Test receiveing two keycodes.
+6621960.00ns INFO     cocotb.regression                  ps2_decode_two_bytes_test passed
+6621960.00ns INFO     cocotb.regression                  running ps2_decode_two_bytes_int_clear_test (5/5)
+                                                           Test receiveing two keycodes.
+9029520.01ns INFO     cocotb.regression                  ps2_decode_two_bytes_int_clear_test passed
+9029520.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                         ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         **************************************************************************************************
+                                                         ** test.ps2_decode_test                       PASS     1307600.00           1.05    1242799.27  **
+                                                         ** test.ps2_decode_second_test                PASS     1306600.00           1.19    1101635.30  **
+                                                         ** test.ps2_decode_partial_test               PASS     1501000.00           1.21    1244112.87  **
+                                                         ** test.ps2_decode_two_bytes_test             PASS     2506760.00           2.08    1205360.20  **
+                                                         ** test.ps2_decode_two_bytes_int_clear_test   PASS     2407560.00           1.99    1209899.73  **
+                                                         **************************************************************************************************
+                                                         ** TESTS=5 PASS=5 FAIL=0 SKIP=0                        9029520.01           7.55    1195338.13  **
+                                                         **************************************************************************************************
+                                                         
+VCD info: dumpfile tb.vcd opened for output.
+make[1]: Leaving directory '/tmp/protocol26-mntyrpop/src/test'
+EXIT 0
+$ sh -c ! grep failure results.xml
+EXIT 0
+tb.vcd 8332351 cc7834a02d93e6151a8f40e4f9202c54786651647a55e047fd62ee6db0182b4a b'$date\n\tWed'

@@ -1,0 +1,389 @@
+https://github.com/Arvern-Silicon/arvern-ips 6ec96869c094f97edbe229ecf536540741a1a7c3
+CASE reset_values fault 0
+$ ./run reset_values -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             reset_values
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+ ===============================================
+|   RESET VALUES AFTER POWER-ON RESET           |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2                10000 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2                11000 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2                12000 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2                13000 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2                14000 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2                15000 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2                16000 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2                17000 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2                18000 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2                19000 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2                20000 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2                21000 ns
+ ===============================================
+|   LOAD, STREAM, RESET                         |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2               815000 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2               816000 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2               817000 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2               818000 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2               819000 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2               820000 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2               821000 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2               822000 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2               823000 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2               824000 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2               825000 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2               826000 ns
+ ===============================================
+|   RESET DURING A WRITE                        |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2               829500 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2               830500 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2               831500 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2               832500 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2               833500 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2               834500 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2               835500 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2               836500 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2               837500 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2               838500 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2               839500 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2               840500 ns
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: reset_in_transfer
+COVERAGE HIT: fmt_lj
+COVERAGE HIT: slot16
+COVERAGE HIT: ratio_384
+COVERAGE HIT: mdiv_gt_1
+COVERAGE HIT: rx_udf
+COVERAGE HIT: tx_low_irq
+COVERAGE HIT: sticky_irq
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 840760 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+ ===============================================
+|   RESET VALUES AFTER POWER-ON RESET           |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2                10000 ns
+OBS read_ns=1000 real_ns=1000.0 fmt_t=10000
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2                11000 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2                12000 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2                13000 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2                14000 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2                15000 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2                16000 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2                17000 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2                18000 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2                19000 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2                20000 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2                21000 ns
+ ===============================================
+|   LOAD, STREAM, RESET                         |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2               815000 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2               816000 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2               817000 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2               818000 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2               819000 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2               820000 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2               821000 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2               822000 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2               823000 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2               824000 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2               825000 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2               826000 ns
+ ===============================================
+|   RESET DURING A WRITE                        |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2               829500 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2               830500 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2               831500 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2               832500 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2               833500 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2               834500 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2               835500 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2               836500 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2               837500 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2               838500 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2               839500 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2               840500 ns
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: reset_in_transfer
+COVERAGE HIT: fmt_lj
+COVERAGE HIT: slot16
+COVERAGE HIT: ratio_384
+COVERAGE HIT: mdiv_gt_1
+COVERAGE HIT: rx_udf
+COVERAGE HIT: tx_low_irq
+COVERAGE HIT: sticky_irq
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 840760 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP -DFORMAT_NS stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+ ===============================================
+|   RESET VALUES AFTER POWER-ON RESET           |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2 1000 ns
+OBS read_ns=1000 real_ns=1000.0 fmt_t=1000
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2 1100 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2 1200 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2 1300 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2 1400 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2 1500 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2 1600 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2 1700 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2 1800 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2 1900 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2 2000 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2 2100 ns
+ ===============================================
+|   LOAD, STREAM, RESET                         |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2 81500 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2 81600 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2 81700 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2 81800 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2 81900 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2 82000 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2 82100 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2 82200 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2 82300 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2 82400 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2 82500 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2 82600 ns
+ ===============================================
+|   RESET DURING A WRITE                        |
+ ===============================================
+PASS:  APB read check -- address: 0x00400000 -- value: 0x10000755 -- size: 2 -- mode: 2 82950 ns
+PASS:  APB read check -- address: 0x00400004 -- value: 0x00000000 -- size: 2 -- mode: 2 83050 ns
+PASS:  APB read check -- address: 0x00400008 -- value: 0x00000000 -- size: 2 -- mode: 2 83150 ns
+PASS:  APB read check -- address: 0x0040000c -- value: 0x00000000 -- size: 2 -- mode: 2 83250 ns
+PASS:  APB read check -- address: 0x00400010 -- value: 0x00000000 -- size: 2 -- mode: 2 83350 ns
+PASS:  APB read check -- address: 0x00400014 -- value: 0x00000000 -- size: 2 -- mode: 2 83450 ns
+PASS:  APB read check -- address: 0x00400018 -- value: 0x00000001 -- size: 2 -- mode: 2 83550 ns
+PASS:  APB read check -- address: 0x0040001c -- value: 0x00000000 -- size: 2 -- mode: 2 83650 ns
+PASS:  APB read check -- address: 0x00400020 -- value: 0x00000000 -- size: 2 -- mode: 2 83750 ns
+PASS:  APB read check -- address: 0x00400024 -- value: 0x00000000 -- size: 2 -- mode: 2 83850 ns
+PASS:  APB read check -- address: 0x00400028 -- value: 0x00000002 -- size: 2 -- mode: 2 83950 ns
+PASS:  APB read check -- address: 0x00400040 -- value: 0x0000010f -- size: 2 -- mode: 2 84050 ns
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: reset_in_transfer
+COVERAGE HIT: fmt_lj
+COVERAGE HIT: slot16
+COVERAGE HIT: ratio_384
+COVERAGE HIT: mdiv_gt_1
+COVERAGE HIT: rx_udf
+COVERAGE HIT: tx_low_irq
+COVERAGE HIT: sticky_irq
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 840760 (100ps)
+EXIT 0
+CASE tx_underrun fault 0
+$ ./run tx_underrun -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             tx_underrun
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+PASS:  TX -- 1 frames from frame 4
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+PASS:  TX -- 1 frames from frame 4
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP -DFORMAT_NS stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+PASS:  TX -- 1 frames from frame 4
+ ===============================================
+|               SIMULATION PASSED               |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+CASE tx_underrun fault 1
+$ ./run tx_underrun -seed 71 -nodump
+Cleanup...
+ =======================================================
+| Start simulation:             tx_underrun
+ =======================================================
+
+ Seed: 71
+
+Start Verilog simulation...
+ERROR: TX_UNDER set again after the racing clear               783760 ns
+ ===============================================
+|               SIMULATION FAILED               |
+|     (some verilog stimulus checks failed)     |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+ERROR: TX_UNDER set again after the racing clear               783760 ns
+OBS error_ns=78376 real_ns=78376.0 fmt_t=783760
+ ===============================================
+|               SIMULATION FAILED               |
+|     (some verilog stimulus checks failed)     |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0
+$ iverilog -o stamp.vvp -c submit_sim.f -DSEED=71 -DNODUMP -DFORMAT_NS stamp.sv
+EXIT 0
+$ vvp -N stamp.vvp
+ERROR: TX_UNDER set again after the racing clear 78376 ns
+OBS error_ns=78376 real_ns=78376.0 fmt_t=78376
+ ===============================================
+|               SIMULATION FAILED               |
+|     (some verilog stimulus checks failed)     |
+ ===============================================
+
+
+CONFIG: TX_EN=1 RX_EN=1 TX_FIFO_AW=5 RX_FIFO_AW=5 ADDRW=7 MDELEG_RST=9'h10f DBG_MASK=4'h8 ASYNC_RST_EN=1
+SIMULATION SEED:          71
+
+COVERAGE HIT: write
+COVERAGE HIT: read
+COVERAGE HIT: back_to_back
+COVERAGE HIT: pclk_gated
+COVERAGE HIT: fmt_i2s
+COVERAGE HIT: ratio_256
+COVERAGE HIT: mclk_off
+COVERAGE HIT: tx_under
+COVERAGE HIT: sticky_irq
+COVERAGE HIT: w1c_event_race
+COVERAGE HIT: stop_delayed
+apb_i2s/bench/verilog/tb_apb_i2s.v:552: $finish called at 2329260 (100ps)
+EXIT 0

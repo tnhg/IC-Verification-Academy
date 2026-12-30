@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.sv text eol=lf
+vendor/** -text !eol
+vendor/uartvote/.gitignore text eol=lf
+vendor/uartvote/LICENSE text eol=lf
+logs/** -text
+source.json -text
